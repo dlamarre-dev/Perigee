@@ -497,10 +497,14 @@ the "up" vector and causes gimbal lock at the poles).
   with a localised label beside them where a person reads them. perigee-mcp
   1.10.1 has 19 tools. Architecture, observability,
   load tests (`npm run mcp:load`, `tools/loadtest/mcp-load.ts`) and troubleshooting: `docs/machine-interface.md`.
-- Landing pages ("guides", added 2026-10-30): one common search per page (`src/landing/topics.ts`, ~40 topics:
+- Landing pages ("guides", added 2026-10-30): one common search per page (`src/landing/topics.ts`:
   `id`, theme, `kind` picking the live widgets, engine ids, the embedded view, EN/FR slug, question, description,
   intro and FAQ for students, `lead`: the answer line before the live one, a fact with no drifting number since no
   position is computed at build; object facts, images and positions always come from the catalogues and the data).
+  Every spacecraft with Horizons ephemerides has its page (added 2026-11-21: `topicsProbes.ts` and
+  `topicsRetired.ts` in the telescopes-and-probes section, `topicsOrbiters.ts` in the Moon and Mars sections, ~70
+  topics in all); the `spacecraft` widget gives an orbiter of the Moon or Mars its altitude and speed around it, and
+  a spacecraft whose public trajectory has ended (MAVEN, CAPSTONE) its last published position, dated.
   The `landingPages` Vite plugin bundles `landing.html` (entry `src/landing/main.ts`) and clones it into
   `<lang>/<slug>/index.html` with the static content of `src/landing/render.ts` (title, description, canonical,
   hreflang pair + x-default EN, Open Graph, JSON-LD WebPage/BreadcrumbList/FAQPage, intro, facts, FAQ, related

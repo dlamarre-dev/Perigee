@@ -641,6 +641,9 @@ export const en = {
   'landing.answer.satelliteDark': 'It is in the Earth’s shadow right now.',
   'landing.answer.satelliteLit': 'It is in sunlight right now.',
   'landing.answer.distance': '{name} is {distance} from the Earth: its light takes {light} to reach us.',
+  'landing.answer.orbiter': '{name} is {altitude} above {body}, {distance} from the Earth.',
+  'landing.answer.lastKnown':
+    '{name}’s public trajectory ends on {date}: its last published position, {distance} from the Earth, is shown below.',
   'landing.answer.planet': '{name} is {distance} from the Earth and {sun} from the Sun.',
   'landing.answer.moon': 'Moon phase: {phase}, {lit} % lit, {distance} from the Earth.',
   'landing.answer.count': '{count} active satellites are orbiting the Earth.',
@@ -665,6 +668,8 @@ export const en = {
   'landing.card.distanceSun': 'Distance from the Sun',
   'landing.card.lightTime': 'Light travel time from the Earth',
   'landing.card.speedSun': 'Speed around the Sun',
+  'landing.card.altitudeAbove': 'Altitude above {body}',
+  'landing.card.lastKnown': 'Last published position',
   'landing.card.speedCentre': 'Speed around {body}',
   'landing.card.distanceCentre': 'Distance from {body}',
   'landing.card.phase': 'Phase',

@@ -660,6 +660,9 @@ export const fr: Messages = {
   'landing.answer.satelliteLit': 'En ce moment : au soleil.',
   'landing.answer.distance':
     '{name} est à {distance} de la Terre : sa lumière met {light} pour nous parvenir.',
+  'landing.answer.orbiter': '{name} est à {altitude} au-dessus de {body}, à {distance} de la Terre.',
+  'landing.answer.lastKnown':
+    'La trajectoire publique de {name} s’arrête le {date} : sa dernière position publiée, à {distance} de la Terre, est affichée ci-dessous.',
   'landing.answer.planet': '{name} est à {distance} de la Terre et à {sun} du Soleil.',
   'landing.answer.moon': 'Phase de la Lune : {phase}, éclairée à {lit} %, à {distance} de la Terre.',
   'landing.answer.count': '{count} satellites actifs tournent autour de la Terre.',
@@ -686,6 +689,8 @@ export const fr: Messages = {
   'landing.card.distanceSun': 'Distance au Soleil',
   'landing.card.lightTime': 'Temps de trajet de la lumière depuis la Terre',
   'landing.card.speedSun': 'Vitesse autour du Soleil',
+  'landing.card.altitudeAbove': 'Altitude au-dessus de {body}',
+  'landing.card.lastKnown': 'Dernière position publiée',
   'landing.card.speedCentre': 'Vitesse autour de {body}',
   'landing.card.distanceCentre': 'Distance à {body}',
   'landing.card.phase': 'Phase',
