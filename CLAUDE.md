@@ -623,7 +623,9 @@ the "up" vector and causes gimbal lock at the poles).
     90° heading into the view, a fifth of that sideways, eased over 0.15 s). One full-screen pass in the opaque list (renderOrder 4.5) redraws a
     copy of the frame (sky, stars, bodies, the Sun, models), streaked by four off-screen max-of-8 passes (steps
     δ, 8δ, 64δ, 512δ: continuous streaks); markers and satellites (renderOrder 5), lines, rings, the glare and the Sun's
-    halo (dimmed by `warpFront` when the Sun is behind) and labels are drawn after it, untouched.
+    halo (dimmed by `warpFront` when the Sun is behind) and labels are drawn after it, untouched. The Sun's mesh,
+    while drawn (within 10 million km), is never dimmed: it spares its disc each frame (`warpSpare`, weighted by its
+    fade-in), in the pass and in `warpFront`, so the glare and the halo keep their light too.
   Clouds and gas follow the simulation clock (`src/render/simTime.ts`, set by the frame loop): two layers each
   drift for a cycle (clouds 2 days, gas 4 days) and cross-fade into the next (`layerCycle`); a cloud layer's
   next drawing is a new seed (tab seed + cycle number), so a date shows the same clouds in every view and a layer

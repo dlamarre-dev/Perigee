@@ -8,7 +8,8 @@
  * One full-screen pass in the opaque list (renderOrder 4.5): it redraws a copy of the frame drawn so far (sky,
  * stars, bodies, the Sun, models), streaked by four off-screen passes, and comes before the markers, satellites
  * (renderOrder 5), the transparent pass (orbits, rings, glare) and the HTML labels, which stay untouched. The
- * glare reads `warpFront` to fade with the Sun behind the motion.
+ * glare reads `warpFront` to fade with the Sun behind the motion. The Sun's mesh, once drawn, is spared
+ * (`warpSpare`): its disc keeps its full brightness, and so do the glare and the halo drawn over it.
  *
  * The speed is the camera's own motion, not the followed object's: following a planet at ×100 000 does not warp.
  */
@@ -70,11 +71,41 @@ export function warpTargets(speedKmS: number): { dark: number; streak: number } 
 const motion = new Vector3(0, 0, -1);
 let darkNow = 0;
 
+/**
+ * A disc spared from the darkness this frame (the Sun's mesh): centre seen from the camera (world, km), angular
+ * radius, and how much it is spared (the mesh's opacity). Reset by `WarpBubble.update` every frame.
+ */
+const spareCentre = new Vector3();
+let spareRadiusRad = 0;
+let spareWeight = 0;
+/** Soft rim of the spared disc, as a share of its angular radius. */
+const SPARE_RIM = 0.03;
+
+/** Spares a sphere seen from the camera (`centre`: world, km, camera to centre) with a weight 0–1. */
+export function warpSpare(centre: Vector3, radiusKm: number, weight: number): void {
+  const distanceKm = centre.length();
+  if (weight <= 0 || distanceKm <= radiusKm) return;
+  spareCentre.copy(centre).divideScalar(distanceKm);
+  spareRadiusRad = Math.asin(radiusKm / distanceKm);
+  spareWeight = Math.min(1, weight);
+}
+
+/** How much of the spared disc a unit direction falls in (0 outside, 1 inside, soft rim). */
+function spared(cosToCentre: number): number {
+  if (spareWeight <= 0) return 0;
+  const inner = Math.cos(spareRadiusRad);
+  const outer = Math.cos(spareRadiusRad * (1 + SPARE_RIM) + 1e-7);
+  return spareWeight * smooth(outer, inner, cosToCentre);
+}
+
 /** How much light comes from a world direction (camera to source): 1 ahead of the motion, 0.5 behind at warp. */
 export function warpFront(direction: Vector3): number {
   if (darkNow <= 0) return 1;
-  const d = direction.lengthSq() > 0 ? direction.dot(motion) / direction.length() : 1;
-  return 1 - darkNow + darkNow * smooth(-EDGE, EDGE, d);
+  const length = direction.length();
+  const d = length > 0 ? direction.dot(motion) / length : 1;
+  const f = 1 - darkNow + darkNow * smooth(-EDGE, EDGE, d);
+  const s = length > 0 ? spared(direction.dot(spareCentre) / length) : 0;
+  return f + (1 - f) * s;
 }
 
 const vertexShader = /* glsl */ `
@@ -93,6 +124,9 @@ const common = /* glsl */ `
   uniform sampler2D uSrc;
   uniform vec2 uSize;
   uniform float uFront;
+  // The spared disc (the Sun's mesh): view-space centre, cosines of its rim (outer, inner), weight.
+  uniform vec3 uSpareDir;
+  uniform vec3 uSpare;
 
   vec3 viewDir(vec2 frag) {
     vec2 ndc = (frag - uViewport.xy) / uViewport.zw * 2.0 - 1.0;
@@ -104,9 +138,11 @@ const common = /* glsl */ `
     px = uViewport.xy + (ndc * 0.5 + 0.5) * uViewport.zw;
     return all(greaterThanEqual(px, uViewport.xy)) && all(lessThanEqual(px, uViewport.xy + uViewport.zw));
   }
-  // 1 ahead of the motion, 1 - uDark behind it, with a soft edge.
+  // 1 ahead of the motion, 1 - uDark behind it, with a soft edge; 1 inside the spared disc.
   float front(vec3 d) {
-    return 1.0 - uDark + uDark * smoothstep(-${EDGE.toFixed(2)}, ${EDGE.toFixed(2)}, dot(d, uVel));
+    float f = 1.0 - uDark + uDark * smoothstep(-${EDGE.toFixed(2)}, ${EDGE.toFixed(2)}, dot(d, uVel));
+    float s = uSpare.z > 0.0 ? uSpare.z * smoothstep(uSpare.x, uSpare.y, dot(d, uSpareDir)) : 0.0;
+    return mix(f, 1.0, s);
   }
 `;
 
@@ -157,6 +193,8 @@ export class WarpBubble {
   private readonly viewport = new Vector4();
   private readonly projection = new Matrix4();
   private readonly velocityView = new Vector3();
+  private readonly spareView = new Vector3();
+  private readonly spare = new Vector3();
   private readonly shared: Uniforms;
   private readonly onUniform = { value: 0 };
   private readonly darkUniform = { value: 0 };
@@ -186,6 +224,8 @@ export class WarpBubble {
       uVel: { value: this.velocityView },
       uDark: this.darkUniform,
       uSize: { value: this.size },
+      uSpareDir: { value: this.spareView },
+      uSpare: { value: this.spare },
     };
     const material = (fragmentShader: string, extra: Uniforms): ShaderMaterial =>
       new ShaderMaterial({
@@ -214,6 +254,8 @@ export class WarpBubble {
    * camera was cut to a new place (view switch, frame change, link): no motion is measured across it.
    */
   update(cameraKm: Vec3, followedKm: Vec3 | undefined, dtS: number, jumped: boolean): void {
+    // The Sun's mesh spares itself again while it is drawn (SunMesh, before this pass).
+    spareWeight = 0;
     if (this.enabled.value === 0 || jumped || dtS <= 0 || !this.previousKm) {
       this.previousKm = cameraKm;
       this.previousFollowedKm = followedKm;
@@ -294,6 +336,8 @@ export class WarpBubble {
     this.projection.copy(camera.projectionMatrix);
     this.velocityView.copy(motion).transformDirection(camera.matrixWorldInverse);
     this.darkUniform.value = this.dark;
+    this.spareView.copy(spareCentre).transformDirection(camera.matrixWorldInverse);
+    this.spare.set(Math.cos(spareRadiusRad * (1 + SPARE_RIM) + 1e-7), Math.cos(spareRadiusRad), spareWeight);
     const src = u['uSrc'] as { value: unknown };
     const front = u['uFront'] as { value: number };
     // Longest heading into the view (zooming in, flying ahead), shorter obliquely and short sideways (turning),
