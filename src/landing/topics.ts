@@ -7,6 +7,9 @@
  */
 import type { ViewId } from '../app/urlState';
 import type { ThemeId } from './themes';
+import { MARS_ORBITER_TOPICS, MOON_ORBITER_TOPICS } from './topicsOrbiters';
+import { PROBE_TOPICS } from './topicsProbes';
+import { RETIRED_TOPICS } from './topicsRetired';
 
 export { THEMES, themePath, type Theme, type ThemeId } from './themes';
 
@@ -1060,6 +1063,8 @@ export const TOPICS: readonly Topic[] = [
     view: { view: 'solar', sel: 'lucy', follow: true, hideMissions: true },
     related: ['psyche', 'asteroids', 'juno'],
   },
+  ...PROBE_TOPICS,
+  ...RETIRED_TOPICS,
   // ------------------------------------------------------------------ the Moon
   {
     id: 'moon-phase',
@@ -1272,6 +1277,7 @@ export const TOPICS: readonly Topic[] = [
     view: { view: 'moon', sel: 'site:apollo-11', hideMissions: true },
     related: ['apollo-sites', 'moon-phase', 'moon-orbiters'],
   },
+  ...MOON_ORBITER_TOPICS,
   // ------------------------------------------------------------------ Mars
   {
     id: 'mars-orbiters',
@@ -1432,6 +1438,7 @@ export const TOPICS: readonly Topic[] = [
     view: { view: 'solar', sel: 'mars', follow: true, hideMissions: true },
     related: ['mars-orbiters', 'perseverance', 'planets'],
   },
+  ...MARS_ORBITER_TOPICS,
   // ------------------------------------------------------------------ the solar system
   {
     id: 'planets',

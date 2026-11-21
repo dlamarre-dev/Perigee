@@ -309,7 +309,18 @@ function satelliteWidget(ctx: LiveContext): Widget {
   };
 }
 
-/** Probes, telescopes and planets: distances from the Earth and the Sun, light time, speed. */
+/** The name of an orbiter's centre in a sentence ("the Moon", "Mars"); undefined around the Sun or the Earth. */
+function centreName(i18n: I18n, centre: string): string | undefined {
+  if (centre === 'moon:moon') return i18n.lang === 'fr' ? 'la Lune' : 'the Moon';
+  if (centre === 'mars') return 'Mars';
+  return undefined;
+}
+
+/**
+ * Probes, telescopes, orbiters of the Moon and Mars, and planets: distances from the Earth and the Sun (or altitude
+ * above the body orbited), light time, speed. A spacecraft whose public trajectory has ended shows its last
+ * published position, dated.
+ */
 function distanceWidget(ctx: LiveContext): Widget {
   const { engine, i18n, topic } = ctx;
   const id = topic.target ?? '';
@@ -321,10 +332,18 @@ function distanceWidget(ctx: LiveContext): Widget {
   });
   return {
     async tick(now) {
-      const [fromEarth, state] = await Promise.all([
-        engine.distance('earth', id, now),
-        engine.state(id, now),
-      ]);
+      let [fromEarth, state] = await Promise.all([engine.distance('earth', id, now), engine.state(id, now)]);
+      let lastKnown: Date | undefined;
+      if (fromEarth.distanceKm === undefined) {
+        const end = state.provenance.find((p) => p.state === 'hidden')?.validTo;
+        if (end !== undefined) {
+          lastKnown = new Date(end);
+          [fromEarth, state] = await Promise.all([
+            engine.distance('earth', id, lastKnown),
+            engine.state(id, lastKnown),
+          ]);
+        }
+      }
       prov = [
         ...state.provenance,
         ...fromEarth.provenance.filter((p) => !state.provenance.some((q) => q.model === p.model)),
@@ -335,15 +354,41 @@ function distanceWidget(ctx: LiveContext): Widget {
       }
       const dEarth = distance(i18n, fromEarth.distanceKm);
       const sunKm = state.centre === 'sun' ? state.distanceKm : undefined;
+      const body = centreName(i18n, state.centre);
+      const altitudeKm = body !== undefined ? state.altitudeKm : undefined;
       setAnswer(
-        topic.kind === 'planet' && sunKm !== undefined
-          ? i18n.format('landing.answer.planet', { name, distance: dEarth, sun: distance(i18n, sunKm) })
-          : i18n.format('landing.answer.distance', {
+        lastKnown
+          ? i18n.format('landing.answer.lastKnown', {
               name,
+              date: i18n.dateTime(lastKnown),
               distance: dEarth,
-              light: lightTime(i18n, fromEarth.lightTimeS),
-            }),
+            })
+          : topic.kind === 'planet' && sunKm !== undefined
+            ? i18n.format('landing.answer.planet', { name, distance: dEarth, sun: distance(i18n, sunKm) })
+            : body !== undefined && altitudeKm !== undefined
+              ? i18n.format('landing.answer.orbiter', {
+                  name,
+                  altitude: distance(i18n, altitudeKm),
+                  body,
+                  distance: dEarth,
+                })
+              : i18n.format('landing.answer.distance', {
+                  name,
+                  distance: dEarth,
+                  light: lightTime(i18n, fromEarth.lightTimeS),
+                }),
       );
+      if (lastKnown) cards.set('last', i18n.t('landing.card.lastKnown'), i18n.dateTime(lastKnown));
+      if (body !== undefined && altitudeKm !== undefined) {
+        cards.set('alt', i18n.format('landing.card.altitudeAbove', { body }), distance(i18n, altitudeKm));
+        if (state.speedKmS !== undefined)
+          cards.set(
+            'speedBody',
+            i18n.format('landing.card.speedCentre', { body }),
+            kmh(i18n, state.speedKmS),
+            kms(i18n, state.speedKmS),
+          );
+      }
       cards.set('earth', i18n.t('landing.card.distanceEarth'), dEarth, au(i18n, fromEarth.distanceKm) ?? '');
       cards.set('light', i18n.t('landing.card.lightTime'), lightTime(i18n, fromEarth.lightTimeS));
       if (sunKm !== undefined)
