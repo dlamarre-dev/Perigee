@@ -248,7 +248,10 @@ test('the Guides window lists the sections and opens one', async ({ page }) => {
   await dialog.locator('.guides-tile[data-theme="moon"]').click();
   await expect(page).toHaveURL(/\/fr\/la-lune\/$/);
   await expect(page.locator('h1')).toHaveText('La Lune');
-  expect(await page.locator('.lp-hub-list a').count()).toBeLessThan(10);
+  // One section only: fewer guides than the hub lists.
+  const sectionCount = await page.locator('.lp-hub-list a').count();
+  expect(sectionCount).toBeGreaterThan(0);
   await page.locator('.lp-hub-back a').click();
   await expect(page).toHaveURL(/\/fr\/$/);
+  expect(await page.locator('.lp-hub-list a').count()).toBeGreaterThan(sectionCount);
 });
