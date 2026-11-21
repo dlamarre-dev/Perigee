@@ -24,7 +24,7 @@ import {
 } from 'three';
 import { effectUniform } from './effects';
 import { SunGlare } from './SunGlare';
-import { warpFront } from './WarpBubble';
+import { warpFront, warpSpare } from './WarpBubble';
 import type { Vec3 } from '../astro/vec3';
 
 const vertexShader = /* glsl */ `
@@ -169,9 +169,13 @@ export class SunMesh {
     });
     this.mesh = new Mesh(new SphereGeometry(radiusKm, 128, 64), material);
     this.mesh.name = 'sun';
-    this.mesh.onBeforeRender = () => {
+    const toSun = new Vector3();
+    this.mesh.onBeforeRender = (_renderer, _scene, camera) => {
       const uniform = material.uniforms['uTime'];
       if (uniform) uniform.value = (performance.now() / 1000) % 100_000;
+      // Once drawn, the photosphere keeps its brightness beyond the speed of light (warp bubble).
+      this.mesh.getWorldPosition(toSun).sub(camera.position);
+      warpSpare(toSun, radiusKm, (material.uniforms['uOpacity'] as { value: number }).value);
     };
   }
 
