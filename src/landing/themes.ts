@@ -32,8 +32,8 @@ export const THEMES: readonly Theme[] = [
     id: 'deep',
     name: { en: 'Telescopes and space probes', fr: 'Télescopes et sondes spatiales' },
     description: {
-      en: 'Live guides to the space telescopes and probes beyond Earth orbit: James Webb, Voyager, New Horizons, Parker, Juno and more.',
-      fr: 'Guides en direct sur les télescopes spatiaux et les sondes au-delà de l’orbite terrestre : James Webb, Voyager, New Horizons, Parker, Juno et d’autres.',
+      en: 'Live guides to the space telescopes and probes beyond Earth orbit, active or retired: James Webb, Voyager, Parker, SOHO, Gaia, Kepler, Pioneer and more.',
+      fr: 'Guides en direct sur les télescopes et sondes au-delà de l’orbite terrestre, actifs ou retirés : James Webb, Voyager, Parker, SOHO, Gaia, Kepler, Pioneer…',
     },
     slug: { en: 'telescopes-and-space-probes', fr: 'telescopes-et-sondes-spatiales' },
     thumb: 'jwst',
@@ -42,8 +42,8 @@ export const THEMES: readonly Theme[] = [
     id: 'moon',
     name: { en: 'The Moon', fr: 'La Lune' },
     description: {
-      en: 'Live guides to the Moon: its phase, its distance, the spacecraft orbiting it and the Apollo landing sites.',
-      fr: 'Guides en direct sur la Lune : sa phase, sa distance, les sondes en orbite et les sites d’alunissage Apollo.',
+      en: 'Live guides to the Moon: its phase, its distance, each spacecraft orbiting it (LRO, Danuri, Chandrayaan-2, ARTEMIS…) and the Apollo landing sites.',
+      fr: 'Guides en direct sur la Lune : sa phase, sa distance, chaque sonde en orbite (LRO, Danuri, Chandrayaan-2, ARTEMIS…) et les sites d’alunissage Apollo.',
     },
     slug: { en: 'the-moon', fr: 'la-lune' },
     thumb: 'moon-orbiters',
@@ -52,8 +52,8 @@ export const THEMES: readonly Theme[] = [
     id: 'mars',
     name: { en: 'Mars', fr: 'Mars' },
     description: {
-      en: 'Live guides to Mars: the spacecraft orbiting it, the Perseverance and Curiosity rovers, and its distance from the Earth.',
-      fr: 'Guides en direct sur Mars : les sondes en orbite, les rovers Perseverance et Curiosity, et sa distance à la Terre.',
+      en: 'Live guides to Mars: each spacecraft orbiting it (MRO, Mars Express, Odyssey, TGO, Hope…), the Perseverance and Curiosity rovers, and its distance.',
+      fr: 'Guides en direct sur Mars : chaque sonde en orbite (MRO, Mars Express, Odyssey, TGO, Hope…), les rovers Perseverance et Curiosity, et sa distance.',
     },
     slug: { en: 'mars', fr: 'mars' },
     thumb: 'mars-orbiters',
