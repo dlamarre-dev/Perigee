@@ -510,7 +510,8 @@ the "up" vector and causes gimbal lock at the poles).
   hreflang pair + x-default EN, Open Graph, JSON-LD WebPage/BreadcrumbList/FAQPage, intro, facts, FAQ, related
   links, footer with privacy link, GoatCounter and a link to the credits page `<lang>/sources-and-credits|sources-et-credits/`
   listing every credit of `src/data/credits.ts`), the hubs `en/` and `fr/`,
-  and `sitemap.xml` (written at build, no longer in `public/`; a page's `lastmod` is the latest of the last commit
+  and `sitemap.xml` (written at build, no longer in `public/`; `llms-full.txt` lists every guide by section, each
+  `api/catalog.json` object links its guides (`guides`), `llms.txt` and the app's `<noscript>` link the sections and hubs; a page's `lastmod` is the latest of the last commit
   touching `src/landing/` and its catalogue entries' `verified`, so the deploy checks out the history without blobs);
   the dev server renders the same pages. Each section of the hub (`src/landing/themes.ts`: name, slug, the topic whose
   thumbnail stands for it) also has its own page `<lang>/<slug>/` (`renderTheme`, linked from the hub's headings);

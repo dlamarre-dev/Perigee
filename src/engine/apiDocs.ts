@@ -16,6 +16,8 @@ import { Engine } from './index';
 import { PublishedData } from './data';
 import { catalogs, imageOf, resolve, sitesByBody } from './objects';
 import { ACCURACY, DISCLAIMER } from './provenance';
+import { TOPICS, topicPath, type Topic } from '../landing/topics';
+import { THEMES, themePath } from '../landing/themes';
 
 export interface BuildInfo {
   readonly version: string;
@@ -25,6 +27,10 @@ export interface BuildInfo {
 }
 
 type Bilingual = { readonly en: string; readonly fr: string };
+
+/** The guide pages (src/landing/topics.ts) about one object: the topics showing or listing it. */
+const topicsAbout = (id: string): readonly Topic[] =>
+  TOPICS.filter((t) => t.target === id || t.targets?.includes(id));
 
 /** Drops the fields that only matter to the renderer (colours, sampling, orbital elements, shape grids). */
 function omit<T extends object>(o: T, keys: readonly string[]): Partial<T> {
@@ -52,12 +58,20 @@ function build(site: string, info: BuildInfo) {
     const img = imageOf(resolve(id));
     return img ? { image: { id: img.id, url: `${site}images/${img.id}.webp` } } : {};
   };
+  const guides = (id: string): { guides: Bilingual[] } | Record<string, never> => {
+    const pages = topicsAbout(id).map((t) => ({
+      en: `${site}${topicPath(t, 'en')}`,
+      fr: `${site}${topicPath(t, 'fr')}`,
+    }));
+    return pages.length ? { guides: pages } : {};
+  };
   const entry = (id: string, kind: string, fields: object): Record<string, unknown> => ({
     id,
     kind,
     ...fields,
     ...link(id),
     ...image(id),
+    ...guides(id),
   });
 
   const objects = [
@@ -361,9 +375,29 @@ function fullText(site: string, b: ReturnType<typeof build>, llms: string): stri
       if (model3d?.url) lines.push(`3D model: ${model3d.url}`);
       const sources = o['sources'] as string[] | undefined;
       if (sources?.length) lines.push(`Sources: ${sources.join(', ')}`);
+      for (const g of (o['guides'] as Bilingual[] | undefined) ?? [])
+        lines.push(`Guide: ${g.en} (French: ${g.fr})`);
       lines.push(`View: ${String(o['view'])}`, '');
     }
   };
+  lines.push(
+    '## Guide pages (generated)',
+    '',
+    'Every guide page, by section: one question answered live in the browser, with the embedded 3D view, its sources and their freshness. English first, then the French page.',
+    '',
+  );
+  for (const theme of THEMES) {
+    lines.push(
+      `### ${theme.name.en} (${site}${themePath(theme, 'en')}, French: ${site}${themePath(theme, 'fr')})`,
+      '',
+    );
+    for (const t of TOPICS.filter((x) => x.theme === theme.id)) {
+      lines.push(
+        `- [${t.question.en}](${site}${topicPath(t, 'en')}) / [${t.question.fr}](${site}${topicPath(t, 'fr')})`,
+      );
+    }
+    lines.push('');
+  }
   const inactive = (o: Record<string, unknown>): boolean =>
     isInactiveMission({
       status: o['status'] as MissionStatus,

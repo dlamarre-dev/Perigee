@@ -13,10 +13,15 @@ Site: https://perigee.info/ (English: `?lang=en`, French: `?lang=fr`). It is a s
 
 ## Guides (one question per page)
 
-Static pages, each answering one common question live in the browser (where is the ISS, how far is Voyager 1, the Moon's phase, the spacecraft around Mars, where the dwarf planets are, what to see tonight…), with the embedded 3D view, the data sources and their freshness; English and French at their own address.
+Static pages, each answering one common question live in the browser (where is the ISS, how far is Voyager 1, the Moon's phase, the spacecraft around Mars, where the dwarf planets are, what to see tonight…), with the embedded 3D view, the data sources and their freshness; English and French at their own address. Every spacecraft with a public JPL Horizons trajectory has its own page ("Where is SOHO?", "Where is LRO?", "Where is MAVEN?"), active or retired. The full list is in [llms-full.txt](https://perigee.info/llms-full.txt) and [sitemap.xml](https://perigee.info/sitemap.xml); each object of `api/catalog.json` links its guides (`guides`).
 
-- [Guides in English](https://perigee.info/en/)
-- [Guides en français](https://perigee.info/fr/)
+- [Guides in English](https://perigee.info/en/) · [Guides en français](https://perigee.info/fr/)
+- [Around the Earth](https://perigee.info/en/around-the-earth/) · [Autour de la Terre](https://perigee.info/fr/autour-de-la-terre/): the ISS, Tiangong, Hubble, Starlink, navigation constellations, the geostationary belt.
+- [Telescopes and space probes](https://perigee.info/en/telescopes-and-space-probes/) · [Télescopes et sondes spatiales](https://perigee.info/fr/telescopes-et-sondes-spatiales/): James Webb, Voyager, Parker, SOHO, Gaia, Kepler, Pioneer and every other probe with an ephemeris.
+- [The Moon](https://perigee.info/en/the-moon/) · [La Lune](https://perigee.info/fr/la-lune/): phase, distance, each lunar orbiter, the Apollo sites.
+- [Mars](https://perigee.info/en/mars/) · [Mars](https://perigee.info/fr/mars/): each Mars orbiter, the rovers, the distance to Mars.
+- [The solar system](https://perigee.info/en/solar-system/) · [Le système solaire](https://perigee.info/fr/systeme-solaire/): planets, dwarf planets, comets, asteroids, sunspots.
+- [The sky tonight](https://perigee.info/en/sky-tonight/) · [Le ciel ce soir](https://perigee.info/fr/ciel-ce-soir/): what to see tonight, visible planets, eclipses, the next full Moon.
 
 ## Links into the app
 
