@@ -74,7 +74,7 @@ function lastChange(...paths: string[]): string {
 function assetVersions(): Record<string, string> {
   if (process.env['VITEST']) return {};
   const versions: Record<string, string> = {};
-  for (const dir of ['textures', 'models', 'shapes', 'images', 'landing']) {
+  for (const dir of ['textures', 'models', 'shapes', 'images', 'landing', 'traverses']) {
     for (const entry of readdirSync(join('public', dir), { recursive: true, withFileTypes: true })) {
       if (!entry.isFile()) continue;
       const file = join(entry.parentPath, entry.name);

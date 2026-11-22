@@ -16,7 +16,7 @@ const VERSION = 'v2';
 const SHELL = `perigee-shell-${VERSION}`;
 /** Hashed build assets (assets/*). */
 const IMMUTABLE = `perigee-immutable-${VERSION}`;
-/** Versioned files (data/*, textures/*, models/*, shapes/* with ?v=): one version per file. */
+/** Versioned files (data/*, textures/*, models/*, shapes/*, traverses/* with ?v=): one version per file. */
 const DATA = `perigee-data-${VERSION}`;
 const RUNTIME = `perigee-runtime-${VERSION}`;
 // Module scripts carry an Origin header; responses may say "Vary: Origin". Same-origin only, so ignore it.
@@ -25,7 +25,7 @@ const LIMITS = { [IMMUTABLE]: 200, [RUNTIME]: 80 };
 /** Daily copies of the Earth elements (data/earth/history/*) kept at most. */
 const HISTORY_COPIES = 3;
 /** Static files versioned by a content hash in their URL. */
-const VERSIONED_DIRS = ['data/', 'textures/', 'models/', 'shapes/'];
+const VERSIONED_DIRS = ['data/', 'textures/', 'models/', 'shapes/', 'traverses/'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

@@ -153,6 +153,18 @@ export async function loadEphemeris(
   return new EphemerisTable(data);
 }
 
+/** A gzip JSON file published next to a dataset (a manifest entry's extra field), versioned by its hash. */
+export async function loadDataFile<S extends z.ZodType>(
+  baseUrl: string,
+  file: { readonly path: string; readonly sha256: string },
+  schema: S,
+): Promise<z.infer<S>> {
+  const url = `${dataRoot(baseUrl)}${file.path}?v=${file.sha256.slice(0, 12)}`;
+  const res = await fetch(url);
+  if (!res.ok) throw new DataUnavailableError(`HTTP ${res.status} for ${url}`);
+  return schema.parse(await gunzipJson(new Uint8Array(await res.arrayBuffer())));
+}
+
 /** Like loadDataset but resolves to undefined when the dataset is missing or broken (optional metadata). */
 export async function loadOptionalDataset<S extends z.ZodType>(
   baseUrl: string,

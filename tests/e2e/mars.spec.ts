@@ -34,3 +34,23 @@ test('picking selects Phobos under the pointer', async ({ page }) => {
   }).toPass({ timeout: 20_000 });
   await expect(page.locator('aside.info:visible')).toContainText('Rayon moyen');
 });
+
+test('a rover’s site shows the path it drove, behind a checkbox kept in the URL', async ({ page }) => {
+  const points = (): Promise<number> =>
+    page.evaluate(() =>
+      (window as unknown as { __perigeeTest: { traversePoints(): number } }).__perigeeTest.traversePoints(),
+    );
+  await page.goto(`./?lang=en&view=mars&${FROZEN}&sel=site:spirit-last&e2e`);
+  const toggle = page.locator('aside.info:visible #detail-toggle');
+  await expect(page.locator('aside.info:visible .detail-toggle-row')).toContainText(
+    /Show the path driven \(\d/,
+  );
+  await expect(toggle).toBeChecked();
+  await expect.poll(points, { timeout: 20_000 }).toBeGreaterThan(1000);
+  await toggle.uncheck();
+  await expect(page).toHaveURL(/trav=0/);
+  await expect.poll(points).toBe(0);
+  await page.reload();
+  await expect(page.locator('aside.info:visible #detail-toggle')).not.toBeChecked();
+  expect(await points()).toBe(0);
+});

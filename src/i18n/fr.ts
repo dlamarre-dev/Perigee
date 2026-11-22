@@ -507,6 +507,8 @@ export const fr: Messages = {
   'info.semiAxes': 'Demi-axes',
   'info.sol': 'Sol',
   'info.odometry': 'Distance parcourue',
+  'info.showTraverse': 'Montrer le trajet parcouru',
+  'info.showTraverseKm': 'Montrer le trajet parcouru ({km} km)',
   'info.liveFeed': 'Position mise à jour chaque jour depuis le flux de points de passage de la NASA',
 
   'mars.loading': 'Chargement des éphémérides martiennes…',

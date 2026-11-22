@@ -33,19 +33,24 @@ import type { EphemerisTable } from '../astro/hermite';
 import { add, cross, length, normalize, scale, sub, type Vec3 } from '../astro/vec3';
 import { bodyFollow, orbitStateLookingFrom, type CameraObstacle } from '../camera/orbitMath';
 import { datasetKey, ephemerisKey, ephemerisPastKey } from '../app/updates';
-import { loadEphemeris, loadManifest, loadOptionalDataset } from '../data/loader';
+import { loadDataFile, loadEphemeris, loadManifest, loadOptionalDataset } from '../data/loader';
 import {
   LandingSiteTypeSchema,
   RoverPositionsSchema,
+  RoverTraversesSchema,
   type CentralBody,
+  type DatasetEntry,
   type EphemerisEntry,
   type LandingSite,
   type LandingSites,
   type LandingSiteType,
   type Mission,
   type RoverPositions,
+  type RoverTraverses,
   type ModelEntry,
 } from '../data/schemas';
+import { TraverseLine } from '../render/TraverseLine';
+import { assetUrl } from '../render/assetUrl';
 import type { MessageKey } from '../i18n';
 import { BodyMesh } from '../render/BodyMesh';
 import {
@@ -69,7 +74,7 @@ import { attachRelief, reliefStrength } from '../render/relief';
 import { BodyPanel } from '../ui/BodyPanel';
 import { parseHiddenMissions, writeHiddenMissions } from '../app/hiddenMissions';
 import { countryName } from '../ui/countries';
-import { DetailPanel, type BadgeState, type DetailContent } from '../ui/DetailPanel';
+import { DetailPanel, type BadgeState, type DetailContent, type DetailToggle } from '../ui/DetailPanel';
 import { setLinePositions } from '../render/lineBuffers';
 
 export interface PlanetaryConfig {
@@ -175,6 +180,16 @@ export class PlanetaryView implements View {
   private readonly siteBodyKm: Vec3[];
   /** Live rover positions (by site id) when a feed dataset is published. */
   private rovers: RoverPositions = {};
+  /** The live rovers' paths driven (`mars.rovers` entry field `traverses`), loaded when a rover is selected. */
+  private traversesFile: DatasetEntry['traverses'];
+  /** Paths driven by mission id, once loaded (live ones from the data, finished ones from public/traverses/). */
+  private readonly traverses = new Map<string, RoverTraverses[string]>();
+  /** Files requested (or failed): the data file as `data`, static ones by path. */
+  private readonly traverseRequests = new Set<string>();
+  /** The selected rover's path, and its mission. */
+  private traverse: { mission: string; line: TraverseLine } | undefined;
+  /** URL `trav=0`: the paths driven are hidden. */
+  private traversesVisible = true;
   private siteScene: Vec3[] = [];
   private earthScene: Vec3 = [0, 0, 0];
   private bodyScene: Quat = { x: 0, y: 0, z: 0, w: 1 };
@@ -523,6 +538,7 @@ export class PlanetaryView implements View {
     const sel = this.selection;
     // Around a selected site, the ground is drawn at full precision (a rover would flicker through the sphere).
     this.body.setLocalPatch(sel?.kind === 'site' ? this.siteBodyKm[this.sites.indexOf(sel.site)] : undefined);
+    this.placeTraverse(originKm);
     const camera = this.host.renderer.camera;
     const focalPx = this.host.renderer.canvas.clientHeight / 2 / Math.tan((camera.fov * Math.PI) / 360);
     let entry: ModelEntry | undefined;
@@ -663,6 +679,7 @@ export class PlanetaryView implements View {
     if (sel?.kind === 'site') p.set('sel', `site:${sel.site.id}`);
     if (!this.sitesVisible) p.set('sites', '0');
     else if (this.siteKind) p.set('sites', this.siteKind);
+    if (!this.traversesVisible) p.set('trav', '0');
     writeHiddenMissions(p, this.hiddenMissions, this.missions);
     if (this.homeFromEarth) p.set('cam', 'earth');
   }
@@ -673,6 +690,7 @@ export class PlanetaryView implements View {
     scene.remove(this.body.mesh, this.missionGroup);
     this.sceneModel.dispose();
     this.distantSun.dispose();
+    this.traverse?.line.dispose();
     this.body.dispose();
     if (this.earth) {
       scene.remove(this.earth.mesh);
@@ -773,6 +791,7 @@ export class PlanetaryView implements View {
         const rovers = await loadOptionalDataset(host.baseUrl, manifest, 'mars.rovers', RoverPositionsSchema);
         if (rovers && !this.disposed) {
           this.loadedData.set(datasetKey('mars.rovers'), rovers.entry.sha256);
+          this.traversesFile = rovers.entry.traverses;
           this.applyRovers(rovers.data);
         }
       }
@@ -785,6 +804,75 @@ export class PlanetaryView implements View {
       this.ephemeridesSettled = true;
       host.showNotice(host.i18n.t(this.config.keys.unavailable));
     }
+  }
+
+  /** The site of this site's mission that carries its path driven (a rover's landing site shares it). */
+  private traverseSite(site: LandingSite): LandingSite | undefined {
+    const mission = site.mission;
+    if (mission === undefined) return undefined;
+    return this.sites.find(
+      (s) => s.mission === mission && ((s.feed?.traverse && this.traversesFile) || s.traverse),
+    );
+  }
+
+  /**
+   * The selected rover's path driven, on the ground actually drawn: built once the local patch is around the
+   * selected site (the path lies within a few kilometres of it), raised for the camera's distance.
+   */
+  private placeTraverse(originKm: Vec3): void {
+    const sel = this.selection;
+    const owner = sel?.kind === 'site' && this.traversesVisible ? this.traverseSite(sel.site) : undefined;
+    const mission = owner?.mission;
+    if (owner) this.loadTraverse(owner);
+    const data = mission ? this.traverses.get(mission) : undefined;
+    if (this.traverse && this.traverse.mission !== (data ? mission : undefined)) {
+      this.traverse.line.dispose();
+      this.traverse = undefined;
+    }
+    if (!mission || !data) return;
+    if (!this.traverse) {
+      const line = new TraverseLine(
+        data.lonLatDeg,
+        (up) => this.body.surfaceUnderKm(up),
+        SITE_COLORS['rover-last-known'],
+      );
+      this.siteGroup.add(line.line);
+      this.traverse = { mission, line };
+    }
+    const centre = quatRotate(this.bodyScene, this.traverse.line.centreKm);
+    this.traverse.line.setViewDistance(length(sub(centre, originKm)));
+  }
+
+  /** Requests the file holding this site's path driven, once. An enhancement: a failure is only logged. */
+  private loadTraverse(owner: LandingSite): void {
+    const live = owner.feed?.traverse ? this.traversesFile : undefined;
+    const path = live ? 'data' : owner.traverse?.path;
+    if (!path || this.traverseRequests.has(path)) return;
+    this.traverseRequests.add(path);
+    const { baseUrl } = this.host;
+    const loaded: Promise<[string, RoverTraverses[string]][]> = live
+      ? loadDataFile(baseUrl, live, RoverTraversesSchema).then((bySite) =>
+          this.sites.flatMap((s): [string, RoverTraverses[string]][] => {
+            const t = bySite[s.id];
+            return t && s.mission ? [[s.mission, t]] : [];
+          }),
+        )
+      : fetch(assetUrl(baseUrl, path))
+          .then((res) => {
+            if (!res.ok) throw new Error(`HTTP ${res.status} for ${path}`);
+            return res.json();
+          })
+          .then((json: unknown) => {
+            const t = RoverTraversesSchema.parse({ t: json })['t'];
+            return t && owner.mission ? [[owner.mission, t]] : [];
+          });
+    loaded
+      .then((entries) => {
+        if (this.disposed) return;
+        for (const [mission, t] of entries) this.traverses.set(mission, t);
+        this.renderDetail(false);
+      })
+      .catch((err: unknown) => console.warn('Rover path driven unavailable:', err));
   }
 
   private applyRovers(rovers: RoverPositions): void {
@@ -976,6 +1064,7 @@ export class PlanetaryView implements View {
   }
 
   private restoreFromUrl(p: URLSearchParams): void {
+    if (p.get('trav') === '0') this.traversesVisible = false;
     if (p.get('sites') === '0') {
       this.sitesVisible = false;
       this.siteGroup.visible = false;
@@ -1199,8 +1288,31 @@ export class PlanetaryView implements View {
       sources: live ? [live.source, ...site.sources.filter((u) => u !== live.source)] : site.sources,
       footnote: i18n.format('info.verified', { date: this.config.sites.verified }),
       followable: true,
+      ...this.traverseToggle(site),
       ...withModel(`site:${site.id}`),
       ...withImage(`site:${site.id}`),
+    };
+  }
+
+  /** The checkbox showing the rover's path driven, for the sites of a mission that has one. */
+  private traverseToggle(site: LandingSite): { toggle?: DetailToggle } {
+    const owner = this.traverseSite(site);
+    if (!owner?.mission) return {};
+    const { i18n } = this.host;
+    const lengthM = this.traverses.get(owner.mission)?.lengthM;
+    return {
+      toggle: {
+        label:
+          lengthM === undefined
+            ? i18n.t('info.showTraverse')
+            : i18n.format('info.showTraverseKm', { km: i18n.number(lengthM / 1000, 1) }),
+        checked: this.traversesVisible,
+        onChange: (checked) => {
+          this.traversesVisible = checked;
+          this.host.syncUrl();
+          this.renderDetail(false);
+        },
+      },
     };
   }
 
@@ -1226,6 +1338,8 @@ export class PlanetaryView implements View {
           controls.setState(orbitStateLookingFrom([0, 0, 0], dir, [0, 0, 1], distanceKm));
           return true;
         },
+        /** Points of the rover path drawn (0 when none). */
+        traversePoints: (): number => this.traverse?.line.line.geometry.getAttribute('position').count ?? 0,
         camera: () => ({
           ...controls.state,
           positionKm: controls.cameraPositionKm,

@@ -115,6 +115,15 @@ export const DatasetEntrySchema = z.object({
     .string()
     .regex(/^[0-9a-f]{64}$/)
     .optional(),
+  /** mars.rovers: gzip JSON of the rovers' paths driven (RoverTraversesSchema), loaded when a rover is selected. */
+  traverses: z
+    .object({
+      path: z.string(),
+      fetchedAt: z.string(),
+      count: z.number().int().nonnegative(),
+      sha256: z.string().regex(/^[0-9a-f]{64}$/),
+    })
+    .optional(),
 });
 export type DatasetEntry = z.infer<typeof DatasetEntrySchema>;
 
@@ -685,8 +694,18 @@ export const LandingSitesSchema = z.object({
       lonDeg: z.number().min(-180).max(180),
       /** Precision caveats or source discrepancies (shown in the info panel, so in both languages). */
       note: localized.optional(),
-      /** Live position feed (NASA MMGIS current waypoint, GeoJSON), refreshed daily by the pipeline. */
-      feed: z.object({ url: z.url(), solZeroDate: isoDate }).optional(),
+      /**
+       * Live position feed (NASA MMGIS current waypoint, GeoJSON), refreshed daily by the pipeline; `traverse`: the
+       * MMGIS GeoJSON of the whole path driven, fetched by the same run (data/mars/traverses.json.gz).
+       */
+      feed: z.object({ url: z.url(), solZeroDate: isoDate, traverse: z.url().optional() }).optional(),
+      /**
+       * A finished rover's path driven, a static file of public/ (RoverTraversesSchema entry) written by
+       * tools/traverses/; one site per mission carries it.
+       */
+      traverse: z
+        .object({ path: z.string().regex(/^traverses\/[a-z0-9-]+\.json$/), source: z.url() })
+        .optional(),
       sources: z.array(z.url()).min(1),
     }),
   ),
@@ -706,6 +725,24 @@ export const RoverPositionsSchema = z.record(
   }),
 );
 export type RoverPositions = z.infer<typeof RoverPositionsSchema>;
+
+/**
+ * data/mars/traverses.json.gz: the path each rover has driven, keyed by its `rover-last-known` site id, from the
+ * NASA MMGIS traverse GeoJSON (reformatted only: the segments joined in order, repeated points dropped).
+ * `lonLatDeg` is flat [lon, lat, lon, lat, …], planetocentric, east-positive in [-180, 180].
+ */
+export const RoverTraversesSchema = z.record(
+  z.string(),
+  z.object({
+    lonLatDeg: z.array(z.number()).refine((a) => a.length >= 4 && a.length % 2 === 0, 'pairs of lon, lat'),
+    /** Path length summed from the feed's segments, metres. */
+    lengthM: z.number().nonnegative(),
+    /** Latest sol in the feed, when its segments carry one. */
+    lastSol: z.number().int().nonnegative().optional(),
+    source: z.url(),
+  }),
+);
+export type RoverTraverses = z.infer<typeof RoverTraversesSchema>;
 
 /**
  * data/sun/regions.json.gz: NOAA SWPC solar active regions, one record per region and observation day (the last

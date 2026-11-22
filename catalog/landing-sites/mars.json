@@ -102,13 +102,18 @@
       "country": "us",
       "date": "2010-03-22",
       "type": "rover-last-known",
-      "latDeg": -14.6,
-      "lonDeg": 175.5,
+      "latDeg": -14.6004,
+      "lonDeg": 175.5254,
       "note": {
-        "en": "Rounded to 0.1 deg (~6 km) in JPL caption of HiRISE image of 2009-06-13; Spirit was stuck at Troy from May 2009. Date = last communication (Mars24).",
-        "fr": "Arrondi à 0,1° (~6 km) dans la légende JPL de l’image HiRISE du 2009-06-13; Spirit était enlisé à Troy depuis mai 2009. Date = dernière communication (Mars24)."
+        "en": "Last row of the PDS Analyst's Notebook traverse table (positions corrected on orbital images; equirectangular projection centred at 175.5° E converted on the 3396.19 km sphere); JPL's caption of the HiRISE image of 2009-06-13 rounds it to 14.6° S, 175.5° E. Spirit was stuck at Troy from May 2009. Date = last communication (Mars24).",
+        "fr": "Dernière ligne de la table de trajet de l’Analyst's Notebook du PDS (positions corrigées sur images orbitales ; projection équirectangulaire centrée sur 175,5° E convertie sur la sphère de 3 396,19 km) ; la légende JPL de l’image HiRISE du 2009-06-13 l’arrondit à 14,6° S, 175,5° E. Spirit était enlisé à Troy depuis mai 2009. Date = dernière communication (Mars24)."
+      },
+      "traverse": {
+        "path": "traverses/mer-spirit.json",
+        "source": "https://an.rsl.wustl.edu/mera/AN/pages/mer/mer_traverse.htm"
       },
       "sources": [
+        "https://an.rsl.wustl.edu/mera/AN/pages/mer/mer_traverse.htm",
         "https://www.jpl.nasa.gov/images/pia12205-orbital-view-of-spirit-at-troy/",
         "https://www.giss.nasa.gov/tools/mars24/help/landers.html"
       ]
@@ -129,6 +134,10 @@
       "note": {
         "en": "NSSDCA 1.946 S, 354.473 E (IAU 2000 body-centred); 354.473 E -> -5.527. Last position (Perseverance Valley) unverified, see unverified list.",
         "fr": "NSSDCA 1,946° S, 354,473° E (UAI 2000, centré sur le corps); 354,473° E → −5,527. Dernière position (Perseverance Valley) non vérifiée, voir la liste des non vérifiés."
+      },
+      "traverse": {
+        "path": "traverses/mer-opportunity.json",
+        "source": "https://an.rsl.wustl.edu/mera/AN/pages/mer/mer_traverse.htm"
       },
       "sources": [
         "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2003-032A",
@@ -199,7 +208,8 @@
       "sources": ["https://mars.nasa.gov/mmgis-maps/MSL/Layers/json/MSL_waypoints_current.json"],
       "feed": {
         "url": "https://mars.nasa.gov/mmgis-maps/MSL/Layers/json/MSL_waypoints_current.json",
-        "solZeroDate": "2012-08-06"
+        "solZeroDate": "2012-08-06",
+        "traverse": "https://mars.nasa.gov/mmgis-maps/MSL/Layers/json/MSL_traverse.json"
       }
     },
     {
@@ -263,7 +273,8 @@
       "sources": ["https://mars.nasa.gov/mmgis-maps/M20/Layers/json/M20_waypoints_current.json"],
       "feed": {
         "url": "https://mars.nasa.gov/mmgis-maps/M20/Layers/json/M20_waypoints_current.json",
-        "solZeroDate": "2021-02-18"
+        "solZeroDate": "2021-02-18",
+        "traverse": "https://mars.nasa.gov/mmgis-maps/M20/Layers/json/M20_traverse.json"
       }
     },
     {

@@ -49,6 +49,14 @@ export interface DetailContent {
   readonly tabs?: DetailTabs;
   /** A list behind a checkbox, under the rows (a body's landing sites), like the star lists of the side panel. */
   readonly list?: DetailList;
+  /** A checkbox under the rows that shows or hides something in the view (a rover's traverse). */
+  readonly toggle?: DetailToggle;
+}
+
+export interface DetailToggle {
+  readonly label: string;
+  readonly checked: boolean;
+  readonly onChange: (checked: boolean) => void;
 }
 
 export type DetailTab = 'main' | 'sub';
@@ -116,6 +124,14 @@ export class DetailPanel {
     this.listLabel,
   ]);
   private readonly list = h('ul', { class: 'results moon-list detail-list', id: 'detail-list' });
+  private readonly toggleBox = h('input', { type: 'checkbox', id: 'detail-toggle' });
+  private readonly toggleLabel = h('label', { for: 'detail-toggle' });
+  private readonly toggleRow = h(
+    'p',
+    { class: 'search-row detail-list-row detail-toggle-row', hidden: true },
+    [this.toggleBox, this.toggleLabel],
+  );
+  private toggleChanged: ((checked: boolean) => void) | undefined;
   private listKey = '';
   private listToggled: ((open: boolean) => void) | undefined;
   private listPicked: ((key: string) => void) | undefined;
@@ -139,6 +155,7 @@ export class DetailPanel {
       this.list.hidden = !this.listToggle.checked;
       this.listToggled?.(this.listToggle.checked);
     });
+    this.toggleBox.addEventListener('change', () => this.toggleChanged?.(this.toggleBox.checked));
     this.list.addEventListener('click', (e) => {
       const key = (e.target as HTMLElement).closest<HTMLElement>('[data-key]')?.dataset['key'];
       if (key) this.listPicked?.(key);
@@ -159,6 +176,7 @@ export class DetailPanel {
         this.fields,
         this.listRow,
         this.list,
+        this.toggleRow,
         this.goals,
         this.notes,
         this.sourcesTitle,
@@ -215,6 +233,12 @@ export class DetailPanel {
     syncRows(this.fields, content.rows, this.define);
     this.showTabs(content.tabs);
     this.showList(content.list);
+    this.toggleRow.hidden = !content.toggle;
+    this.toggleChanged = content.toggle?.onChange;
+    if (content.toggle) {
+      setText(this.toggleLabel, content.toggle.label);
+      this.toggleBox.checked = content.toggle.checked;
+    }
     this.goals.hidden = !content.goals;
     setText(this.goals, content.goals ?? '');
     this.notes.hidden = !content.notes;

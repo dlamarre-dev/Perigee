@@ -104,8 +104,19 @@ export const DATA_CREDITS: readonly Credit[] = [
   },
   {
     name: 'NASA MMGIS',
-    detail: { en: 'Mars rover traverses', fr: 'trajets des rovers martiens' },
+    detail: {
+      en: 'positions and paths driven of Curiosity and Perseverance',
+      fr: 'positions et trajets parcourus de Curiosity et Perseverance',
+    },
     url: 'https://mars.nasa.gov/maps/',
+  },
+  {
+    name: 'PDS Geosciences Node, MER Analyst’s Notebook',
+    detail: {
+      en: 'paths driven of Spirit and Opportunity',
+      fr: 'trajets parcourus de Spirit et Opportunity',
+    },
+    url: 'https://an.rsl.wustl.edu/mera/AN/pages/mer/mer_traverse.htm',
   },
   {
     name: 'Solar System Scope (INOVE)',

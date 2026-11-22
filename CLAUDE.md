@@ -829,6 +829,13 @@ the audit flags:
   re-check its size, any moon, its MPC number and whether the IAU recognises it; likewise any IAU decision on the
   other candidates.
 - Mars rover positions come from NASA MMGIS waypoint feeds (`catalog/landing-sites/mars.json` `feed`, daily).
+  Their paths driven (added 2026-11-22) come from the MMGIS traverse GeoJSON (`feed.traverse`, fetched by the same
+  `rovers` run, reformatted only: segments joined, points < 0.5 m apart dropped; `data/mars/traverses.json.gz`,
+  extra field `traverses` of the `mars.rovers` manifest entry, kept when a run fails or shrinks), and for the
+  finished Spirit and Opportunity from the PDS Analyst's Notebook tables (`tools/traverses/mer.ts` →
+  `public/traverses/<mission>.json`, site field `traverse`). A selected site of the mission shows its path
+  (`src/render/TraverseLine.ts`: on the drawn ground, raised with the viewing distance for the log depth buffer),
+  behind a checkbox of its panel (URL `trav=0`). Zhurong has no public traverse table.
 
 ## 14. Code conventions
 

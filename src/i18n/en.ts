@@ -492,6 +492,8 @@ export const en = {
   'info.semiAxes': 'Semi-axes',
   'info.sol': 'Sol',
   'info.odometry': 'Distance driven',
+  'info.showTraverse': 'Show the path driven',
+  'info.showTraverseKm': 'Show the path driven ({km} km)',
   'info.liveFeed': 'Position updated daily from NASA’s rover waypoint feed',
 
   'mars.loading': 'Loading Mars ephemerides…',

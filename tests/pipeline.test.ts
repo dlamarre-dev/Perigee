@@ -90,6 +90,28 @@ describe('publishDatasets', () => {
   it('refuses an empty dataset', async () => {
     await expect(publishDatasets(dir, [dataset(0)])).rejects.toBeInstanceOf(ShrinkGuardError);
   });
+
+  it('writes the rovers’ paths next to their positions and keeps them when a run has none or fewer', async () => {
+    const rovers = (points?: number) => ({
+      key: 'mars.rovers' as const,
+      path: 'mars/rovers.json.gz',
+      source: 'https://example.test/mmgis',
+      fetchedAt: new Date('2026-11-22T00:00:00Z'),
+      count: 1,
+      payload: { a: { latDeg: 0, lonDeg: 0, sol: 1, source: 'https://example.test/a' } },
+      ...(points === undefined
+        ? {}
+        : { traverses: { path: 'mars/traverses.json.gz', count: points, payload: { n: points } } }),
+    });
+    const first = (await publishDatasets(dir, [rovers(100)])).datasets['mars.rovers']?.traverses;
+    expect(first).toMatchObject({ path: 'mars/traverses.json.gz', count: 100 });
+    // A run whose traverse requests failed keeps the published file and its entry.
+    expect((await publishDatasets(dir, [rovers()])).datasets['mars.rovers']?.traverses).toEqual(first);
+    // A path shrunk below half is not published.
+    expect((await publishDatasets(dir, [rovers(40)])).datasets['mars.rovers']?.traverses).toEqual(first);
+    const onDisk = JSON.parse(gunzipSync(await readFile(join(dir, 'mars/traverses.json.gz'))).toString());
+    expect(onDisk).toEqual({ n: 100 });
+  });
 });
 
 describe('publishEphemerides', () => {
@@ -307,6 +329,62 @@ describe('rover waypoint feeds', () => {
     const { parseWaypointFeed } = await import('../pipeline/rovers');
     expect(() =>
       parseWaypointFeed({ type: 'FeatureCollection', features: [] }, 'https://example.test/feed'),
+    ).toThrow();
+  });
+});
+
+describe('rover traverses', () => {
+  it('joins the MMGIS segments in order, drops repeated points and sums the lengths', async () => {
+    const { parseTraverseFeed } = await import('../pipeline/rovers');
+    const feed = {
+      type: 'FeatureCollection',
+      features: [
+        {
+          properties: { sol: 14, length: 6.25 },
+          geometry: {
+            type: 'LineString',
+            coordinates: [
+              [77.45088573, 18.44462715, -2569.91],
+              [77.45088573, 18.44462715, -2569.91],
+              [77.4509, 18.4447, -2569.9],
+            ],
+          },
+        },
+        {
+          properties: { Length: 10 },
+          geometry: {
+            type: 'MultiLineString',
+            coordinates: [
+              [
+                [357.5, -1],
+                [357.6, -1.1],
+              ],
+            ],
+          },
+        },
+      ],
+    };
+    const t = parseTraverseFeed(feed, 'https://example.test/traverse');
+    // The repeated first point is kept once; 357.5° E becomes −2.5°.
+    expect(t.lonLatDeg).toEqual([77.4508857, 18.4446272, 77.4509, 18.4447, -2.5, -1, -2.4, -1.1]);
+    expect(t.lengthM).toBe(16.3);
+    expect(t.lastSol).toBe(14);
+  });
+
+  it('keeps points 0.5 m apart or more, and measures the path', async () => {
+    const { compactPath, pathLengthM } = await import('../pipeline/rovers');
+    const mPerDeg = (Math.PI / 180) * 3_396_190;
+    const step = 0.3 / mPerDeg; // 30 cm along the equator
+    const path = compactPath(Array.from({ length: 11 }, (_, i) => [i * step, 0] as const));
+    // 0, 0.6, 1.2, 1.8, 2.4, 3.0 m kept.
+    expect(path.length / 2).toBe(6);
+    expect(pathLengthM(path)).toBeCloseTo(3, 1);
+  });
+
+  it('rejects a feed without a path', async () => {
+    const { parseTraverseFeed } = await import('../pipeline/rovers');
+    expect(() =>
+      parseTraverseFeed({ type: 'FeatureCollection', features: [] }, 'https://example.test/traverse'),
     ).toThrow();
   });
 });
