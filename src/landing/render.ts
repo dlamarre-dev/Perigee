@@ -109,6 +109,9 @@ export function topicCatalogueDate(topic: Topic): string | undefined {
     const ref = refOf(id);
     if (ref?.kind === 'mission') dates.push(ref.mission.verified);
     else if (ref?.kind === 'satellite' && ref.curated) dates.push(ref.curated.verified);
+    else if (ref?.kind === 'comet') dates.push(ref.comet.verified);
+    else if (ref?.kind === 'asteroid') dates.push(ref.asteroid.verified);
+    else if (ref?.kind === 'moon') dates.push(ref.moon.verified);
   }
   if (topic.around)
     for (const m of catalogs.missions)
@@ -195,6 +198,27 @@ function facts(ref: ObjectRef | undefined, i18n: I18n): string {
     rows.push([i18n.t('landing.table.date'), s.date]);
     rows.push([i18n.t('landing.table.coords'), i18n.latLon(s.latDeg, s.lonDeg)]);
     notes = s.note?.[lang];
+  } else if (ref.kind === 'comet') {
+    const c = ref.comet;
+    rows.push([i18n.t('comet.designation'), c.designation]);
+    rows.push([i18n.t('comet.kind'), i18n.t(c.kind === 'periodic' ? 'comet.periodic' : 'comet.longPeriod')]);
+    if (c.discovered) rows.push([i18n.t('comet.discovered'), c.discovered]);
+    if (c.nucleusKm) rows.push([i18n.t('comet.nucleus'), `${i18n.number(c.nucleusKm)} km`]);
+    notes = c.notes[lang];
+  } else if (ref.kind === 'asteroid') {
+    const a = ref.asteroid;
+    rows.push([i18n.t('asteroid.designation'), a.designation]);
+    rows.push([i18n.t('asteroid.group'), i18n.t(`asteroid.group.${a.group}`)]);
+    if (a.diameterKm) rows.push([i18n.t('asteroid.diameter'), `${i18n.number(a.diameterKm)} km`]);
+    if (a.rotationHours) rows.push([i18n.t('asteroid.rotation'), `${i18n.number(a.rotationHours)} h`]);
+    if (a.discovered)
+      rows.push([
+        i18n.t('comet.discovered'),
+        a.discoverer ? `${a.discovered} (${a.discoverer})` : a.discovered,
+      ]);
+    notes = a.notes[lang];
+  } else if (ref.kind === 'moon') {
+    rows.push([i18n.t('info.radius'), `${i18n.number(ref.moon.radiusKm)} km`]);
   } else {
     return '';
   }

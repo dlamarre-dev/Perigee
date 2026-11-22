@@ -643,6 +643,7 @@ export const en = {
   'landing.answer.satelliteLit': 'It is in sunlight right now.',
   'landing.answer.distance': '{name} is {distance} from the Earth: its light takes {light} to reach us.',
   'landing.answer.orbiter': '{name} is {altitude} above {body}, {distance} from the Earth.',
+  'landing.answer.planetMoon': '{name} is {around} from the centre of {body}, and {distance} from the Earth.',
   'landing.answer.lastKnown':
     '{name}’s public trajectory ends on {date}: its last published position, {distance} from the Earth, is shown below.',
   'landing.answer.planet': '{name} is {distance} from the Earth and {sun} from the Sun.',

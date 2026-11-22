@@ -330,6 +330,9 @@ function distanceWidget(ctx: LiveContext): Widget {
   void engine.describe(id, i18n.lang).then((d) => {
     name = typeof d['name'] === 'string' ? d['name'] : id;
   });
+  // A moon of a planet: the planet's name, once known.
+  let planetName: string | undefined;
+  let planetId: string | undefined;
   return {
     async tick(now) {
       let [fromEarth, state] = await Promise.all([engine.distance('earth', id, now), engine.state(id, now)]);
@@ -353,6 +356,42 @@ function distanceWidget(ctx: LiveContext): Widget {
         return;
       }
       const dEarth = distance(i18n, fromEarth.distanceKm);
+      if (topic.kind === 'planetMoon' && state.distanceKm !== undefined) {
+        if (planetId !== state.centre) {
+          planetId = state.centre;
+          const d = await engine.describe(state.centre, i18n.lang);
+          planetName = typeof d['name'] === 'string' ? d['name'] : state.centre;
+        }
+        const body = planetName ?? state.centre;
+        setAnswer(
+          i18n.format('landing.answer.planetMoon', {
+            name,
+            around: distance(i18n, state.distanceKm),
+            body,
+            distance: dEarth,
+          }),
+        );
+        cards.set(
+          'centre',
+          i18n.format('landing.card.distanceCentre', { body }),
+          distance(i18n, state.distanceKm),
+        );
+        if (state.speedKmS !== undefined)
+          cards.set(
+            'speedBody',
+            i18n.format('landing.card.speedCentre', { body }),
+            kmh(i18n, state.speedKmS),
+            kms(i18n, state.speedKmS),
+          );
+        cards.set(
+          'earth',
+          i18n.t('landing.card.distanceEarth'),
+          dEarth,
+          au(i18n, fromEarth.distanceKm) ?? '',
+        );
+        cards.set('light', i18n.t('landing.card.lightTime'), lightTime(i18n, fromEarth.lightTimeS));
+        return;
+      }
       const sunKm = state.centre === 'sun' ? state.distanceKm : undefined;
       const body = centreName(i18n, state.centre);
       const altitudeKm = body !== undefined ? state.altitudeKm : undefined;
@@ -907,6 +946,7 @@ export function createWidget(ctx: LiveContext): Widget {
       return satelliteWidget(ctx);
     case 'spacecraft':
     case 'planet':
+    case 'planetMoon':
       return distanceWidget(ctx);
     case 'moon':
       return moonWidget(ctx);

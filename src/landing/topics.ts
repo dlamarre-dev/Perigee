@@ -7,7 +7,13 @@
  */
 import type { ViewId } from '../app/urlState';
 import type { ThemeId } from './themes';
+import { LARGE_ASTEROID_TOPICS } from './topicsAsteroidsLarge';
+import { VISITED_ASTEROID_TOPICS } from './topicsAsteroidsVisited';
+import { COMET_TOPICS } from './topicsComets';
+import { GIANT_MOON_TOPICS } from './topicsMoonsGiants';
+import { OUTER_MOON_TOPICS } from './topicsMoonsOuter';
 import { MARS_ORBITER_TOPICS, MOON_ORBITER_TOPICS } from './topicsOrbiters';
+import { PLANET_TOPICS } from './topicsPlanets';
 import { PROBE_TOPICS } from './topicsProbes';
 import { RETIRED_TOPICS } from './topicsRetired';
 
@@ -32,6 +38,8 @@ export type TopicKind =
   | 'planet'
   /** The Moon: phase, illumination, distance, next phases. */
   | 'moon'
+  /** A moon of another planet: distance from its planet's centre and from the Earth, speed around its planet. */
+  | 'planetMoon'
   /** The active spacecraft around the Moon or Mars. */
   | 'around'
   /** Several landing sites. */
@@ -1518,7 +1526,7 @@ export const TOPICS: readonly Topic[] = [
   },
   {
     id: 'comets',
-    theme: 'solar',
+    theme: 'small',
     kind: 'bodies',
     bodySet: 'comets',
     slug: L('comets-visible-now', 'cometes-visibles-en-ce-moment'),
@@ -1556,7 +1564,7 @@ export const TOPICS: readonly Topic[] = [
   },
   {
     id: 'asteroids',
-    theme: 'solar',
+    theme: 'small',
     kind: 'bodies',
     bodySet: 'asteroids',
     slug: L('notable-asteroids', 'asteroides-remarquables'),
@@ -1675,6 +1683,12 @@ export const TOPICS: readonly Topic[] = [
     related: ['parker', 'solar-orbiter', 'eclipse'],
   },
   // ------------------------------------------------------------------ the sky
+  ...PLANET_TOPICS,
+  ...GIANT_MOON_TOPICS,
+  ...OUTER_MOON_TOPICS,
+  ...COMET_TOPICS,
+  ...LARGE_ASTEROID_TOPICS,
+  ...VISITED_ASTEROID_TOPICS,
   {
     id: 'sky-tonight',
     theme: 'sky',

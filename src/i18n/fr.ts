@@ -662,6 +662,7 @@ export const fr: Messages = {
   'landing.answer.distance':
     '{name} est à {distance} de la Terre : sa lumière met {light} pour nous parvenir.',
   'landing.answer.orbiter': '{name} est à {altitude} au-dessus de {body}, à {distance} de la Terre.',
+  'landing.answer.planetMoon': '{name} est à {around} du centre de {body}, et à {distance} de la Terre.',
   'landing.answer.lastKnown':
     'La trajectoire publique de {name} s’arrête le {date} : sa dernière position publiée, à {distance} de la Terre, est affichée ci-dessous.',
   'landing.answer.planet': '{name} est à {distance} de la Terre et à {sun} du Soleil.',

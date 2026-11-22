@@ -54,15 +54,15 @@ export const PROBE_TOPICS: readonly Topic[] = [
     question: L('Where is OSIRIS-APEX?', 'Où est OSIRIS-APEX ?'),
     lead: L(
       'NASA’s OSIRIS-APEX, the probe that brought back samples of asteroid Bennu, is travelling around the Sun to meet asteroid Apophis; its live distance is computed below.',
-      'La sonde OSIRIS-APEX de la NASA, qui a rapporté des échantillons de l’astéroïde Bénou, voyage autour du Soleil pour rejoindre l’astéroïde Apophis ; sa distance en direct est calculée ci-dessous.',
+      'La sonde OSIRIS-APEX de la NASA, qui a rapporté des échantillons de l’astéroïde Bennu, voyage autour du Soleil pour rejoindre l’astéroïde Apophis ; sa distance en direct est calculée ci-dessous.',
     ),
     description: L(
       'Live distance of NASA’s OSIRIS-APEX from the Earth and the Sun, on its way to asteroid Apophis after bringing back samples of Bennu.',
-      'Distance en direct d’OSIRIS-APEX, de la NASA, à la Terre et au Soleil, en route vers l’astéroïde Apophis après avoir rapporté des échantillons de Bénou.',
+      'Distance en direct d’OSIRIS-APEX, de la NASA, à la Terre et au Soleil, en route vers l’astéroïde Apophis après avoir rapporté des échantillons de Bennu.',
     ),
     intro: L(
       'This spacecraft was launched on 8 September 2016 as OSIRIS-REx. It collected dust and pebbles from the surface of asteroid Bennu and dropped them off at the Earth in 2023, in a capsule. Instead of retiring, it was given a new target and a new name: OSIRIS-APEX, for Apophis Explorer. On 13 April 2029, the stony asteroid Apophis will pass about 32,000 km from the Earth’s surface, closer than some satellites. The probe will reach it about a week later and watch how the Earth’s gravity has changed its orbit, its spin and perhaps its surface. To get there, it swings past the Earth three times; each flyby uses our planet’s gravity to bend and adjust its path without burning fuel.',
-      'Cette sonde a été lancée le 8 septembre 2016 sous le nom d’OSIRIS-REx. Elle a prélevé de la poussière et des cailloux à la surface de l’astéroïde Bénou et les a déposés sur Terre en 2023, dans une capsule. Plutôt que de prendre sa retraite, elle a reçu une nouvelle cible et un nouveau nom : OSIRIS-APEX, pour Apophis Explorer. Le 13 avril 2029, l’astéroïde rocheux Apophis passera à environ 32 000 km de la surface de la Terre, plus près que certains satellites. La sonde le rejoindra environ une semaine plus tard et observera comment la gravité terrestre a modifié son orbite, sa rotation et peut-être sa surface. Pour y arriver, elle frôle la Terre trois fois ; chaque survol utilise la gravité de notre planète pour courber et ajuster sa trajectoire sans brûler de carburant.',
+      'Cette sonde a été lancée le 8 septembre 2016 sous le nom d’OSIRIS-REx. Elle a prélevé de la poussière et des cailloux à la surface de l’astéroïde Bennu et les a déposés sur Terre en 2023, dans une capsule. Plutôt que de prendre sa retraite, elle a reçu une nouvelle cible et un nouveau nom : OSIRIS-APEX, pour Apophis Explorer. Le 13 avril 2029, l’astéroïde rocheux Apophis passera à environ 32 000 km de la surface de la Terre, plus près que certains satellites. La sonde le rejoindra environ une semaine plus tard et observera comment la gravité terrestre a modifié son orbite, sa rotation et peut-être sa surface. Pour y arriver, elle frôle la Terre trois fois ; chaque survol utilise la gravité de notre planète pour courber et ajuster sa trajectoire sans brûler de carburant.',
     ),
     faq: [
       {
