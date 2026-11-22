@@ -243,8 +243,8 @@ test('the Guides window lists the sections and opens one', async ({ page }) => {
   await page.locator('.guides-button').click();
   const dialog = page.locator('dialog.guides');
   await expect(dialog).toBeVisible();
-  await expect(dialog.locator('.guides-tile')).toHaveCount(6);
-  await expect(dialog.locator('.guides-tile img')).toHaveCount(6);
+  await expect(dialog.locator('.guides-tile')).toHaveCount(8);
+  await expect(dialog.locator('.guides-tile img')).toHaveCount(8);
   await dialog.locator('.guides-tile[data-theme="moon"]').click();
   await expect(page).toHaveURL(/\/fr\/la-lune\/$/);
   await expect(page.locator('h1')).toHaveText('La Lune');

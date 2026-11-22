@@ -502,9 +502,14 @@ the "up" vector and causes gimbal lock at the poles).
   intro and FAQ for students, `lead`: the answer line before the live one, a fact with no drifting number since no
   position is computed at build; object facts, images and positions always come from the catalogues and the data).
   Every spacecraft with Horizons ephemerides has its page (added 2026-11-21: `topicsProbes.ts` and
-  `topicsRetired.ts` in the telescopes-and-probes section, `topicsOrbiters.ts` in the Moon and Mars sections, ~70
-  topics in all); the `spacecraft` widget gives an orbiter of the Moon or Mars its altitude and speed around it, and
-  a spacecraft whose public trajectory has ended (MAVEN, CAPSTONE) its last published position, dated.
+  `topicsRetired.ts` in the telescopes-and-probes section, `topicsOrbiters.ts` in the Moon and Mars sections); the `spacecraft` widget gives an orbiter of the Moon or Mars its altitude and speed around it, and
+  a spacecraft whose public trajectory has ended (MAVEN, CAPSTONE) its last published position, dated. Every
+  natural body the app tracks has one too (added 2026-11-22; the Earth's Moon has its own pages): planets and dwarf
+  planets in the solar-system section (`topicsPlanets.ts`), the moons of the other planets in "Moons of the planets"
+  (`topicsMoonsGiants.ts`, `topicsMoonsOuter.ts`; kind `planetMoon`: distance from the planet's centre and speed
+  around it), comets and asteroids in "Comets and asteroids" (`topicsComets.ts`, `topicsAsteroidsLarge.ts`,
+  `topicsAsteroidsVisited.ts`, with the `comets` and `asteroids` lists); their facts table comes from the
+  catalogues (designation, group, size, rotation, discovery, notes).
   The `landingPages` Vite plugin bundles `landing.html` (entry `src/landing/main.ts`) and clones it into
   `<lang>/<slug>/index.html` with the static content of `src/landing/render.ts` (title, description, canonical,
   hreflang pair + x-default EN, Open Graph, JSON-LD WebPage/BreadcrumbList/FAQPage, intro, facts, FAQ, related

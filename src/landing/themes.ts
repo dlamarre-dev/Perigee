@@ -5,7 +5,7 @@
  */
 import type { Lang } from '../i18n';
 
-export type ThemeId = 'earth' | 'deep' | 'moon' | 'mars' | 'solar' | 'sky';
+export type ThemeId = 'earth' | 'deep' | 'moon' | 'mars' | 'solar' | 'moons' | 'small' | 'sky';
 
 export interface Theme {
   readonly id: ThemeId;
@@ -62,11 +62,31 @@ export const THEMES: readonly Theme[] = [
     id: 'solar',
     name: { en: 'The solar system', fr: 'Le système solaire' },
     description: {
-      en: 'Live guides to the solar system: the planets, the dwarf planets, comets, notable asteroids, Pluto and today’s sunspots.',
-      fr: 'Guides en direct sur le système solaire : les planètes, les planètes naines, les comètes, les astéroïdes remarquables, Pluton et les taches solaires du jour.',
+      en: 'Live guides to the solar system: each planet, the dwarf planets and their candidates, Pluto and today’s sunspots.',
+      fr: 'Guides en direct sur le système solaire : chaque planète, les planètes naines et leurs candidates, Pluton et les taches solaires du jour.',
     },
     slug: { en: 'solar-system', fr: 'systeme-solaire' },
     thumb: 'sun',
+  },
+  {
+    id: 'moons',
+    name: { en: 'Moons of the planets', fr: 'Les lunes des planètes' },
+    description: {
+      en: 'Live guides to the moons of Mars, Jupiter, Saturn, Uranus, Neptune and Pluto: Io, Europa, Titan, Enceladus, Triton, Charon and more.',
+      fr: 'Guides en direct sur les lunes de Mars, Jupiter, Saturne, Uranus, Neptune et Pluton : Io, Europe, Titan, Encelade, Triton, Charon…',
+    },
+    slug: { en: 'moons-of-the-planets', fr: 'lunes-des-planetes' },
+    thumb: 'titan',
+  },
+  {
+    id: 'small',
+    name: { en: 'Comets and asteroids', fr: 'Comètes et astéroïdes' },
+    description: {
+      en: 'Live guides to comets and notable asteroids: Halley, Hale-Bopp, Churyumov–Gerasimenko, Vesta, Bennu, Ryugu, Didymos and more.',
+      fr: 'Guides en direct sur les comètes et les astéroïdes remarquables : Halley, Hale-Bopp, Tchourioumov-Guérassimenko, Vesta, Bennu, Ryugu, Didymos…',
+    },
+    slug: { en: 'comets-and-asteroids', fr: 'cometes-et-asteroides' },
+    thumb: 'comets',
   },
   {
     id: 'sky',
