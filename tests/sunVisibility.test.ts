@@ -24,6 +24,13 @@ describe('Sun disc visibility', () => {
     expect(sunDiscVisible(camera, [0, 0, 0], SUN_R, [behind, beyond])).toBe(1);
   });
 
+  it('sees the Sun above the horizon from inside a sphere (ground below its radius)', () => {
+    const mars = { centreKm: [AU, 0, 0] as [number, number, number], radiusKm: 3395 };
+    // 2 km below the bound, on the sunward side, then on the night side.
+    expect(sunDiscVisible([AU - 3393, 0, 0], [0, 0, 0], SUN_R, [mars])).toBe(1);
+    expect(sunDiscVisible([AU + 3393, 0, 0], [0, 0, 0], SUN_R, [mars])).toBe(0);
+  });
+
   it('dims smoothly as a body covers part of the disc', () => {
     const camera: [number, number, number] = [AU, 0, 0];
     // A body as large as the Sun on the sky, offset by one apparent radius.

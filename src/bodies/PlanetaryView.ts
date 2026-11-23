@@ -4,6 +4,9 @@
  * beyond a limit), landing/impact sites, optionally the Earth at its true position (CLAUDE.md §5.2).
  * Each body is a `PlanetaryConfig`; see src/moon/MoonView.ts and src/mars/MarsView.ts.
  */
+import { quality } from '../render/quality';
+import { sunDiscSamples } from '../render/sunVisibility';
+import { AtmosphereSky, skyDensity, type AtmosphereSkyColours } from '../render/AtmosphereSky';
 import {
   BufferGeometry,
   Group,
@@ -18,6 +21,8 @@ import type { Astronomy } from '../astro/astronomy';
 import { bodyOrientationEqj, earthOrientation } from '../astro/bodies';
 import { DEG_TO_RAD, J2000_JD, MS_PER_DAY, RAD_TO_DEG, SECONDS_PER_DAY } from '../astro/constants';
 import { latLonToUnit } from '../astro/frames';
+import { dirToLocal } from '../astro/terrainFrame';
+import { pathHeading } from '../astro/pathHeading';
 import { osculatingElements } from '../astro/kepler';
 import { SUN_RADIUS_KM } from '../astro/planets';
 import { quatConjugate, quatFromBasis, quatMultiply, quatRotate, type Quat } from '../astro/quat';
@@ -30,7 +35,7 @@ import {
   type TrackSample,
 } from '../astro/track';
 import type { EphemerisTable } from '../astro/hermite';
-import { add, cross, length, normalize, scale, sub, type Vec3 } from '../astro/vec3';
+import { add, cross, dot, length, normalize, scale, sub, type Vec3 } from '../astro/vec3';
 import { bodyFollow, orbitStateLookingFrom, type CameraObstacle } from '../camera/orbitMath';
 import { datasetKey, ephemerisKey, ephemerisPastKey } from '../app/updates';
 import { loadDataFile, loadEphemeris, loadManifest, loadOptionalDataset } from '../data/loader';
@@ -48,8 +53,13 @@ import {
   type RoverPositions,
   type RoverTraverses,
   type ModelEntry,
+  type TerrainEntry,
+  type TerrainIndex,
+  TerrainIndexSchema,
 } from '../data/schemas';
 import { TraverseLine } from '../render/TraverseLine';
+import { TerrainPatch } from '../render/TerrainPatch';
+import { effectEnabled } from '../render/effects';
 import { assetUrl } from '../render/assetUrl';
 import type { MessageKey } from '../i18n';
 import { BodyMesh } from '../render/BodyMesh';
@@ -85,7 +95,13 @@ export interface PlanetaryConfig {
   readonly muKm3S2: number;
   readonly texture: { readonly name: string; readonly placeholderRgb: readonly [number, number, number] };
   readonly ambient: number;
-  readonly atmosphere?: { readonly color: readonly [number, number, number]; readonly strength: number };
+  readonly atmosphere?: {
+    readonly color: readonly [number, number, number];
+    readonly strength: number;
+    /** With a scale height (km), the camera low in the atmosphere sees a daytime sky of these colours. */
+    readonly scaleHeightKm?: number;
+    readonly sky?: AtmosphereSkyColours;
+  };
   readonly homeDirectionBody: Vec3;
   /** Recompute the home direction towards the sunlit hemisphere (latitude kept, longitude from the Sun). */
   readonly homeFacesSun?: boolean;
@@ -103,6 +119,8 @@ export interface PlanetaryConfig {
   readonly siteLabelDistanceKm: number;
   /** Override feed-backed sites (rovers) with the published `mars.rovers` dataset. */
   readonly roverFeed?: boolean;
+  /** Real terrain around landing sites (catalog/terrains.json, effect `terrain`). */
+  readonly terrains?: readonly TerrainEntry[];
   readonly keys: {
     readonly panel: MessageKey;
     readonly loading: MessageKey;
@@ -146,7 +164,26 @@ function tdbJdToDate(tdbJd: number): Date {
   return new Date((tdbJd - J2000_JD) * MS_PER_DAY + Date.UTC(2000, 0, 1, 12) - 69_184);
 }
 
-/** Site markers float 1 m above the drawn surface (screen-sized, not depth-tested: occlusion is on the CPU). */
+/** Smallest framing distance when following a model on the ground (a rover): 20 m. */
+const GROUND_FOLLOW_KM = 0.02;
+/** Camera clearance over a terrain's ground (km), and the distance beyond its edge over which it lifts. */
+const TERRAIN_CLEARANCE_KM = 0.004;
+const TERRAIN_APPROACH_KM = 60;
+/** Time constant (s) over which a site's model follows the ground drawn under it as finer tiles arrive. */
+const GROUND_EASE_S = 0.6;
+/** Wait after a first terrain tile under a site's model before showing it (ms): the next levels settle meanwhile. */
+const MODEL_TERRAIN_DELAY_MS = 2000;
+/**
+ * Below this height over a terrain's ground (km), and with the Sun below 35° of elevation, the relief can hide the
+ * Sun (ray tests, at most every SUN_RAY_INTERVAL_MS).
+ */
+const SUN_RAY_ALTITUDE_KM = 8;
+const SUN_RAY_MAX_SIN_ELEVATION = Math.sin((35 * Math.PI) / 180);
+const SUN_RAY_INTERVAL_MS = 150;
+/** The path driven is rebuilt on the ground drawn at most this often (ms). */
+const TRAVERSE_REBUILD_MS = 1500;
+/** Terrain within this distance of the camera (km) is loaded and drawn. */
+const TERRAIN_NEAR_KM = 400;
 const SITE_MARKER_LIFT_KM = 0.001;
 /** Gap under a site's model (5 cm): see siteModelScene. */
 const SITE_MODEL_CLEARANCE_KM = 5e-5;
@@ -190,6 +227,21 @@ export class PlanetaryView implements View {
   private traverse: { mission: string; line: TraverseLine } | undefined;
   /** URL `trav=0`: the paths driven are hidden. */
   private traversesVisible = true;
+  /** Real terrain: the patch drawn (at most one: the sites are far apart), and the indexes loaded by id. */
+  private terrain: TerrainPatch | undefined;
+  private readonly terrainIndexes = new Map<string, Promise<TerrainIndex | undefined>>();
+  /** Requests a terrain patch at most once at a time. */
+  private terrainPending = false;
+  private readonly terrainFailed = new Set<string>();
+  /** The path driven follows the ground drawn, rebuilt at most this often while tiles change (ms). */
+  private traverseDirty = false;
+  private traverseBuiltMs = 0;
+  /** Camera position in the body frame at the last frame (km). */
+  private cameraBodyKm: Vec3 = [0, 0, 0];
+  private terrainLastMs = 0;
+  /** The ground under the sites changed (terrain tiles): their positions and the path are recomputed. */
+  private groundDirty = false;
+  private groundCheckedMs = 0;
   private siteScene: Vec3[] = [];
   private earthScene: Vec3 = [0, 0, 0];
   private bodyScene: Quat = { x: 0, y: 0, z: 0, w: 1 };
@@ -198,6 +250,8 @@ export class PlanetaryView implements View {
   /** Sun centre in the scene frame (km), drawn at its true distance. */
   private sunSceneKm: Vec3 = [1.496e8, 0, 0];
   private readonly distantSun: DistantSun;
+  private readonly sky: AtmosphereSky | undefined;
+  private readonly sunRays = { atMs: -Infinity, visible: 1 };
   /** NASA 3D model of the selected orbiter or rover, drawn once it covers a few pixels. */
   private sceneModel!: SceneModel;
   private bodyQ: Quat = { x: 0, y: 0, z: 0, w: 1 };
@@ -330,6 +384,8 @@ export class PlanetaryView implements View {
     this.hiddenMissions = parseHiddenMissions(host.initialParams, this.missions);
     this.sceneModel = new SceneModel(renderer.scene, renderer.renderer, host.baseUrl);
     this.distantSun = new DistantSun(renderer.scene, SUN_RADIUS_KM);
+    this.sky = config.atmosphere?.sky ? new AtmosphereSky(config.atmosphere.sky) : undefined;
+    if (this.sky) renderer.scene.add(this.sky.mesh);
     this.panel = new BodyPanel(
       host.i18n,
       { panel: config.keys.panel, sites: config.keys.sites, showSites: config.keys.showSites },
@@ -387,8 +443,14 @@ export class PlanetaryView implements View {
     const list: CameraObstacle[] = [
       {
         centreKm: [0, 0, 0],
-        radiusKm: this.body.boundingRadiusKm,
-        surfaceKm: (dir) => this.body.surfaceUnderKm(quatRotate(toBody, dir)),
+        // Terrain may rise above the sphere (Gale's Mount Sharp).
+        radiusKm:
+          this.body.boundingRadiusKm +
+          (this.terrain ? Math.max(0, this.terrain.index.heightRangeM[1]) / 1000 : 0),
+        surfaceKm: (dir) => {
+          const d = quatRotate(toBody, dir);
+          return this.terrain?.groundDistanceKm(d) ?? this.body.surfaceUnderKm(d);
+        },
       },
     ];
     for (const t of this.tracked) {
@@ -488,8 +550,9 @@ export class PlanetaryView implements View {
   placeOrigin(originKm: Vec3): void {
     this.originKm = originKm;
     this.body.mesh.position.set(-originKm[0], -originKm[1], -originKm[2]);
-    // High-detail surface (8k) once the camera is within one radius of the surface.
-    if (length(originKm) < 2 * this.config.radiusKm) this.surface.requestDetail();
+    this.placeTerrain(originKm);
+    // High-detail surface (8k, 7–29 MB) once the camera is within one radius of the surface, high tier only.
+    if (length(originKm) < 2 * this.config.radiusKm && quality().textures8k) this.surface.requestDetail();
     if (this.earth) {
       const e = sub(this.earthScene, originKm);
       this.earth.mesh.position.set(e[0], e[1], e[2]);
@@ -568,13 +631,16 @@ export class PlanetaryView implements View {
       const i = this.sites.indexOf(sel.site);
       entry = modelFor(`site:${sel.site.id}`);
       scene = entry ? this.siteModelScene(i, entry) : undefined;
+      // A model on a terrain still arriving waits for a first tile under it (its marker shows meanwhile).
+      if (scene && !this.siteModelDue(i)) scene = undefined;
       if (scene && entry) {
-        const north = quatRotate(this.bodyScene, [0, 0, 1]);
+        // Facing along its last metres driven when its path is known, else north.
+        const forward = quatRotate(this.bodyScene, this.siteForwardBody(i) ?? [0, 0, 1]);
         q = alignAxes(
           axisVector(entry.nadirAxis ?? '-y'),
           normalize(scale(scene, -1)),
-          axisVector('+z'),
-          north,
+          axisVector(entry.forwardAxis ?? '+z'),
+          forward,
         );
         hideMarker = () => {
           this.siteMarkers.hide(i);
@@ -613,13 +679,58 @@ export class PlanetaryView implements View {
       hideMarker();
       this.hideBehindModel(originKm, scene);
     }
-    // The Sun's glare: the body, its moons and the Earth in front of it, and the selected model.
+    // The Sun's glare: the body, its moons and the Earth in front of it, the selected model and, low over a
+    // terrain, its relief.
     this.distantSun.glare.update(
       originKm,
       this.sunSceneKm,
       this.cameraObstacles(),
       shown && scene && entry ? (p) => this.sceneModel.blocks(originKm, p, scene) : undefined,
+      this.terrainSunVisible(originKm),
     );
+    this.updateSky(originKm);
+  }
+
+  /**
+   * Share of the Sun's disc the terrain's relief leaves in sight (1 when not tested): rays towards 9 points of
+   * the disc while the camera is low over a terrain and the Sun low enough for a rim or a mountain to hide it,
+   * recomputed every SUN_RAY_INTERVAL_MS (the glare changes slowly; each test walks ~100 ground lookups).
+   */
+  private terrainSunVisible(originKm: Vec3): number {
+    const terrain = this.terrain;
+    if (!terrain) return 1;
+    const now = performance.now();
+    if (now - this.sunRays.atMs < SUN_RAY_INTERVAL_MS) return this.sunRays.visible;
+    this.sunRays.atMs = now;
+    this.sunRays.visible = 1;
+    const toBody = quatConjugate(this.bodyScene);
+    const fromKm = quatRotate(toBody, originKm);
+    const up = normalize(fromKm);
+    const ground = terrain.groundDistanceKm(up);
+    if (ground === undefined || length(fromKm) - ground > SUN_RAY_ALTITUDE_KM) return 1;
+    const toSun = normalize(sub(this.sunSceneKm, originKm));
+    if (dot(normalize(originKm), toSun) > SUN_RAY_MAX_SIN_ELEVATION) return 1;
+    const topKm = this.config.radiusKm + Math.max(0, terrain.index.heightRangeM[1]) / 1000;
+    const samples = sunDiscSamples(originKm, this.sunSceneKm, SUN_RADIUS_KM);
+    const hidden = samples.filter((p) =>
+      terrain.rayHitsGround(fromKm, quatRotate(toBody, normalize(sub(p, originKm))), topKm),
+    ).length;
+    this.sunRays.visible = 1 - hidden / samples.length;
+    return this.sunRays.visible;
+  }
+
+  /** Daytime sky low in the atmosphere (Mars), which also softens the Sun's glare. */
+  private updateSky(originKm: Vec3): void {
+    const sky = this.sky;
+    const atmosphere = this.config.atmosphere;
+    if (!sky || !atmosphere?.scaleHeightKm) return;
+    const altitudeKm = length(originKm) - this.config.radiusKm;
+    sky.update(
+      normalize(originKm),
+      normalize(sub(this.sunSceneKm, originKm)),
+      skyDensity(altitudeKm, atmosphere.scaleHeightKm),
+    );
+    this.distantSun.glare.haze = sky.density;
   }
 
   /**
@@ -690,7 +801,12 @@ export class PlanetaryView implements View {
     scene.remove(this.body.mesh, this.missionGroup);
     this.sceneModel.dispose();
     this.distantSun.dispose();
+    if (this.sky) {
+      scene.remove(this.sky.mesh);
+      this.sky.dispose();
+    }
     this.traverse?.line.dispose();
+    this.terrain?.dispose();
     this.body.dispose();
     if (this.earth) {
       scene.remove(this.earth.mesh);
@@ -806,6 +922,188 @@ export class PlanetaryView implements View {
     }
   }
 
+  /**
+   * Real terrain (effect `terrain`): the patch of the terrain whose centre is nearest the camera, once within
+   * TERRAIN_NEAR_KM; it fades out beyond, or when the effect is switched off.
+   */
+  private placeTerrain(originKm: Vec3): void {
+    const terrains = this.config.terrains;
+    if (!terrains?.length) return;
+    const now = performance.now();
+    const dtS = Math.min(0.1, (now - (this.terrainLastMs || now)) / 1000);
+    this.terrainLastMs = now;
+    const camBody = quatRotate(quatConjugate(this.bodyScene), originKm);
+    this.cameraBodyKm = camBody;
+    let wanted: TerrainEntry | undefined;
+    if (effectEnabled('terrain')) {
+      let best = Infinity;
+      for (const t of terrains) {
+        const c = scale(latLonToUnit(t.centre.latDeg * DEG_TO_RAD, t.centre.lonDeg * DEG_TO_RAD), this.R);
+        const d = length(sub(camBody, c));
+        if (d < TERRAIN_NEAR_KM && d < best) {
+          best = d;
+          wanted = t;
+        }
+      }
+    }
+    const current = this.terrain;
+    if (current && current.index.id !== wanted?.id) current.release();
+    else if (current) current.retain();
+    if (!current && wanted && !this.terrainPending) {
+      this.terrainPending = true;
+      void this.terrainFor(wanted).then((patch) => {
+        this.terrainPending = false;
+        if (!patch) this.terrainFailed.add(wanted.id);
+        if (!patch || this.disposed || this.terrain) {
+          patch?.dispose();
+          return;
+        }
+        this.terrain = patch;
+        this.body.mesh.add(patch.group);
+        patch.onChange = () => {
+          this.groundDirty = true;
+        };
+      });
+    }
+    const patch = this.terrain;
+    if (!patch) return;
+    const camera = this.host.renderer.camera;
+    const focalPx = this.host.renderer.canvas.clientHeight / 2 / Math.tan((camera.fov * Math.PI) / 360);
+    // The tiles under a selected site (a followed rover) come first.
+    const sel = this.selection;
+    const siteBody = sel?.kind === 'site' ? this.siteBodyKm[this.sites.indexOf(sel.site)] : undefined;
+    patch.focus = siteBody ? normalize(siteBody) : undefined;
+    patch.update(camBody, focalPx, dtS, this.body.hasRelief);
+    // The body leaves the square to the terrain (slightly inside its edge, where both draw the same ground).
+    this.body.setTerrainCut(patch.frame, patch.tanHalf * 0.999, patch.fade);
+    if (patch.finished) {
+      this.body.setTerrainCut(undefined);
+      patch.dispose();
+      this.terrain = undefined;
+      this.groundDirty = true;
+    }
+    // Sites, rover and path follow the ground drawn, at most a few times a second.
+    if (this.groundDirty && now - this.groundCheckedMs > 300) {
+      this.groundDirty = false;
+      this.groundCheckedMs = now;
+      this.refreshGround();
+    }
+    if (this.traverseDirty && this.traverse && now - this.traverseBuiltMs > TRAVERSE_REBUILD_MS) {
+      this.traverseDirty = false;
+      this.traverse.line.dispose();
+      this.traverse = undefined;
+    }
+  }
+
+  /** A new patch of the terrain (its index loaded once; undefined when unavailable). */
+  private async terrainFor(entry: TerrainEntry): Promise<TerrainPatch | undefined> {
+    const base = this.host.baseUrl;
+    let p = this.terrainIndexes.get(entry.id);
+    if (!p) {
+      const url = assetUrl(base, `terrain/${entry.id}/terrain.json`);
+      p = fetch(url)
+        .then(async (res) => {
+          if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
+          return TerrainIndexSchema.parse(await res.json());
+        })
+        .catch((err: unknown) => {
+          console.warn(`Terrain ${entry.id} unavailable:`, err);
+          return undefined;
+        });
+      this.terrainIndexes.set(entry.id, p);
+    }
+    const index = await p;
+    if (!index || this.disposed) return undefined;
+    return new TerrainPatch(
+      index,
+      (file) => `${base}terrain/${entry.id}/${file}?v=${index.version}`,
+      (dir, angle) => this.body.facetsNear(dir, angle),
+      this.body.mesh.material.uniforms,
+      this.host.renderer.renderer.capabilities.getMaxAnisotropy(),
+      quality().tier === 'high',
+    );
+  }
+
+  /**
+   * Closest approach for a camera turning around the body's centre, over a terrain: its drawn ground under the
+   * camera plus a clearance, rising back to the usual minimum within TERRAIN_APPROACH_KM of the square's edge
+   * (undefined away from a terrain: the view's usual limits).
+   */
+  closestApproachKm(): { minDistanceKm: number; surfaceRadiusKm: number } | undefined {
+    const patch = this.terrain;
+    if (!patch || patch.fade <= 0) return undefined;
+    const cam = this.cameraBodyKm;
+    const r = length(cam);
+    if (r <= 0) return undefined;
+    const up = scale(cam, 1 / r);
+    const ground = patch.groundDistanceKm(up) ?? this.body.surfaceUnderKm(up);
+    // Distance outside the square, along the ground (km): 0 inside.
+    const local = dirToLocal(patch.frame, up);
+    const half = patch.index.sizeM / 2000;
+    const outKm = local
+      ? Math.max(0, Math.abs(local[0]) / 1000 - half, Math.abs(local[1]) / 1000 - half)
+      : Infinity;
+    const t = Math.min(1, outKm / TERRAIN_APPROACH_KM);
+    const w = t * t * (3 - 2 * t);
+    const near = ground + TERRAIN_CLEARANCE_KM;
+    return {
+      minDistanceKm: near + (this.limits.minDistanceKm - near) * w,
+      surfaceRadiusKm: ground + (this.R - ground) * w,
+    };
+  }
+
+  /** The drawn ground moved (terrain tiles changed): sites, rovers and the path driven are placed again. */
+  private refreshGround(): void {
+    this.sites.forEach((site, i) => {
+      const live = this.rovers[site.id];
+      this.siteBodyKm[i] = this.siteSurfaceKm(live?.latDeg ?? site.latDeg, live?.lonDeg ?? site.lonDeg);
+    });
+    if (this.traverse) this.traverseDirty = true;
+  }
+
+  /** Headings read from the paths driven, by site index, with the position they were read at. */
+  private readonly siteHeadings = new Map<number, { key: string; forward: Vec3 | undefined }>();
+
+  /**
+   * Which way a rover's model faces (body frame, unit, horizontal): along the end of its path driven, from the
+   * point nearest its position; undefined without a path (yet) or off it.
+   */
+  private siteForwardBody(i: number): Vec3 | undefined {
+    const site = this.sites[i];
+    const body = this.siteBodyKm[i];
+    // Rovers only (Ingenuity shares Perseverance's mission, not its path).
+    const owner = site?.type === 'rover-last-known' ? this.traverseSite(site) : undefined;
+    if (!body || !owner?.mission) return undefined;
+    // The path is needed for the heading even with its line hidden.
+    this.loadTraverse(owner);
+    const path = this.traverses.get(owner.mission);
+    if (!path) return undefined;
+    const up = normalize(body);
+    const key = `${path.lonLatDeg.length},${up.join(',')}`;
+    const cached = this.siteHeadings.get(i);
+    if (cached?.key === key) return cached.forward;
+    const latRad = Math.asin(Math.max(-1, Math.min(1, up[2])));
+    const lonRad = Math.atan2(up[1], up[0]);
+    const h = pathHeading(
+      path.lonLatDeg,
+      latRad * RAD_TO_DEG,
+      lonRad * RAD_TO_DEG,
+      this.config.radiusKm * 1000,
+    );
+    let forward: Vec3 | undefined;
+    if (h) {
+      const east: Vec3 = [-Math.sin(lonRad), Math.cos(lonRad), 0];
+      const north: Vec3 = [
+        -Math.sin(latRad) * Math.cos(lonRad),
+        -Math.sin(latRad) * Math.sin(lonRad),
+        Math.cos(latRad),
+      ];
+      forward = normalize(add(scale(east, h[0]), scale(north, h[1])));
+    }
+    this.siteHeadings.set(i, { key, forward });
+    return forward;
+  }
+
   /** The site of this site's mission that carries its path driven (a rover's landing site shares it). */
   private traverseSite(site: LandingSite): LandingSite | undefined {
     const mission = site.mission;
@@ -833,11 +1131,12 @@ export class PlanetaryView implements View {
     if (!this.traverse) {
       const line = new TraverseLine(
         data.lonLatDeg,
-        (up) => this.body.surfaceUnderKm(up),
+        (up) => this.terrain?.groundDistanceKm(up) ?? this.body.surfaceUnderKm(up),
         SITE_COLORS['rover-last-known'],
       );
       this.siteGroup.add(line.line);
       this.traverse = { mission, line };
+      this.traverseBuiltMs = performance.now();
     }
     const centre = quatRotate(this.bodyScene, this.traverse.line.centreKm);
     this.traverse.line.setViewDistance(length(sub(centre, originKm)));
@@ -896,14 +1195,87 @@ export class PlanetaryView implements View {
     const below = this.sceneModel.extentAlongM(axisVector(entry.nadirAxis ?? '-y')) ?? 0;
     return quatRotate(
       this.bodyScene,
-      scale(up, this.groundDistanceKm(up) + below / 1000 + SITE_MODEL_CLEARANCE_KM),
+      scale(up, this.dampedGroundKm(i, up) + below / 1000 + SITE_MODEL_CLEARANCE_KM),
     );
+  }
+
+  /**
+   * Whether a site's model can be shown: the site has no terrain (or it is off, or its index failed), or a tile of
+   * it is drawn under the model. Shown on the globe first, a rover dropped by hundreds of metres when its terrain came;
+   * the finer tiles after that move the ground by metres at most, which the easing absorbs.
+   */
+  private siteGroundReady(i: number): boolean {
+    // Far from it (beyond TERRAIN_NEAR_KM), the model would be a speck anyway: it waits for its terrain.
+    const entry = this.siteTerrain(i);
+    if (!entry) return true;
+    const terrain = this.terrain;
+    const body = this.siteBodyKm[i];
+    if (!terrain || terrain.index.id !== entry.id || !body) return false;
+    return terrain.groundDistanceKm(normalize(body)) !== undefined;
+  }
+
+  /** When each site's terrain was first drawn under it (ms, `performance.now()`), while it stays drawn. */
+  private readonly groundReadySince = new Map<number, number>();
+
+  /**
+   * Whether a site's model shows now: its ground is ready, and on a terrain, MODEL_TERRAIN_DELAY_MS after the first
+   * tile under it, so the finer levels arriving just after (metres for Curiosity) are eased while it is hidden.
+   */
+  private siteModelDue(i: number): boolean {
+    if (!this.siteGroundReady(i)) {
+      this.groundReadySince.delete(i);
+      return false;
+    }
+    if (!this.siteOnTerrain(i)) return true;
+    const now = performance.now();
+    const since = this.groundReadySince.get(i) ?? now;
+    this.groundReadySince.set(i, since);
+    return now - since >= MODEL_TERRAIN_DELAY_MS;
+  }
+
+  /** This site's terrain, when it has one that is switched on and has not failed (in reach or not). */
+  private siteTerrain(i: number): TerrainEntry | undefined {
+    const site = this.sites[i];
+    if (!site || !effectEnabled('terrain')) return undefined;
+    return this.config.terrains?.find((t) => t.sites.includes(site.id) && !this.terrainFailed.has(t.id));
+  }
+
+  private siteOnTerrain(i: number): boolean {
+    return this.siteTerrain(i) !== undefined;
+  }
+
+  /** Ground under each site's model as last placed, eased towards the drawn ground (see `dampedGroundKm`). */
+  private readonly modelGround = new Map<number, { up: Vec3; km: number; atMs: number }>();
+
+  /**
+   * The ground under a site's model, eased over GROUND_EASE_S: as finer tiles arrive under a rover, the ground
+   * drawn there shifts by centimetres to metres, and the model (and the camera following it) shook with each
+   * one. Snaps when the site moves (a new rover position) or on the first placement.
+   */
+  private dampedGroundKm(i: number, up: Vec3): number {
+    const targetKm = this.groundDistanceKm(up);
+    // Not eased until its terrain is drawn under it: it starts there, with no glide down from the globe's surface.
+    if (!this.siteGroundReady(i)) {
+      this.modelGround.delete(i);
+      return targetKm;
+    }
+    const now = performance.now();
+    const last = this.modelGround.get(i);
+    let km = targetKm;
+    if (last && dot(last.up, up) > 1 - 1e-12) {
+      const k = Math.exp(-Math.max(0, now - last.atMs) / 1000 / GROUND_EASE_S);
+      km = targetKm + (last.km - targetKm) * k;
+    }
+    this.modelGround.set(i, { up, km, atMs: now });
+    return km;
   }
 
   /** Drawn-surface distance along body-frame directions, cached (sites and rovers rarely move). */
   private readonly groundCache = new Map<string, number>();
 
   private groundDistanceKm(up: Vec3): number {
+    const onTerrain = this.terrain?.groundDistanceKm(up);
+    if (onTerrain !== undefined) return onTerrain;
     const key = `${up[0].toFixed(9)},${up[1].toFixed(9)},${up[2].toFixed(9)}`;
     let d = this.groundCache.get(key);
     if (d === undefined) {
@@ -1047,10 +1419,13 @@ export class PlanetaryView implements View {
         const near = length(sub(s, o)) < this.config.siteLabelDistanceKm;
         const selected = sel?.kind === 'site' && sel.site.id === site.id;
         if (!near && !selected) return;
+        // A followed rover's label goes once its 3D model is large enough to name itself, like a spacecraft's.
+        const modelNamed =
+          selected && this.host.follow.active && this.sceneModel.shownSizePx > MODEL_LABEL_MAX_PX;
         this.labels.place(
           `s:${site.id}`,
-          sub(s, o),
-          s,
+          modelNamed ? undefined : sub(s, o),
+          modelNamed ? undefined : s,
           camera,
           o,
           R,
@@ -1097,16 +1472,19 @@ export class PlanetaryView implements View {
     const same =
       (sel?.kind === 'mission' && cur?.kind === 'mission' && sel.mission.id === cur.mission.id) ||
       (sel?.kind === 'site' && cur?.kind === 'site' && sel.site.id === cur.site.id);
-    if (!same) this.host.follow.stop();
+    // Following one object and picking another: the camera glides on to follow it (rising over the way when
+    // both are close, as from Ingenuity to Perseverance), rather than back out to the whole globe.
+    const handOver = !same && sel !== undefined && this.host.follow.active && !!this.scenePositionOf(sel);
+    if (!same && !handOver) this.host.follow.stop();
     this.selection = sel;
     this.panel.setSelected(
       sel?.kind === 'mission' ? `mission:${sel.mission.id}` : sel ? `site:${sel.site.id}` : undefined,
     );
-    this.pendingFrame = sel !== undefined && (options.frame ?? false) && !options.follow;
+    this.pendingFrame = sel !== undefined && (options.frame ?? false) && !options.follow && !handOver;
     this.lastTrajectoryWallMs = -Infinity;
     if (!sel) this.detail.hide();
     else this.renderDetail(options.focus ?? false);
-    if (sel && options.follow) this.startFollowing();
+    if (sel && (options.follow || handOver)) this.startFollowing();
     this.host.syncUrl();
   }
 
@@ -1138,9 +1516,11 @@ export class PlanetaryView implements View {
     const radiusKm =
       sel.kind === 'mission' && sel.mission.objectType === 'natural' ? sel.mission.radiusKm : undefined;
     const body = radiusKm !== undefined ? bodyFollow(radiusKm) : undefined;
+    const modelKm = modelFollowDistanceKm(target);
     const distanceKm =
       body?.distanceKm ??
-      modelFollowDistanceKm(target) ??
+      // A rover on the ground is seen from 20 m at least, so the terrain around it shows too.
+      (modelKm !== undefined && sel.kind === 'site' ? Math.max(modelKm, GROUND_FOLLOW_KM) : modelKm) ??
       (sel.kind === 'site' ? R * 0.25 : Math.min(Math.max(altitudeKm * 2, R * 0.25), R * 17));
     this.detail.following = this.host.follow.start(
       () => this.scenePositionOf(this.selection === sel ? sel : undefined),
@@ -1280,12 +1660,24 @@ export class PlanetaryView implements View {
     rows.push([t('info.agency'), site.agency]);
     if (site.country) rows.push([t('info.country'), countryName(i18n, site.country)]);
     rows.push([t('info.coordinates'), i18n.latLon(live?.latDeg ?? site.latDeg, live?.lonDeg ?? site.lonDeg)]);
+    const terrain = this.config.terrains?.find((e) => e.sites.includes(site.id));
+    if (terrain && effectEnabled('terrain')) rows.push([t('info.terrain'), t('info.terrainSources')]);
+    const terrainNote =
+      terrain && effectEnabled('terrain')
+        ? `${terrain.credits.map((c) => c[i18n.lang]).join('. ')}.`
+        : undefined;
+    const notes = [site.note && !live ? site.note[i18n.lang] : undefined, terrainNote]
+      .filter((n): n is string => n !== undefined)
+      .join(' ');
     return {
       title: site.name[i18n.lang],
       ...(live ? { badge: { text: t('info.liveFeed'), state: 'fresh' as const } } : {}),
       rows,
-      ...(site.note && !live ? { notes: site.note[i18n.lang] } : {}),
-      sources: live ? [live.source, ...site.sources.filter((u) => u !== live.source)] : site.sources,
+      ...(notes ? { notes } : {}),
+      sources: [
+        ...(live ? [live.source, ...site.sources.filter((u) => u !== live.source)] : site.sources),
+        ...(terrain && effectEnabled('terrain') ? terrain.sources : []),
+      ],
       footnote: i18n.format('info.verified', { date: this.config.sites.verified }),
       followable: true,
       ...this.traverseToggle(site),
@@ -1338,6 +1730,27 @@ export class PlanetaryView implements View {
           controls.setState(orbitStateLookingFrom([0, 0, 0], dir, [0, 0, 1], distanceKm));
           return true;
         },
+        /** Terrain tiles drawn (0 without a terrain in reach). */
+        terrainTiles: (): number => this.terrain?.drawnTiles ?? 0,
+        /** Whether a site's model may show on its terrain, with the ground state behind the answer. */
+        siteGround: (id: string) => {
+          const i = this.sites.findIndex((s) => s.id === id);
+          const body = this.siteBodyKm[i];
+          const up = body ? normalize(body) : undefined;
+          return {
+            ready: this.siteGroundReady(i),
+            shown: this.siteModelDue(i),
+            easedKm: this.modelGround.get(i)?.km,
+            groundKm: up ? this.groundDistanceKm(up) : undefined,
+            levels: this.terrain?.drawnLevels,
+          };
+        },
+        /** Terrain tiles drawn per level. */
+        terrainLevels: (): number[] => this.terrain?.drawnLevels ?? [],
+        /** Terrain tiles built so far (rebuilds included). */
+        terrainBuilds: (): number => this.terrain?.buildCount ?? 0,
+        /** Opacity of the daytime sky (0 from orbit or at night). */
+        skyDensity: (): number => this.sky?.density ?? 0,
         /** Points of the rover path drawn (0 when none). */
         traversePoints: (): number => this.traverse?.line.line.geometry.getAttribute('position').count ?? 0,
         camera: () => ({

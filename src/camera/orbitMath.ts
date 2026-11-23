@@ -60,10 +60,15 @@ export interface OrbitLimits {
    * would forbid zooming in on a point in space; bodies stay protected by the camera obstacles.
    */
   readonly pivotMinDistanceKm?: number;
+  /**
+   * Zoom around the body's centre logarithmic in the height above `surfaceRadiusKm` rather than in the
+   * distance (set over real terrain, where the camera comes down to a few metres).
+   */
+  readonly zoomFromSurface?: boolean;
 }
 
 /** A pivot farther than this from the scene origin is a point in space, not the central body. */
-const PIVOT_AT_CENTRE_KM = 1;
+export const PIVOT_AT_CENTRE_KM = 1;
 
 /** Closest camera distance for this pivot: the body minimum around the centre, `pivotMinDistanceKm` elsewhere. */
 export function minDistanceFor(targetKm: Vec3, limits: OrbitLimits): number {
@@ -237,14 +242,50 @@ export function interpolateOrbit(a: OrbitState, b: OrbitState, t: number): Orbit
  * reached the object's distance while still aiming kilometres away from it: the object shrank, then grew back
  * suddenly (a zoom in–zoom out bounce). Without much zoom (a pan or a turn), the pivot moves linearly.
  */
-export function flyOrbit(a: OrbitState, b: OrbitState, t: number): OrbitState {
+export function flyOrbit(a: OrbitState, b: OrbitState, t: number, peakKm?: number): OrbitState {
   const s = Math.min(1, Math.max(0, t));
+  if (peakKm !== undefined && peakKm > Math.max(a.distanceKm, b.distanceKm)) return arcOrbit(a, b, s, peakKm);
   const logRatio = Math.log(b.distanceKm / a.distanceKm);
   const distanceKm = a.distanceKm * Math.exp(logRatio * s);
   // Share of the pivot's path still to cover: 1 at the start, 0 at the end, following the distance.
   const left = Math.abs(logRatio) < 0.1 ? 1 - s : (distanceKm - b.distanceKm) / (a.distanceKm - b.distanceKm);
   return {
     targetKm: lerp(b.targetKm, a.targetKm, Math.min(1, Math.max(0, left))),
+    distanceKm,
+    orientation: quatSlerp(a.orientation, b.orientation, s),
+  };
+}
+
+/**
+ * The pivot's travel (km) beyond which a glide between two close views rises over it (`arcOrbit`), as a multiple
+ * of the larger of the two distances.
+ */
+export const ARC_TRAVEL_RATIO = 2;
+
+/** Peak distance of a glide from `a` to `b`: the travel when it is far longer than both distances, else none. */
+export function arcPeakKm(a: OrbitState, b: OrbitState): number | undefined {
+  const travelKm = length(sub(b.targetKm, a.targetKm));
+  return travelKm > ARC_TRAVEL_RATIO * Math.max(a.distanceKm, b.distanceKm) ? travelKm : undefined;
+}
+
+/**
+ * A glide between two close views far apart (one rover to another): the camera rises to `peakKm` halfway, easing
+ * out then in (log distance), and the pivot moves in proportion to the zoom on each half, so the start object
+ * recedes and the destination grows at a steady angle, as `flyOrbit` does. Skimming the ground at a few metres
+ * would cross the relief.
+ */
+function arcOrbit(a: OrbitState, b: OrbitState, s: number, peakKm: number): OrbitState {
+  const la = Math.log(a.distanceKm);
+  const lp = Math.log(peakKm);
+  const lb = Math.log(b.distanceKm);
+  const rising = s < 0.5;
+  const u = rising ? 2 * s : 2 * s - 1;
+  const distanceKm = Math.exp(rising ? la + (lp - la) * u * (2 - u) : lp + (lb - lp) * u * u);
+  const share = rising
+    ? (0.5 * (distanceKm - a.distanceKm)) / (peakKm - a.distanceKm)
+    : 1 - (0.5 * (distanceKm - b.distanceKm)) / (peakKm - b.distanceKm);
+  return {
+    targetKm: lerp(a.targetKm, b.targetKm, Math.min(1, Math.max(0, share))),
     distanceKm,
     orientation: quatSlerp(a.orientation, b.orientation, s),
   };

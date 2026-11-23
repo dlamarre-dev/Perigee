@@ -12,3 +12,5 @@ public/traverses/
 .wrangler/
 src/engine/regions.json
 public/landing/world.json
+public/terrain/
+tools/terrain/src/

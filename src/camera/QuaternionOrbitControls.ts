@@ -16,7 +16,9 @@ import {
   cameraPositionKm,
   clampDistanceAt,
   minDistanceFor,
+  PIVOT_AT_CENTRE_KM,
   easeDistanceKm,
+  arcPeakKm,
   flyOrbit,
   isFiniteState,
   keepInCube,
@@ -45,9 +47,13 @@ interface FlyAnimation {
   readonly from: OrbitState;
   readonly to: OrbitState;
   readonly durationS: number;
+  /** Peak distance of a glide that rises over a long travel between two close views (`arcOrbit`). */
+  readonly peakKm?: number;
   elapsedS: number;
 }
 
+/** Duration of a glide rising over a long travel (s). */
+const ARC_DURATION_S = 2;
 const ZOOM_WHEEL_K = 0.0015;
 const ZOOM_KEY_STEP = 0.15;
 const KEY_ROTATE_RAD = (3 * Math.PI) / 180;
@@ -69,6 +75,9 @@ const TOUCH_INERTIA_FACTOR = 0.7;
 const KEY_SMOOTH_S = 0.12;
 /** Alt + arrow: pan by this fraction of the visible height at the pivot. */
 const KEY_PAN_FRACTION = 0.05;
+/** Within this distance of the pivot, Alt + up/down moves along the line of sight, by this fraction of it. */
+const WALK_WITHIN_KM = 20;
+const KEY_WALK_FRACTION = 0.1;
 /**
  * Three-finger drag pans (two fingers only pinch and twist: a pinch to zoom moved their midpoint enough to pan by
  * mistake, which also stopped following). Gain: the fingers' centroid follows them.
@@ -292,15 +301,20 @@ export class QuaternionOrbitControls {
     if (isFiniteState(state)) this.stateValue = state;
   }
 
-  /** Smoothly moves to a new state (target lerp, distance log-lerp, orientation slerp). */
-  flyTo(to: OrbitState, durationS = 0.8): void {
+  /**
+   * Smoothly moves to a new state (target lerp, distance log-lerp, orientation slerp). With `arc`, a long travel
+   * between two close views rises over it (zoom out, then in) and takes longer.
+   */
+  flyTo(to: OrbitState, durationS = 0.8, arc = false): void {
     this.angularVelocity = [0, 0, 0];
     this.zoomTargetKm = undefined;
     this.pendingKeyTurn = [0, 0, 0];
+    const clamped = { ...to, distanceKm: clampDistanceAt(to.distanceKm, to.targetKm, this.limitsValue) };
+    const peakKm = arc ? arcPeakKm(this.stateValue, clamped) : undefined;
+    if (peakKm !== undefined) durationS = Math.max(durationS, ARC_DURATION_S);
     // Reduced motion: a near-cut instead of a long glide (keeps the same code path).
     if (prefersReducedMotion()) durationS = Math.min(durationS, 0.12);
-    const clamped = { ...to, distanceKm: clampDistanceAt(to.distanceKm, to.targetKm, this.limitsValue) };
-    this.fly = { from: this.stateValue, to: clamped, durationS, elapsedS: 0 };
+    this.fly = { from: this.stateValue, to: clamped, durationS, elapsedS: 0, ...(peakKm ? { peakKm } : {}) };
   }
 
   /** Back to the home view of the current body (stops following). */
@@ -345,7 +359,7 @@ export class QuaternionOrbitControls {
       this.fly.elapsedS += dtS;
       const t = this.fly.elapsedS / this.fly.durationS;
       const to = followed ? { ...this.fly.to, targetKm: followed } : this.fly.to;
-      this.stateValue = this.bounded(flyOrbit(this.fly.from, to, smoothstep(t)), previous);
+      this.stateValue = this.bounded(flyOrbit(this.fly.from, to, smoothstep(t), this.fly.peakKm), previous);
       if (t >= 1) this.fly = undefined;
       return;
     }
@@ -401,25 +415,37 @@ export class QuaternionOrbitControls {
   private zoomBy(kDelta: number, smoothS: number): void {
     this.fly = undefined;
     const from = this.zoomTargetKm ?? this.stateValue.distanceKm;
-    this.zoomTargetKm = this.clampFor(from * Math.exp(kDelta));
+    // Around the body's centre the zoom is logarithmic in the height above the surface, so it slows down
+    // towards the ground instead of jumping by a fraction of the body's radius.
+    const groundKm = this.follow || !this.limitsValue.zoomFromSurface ? 0 : this.surfaceKm();
+    this.zoomTargetKm = this.clampFor(groundKm + Math.max(0, from - groundKm) * Math.exp(kDelta));
     this.zoomSmoothS = smoothS;
+  }
+
+  /** Radius of the ground the camera skims while turning around the body's centre (0 otherwise). */
+  private surfaceKm(): number {
+    const bodyRadiusKm = this.limitsValue.surfaceRadiusKm ?? this.limitsValue.minDistanceKm / 1.02;
+    // Turning around another point (a pan, a selected moon framed in the solar view): no surface below.
+    const t = this.stateValue.targetKm;
+    return Math.hypot(t[0], t[1], t[2]) > PIVOT_AT_CENTRE_KM ? 0 : bodyRadiusKm;
+  }
+
+  /**
+   * Rotation slowdown near the surface (1 far away): the ground passes at about the same speed on screen
+   * whatever the height, down to a few metres over real terrain.
+   */
+  private surfaceSlowdown(): number {
+    // Following an object, the camera turns around it, not around the body: no surface slowdown (it made the
+    // view crawl when zoomed in on a spacecraft, the follow limits being far below the body radius).
+    if (this.follow) return 1;
+    const surfaceKm = this.surfaceKm();
+    if (surfaceKm <= 0) return 1;
+    return Math.min(1, Math.max(1e-6, (this.stateValue.distanceKm - surfaceKm) / surfaceKm));
   }
 
   /** Rotation speed shrinks near the surface so the ground does not fly past. */
   private radPerPx(): number {
-    // Following an object, the camera turns around it, not around the body: no surface slowdown (it made the
-    // view crawl when zoomed in on a spacecraft, the follow limits being far below the body radius).
-    if (this.follow) return Math.PI / Math.max(1, this.element.clientHeight);
-    const bodyRadiusKm = this.limitsValue.surfaceRadiusKm ?? this.limitsValue.minDistanceKm / 1.02;
-    // Same when turning around another point (a selected moon or planet framed in the solar view): the
-    // slowdown is for skimming the central body's surface, the target then being its centre.
-    const t = this.stateValue.targetKm;
-    if (Math.hypot(t[0], t[1], t[2]) > bodyRadiusKm) return Math.PI / Math.max(1, this.element.clientHeight);
-    const altitudeFactor = Math.min(
-      1,
-      Math.max(0.02, (this.stateValue.distanceKm - bodyRadiusKm) / bodyRadiusKm),
-    );
-    return (Math.PI / Math.max(1, this.element.clientHeight)) * altitudeFactor;
+    return (Math.PI / Math.max(1, this.element.clientHeight)) * this.surfaceSlowdown();
   }
 
   private onPointerDown(e: PointerEvent): void {
@@ -543,9 +569,14 @@ export class QuaternionOrbitControls {
     const direction = directionOf(e);
     const panKey = direction && PAN_KEYS[direction];
     if (e.altKey && !e.ctrlKey && !e.metaKey && panKey) {
-      // Alt + arrows (or W A S D): the view moves the way the arrow points (the content the other way).
-      const stepPx = this.element.clientHeight * KEY_PAN_FRACTION;
-      this.panPx(-panKey[0] * stepPx, -panKey[1] * stepPx);
+      // Alt + arrows (or W A S D): the view moves the way the arrow points (the content the other way). Close
+      // up (a rover on the ground), up and down move along the line of sight instead, like walking.
+      if (panKey[1] !== 0 && this.stateValue.distanceKm < WALK_WITHIN_KM) {
+        this.pan([0, 0, panKey[1] * this.stateValue.distanceKm * KEY_WALK_FRACTION]);
+      } else {
+        const stepPx = this.element.clientHeight * KEY_PAN_FRACTION;
+        this.panPx(-panKey[0] * stepPx, -panKey[1] * stepPx);
+      }
       this.pannedWithAlt = true;
       e.preventDefault();
       return;
@@ -554,6 +585,11 @@ export class QuaternionOrbitControls {
 
     // Rotation vector in the camera frame (x: pitch, y: yaw, z: roll), eased in update().
     let turn: Vec3 | undefined = direction && TURN_KEYS[direction];
+    // Pitch and yaw slow down near the surface like a drag does (the roll does not move the ground).
+    if (turn) {
+      const k = this.surfaceSlowdown();
+      turn = [turn[0] * k, turn[1] * k, turn[2]];
+    }
     // roll(s, a) turns about the view axis by −a.
     const code = letterCode(e);
     if (code === 'KeyQ') turn = [0, 0, -KEY_ROLL_RAD];

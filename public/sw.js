@@ -25,7 +25,7 @@ const LIMITS = { [IMMUTABLE]: 200, [RUNTIME]: 80 };
 /** Daily copies of the Earth elements (data/earth/history/*) kept at most. */
 const HISTORY_COPIES = 3;
 /** Static files versioned by a content hash in their URL. */
-const VERSIONED_DIRS = ['data/', 'textures/', 'models/', 'shapes/', 'traverses/'];
+const VERSIONED_DIRS = ['data/', 'textures/', 'models/', 'shapes/', 'traverses/', 'terrain/'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

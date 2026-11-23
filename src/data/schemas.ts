@@ -679,6 +679,77 @@ export const ImagesCatalogSchema = z.object({
 export type ImagesCatalog = z.infer<typeof ImagesCatalogSchema>;
 
 /** catalog/landing-sites/<body>.json — planetocentric coordinates, east-positive longitudes. */
+/**
+ * catalog/terrains.json: real terrain around landing sites (tools/terrain/build.ts → public/terrain/<id>/,
+ * src/render/TerrainPatch.ts). A square of `sizeKm` around `centre` on the body's tangent plane, tiled as a
+ * quadtree: the coarse levels everywhere, finer ones where the HiRISE models cover, the finest along the rovers'
+ * paths and around the sites. Heights from the HiRISE DTM, else the HRSC DTMs (in order), else MOLA; colour from
+ * HRSC's red, green and blue channels, its detail from the HiRISE image's luminance.
+ */
+export const TerrainsCatalogSchema = z.object({
+  verified: isoDate,
+  terrains: z.array(
+    z.object({
+      id: z.string().regex(/^[a-z0-9-]+$/),
+      name: localized,
+      /** Landing-site ids (catalog/landing-sites/<body>.json) drawn on this terrain. */
+      sites: z.array(z.string()).min(1),
+      centre: z.object({ latDeg: z.number().min(-90).max(90), lonDeg: z.number().min(-180).max(180) }),
+      sizeKm: z.number().positive().max(200),
+      maxLevel: z.number().int().min(3).max(10),
+      /** Finest levels: within `bufferM` of these missions' paths driven, and `aroundSitesM` of the sites. */
+      detail: z.object({
+        missions: z.array(z.string()),
+        bufferM: z.number().positive(),
+        aroundSitesM: z.number().positive(),
+      }),
+      elevation: z.object({
+        /** USGS HiRISE DTM mosaic (GeoTIFF, Mars equirectangular clon 0, metres above the areoid). */
+        hirise: z.url().optional(),
+        /** HRSC level-4 DTMs (PDS3 `_da4.img`, metres above the areoid), first valid wins. */
+        hrsc: z.array(z.url()).min(1),
+      }),
+      image: z.object({
+        /** HiRISE image mosaic whose luminance gives the detail (GeoTIFF, same projection). */
+        detail: z.url().optional(),
+        /** The detail image's external overviews (GDAL `.ovr`), when its own file has none. */
+        detailOverviews: z.url().optional(),
+        /** HRSC level-4 reflectance channels (PDS3 `_re4`, `_gr4`, `_bl4`). */
+        colour: z.object({ red: z.url(), green: z.url(), blue: z.url() }),
+      }),
+      /** Size limit of the generated files (MB). */
+      budgetMB: z.number().positive(),
+      credits: z.array(localized).min(1),
+      sources: z.array(z.url()).min(1),
+    }),
+  ),
+});
+export type TerrainsCatalog = z.infer<typeof TerrainsCatalogSchema>;
+export type TerrainEntry = TerrainsCatalog['terrains'][number];
+
+/** public/terrain/<id>/terrain.json, written by tools/terrain/build.ts. */
+export const TerrainIndexSchema = z.object({
+  id: z.string(),
+  centre: z.object({ latDeg: z.number(), lonDeg: z.number() }),
+  /** Side of the square (m) on the tangent plane, radius of that plane (m). */
+  sizeM: z.number().positive(),
+  radiusM: z.number().positive(),
+  /** Vertices per tile side, colour pixels per tile side. */
+  grid: z.number().int().positive(),
+  tex: z.number().int().positive(),
+  /** Outer fraction of the half-side over which relief and colour ease into the body's. */
+  feather: z.number().min(0).max(1),
+  /** Tiles present, "level-i-j". */
+  tiles: z.array(z.string()),
+  /** Heights are stored relative to this (m above the areoid). */
+  heightRefM: z.number(),
+  /** Lowest and highest stored height (m, relative to heightRefM). */
+  heightRangeM: z.tuple([z.number(), z.number()]),
+  /** Hash of the tiles' contents, appended to their URLs (`?v=`). */
+  version: z.string(),
+});
+export type TerrainIndex = z.infer<typeof TerrainIndexSchema>;
+
 export const LandingSitesSchema = z.object({
   verified: isoDate,
   sites: z.array(

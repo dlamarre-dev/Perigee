@@ -285,6 +285,43 @@ No single API provides "active probes + landing sites". We maintain:
   2026-10-21, ticket CCR-171-85084): never copied; catalogue entries link to them instead (`model3d`, a
   `https://scifleet.esa.int/model/<id>/` viewer page, listed after the mission page in the panel's sources,
   hidden in the phone layout since the Unity viewer warns that phones are unsupported; their server sends no CORS headers, so the app cannot load them anyway).
+- Mars landing-site terrain (added 2026-11-22, effect `terrain`, medium tier and up): `catalog/terrains.json` (Gale for
+  Curiosity, Jezero for Perseverance and Ingenuity; the other sites to follow) built offline by `tools/terrain/build.ts`
+  into `public/terrain/<id>/` (a 64 km square on the plane tangent at its centre, gnomonic, `src/astro/terrainFrame.ts`;
+  quadtree of tiles with 129² heights, gzip `.bin`, and a 256² WebP colour image; levels 0–3 everywhere, 4–5 where
+  the HiRISE DTM covers, down to 8 (≈2 m vertices, ≈1 m pixels) along the paths driven and around the sites).
+  Heights: USGS HiRISE DTM mosaics (MSL Gale 1 m, Mars 2020 TRN Jezero 1 m), else HRSC level-4 DTMs (several
+  blended by weights that fade over 20 cells from each one's valid edge, so their boundaries leave no step), else
+  MOLA MEGDR 64 px/deg, shifted onto the HiRISE model by their median difference, relative to the mean around the
+  edge (relative relief true, absolute altitude not: the globe has none) and eased to 0 over the outer 15 %. Height
+  grids are quantised to 1 % of the vertex spacing and stored as planar-prediction residuals, byte planes split
+  (`src/data/terrainHeights.ts`, ~4× smaller after gzip than plain 16-bit). Colour: HRSC red/green/blue reflectance,
+  haze removed (dark-object subtraction), scaled to the globe map's mean over the square and pulled 40 % towards
+  its grey (the raw channels over-saturate the dunes), times the luminance of a HiRISE orthophoto mosaic (Gale: the
+  USGS 25 cm orthophoto with its external `.ovr` overviews; Jezero: the Mars 2020 TRN ortho) over its ~100 m mean
+  ("reconstructed colour", labelled; HRSC is CC BY-SA 3.0 IGO, approved for terrain textures 2026-11-22, and so
+  are the derived tiles), easing into the globe map at the edge. `--count` lists the tiles planned, `--upto=<level>`
+  builds a quick preview. Sources are read by HTTP range (only the rows and columns needed, cached in the ignored
+  `tools/terrain/src/`); the ESA PSA now requires an account, so HRSC comes from the NASA PDS Geosciences Node
+  (found with the ODE REST API). Client: `src/render/TerrainPatch.ts` (tiles refined at > 5 px vertex spacing,
+  10 px below the high tier, at most 2 built per frame, those under the selected site requested and built first, parent kept in quadrants whose child is missing, skirts, double-sided; vertices on the
+  globe's own facets plus height, relative to each tile's centre; the body's light, its map and atmosphere rim
+  blended in at the edge), loaded within 400 km of a terrain; the body shader cuts out its square
+  (`BodyMesh.setTerrainCut`, four great circles) with the same screen-door dither as the fade, so it never pops.
+  Sites, rovers, the path driven (rebuilt at most every 1.5 s) and the camera's ground follow the drawn tiles
+  (`groundDistanceKm`, a quadtree walk); a site's model waits for a tile of its terrain under it and 2 s more (its
+  marker shows meanwhile; its label goes while followed and large enough, like a spacecraft's), then eases onto the finer ones (0.6 s); a rover faces along its last 5 m driven (`src/astro/pathHeading.ts`,
+  north without a path). Over a terrain the camera may come down to 4 m above the ground
+  (`View.closestApproachKm`, eased back to the usual limit 60 km beyond the square): the zoom is logarithmic in
+  the height over that ground (`OrbitLimits.zoomFromSurface`), rotation and keys slow with it, and within 20 km
+  of the pivot Alt + up/down walks along the view axis. Following a rover frames it from 20 m at least; picking
+  another object while following hands the follow over, the glide rising over a long way between two close views
+  (`arcOrbit` in `src/camera/orbitMath.ts`). Below 8 km over a terrain, rays towards the Sun's disc test its
+  relief (`TerrainPatch.rayHitsGround`, every 150 ms), so the glare sets behind a crater rim. Mars's daytime sky
+  (`src/render/AtmosphereSky.ts`: butterscotch, paler at the horizon, a blue-white halo around the Sun; opacity
+  from the camera's height over an 11 km scale height and the Sun's elevation) hides the stars low in the
+  atmosphere and weakens the glare by up to 60 %. Index `terrain.json` lists the tiles and a content hash (`?v=`
+  on the tiles; only indexes are in the asset map).
 - Sky (all views): NASA SVS Deep Star Maps 2020 (`src/render/SkyMesh.ts`, J2000 plate carrée, EXR tone-mapped by
   `tools/textures/exr.ts`); 4k KTX2 by default, 8k UASTC (~25 MB) only on large high-density screens.
 - Sun: procedural photosphere shader (`src/render/SunMesh.ts`: limb darkening, granulation); sunspots from the

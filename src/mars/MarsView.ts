@@ -1,6 +1,7 @@
 /** View C — Mars: orbiters, Phobos and Deimos from JPL Horizons, landing sites. */
 import missionsJson from '../../catalog/missions.json';
 import sitesJson from '../../catalog/landing-sites/mars.json';
+import terrainsJson from '../../catalog/terrains.json';
 import type { ViewFactory } from '../app/View';
 import { Astronomy } from '../astro/astronomy';
 import { MARS_RADIUS_KM, marsToSunKm } from '../astro/bodies';
@@ -8,7 +9,8 @@ import { DEG_TO_RAD } from '../astro/constants';
 import { latLonToUnit } from '../astro/frames';
 import { GM_KM3_S2 } from '../astro/kepler';
 import { PlanetaryView } from '../bodies/PlanetaryView';
-import { LandingSitesSchema, MissionsCatalogSchema } from '../data/schemas';
+import { MARS_SKY } from '../render/AtmosphereSky';
+import { LandingSitesSchema, MissionsCatalogSchema, TerrainsCatalogSchema } from '../data/schemas';
 
 export const createMarsView: ViewFactory = (host) =>
   new PlanetaryView(host, {
@@ -19,8 +21,8 @@ export const createMarsView: ViewFactory = (host) =>
     muKm3S2: GM_KM3_S2.mars,
     texture: { name: 'color', placeholderRgb: [160, 90, 60] },
     ambient: 0.02,
-    // Thin, dusty atmosphere: faint warm rim.
-    atmosphere: { color: [0.9, 0.55, 0.35], strength: 0.25 },
+    // Thin, dusty atmosphere: faint warm rim from space; butterscotch sky low down (scale height ~11 km).
+    atmosphere: { color: [0.9, 0.55, 0.35], strength: 0.25, scaleHeightKm: 11, sky: MARS_SKY },
     // 15° N, on the day side (longitude follows the Sun).
     homeDirectionBody: latLonToUnit(15 * DEG_TO_RAD, 0),
     homeFacesSun: true,
@@ -35,6 +37,7 @@ export const createMarsView: ViewFactory = (host) =>
     sunFromBodyKm: marsToSunKm,
     siteLabelDistanceKm: 9000,
     roverFeed: true,
+    terrains: TerrainsCatalogSchema.parse(terrainsJson).terrains,
     keys: {
       panel: 'mars.panel',
       loading: 'mars.loading',

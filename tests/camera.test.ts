@@ -5,6 +5,7 @@ import {
   arcballRotationVector,
   cameraPositionKm,
   easeDistanceKm,
+  arcPeakKm,
   flyOrbit,
   heightAboveKm,
   interpolateOrbit,
@@ -305,6 +306,24 @@ describe('glide towards a followed object', () => {
       const ratio = length(sub(s.targetKm, objectKm)) / s.distanceKm;
       expect(ratio).toBeLessThanOrEqual(previousRatio * (1 + 1e-9));
       previousRatio = ratio;
+    }
+  });
+
+  it('rises over a long travel between two close views and lands on the destination', () => {
+    // Two rovers 5 km apart, framed from 17 m and 20 m.
+    const a = { ...equatorView, targetKm: [3390, 0, 0] as Vec3, distanceKm: 0.017 };
+    const b = { ...equatorView, targetKm: [3390, 5, 0] as Vec3, distanceKm: 0.02 };
+    const peak = arcPeakKm(a, b);
+    expect(peak).toBeCloseTo(5, 9);
+    expect(arcPeakKm(a, { ...b, targetKm: [3390, 0.01, 0] })).toBeUndefined();
+    expect(flyOrbit(a, b, 0.5, peak).distanceKm).toBeCloseTo(5, 9);
+    const end = flyOrbit(a, b, 1, peak);
+    expect(end.distanceKm).toBeCloseTo(0.02, 12);
+    expect(length(sub(end.targetKm, b.targetKm))).toBeLessThan(1e-9);
+    // On the way down the destination's offset from the pivot shrinks with the distance (a steady angle).
+    for (let i = 26; i <= 50; i++) {
+      const s = flyOrbit(a, b, i / 50, peak);
+      expect(length(sub(s.targetKm, b.targetKm)) / s.distanceKm).toBeLessThanOrEqual(0.51);
     }
   });
 

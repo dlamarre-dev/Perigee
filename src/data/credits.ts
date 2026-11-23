@@ -103,6 +103,22 @@ export const DATA_CREDITS: readonly Credit[] = [
     url: 'https://commons.wikimedia.org',
   },
   {
+    name: 'HiRISE (NASA/JPL/University of Arizona), USGS Astrogeology',
+    detail: {
+      en: 'elevation and detail of the Gale and Jezero terrains (DTM and image mosaics)',
+      fr: 'relief et détail des terrains de Gale et Jezero (mosaïques de MNT et d’images)',
+    },
+    url: 'https://www.uahirise.org/',
+  },
+  {
+    name: 'HRSC (ESA/DLR/FU Berlin)',
+    detail: {
+      en: 'colour and surrounding elevation of the Mars landing-site terrains, CC BY-SA 3.0 IGO',
+      fr: 'couleur et relief alentour des terrains des sites martiens, CC BY-SA 3.0 IGO',
+    },
+    url: 'https://pds-geosciences.wustl.edu/missions/mars_express/hrsc.htm',
+  },
+  {
     name: 'NASA MMGIS',
     detail: {
       en: 'positions and paths driven of Curiosity and Perseverance',

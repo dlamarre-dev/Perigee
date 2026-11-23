@@ -96,6 +96,11 @@ export interface ViewHost {
 export interface View {
   readonly id: ViewId;
   readonly limits: OrbitLimits;
+  /**
+   * Closest approach right now for a camera turning around the body's centre, when it differs from `limits`
+   * (over real terrain, down to its ground); read every frame while not following.
+   */
+  closestApproachKm?(): { minDistanceKm: number; surfaceRadiusKm: number } | undefined;
   /** Highest time rate the view can render faithfully (default: the time bar's maximum). */
   readonly maxRate?: number;
   /** Explanation shown on the disabled faster speeds. */

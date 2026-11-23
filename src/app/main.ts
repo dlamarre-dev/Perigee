@@ -74,6 +74,8 @@ const UI_REFRESH_S = 0.25;
 /** A pointer that moved less than this between down and up is a click, not a drag. */
 const CLICK_TOLERANCE_PX = 5;
 const FOLLOW_MIN_DISTANCE_KM = 10;
+/** Closest approach to a pivot moved onto real terrain (km): the ground keeps the camera out. */
+const TERRAIN_PIVOT_MIN_DISTANCE_KM = 0.01;
 /** The camera stays this far above any body's surface (2 m: below a rover's mast). */
 const CAMERA_CLEARANCE_KM = 0.002;
 
@@ -432,10 +434,25 @@ function main(): void {
   let followEnd: (() => void) | undefined;
   /** Surface radius of the followed object (0 for a spacecraft), for the altimeter. */
   let followSurfaceKm = 0;
+  /**
+   * The view's limits right now: over real terrain the camera may come down to the ground drawn (and rises with
+   * it), and closer to a pivot moved onto that ground than to one in space.
+   */
+  const viewLimits = (v: View): OrbitLimits => {
+    const approach = v.closestApproachKm?.();
+    return approach
+      ? {
+          ...cameraLimits(v.limits),
+          ...approach,
+          pivotMinDistanceKm: TERRAIN_PIVOT_MIN_DISTANCE_KM,
+          zoomFromSurface: true,
+        }
+      : cameraLimits(v.limits);
+  };
   const endFollow = (): void => {
     const cb = followEnd;
     followEnd = undefined;
-    if (view) controls.setLimits(cameraLimits(view.limits));
+    if (view) controls.setLimits(viewLimits(view));
     cb?.();
   };
   const follow: FollowApi = {
@@ -454,7 +471,8 @@ function main(): void {
       });
       controls.setFollow(scenePosition);
       // Look at the object from above (radially outward from the body) unless told otherwise, north up.
-      controls.flyTo(orbitStateLookingFrom(pos, options.viewFrom ?? pos, [0, 0, 1], distanceKm));
+      // From one close object to another far away (rover to rover), the glide rises over the way.
+      controls.flyTo(orbitStateLookingFrom(pos, options.viewFrom ?? pos, [0, 0, 1], distanceKm), 0.8, true);
       return true;
     },
     stop() {
@@ -622,11 +640,13 @@ function main(): void {
   const music = new MusicPanel(i18n);
   // The altimeter reads (and sets) the height above the surface: the camera distance minus that radius. A camera
   // left aimed elsewhere than the central body (a follow stopped, a test framing) reads a plain distance.
+  // Around the centre, the height above the ground the camera skims (the drawn terrain, which may lie below
+  // the sphere in a crater), else the body's radius.
   const altimeterRefKm = (): number =>
     controls.following
       ? followSurfaceKm
       : length(controls.state.targetKm) < 1
-        ? (view?.bodyRadiusKm ?? 0)
+        ? (controls.limits.surfaceRadiusKm ?? view?.bodyRadiusKm ?? 0)
         : 0;
   const altimeter = new Altimeter(i18n, (valueKm) => controls.zoomTo(valueKm + altimeterRefKm()));
   app.append(
@@ -1036,6 +1056,18 @@ ${
         sceneFromInertial: sceneQ,
       };
       v.update(frameInfo);
+      // Over real terrain the camera may come down to the ground drawn (and rises with it).
+      if (!followEnd && v.closestApproachKm) {
+        const wanted = viewLimits(v);
+        const now = controls.limits;
+        if (
+          Math.abs(wanted.minDistanceKm - now.minDistanceKm) > 1e-4 ||
+          Math.abs((wanted.surfaceRadiusKm ?? 0) - (now.surfaceRadiusKm ?? 0)) > 1e-4 ||
+          Boolean(wanted.zoomFromSurface) !== Boolean(now.zoomFromSurface) ||
+          wanted.pivotMinDistanceKm !== now.pivotMinDistanceKm
+        )
+          controls.setLimits(wanted);
+      }
       controls.update(dtS);
       // The R key resets the controls directly; restore the view limits when following ends that way.
       if (wasFollowing && !controls.following) endFollow();
@@ -1066,7 +1098,7 @@ ${
         Math.max(
           0.001,
           Math.min(
-            Math.max(altitudeKm, 0.01) * 0.5,
+            Math.max(altitudeKm, 0.002) * 0.5,
             controls.state.distanceKm * 0.1,
             Math.max(otherSurfaceKm, 0.01) * 0.5,
           ),
