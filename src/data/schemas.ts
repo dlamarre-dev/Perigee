@@ -682,9 +682,9 @@ export type ImagesCatalog = z.infer<typeof ImagesCatalogSchema>;
 /**
  * catalog/terrains.json: real terrain around landing sites (tools/terrain/build.ts → public/terrain/<id>/,
  * src/render/TerrainPatch.ts). A square of `sizeKm` around `centre` on the body's tangent plane, tiled as a
- * quadtree: the coarse levels everywhere, finer ones where the HiRISE models cover, the finest along the rovers'
- * paths and around the sites. Heights from the HiRISE DTM, else the HRSC DTMs (in order), else MOLA; colour from
- * HRSC's red, green and blue channels, its detail from the HiRISE image's luminance.
+ * quadtree: the coarse levels everywhere, finer ones where the HiRISE and CTX models cover, the finest along the
+ * rovers' paths and around the sites. Heights from the HiRISE DTMs, else the CTX DTMs, else the HRSC DTMs, else
+ * MOLA; colour from HRSC's red, green and blue channels, its detail from the HiRISE images' luminance.
  */
 export const TerrainsCatalogSchema = z.object({
   verified: isoDate,
@@ -704,18 +704,39 @@ export const TerrainsCatalogSchema = z.object({
         aroundSitesM: z.number().positive(),
       }),
       elevation: z.object({
-        /** USGS HiRISE DTM mosaic (GeoTIFF, Mars equirectangular clon 0, metres above the areoid). */
-        hirise: z.url().optional(),
-        /** HRSC level-4 DTMs (PDS3 `_da4.img`, metres above the areoid), first valid wins. */
-        hrsc: z.array(z.url()).min(1),
+        /**
+         * USGS HiRISE DTMs or DTM mosaics (GeoTIFF, Mars equirectangular clon 0 or polar stereographic, metres
+         * above the areoid), first valid wins, each faded in from its edge.
+         */
+        hirise: z.array(z.url()).optional(),
+        /** USGS controlled CTX DTMs (same projections, ~20 m), between HiRISE and HRSC, first valid wins. */
+        ctx: z.array(z.url()).optional(),
+        /** HRSC level-4 DTMs (PDS3 `_da4.img`, metres above the areoid), blended. */
+        hrsc: z.array(z.url()),
       }),
       image: z.object({
-        /** HiRISE image mosaic whose luminance gives the detail (GeoTIFF, same projection). */
-        detail: z.url().optional(),
-        /** The detail image's external overviews (GDAL `.ovr`), when its own file has none. */
-        detailOverviews: z.url().optional(),
-        /** HRSC level-4 reflectance channels (PDS3 `_re4`, `_gr4`, `_bl4`). */
-        colour: z.object({ red: z.url(), green: z.url(), blue: z.url() }),
+        /**
+         * HiRISE (or CTX) orthoimages whose luminance gives the detail (GeoTIFF, same projections), first valid
+         * wins; `overviews`: a file's external overviews (GDAL `.ovr`), when it has none of its own; `meanM`: the
+         * image also shades the ground between ~100 m and this scale (a CTX image where HRSC has no usable colour).
+         */
+        detail: z
+          .array(
+            z.union([
+              z.url(),
+              z.object({
+                url: z.url(),
+                overviews: z.url().optional(),
+                meanM: z.number().min(200).optional(),
+              }),
+            ]),
+          )
+          .optional(),
+        /**
+         * HRSC level-4 reflectance channels (PDS3 `_re4`, `_gr4`, `_bl4`); none where the only images are flat
+         * noise (the globe's colour is used, shaded by the detail images).
+         */
+        colour: z.object({ red: z.url(), green: z.url(), blue: z.url() }).optional(),
       }),
       /** Size limit of the generated files (MB). */
       budgetMB: z.number().positive(),

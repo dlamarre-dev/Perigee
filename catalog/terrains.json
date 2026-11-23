@@ -1,16 +1,28 @@
 {
-  "verified": "2026-11-22",
+  "verified": "2026-11-23",
   "terrains": [
     {
       "id": "gale",
-      "name": { "en": "Gale crater (Curiosity)", "fr": "Cratère Gale (Curiosity)" },
+      "name": {
+        "en": "Gale crater (Curiosity)",
+        "fr": "Cratère Gale (Curiosity)"
+      },
       "sites": ["curiosity-landing", "curiosity-current"],
-      "centre": { "latDeg": -4.708, "lonDeg": 137.401 },
+      "centre": {
+        "latDeg": -4.708,
+        "lonDeg": 137.401
+      },
       "sizeKm": 64,
       "maxLevel": 8,
-      "detail": { "missions": ["msl-curiosity"], "bufferM": 250, "aroundSitesM": 1500 },
+      "detail": {
+        "missions": ["msl-curiosity"],
+        "bufferM": 250,
+        "aroundSitesM": 1500
+      },
       "elevation": {
-        "hirise": "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Mars/MSL/MSL_Gale_DEM_Mosaic_1m_v3.tif",
+        "hirise": [
+          "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Mars/MSL/MSL_Gale_DEM_Mosaic_1m_v3.tif"
+        ],
         "hrsc": [
           "https://pds-geosciences.wustl.edu/mex/mex-m-hrsc-5-refdr-dtm-v1/mexhrs_2001/data/1927/h1927_0000_da4.img",
           "https://pds-geosciences.wustl.edu/mex/mex-m-hrsc-5-refdr-dtm-v1/mexhrs_2001/data/4235/h4235_0001_da4.img",
@@ -19,8 +31,12 @@
         ]
       },
       "image": {
-        "detail": "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Mars/MSL/MSL_Gale_Orthophoto_Mosaic_25cm_v3.tif",
-        "detailOverviews": "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Mars/MSL/MSL_Gale_Orthophoto_Mosaic_25cm_v3.tif.ovr",
+        "detail": [
+          {
+            "url": "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Mars/MSL/MSL_Gale_Orthophoto_Mosaic_25cm_v3.tif",
+            "overviews": "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Mars/MSL/MSL_Gale_Orthophoto_Mosaic_25cm_v3.tif.ovr"
+          }
+        ],
         "colour": {
           "red": "https://pds-geosciences.wustl.edu/mex/mex-m-hrsc-4-refdr-mapproject-ext4-v4/mexhrs_6004/data/b620/hb620_0000_re4.img",
           "green": "https://pds-geosciences.wustl.edu/mex/mex-m-hrsc-4-refdr-mapproject-ext4-v4/mexhrs_6004/data/b620/hb620_0000_gr4.img",
@@ -46,14 +62,26 @@
     },
     {
       "id": "jezero",
-      "name": { "en": "Jezero crater (Perseverance)", "fr": "Cratère Jezero (Perseverance)" },
+      "name": {
+        "en": "Jezero crater (Perseverance)",
+        "fr": "Cratère Jezero (Perseverance)"
+      },
       "sites": ["perseverance-landing", "perseverance-current", "ingenuity-final"],
-      "centre": { "latDeg": 18.46, "lonDeg": 77.34 },
+      "centre": {
+        "latDeg": 18.46,
+        "lonDeg": 77.34
+      },
       "sizeKm": 64,
       "maxLevel": 8,
-      "detail": { "missions": ["mars-2020"], "bufferM": 250, "aroundSitesM": 1500 },
+      "detail": {
+        "missions": ["mars-2020"],
+        "bufferM": 250,
+        "aroundSitesM": 1500
+      },
       "elevation": {
-        "hirise": "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/mars2020_trn/HiRISE/JEZ_hirise_soc_006_DTM_MOLAtopography_DeltaGeoid_1m_Eqc_latTs0_lon0_blend40.tif",
+        "hirise": [
+          "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/mars2020_trn/HiRISE/JEZ_hirise_soc_006_DTM_MOLAtopography_DeltaGeoid_1m_Eqc_latTs0_lon0_blend40.tif"
+        ],
         "hrsc": [
           "https://pds-geosciences.wustl.edu/mex/mex-m-hrsc-5-refdr-dtm-v1/mexhrs_2001/data/5270/h5270_0000_da4.img",
           "https://pds-geosciences.wustl.edu/mex/mex-m-hrsc-5-refdr-dtm-v1/mexhrs_2001/data/0988/h0988_0000_da4.img",
@@ -61,7 +89,9 @@
         ]
       },
       "image": {
-        "detail": "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/mars2020_trn/HiRISE/JEZ_hirise_soc_006_orthoMosaic_25cm_Eqc_latTs0_lon0_first.tif",
+        "detail": [
+          "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/mars2020_trn/HiRISE/JEZ_hirise_soc_006_orthoMosaic_25cm_Eqc_latTs0_lon0_first.tif"
+        ],
         "colour": {
           "red": "https://pds-geosciences.wustl.edu/mex/mex-m-hrsc-4-refdr-mapproject-ext8-v4/mexhrs_6008/data/m069/hm069_0000_re4.img",
           "green": "https://pds-geosciences.wustl.edu/mex/mex-m-hrsc-4-refdr-mapproject-ext8-v4/mexhrs_6008/data/m069/hm069_0000_gr4.img",
@@ -81,6 +111,521 @@
       ],
       "sources": [
         "https://www.usgs.gov/data/mars-2020-terrain-relative-navigation-hirise-dtm-mosaic",
+        "https://ode.rsl.wustl.edu/mars/",
+        "https://pds-geosciences.wustl.edu/missions/mars_express/hrsc.htm"
+      ]
+    },
+    {
+      "id": "gusev",
+      "name": {
+        "en": "Gusev crater (Spirit)",
+        "fr": "Cratère Gusev (Spirit)"
+      },
+      "sites": ["spirit-landing", "spirit-last"],
+      "centre": {
+        "latDeg": -14.586,
+        "lonDeg": 175.5
+      },
+      "sizeKm": 64,
+      "maxLevel": 8,
+      "budgetMB": 40,
+      "detail": {
+        "missions": ["mer-spirit"],
+        "bufferM": 250,
+        "aroundSitesM": 1500
+      },
+      "elevation": {
+        "hirise": [
+          "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_049788_1655_ESP_049643_1655/DTEEC_049788_1655_049643_1655_U01.tif",
+          "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/PSP_001513_1655_PSP_001777_1650/DTEEC_001513_1655_001777_1650_U01.tif",
+          "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_045318_1655_ESP_044962_1655/DTEEC_045318_1655_044962_1655_U01.tif"
+        ],
+        "ctx": [
+          "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/ctx/controlled/usgs/P21_009319_1651_XN_14S184W__D21_035375_1655_XN_14S184W/P21_009319_1651_XN_14S184W__D21_035375_1655_XN_14S184W-DEM-geoid-adj.tif",
+          "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/ctx/controlled/usgs/P14_006524_1654_XN_14S184W__F02_036641_1653_XN_14S184W/P14_006524_1654_XN_14S184W__F02_036641_1653_XN_14S184W-DEM-geoid-adj.tif"
+        ],
+        "hrsc": [
+          "https://pds-geosciences.wustl.edu/mex/mex-m-hrsc-5-refdr-dtm-v1/mexhrs_2001/data/1879/h1879_0000_da4.img",
+          "https://pds-geosciences.wustl.edu/mex/mex-m-hrsc-5-refdr-dtm-v1/mexhrs_2001/data/0072/h0072_0000_da4.img",
+          "https://pds-geosciences.wustl.edu/mex/mex-m-hrsc-5-refdr-dtm-v1/mexhrs_2001/data/2729/h2729_0000_da4.img",
+          "https://pds-geosciences.wustl.edu/mex/mex-m-hrsc-5-refdr-dtm-v1/mexhrs_2001/data/4165/h4165_0000_da4.img"
+        ]
+      },
+      "image": {
+        "detail": [
+          "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_049788_1655_ESP_049643_1655/ESP_049643_1655_RED_C_01_ORTHO.tif",
+          "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/PSP_001513_1655_PSP_001777_1650/PSP_001513_1655_RED_C_01_ORTHO.tif",
+          "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_045318_1655_ESP_044962_1655/ESP_045318_1655_RED_C_01_ORTHO.tif"
+        ],
+        "colour": {
+          "red": "https://pds-geosciences.wustl.edu/mex/mex-m-hrsc-4-refdr-mapproject-ext3-v4/mexhrs_6003/data/8467/h8467_0000_re4.img",
+          "green": "https://pds-geosciences.wustl.edu/mex/mex-m-hrsc-4-refdr-mapproject-ext3-v4/mexhrs_6003/data/8467/h8467_0000_gr4.img",
+          "blue": "https://pds-geosciences.wustl.edu/mex/mex-m-hrsc-4-refdr-mapproject-ext3-v4/mexhrs_6003/data/8467/h8467_0000_bl4.img"
+        }
+      },
+      "credits": [
+        {
+          "en": "Heights: USGS controlled HiRISE DTMs (NASA/JPL/UArizona/USGS), USGS controlled CTX DTMs (NASA/JPL/MSSS/USGS), HRSC DTMs (ESA/DLR/FU Berlin, CC BY-SA 3.0 IGO), MOLA (NASA/GSFC)",
+          "fr": "Hauteurs : MNT HiRISE contrôlés de l’USGS (NASA/JPL/UArizona/USGS), MNT CTX contrôlés de l’USGS (NASA/JPL/MSSS/USGS), MNT HRSC (ESA/DLR/FU Berlin, CC BY-SA 3.0 IGO), MOLA (NASA/GSFC)"
+        },
+        {
+          "en": "Colour reconstructed from HRSC's red, green and blue channels (ESA/DLR/FU Berlin, CC BY-SA 3.0 IGO), detail from the luminance of HiRISE orthoimages (NASA/JPL/UArizona/USGS)",
+          "fr": "Couleur reconstituée à partir des canaux rouge, vert et bleu de HRSC (ESA/DLR/FU Berlin, CC BY-SA 3.0 IGO), détail tiré de la luminance d’orthoimages HiRISE (NASA/JPL/UArizona/USGS)"
+        }
+      ],
+      "sources": [
+        "https://stac.astrogeology.usgs.gov/api/collections/mro_hirise_socet_dtms/items/DTEEC_049788_1655_049643_1655_U01",
+        "https://stac.astrogeology.usgs.gov/api/collections/mro_hirise_socet_dtms/items/DTEEC_001513_1655_001777_1650_U01",
+        "https://stac.astrogeology.usgs.gov/api/collections/mro_hirise_socet_dtms/items/DTEEC_045318_1655_044962_1655_U01",
+        "https://stac.astrogeology.usgs.gov/api/collections/mro_ctx_controlled_usgs_dtms/items/P21_009319_1651_XN_14S184W__D21_035375_1655_XN_14S184W",
+        "https://ode.rsl.wustl.edu/mars/",
+        "https://pds-geosciences.wustl.edu/missions/mars_express/hrsc.htm"
+      ]
+    },
+    {
+      "id": "meridiani",
+      "name": {
+        "en": "Meridiani Planum (Opportunity, Schiaparelli)",
+        "fr": "Meridiani Planum (Opportunity, Schiaparelli)"
+      },
+      "sites": ["opportunity-landing", "opportunity-last", "schiaparelli"],
+      "centre": {
+        "latDeg": -2.15,
+        "lonDeg": -5.78
+      },
+      "sizeKm": 64,
+      "maxLevel": 8,
+      "budgetMB": 40,
+      "detail": {
+        "missions": ["mer-opportunity"],
+        "bufferM": 250,
+        "aroundSitesM": 1500
+      },
+      "elevation": {
+        "hirise": [
+          "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/PSP_001414_1780_PSP_001612_1780/DTEEC_001414_1780_001612_1780_U01.tif",
+          "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_021747_1780_ESP_022380_1780/DTEEC_021747_1780_022380_1780_U01.tif",
+          "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_018701_1775_ESP_018846_1775/DTEEC_018701_1775_018846_1775_U01.tif"
+        ],
+        "ctx": [
+          "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/ctx/controlled/usgs/B05_011765_1780_XN_02S005W__B08_012820_1779_XN_02S005W/B05_011765_1780_XN_02S005W__B08_012820_1779_XN_02S005W_dtm.tif",
+          "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/ctx/controlled/usgs/K13_058564_1776_XN_02S005W__K14_058854_1776_XN_02S005W/K13_058564_1776_XN_02S005W__K14_058854_1776_XN_02S005W_dtm.tif"
+        ],
+        "hrsc": [
+          "https://pds-geosciences.wustl.edu/mex/mex-m-hrsc-5-refdr-dtm-v1/mexhrs_2001/data/3220/h3220_0001_da4.img",
+          "https://pds-geosciences.wustl.edu/mex/mex-m-hrsc-5-refdr-dtm-v1/mexhrs_2001/data/2064/h2064_0000_da4.img",
+          "https://pds-geosciences.wustl.edu/mex/mex-m-hrsc-5-refdr-dtm-v1/mexhrs_2001/data/1183/h1183_0000_da4.img",
+          "https://pds-geosciences.wustl.edu/mex/mex-m-hrsc-5-refdr-dtm-v1/mexhrs_2001/data/3198/h3198_0001_da4.img"
+        ]
+      },
+      "image": {
+        "detail": [
+          "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/PSP_001414_1780_PSP_001612_1780/PSP_001414_1780_RED_C_01_ORTHO.tif",
+          "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_021747_1780_ESP_022380_1780/ESP_021747_1780_RED_C_01_ORTHO.tif",
+          "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_018701_1775_ESP_018846_1775/ESP_018701_1775_RED_C_01_ORTHO.tif"
+        ],
+        "colour": {
+          "red": "https://pds-geosciences.wustl.edu/mex/mex-m-hrsc-4-refdr-mapproject-ext5-v4/mexhrs_6005/data/f893/hf893_0001_re4.img",
+          "green": "https://pds-geosciences.wustl.edu/mex/mex-m-hrsc-4-refdr-mapproject-ext5-v4/mexhrs_6005/data/f893/hf893_0001_gr4.img",
+          "blue": "https://pds-geosciences.wustl.edu/mex/mex-m-hrsc-4-refdr-mapproject-ext5-v4/mexhrs_6005/data/f893/hf893_0001_bl4.img"
+        }
+      },
+      "credits": [
+        {
+          "en": "Heights: USGS controlled HiRISE DTMs (NASA/JPL/UArizona/USGS), USGS controlled CTX DTMs (NASA/JPL/MSSS/USGS), HRSC DTMs (ESA/DLR/FU Berlin, CC BY-SA 3.0 IGO), MOLA (NASA/GSFC)",
+          "fr": "Hauteurs : MNT HiRISE contrôlés de l’USGS (NASA/JPL/UArizona/USGS), MNT CTX contrôlés de l’USGS (NASA/JPL/MSSS/USGS), MNT HRSC (ESA/DLR/FU Berlin, CC BY-SA 3.0 IGO), MOLA (NASA/GSFC)"
+        },
+        {
+          "en": "Colour reconstructed from HRSC's red, green and blue channels (ESA/DLR/FU Berlin, CC BY-SA 3.0 IGO), detail from the luminance of HiRISE orthoimages (NASA/JPL/UArizona/USGS)",
+          "fr": "Couleur reconstituée à partir des canaux rouge, vert et bleu de HRSC (ESA/DLR/FU Berlin, CC BY-SA 3.0 IGO), détail tiré de la luminance d’orthoimages HiRISE (NASA/JPL/UArizona/USGS)"
+        }
+      ],
+      "sources": [
+        "https://stac.astrogeology.usgs.gov/api/collections/mro_hirise_socet_dtms/items/DTEEC_001414_1780_001612_1780_U01",
+        "https://stac.astrogeology.usgs.gov/api/collections/mro_hirise_socet_dtms/items/DTEEC_021747_1780_022380_1780_U01",
+        "https://stac.astrogeology.usgs.gov/api/collections/mro_hirise_socet_dtms/items/DTEEC_018701_1775_018846_1775_U01",
+        "https://stac.astrogeology.usgs.gov/api/collections/mro_ctx_controlled_usgs_dtms/items/B05_011765_1780_XN_02S005W__B08_012820_1779_XN_02S005W",
+        "https://ode.rsl.wustl.edu/mars/",
+        "https://pds-geosciences.wustl.edu/missions/mars_express/hrsc.htm"
+      ]
+    },
+    {
+      "id": "zhurong",
+      "name": {
+        "en": "Utopia Planitia (Tianwen-1, Zhurong)",
+        "fr": "Utopia Planitia (Tianwen-1, Zhurong)"
+      },
+      "sites": ["tianwen-1-lander"],
+      "centre": {
+        "latDeg": 25.066,
+        "lonDeg": 109.925
+      },
+      "sizeKm": 32,
+      "maxLevel": 7,
+      "budgetMB": 10,
+      "detail": {
+        "missions": [],
+        "bufferM": 250,
+        "aroundSitesM": 2500
+      },
+      "elevation": {
+        "hirise": [
+          "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_069665_2055_ESP_069731_2055/DTEEC_069665_2055_069731_2055_A01.tif"
+        ],
+        "ctx": [
+          "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/ctx/controlled/usgs/N14_067844_2054_XN_25N250W__N13_067580_2051_XN_25N249W/N14_067844_2054_XN_25N250W__N13_067580_2051_XN_25N249W_dtm.tif"
+        ],
+        "hrsc": []
+      },
+      "image": {
+        "detail": [
+          "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_069665_2055_ESP_069731_2055/ESP_069665_2055_RED_C_01_ORTHO.tif",
+          {
+            "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/ctx/controlled/usgs/N14_067844_2054_XN_25N250W__N13_067580_2051_XN_25N249W/N14_067844_2054_XN_25N250W__N13_067580_2051_XN_25N249W_orthoimage.tif",
+            "meanM": 2000
+          }
+        ]
+      },
+      "credits": [
+        {
+          "en": "Heights: USGS controlled HiRISE DTMs (NASA/JPL/UArizona/USGS), USGS controlled CTX DTMs (NASA/JPL/MSSS/USGS), MOLA (NASA/GSFC)",
+          "fr": "Hauteurs : MNT HiRISE contrôlés de l’USGS (NASA/JPL/UArizona/USGS), MNT CTX contrôlés de l’USGS (NASA/JPL/MSSS/USGS), MOLA (NASA/GSFC)"
+        },
+        {
+          "en": "Colour: the globe’s Viking MDIM map (HRSC’s images of this flat plain hold only noise), shaded by the luminance of HiRISE and CTX orthoimages (NASA/JPL/UArizona/MSSS/USGS)",
+          "fr": "Couleur : la carte globale Viking MDIM (les images HRSC de cette plaine uniforme ne contiennent que du bruit), ombrée par la luminance d’orthoimages HiRISE et CTX (NASA/JPL/UArizona/MSSS/USGS)"
+        }
+      ],
+      "sources": [
+        "https://stac.astrogeology.usgs.gov/api/collections/mro_hirise_socet_dtms/items/DTEEC_069665_2055_069731_2055_A01",
+        "https://stac.astrogeology.usgs.gov/api/collections/mro_ctx_controlled_usgs_dtms/items/N14_067844_2054_XN_25N250W__N13_067580_2051_XN_25N249W",
+        "https://ode.rsl.wustl.edu/mars/",
+        "https://pds-geosciences.wustl.edu/missions/mars_express/hrsc.htm"
+      ]
+    },
+    {
+      "id": "viking-1",
+      "name": {
+        "en": "Chryse Planitia (Viking 1)",
+        "fr": "Chryse Planitia (Viking 1)"
+      },
+      "sites": ["viking-1"],
+      "centre": {
+        "latDeg": 22.27,
+        "lonDeg": -47.95
+      },
+      "sizeKm": 32,
+      "maxLevel": 7,
+      "budgetMB": 10,
+      "detail": {
+        "missions": [],
+        "bufferM": 250,
+        "aroundSitesM": 1000
+      },
+      "elevation": {
+        "hirise": [
+          "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/PSP_001521_2025_PSP_001719_2025/DTEEC_001521_2025_001719_2025_U01.tif"
+        ],
+        "ctx": [
+          "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/ctx/controlled/usgs/P02_001719_2024_XI_22N048W__P01_001521_2026_XI_22N048W/P02_001719_2024_XI_22N048W__P01_001521_2026_XI_22N048W_dtm.tif"
+        ],
+        "hrsc": []
+      },
+      "image": {
+        "detail": [
+          "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/PSP_001521_2025_PSP_001719_2025/PSP_001521_2025_RED_C_01_ORTHO.tif"
+        ],
+        "colour": {
+          "red": "https://pds-geosciences.wustl.edu/mex/mex-m-hrsc-4-refdr-mapproject-ext1-v4/mexhrs_6001/data/2942/h2942_0000_re4.img",
+          "green": "https://pds-geosciences.wustl.edu/mex/mex-m-hrsc-4-refdr-mapproject-ext1-v4/mexhrs_6001/data/2942/h2942_0000_gr4.img",
+          "blue": "https://pds-geosciences.wustl.edu/mex/mex-m-hrsc-4-refdr-mapproject-ext1-v4/mexhrs_6001/data/2942/h2942_0000_bl4.img"
+        }
+      },
+      "credits": [
+        {
+          "en": "Heights: USGS controlled HiRISE DTMs (NASA/JPL/UArizona/USGS), USGS controlled CTX DTMs (NASA/JPL/MSSS/USGS), MOLA (NASA/GSFC)",
+          "fr": "Hauteurs : MNT HiRISE contrôlés de l’USGS (NASA/JPL/UArizona/USGS), MNT CTX contrôlés de l’USGS (NASA/JPL/MSSS/USGS), MOLA (NASA/GSFC)"
+        },
+        {
+          "en": "Colour reconstructed from HRSC's red, green and blue channels (ESA/DLR/FU Berlin, CC BY-SA 3.0 IGO), detail from the luminance of HiRISE orthoimages (NASA/JPL/UArizona/USGS)",
+          "fr": "Couleur reconstituée à partir des canaux rouge, vert et bleu de HRSC (ESA/DLR/FU Berlin, CC BY-SA 3.0 IGO), détail tiré de la luminance d’orthoimages HiRISE (NASA/JPL/UArizona/USGS)"
+        }
+      ],
+      "sources": [
+        "https://stac.astrogeology.usgs.gov/api/collections/mro_hirise_socet_dtms/items/DTEEC_001521_2025_001719_2025_U01",
+        "https://stac.astrogeology.usgs.gov/api/collections/mro_ctx_controlled_usgs_dtms/items/P02_001719_2024_XI_22N048W__P01_001521_2026_XI_22N048W",
+        "https://ode.rsl.wustl.edu/mars/",
+        "https://pds-geosciences.wustl.edu/missions/mars_express/hrsc.htm"
+      ]
+    },
+    {
+      "id": "viking-2",
+      "name": {
+        "en": "Utopia Planitia (Viking 2)",
+        "fr": "Utopia Planitia (Viking 2)"
+      },
+      "sites": ["viking-2"],
+      "centre": {
+        "latDeg": 47.6673,
+        "lonDeg": 134.2809
+      },
+      "sizeKm": 32,
+      "maxLevel": 7,
+      "budgetMB": 10,
+      "detail": {
+        "missions": [],
+        "bufferM": 250,
+        "aroundSitesM": 1000
+      },
+      "elevation": {
+        "hirise": [
+          "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/PSP_002055_2280_PSP_001976_2280/DTEEC_002055_2280_001976_2280_A01.tif"
+        ],
+        "ctx": [
+          "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/ctx/controlled/usgs/P02_001976_2280_XI_48N225W__P03_002055_2280_XI_48N225W/P02_001976_2280_XI_48N225W__P03_002055_2280_XI_48N225W_dtm.tif"
+        ],
+        "hrsc": [
+          "https://pds-geosciences.wustl.edu/mex/mex-m-hrsc-5-refdr-dtm-v1/mexhrs_2001/data/1394/h1394_0000_da4.img"
+        ]
+      },
+      "image": {
+        "detail": [
+          "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/PSP_002055_2280_PSP_001976_2280/PSP_001976_2280_RED_C_01_ORTHO.tif"
+        ],
+        "colour": {
+          "red": "https://pds-geosciences.wustl.edu/mex/mex-m-hrsc-5-refdr-dtm-v1/mexhrs_2001/data/1394/h1394_0000_re4.img",
+          "green": "https://pds-geosciences.wustl.edu/mex/mex-m-hrsc-5-refdr-dtm-v1/mexhrs_2001/data/1394/h1394_0000_gr4.img",
+          "blue": "https://pds-geosciences.wustl.edu/mex/mex-m-hrsc-5-refdr-dtm-v1/mexhrs_2001/data/1394/h1394_0000_bl4.img"
+        }
+      },
+      "credits": [
+        {
+          "en": "Heights: USGS controlled HiRISE DTMs (NASA/JPL/UArizona/USGS), USGS controlled CTX DTMs (NASA/JPL/MSSS/USGS), HRSC DTMs (ESA/DLR/FU Berlin, CC BY-SA 3.0 IGO), MOLA (NASA/GSFC)",
+          "fr": "Hauteurs : MNT HiRISE contrôlés de l’USGS (NASA/JPL/UArizona/USGS), MNT CTX contrôlés de l’USGS (NASA/JPL/MSSS/USGS), MNT HRSC (ESA/DLR/FU Berlin, CC BY-SA 3.0 IGO), MOLA (NASA/GSFC)"
+        },
+        {
+          "en": "Colour reconstructed from HRSC's red, green and blue channels (ESA/DLR/FU Berlin, CC BY-SA 3.0 IGO), detail from the luminance of HiRISE orthoimages (NASA/JPL/UArizona/USGS)",
+          "fr": "Couleur reconstituée à partir des canaux rouge, vert et bleu de HRSC (ESA/DLR/FU Berlin, CC BY-SA 3.0 IGO), détail tiré de la luminance d’orthoimages HiRISE (NASA/JPL/UArizona/USGS)"
+        }
+      ],
+      "sources": [
+        "https://stac.astrogeology.usgs.gov/api/collections/mro_hirise_socet_dtms/items/DTEEC_002055_2280_001976_2280_A01",
+        "https://stac.astrogeology.usgs.gov/api/collections/mro_ctx_controlled_usgs_dtms/items/P02_001976_2280_XI_48N225W__P03_002055_2280_XI_48N225W",
+        "https://ode.rsl.wustl.edu/mars/",
+        "https://pds-geosciences.wustl.edu/missions/mars_express/hrsc.htm"
+      ]
+    },
+    {
+      "id": "ares-vallis",
+      "name": {
+        "en": "Ares Vallis (Mars Pathfinder)",
+        "fr": "Ares Vallis (Mars Pathfinder)"
+      },
+      "sites": ["mars-pathfinder"],
+      "centre": {
+        "latDeg": 19.0972,
+        "lonDeg": -33.2539
+      },
+      "sizeKm": 32,
+      "maxLevel": 7,
+      "budgetMB": 10,
+      "detail": {
+        "missions": [],
+        "bufferM": 250,
+        "aroundSitesM": 1000
+      },
+      "elevation": {
+        "hirise": [
+          "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/PSP_002391_1995_PSP_001890_1995/DTEEC_002391_1995_001890_1995_A01.tif"
+        ],
+        "ctx": [
+          "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/ctx/controlled/usgs/P02_001890_1993_XI_19N033W__P03_002391_1993_XI_19N033W/P02_001890_1993_XI_19N033W__P03_002391_1993_XI_19N033W_dtm.tif"
+        ],
+        "hrsc": [
+          "https://pds-geosciences.wustl.edu/mex/mex-m-hrsc-5-refdr-dtm-v1/mexhrs_2001/data/1154/h1154_0001_da4.img",
+          "https://pds-geosciences.wustl.edu/mex/mex-m-hrsc-5-refdr-dtm-v1/mexhrs_2001/data/3147/h3147_0000_da4.img"
+        ]
+      },
+      "image": {
+        "detail": [
+          "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/PSP_002391_1995_PSP_001890_1995/PSP_001890_1995_RED_C_01_ORTHO.tif"
+        ],
+        "colour": {
+          "red": "https://pds-geosciences.wustl.edu/mex/mex-m-hrsc-4-refdr-mapproject-ext7-v4/mexhrs_6007/data/j909/hj909_0000_re4.img",
+          "green": "https://pds-geosciences.wustl.edu/mex/mex-m-hrsc-4-refdr-mapproject-ext7-v4/mexhrs_6007/data/j909/hj909_0000_gr4.img",
+          "blue": "https://pds-geosciences.wustl.edu/mex/mex-m-hrsc-4-refdr-mapproject-ext7-v4/mexhrs_6007/data/j909/hj909_0000_bl4.img"
+        }
+      },
+      "credits": [
+        {
+          "en": "Heights: USGS controlled HiRISE DTMs (NASA/JPL/UArizona/USGS), USGS controlled CTX DTMs (NASA/JPL/MSSS/USGS), HRSC DTMs (ESA/DLR/FU Berlin, CC BY-SA 3.0 IGO), MOLA (NASA/GSFC)",
+          "fr": "Hauteurs : MNT HiRISE contrôlés de l’USGS (NASA/JPL/UArizona/USGS), MNT CTX contrôlés de l’USGS (NASA/JPL/MSSS/USGS), MNT HRSC (ESA/DLR/FU Berlin, CC BY-SA 3.0 IGO), MOLA (NASA/GSFC)"
+        },
+        {
+          "en": "Colour reconstructed from HRSC's red, green and blue channels (ESA/DLR/FU Berlin, CC BY-SA 3.0 IGO), detail from the luminance of HiRISE orthoimages (NASA/JPL/UArizona/USGS)",
+          "fr": "Couleur reconstituée à partir des canaux rouge, vert et bleu de HRSC (ESA/DLR/FU Berlin, CC BY-SA 3.0 IGO), détail tiré de la luminance d’orthoimages HiRISE (NASA/JPL/UArizona/USGS)"
+        }
+      ],
+      "sources": [
+        "https://stac.astrogeology.usgs.gov/api/collections/mro_hirise_socet_dtms/items/DTEEC_002391_1995_001890_1995_A01",
+        "https://stac.astrogeology.usgs.gov/api/collections/mro_ctx_controlled_usgs_dtms/items/P02_001890_1993_XI_19N033W__P03_002391_1993_XI_19N033W",
+        "https://ode.rsl.wustl.edu/mars/",
+        "https://pds-geosciences.wustl.edu/missions/mars_express/hrsc.htm"
+      ]
+    },
+    {
+      "id": "phoenix",
+      "name": {
+        "en": "Green Valley, Vastitas Borealis (Phoenix)",
+        "fr": "Green Valley, Vastitas Borealis (Phoenix)"
+      },
+      "sites": ["phoenix"],
+      "centre": {
+        "latDeg": 68.22,
+        "lonDeg": -125.75
+      },
+      "sizeKm": 32,
+      "maxLevel": 7,
+      "budgetMB": 10,
+      "detail": {
+        "missions": [],
+        "bufferM": 250,
+        "aroundSitesM": 1000
+      },
+      "elevation": {
+        "hirise": [
+          "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/PSP_008591_2485_PSP_008644_2485/DTEPC_008591_2485_008644_2485_U01.tif"
+        ],
+        "hrsc": []
+      },
+      "image": {
+        "detail": [
+          "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/PSP_008591_2485_PSP_008644_2485/PSP_008591_2485_RED_C_01_ORTHO.tif"
+        ],
+        "colour": {
+          "red": "https://pds-geosciences.wustl.edu/mex/mex-m-hrsc-4-refdr-mapproject-ext3-v4/mexhrs_6003/data/7805/h7805_0000_re4.img",
+          "green": "https://pds-geosciences.wustl.edu/mex/mex-m-hrsc-4-refdr-mapproject-ext3-v4/mexhrs_6003/data/7805/h7805_0000_gr4.img",
+          "blue": "https://pds-geosciences.wustl.edu/mex/mex-m-hrsc-4-refdr-mapproject-ext3-v4/mexhrs_6003/data/7805/h7805_0000_bl4.img"
+        }
+      },
+      "credits": [
+        {
+          "en": "Heights: USGS controlled HiRISE DTMs (NASA/JPL/UArizona/USGS), MOLA (NASA/GSFC)",
+          "fr": "Hauteurs : MNT HiRISE contrôlés de l’USGS (NASA/JPL/UArizona/USGS), MOLA (NASA/GSFC)"
+        },
+        {
+          "en": "Colour reconstructed from HRSC's red, green and blue channels (ESA/DLR/FU Berlin, CC BY-SA 3.0 IGO), detail from the luminance of HiRISE orthoimages (NASA/JPL/UArizona/USGS)",
+          "fr": "Couleur reconstituée à partir des canaux rouge, vert et bleu de HRSC (ESA/DLR/FU Berlin, CC BY-SA 3.0 IGO), détail tiré de la luminance d’orthoimages HiRISE (NASA/JPL/UArizona/USGS)"
+        }
+      ],
+      "sources": [
+        "https://stac.astrogeology.usgs.gov/api/collections/mro_hirise_socet_dtms/items/DTEPC_008591_2485_008644_2485_U01",
+        "https://ode.rsl.wustl.edu/mars/",
+        "https://pds-geosciences.wustl.edu/missions/mars_express/hrsc.htm"
+      ]
+    },
+    {
+      "id": "insight",
+      "name": {
+        "en": "Elysium Planitia (InSight)",
+        "fr": "Elysium Planitia (InSight)"
+      },
+      "sites": ["insight"],
+      "centre": {
+        "latDeg": 4.5,
+        "lonDeg": 135.62
+      },
+      "sizeKm": 32,
+      "maxLevel": 7,
+      "budgetMB": 10,
+      "detail": {
+        "missions": [],
+        "bufferM": 250,
+        "aroundSitesM": 1000
+      },
+      "elevation": {
+        "hirise": [
+          "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_037262_1845_ESP_036761_1845/DTEEC_037262_1845_036761_1845_U01.tif"
+        ],
+        "ctx": [
+          "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/ctx/controlled/usgs/N12_067157_1845_XN_04N224W__F21_044027_1845_XN_04N224W/N12_067157_1845_XN_04N224W__F21_044027_1845_XN_04N224W-DEM-geoid-adj.tif"
+        ],
+        "hrsc": []
+      },
+      "image": {
+        "detail": [
+          "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_037262_1845_ESP_036761_1845/ESP_036761_1845_RED_C_01_ORTHO.tif"
+        ],
+        "colour": {
+          "red": "https://pds-geosciences.wustl.edu/mex/mex-m-hrsc-4-refdr-mapproject-ext8-v4/mexhrs_6008/data/l938/hl938_0000_re4.img",
+          "green": "https://pds-geosciences.wustl.edu/mex/mex-m-hrsc-4-refdr-mapproject-ext8-v4/mexhrs_6008/data/l938/hl938_0000_gr4.img",
+          "blue": "https://pds-geosciences.wustl.edu/mex/mex-m-hrsc-4-refdr-mapproject-ext8-v4/mexhrs_6008/data/l938/hl938_0000_bl4.img"
+        }
+      },
+      "credits": [
+        {
+          "en": "Heights: USGS controlled HiRISE DTMs (NASA/JPL/UArizona/USGS), USGS controlled CTX DTMs (NASA/JPL/MSSS/USGS), MOLA (NASA/GSFC)",
+          "fr": "Hauteurs : MNT HiRISE contrôlés de l’USGS (NASA/JPL/UArizona/USGS), MNT CTX contrôlés de l’USGS (NASA/JPL/MSSS/USGS), MOLA (NASA/GSFC)"
+        },
+        {
+          "en": "Colour reconstructed from HRSC's red, green and blue channels (ESA/DLR/FU Berlin, CC BY-SA 3.0 IGO), detail from the luminance of HiRISE orthoimages (NASA/JPL/UArizona/USGS)",
+          "fr": "Couleur reconstituée à partir des canaux rouge, vert et bleu de HRSC (ESA/DLR/FU Berlin, CC BY-SA 3.0 IGO), détail tiré de la luminance d’orthoimages HiRISE (NASA/JPL/UArizona/USGS)"
+        }
+      ],
+      "sources": [
+        "https://stac.astrogeology.usgs.gov/api/collections/mro_hirise_socet_dtms/items/DTEEC_037262_1845_036761_1845_U01",
+        "https://stac.astrogeology.usgs.gov/api/collections/mro_ctx_controlled_usgs_dtms/items/N12_067157_1845_XN_04N224W__F21_044027_1845_XN_04N224W",
+        "https://ode.rsl.wustl.edu/mars/",
+        "https://pds-geosciences.wustl.edu/missions/mars_express/hrsc.htm"
+      ]
+    },
+    {
+      "id": "beagle-2",
+      "name": {
+        "en": "Isidis Planitia (Beagle 2)",
+        "fr": "Isidis Planitia (Beagle 2)"
+      },
+      "sites": ["beagle-2"],
+      "centre": {
+        "latDeg": 11.52879,
+        "lonDeg": 90.43139
+      },
+      "sizeKm": 32,
+      "maxLevel": 7,
+      "budgetMB": 10,
+      "detail": {
+        "missions": [],
+        "bufferM": 250,
+        "aroundSitesM": 1000
+      },
+      "elevation": {
+        "ctx": [
+          "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/ctx/controlled/usgs/F09_039519_1916_XN_11N269W__F12_040363_1916_XN_11N269W/F09_039519_1916_XN_11N269W__F12_040363_1916_XN_11N269W_dtm.tif"
+        ],
+        "hrsc": [
+          "https://pds-geosciences.wustl.edu/mex/mex-m-hrsc-5-refdr-dtm-v1/mexhrs_2001/data/2096/h2096_0001_da4.img",
+          "https://pds-geosciences.wustl.edu/mex/mex-m-hrsc-5-refdr-dtm-v1/mexhrs_2001/data/1193/h1193_0001_da4.img"
+        ]
+      },
+      "image": {
+        "colour": {
+          "red": "https://pds-geosciences.wustl.edu/mex/mex-m-hrsc-5-refdr-dtm-v1/mexhrs_2001/data/2096/h2096_0001_re4.img",
+          "green": "https://pds-geosciences.wustl.edu/mex/mex-m-hrsc-5-refdr-dtm-v1/mexhrs_2001/data/2096/h2096_0001_gr4.img",
+          "blue": "https://pds-geosciences.wustl.edu/mex/mex-m-hrsc-5-refdr-dtm-v1/mexhrs_2001/data/2096/h2096_0001_bl4.img"
+        }
+      },
+      "credits": [
+        {
+          "en": "Heights: USGS controlled CTX DTMs (NASA/JPL/MSSS/USGS), HRSC DTMs (ESA/DLR/FU Berlin, CC BY-SA 3.0 IGO), MOLA (NASA/GSFC)",
+          "fr": "Hauteurs : MNT CTX contrôlés de l’USGS (NASA/JPL/MSSS/USGS), MNT HRSC (ESA/DLR/FU Berlin, CC BY-SA 3.0 IGO), MOLA (NASA/GSFC)"
+        },
+        {
+          "en": "Colour reconstructed from HRSC's red, green and blue channels (ESA/DLR/FU Berlin, CC BY-SA 3.0 IGO)",
+          "fr": "Couleur reconstituée à partir des canaux rouge, vert et bleu de HRSC (ESA/DLR/FU Berlin, CC BY-SA 3.0 IGO)"
+        }
+      ],
+      "sources": [
+        "https://stac.astrogeology.usgs.gov/api/collections/mro_ctx_controlled_usgs_dtms/items/F09_039519_1916_XN_11N269W__F12_040363_1916_XN_11N269W",
         "https://ode.rsl.wustl.edu/mars/",
         "https://pds-geosciences.wustl.edu/missions/mars_express/hrsc.htm"
       ]

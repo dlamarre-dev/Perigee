@@ -494,7 +494,7 @@ export const en = {
   'info.sol': 'Sol',
   'info.odometry': 'Distance driven',
   'info.terrain': 'Terrain',
-  'info.terrainSources': 'HiRISE and HRSC elevation; colour reconstructed from HRSC',
+  'info.terrainSources': 'Orbital elevation models (HiRISE, CTX, HRSC, MOLA); reconstructed colour',
   'info.showTraverse': 'Show the path driven',
   'info.showTraverseKm': 'Show the path driven ({km} km)',
   'info.liveFeed': 'Position updated daily from NASA’s rover waypoint feed',

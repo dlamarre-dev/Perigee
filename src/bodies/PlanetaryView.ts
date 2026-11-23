@@ -166,6 +166,8 @@ function tdbJdToDate(tdbJd: number): Date {
 
 /** Smallest framing distance when following a model on the ground (a rover): 20 m. */
 const GROUND_FOLLOW_KM = 0.02;
+/** Framing distance when following a site without a model: 20 km, close enough to see the ground around it. */
+const SITE_FOLLOW_KM = 20;
 /** Camera clearance over a terrain's ground (km), and the distance beyond its edge over which it lifts. */
 const TERRAIN_CLEARANCE_KM = 0.004;
 const TERRAIN_APPROACH_KM = 60;
@@ -205,6 +207,13 @@ export class PlanetaryView implements View {
   private readonly earth: BodyMesh | undefined;
   private readonly missionGroup = new Group();
   private readonly siteGroup = new Group();
+  /**
+   * The site markers and ring, stored relative to the camera's place in the body frame (this group's position):
+   * Float32 positions ~3400 km from the centre are 0.2 m apart, and jittered on screen a few metres away.
+   */
+  private readonly siteAnchor = new Group();
+  /** The selected site's ring, body frame (km). */
+  private siteRingBodyKm: Vec3 | undefined;
   private readonly missionMarkers: MarkerPoints;
   private readonly siteMarkers: MarkerPoints;
   private readonly missionRing: SelectionMarker;
@@ -378,7 +387,8 @@ export class PlanetaryView implements View {
     this.siteMarkers = new MarkerPoints(Math.max(1, this.sites.length), 8, { depthTest: false });
     this.sites.forEach((s, i) => this.siteMarkers.setColor(i, SITE_COLORS[s.type]));
     this.siteRing = new SelectionMarker({ surface: true });
-    this.siteGroup.add(this.siteMarkers.points, this.siteRing.points);
+    this.siteAnchor.add(this.siteMarkers.points, this.siteRing.points);
+    this.siteGroup.add(this.siteAnchor);
     this.body.mesh.add(this.siteGroup);
 
     this.hiddenMissions = parseHiddenMissions(host.initialParams, this.missions);
@@ -537,7 +547,7 @@ export class PlanetaryView implements View {
     const sel = this.selection;
     const selTracked = sel?.kind === 'mission' ? this.trackedFor(sel.mission.id) : undefined;
     this.missionRing.set(selTracked?.scene ? selTracked.sample.state?.posKm : undefined);
-    this.siteRing.set(sel?.kind === 'site' ? this.siteBodyKm[this.sites.indexOf(sel.site)] : undefined);
+    this.siteRingBodyKm = sel?.kind === 'site' ? this.siteBodyKm[this.sites.indexOf(sel.site)] : undefined;
     if (this.pendingFrame) {
       const pos = this.scenePositionOf(sel);
       if (pos) this.host.frameObject(pos);
@@ -579,11 +589,14 @@ export class PlanetaryView implements View {
       this.missionRing.set(undefined);
     }
     this.missionMarkers.commit();
+    const anchor = quatRotate(quatConjugate(this.bodyScene), originKm);
+    this.siteAnchor.position.set(anchor[0], anchor[1], anchor[2]);
+    this.siteRing.set(this.siteRingBodyKm && sub(this.siteRingBodyKm, anchor));
     this.sites.forEach((_, i) => {
       const scene = this.siteScene[i];
       const p = this.siteBodyKm[i];
       const shown = p && scene && !this.hidden(scene);
-      if (shown) this.siteMarkers.setPosition(i, p[0], p[1], p[2]);
+      if (shown) this.siteMarkers.setPosition(i, p[0] - anchor[0], p[1] - anchor[1], p[2] - anchor[2]);
       else this.siteMarkers.hide(i);
       if (this.selection?.kind === 'site' && this.selection.site === this.sites[i])
         this.siteRing.setOccluded(!shown);
@@ -1521,7 +1534,10 @@ export class PlanetaryView implements View {
       body?.distanceKm ??
       // A rover on the ground is seen from 20 m at least, so the terrain around it shows too.
       (modelKm !== undefined && sel.kind === 'site' ? Math.max(modelKm, GROUND_FOLLOW_KM) : modelKm) ??
-      (sel.kind === 'site' ? R * 0.25 : Math.min(Math.max(altitudeKm * 2, R * 0.25), R * 17));
+      (sel.kind === 'site' ? SITE_FOLLOW_KM : Math.min(Math.max(altitudeKm * 2, R * 0.25), R * 17));
+    // A site without a model on a terrain may be approached down to the ground, like a rover.
+    const siteOnGround =
+      sel.kind === 'site' && modelKm === undefined && this.siteOnTerrain(this.sites.indexOf(sel.site));
     this.detail.following = this.host.follow.start(
       () => this.scenePositionOf(this.selection === sel ? sel : undefined),
       distanceKm,
@@ -1532,7 +1548,9 @@ export class PlanetaryView implements View {
             surfaceRadiusKm: body.surfaceRadiusKm,
             viewFrom: this.litViewFrom(pos),
           }
-        : modelMinDistance(target),
+        : siteOnGround
+          ? { minDistanceKm: GROUND_FOLLOW_KM }
+          : modelMinDistance(target),
     );
   }
 

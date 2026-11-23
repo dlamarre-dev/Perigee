@@ -285,20 +285,27 @@ No single API provides "active probes + landing sites". We maintain:
   2026-10-21, ticket CCR-171-85084): never copied; catalogue entries link to them instead (`model3d`, a
   `https://scifleet.esa.int/model/<id>/` viewer page, listed after the mission page in the panel's sources,
   hidden in the phone layout since the Unity viewer warns that phones are unsupported; their server sends no CORS headers, so the app cannot load them anyway).
-- Mars landing-site terrain (added 2026-11-22, effect `terrain`, medium tier and up): `catalog/terrains.json` (Gale for
-  Curiosity, Jezero for Perseverance and Ingenuity; the other sites to follow) built offline by `tools/terrain/build.ts`
-  into `public/terrain/<id>/` (a 64 km square on the plane tangent at its centre, gnomonic, `src/astro/terrainFrame.ts`;
-  quadtree of tiles with 129² heights, gzip `.bin`, and a 256² WebP colour image; levels 0–3 everywhere, 4–5 where
-  the HiRISE DTM covers, down to 8 (≈2 m vertices, ≈1 m pixels) along the paths driven and around the sites).
-  Heights: USGS HiRISE DTM mosaics (MSL Gale 1 m, Mars 2020 TRN Jezero 1 m), else HRSC level-4 DTMs (several
-  blended by weights that fade over 20 cells from each one's valid edge, so their boundaries leave no step), else
-  MOLA MEGDR 64 px/deg, shifted onto the HiRISE model by their median difference, relative to the mean around the
+- Mars landing-site terrain (added 2026-11-22, effect `terrain`, medium tier and up): `catalog/terrains.json` (64 km
+  squares for the rovers: Gale for Curiosity, Jezero for Perseverance and Ingenuity, Gusev for Spirit, Meridiani for
+  Opportunity and Schiaparelli; 32 km for the landers, added 2026-11-23: Viking 1 and 2, Pathfinder, Phoenix, InSight,
+  Zhurong, Beagle 2; none for Mars 2, 3 and 6, whose places are only approximate) built offline by
+  `tools/terrain/build.ts` into `public/terrain/<id>/` (a square on the plane tangent at its centre, gnomonic,
+  `src/astro/terrainFrame.ts`; quadtree of tiles with 129² heights, gzip `.bin`, and a 256² WebP colour image; levels
+  0–3 everywhere, 4 where a CTX DTM covers, 4–5 where a HiRISE DTM covers, down to `maxLevel` (8 on 64 km: ≈2 m
+  vertices, ≈1 m pixels) along the paths driven and around the sites). Heights: USGS HiRISE DTM mosaics (MSL Gale
+  1 m, Mars 2020 TRN Jezero 1 m) or the controlled HiRISE DTMs of the USGS analysis-ready data (CC0 COGs found with
+  its STAC API, equirectangular or, at Phoenix, polar stereographic; several per terrain, first listed on top), else
+  controlled CTX DTMs (~20 m, same source), else HRSC level-4 DTMs (several blended by weights that fade over 20
+  cells from each one's valid edge, so their boundaries leave no step), else MOLA MEGDR 64 px/deg, each shifted by
+  its median difference onto the first model covering a tenth of the square (others onto the layers below), relative to the mean around the
   edge (relative relief true, absolute altitude not: the globe has none) and eased to 0 over the outer 15 %. Height
   grids are quantised to 1 % of the vertex spacing and stored as planar-prediction residuals, byte planes split
   (`src/data/terrainHeights.ts`, ~4× smaller after gzip than plain 16-bit). Colour: HRSC red/green/blue reflectance,
   haze removed (dark-object subtraction), scaled to the globe map's mean over the square and pulled 40 % towards
-  its grey (the raw channels over-saturate the dunes), times the luminance of a HiRISE orthophoto mosaic (Gale: the
-  USGS 25 cm orthophoto with its external `.ovr` overviews; Jezero: the Mars 2020 TRN ortho) over its ~100 m mean
+  its grey (the raw channels over-saturate the dunes), times the luminance of HiRISE orthophotos (also over the globe's colour where HRSC has none; Gale: the
+  USGS 25 cm orthophoto with its external `.ovr` overviews; Jezero: the Mars 2020 TRN ortho; elsewhere the 1 m RED orthoimages
+  of the controlled DTMs) over its ~100 m mean; at Zhurong, whose HRSC images of the flat plain are 2–3 grey levels of
+  striped noise, the globe's colour shaded by the CTX orthoimage up to 2 km (`meanM`) and the HiRISE one
   ("reconstructed colour", labelled; HRSC is CC BY-SA 3.0 IGO, approved for terrain textures 2026-11-22, and so
   are the derived tiles), easing into the globe map at the edge. `--count` lists the tiles planned, `--upto=<level>`
   builds a quick preview. Sources are read by HTTP range (only the rows and columns needed, cached in the ignored
@@ -314,7 +321,7 @@ No single API provides "active probes + landing sites". We maintain:
   north without a path). Over a terrain the camera may come down to 4 m above the ground
   (`View.closestApproachKm`, eased back to the usual limit 60 km beyond the square): the zoom is logarithmic in
   the height over that ground (`OrbitLimits.zoomFromSurface`), rotation and keys slow with it, and within 20 km
-  of the pivot Alt + up/down walks along the view axis. Following a rover frames it from 20 m at least; picking
+  of the pivot Alt + up/down walks along the view axis. Following a rover frames it from 20 m at least, a site without a model from 20 km (down to 20 m over its terrain); picking
   another object while following hands the follow over, the glide rising over a long way between two close views
   (`arcOrbit` in `src/camera/orbitMath.ts`). Below 8 km over a terrain, rays towards the Sun's disc test its
   relief (`TerrainPatch.rayHitsGround`, every 150 ms), so the glare sets behind a crater rim. Mars's daytime sky

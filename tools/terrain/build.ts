@@ -4,14 +4,15 @@
  *
  * A terrain is a square of `sizeKm` on the plane tangent at its centre (src/astro/terrainFrame.ts), tiled as a
  * quadtree. Each tile holds GRID × GRID heights and a TEX × TEX colour image:
- * - heights (m, relative to `heightRefM`, the mean around the square's edge): the HiRISE DTM where it covers
- *   (faded in over ~200 m at its border), else the first HRSC DTM that covers, else MOLA, the HRSC and MOLA
- *   models shifted onto the HiRISE one by their median difference; eased to 0 across the outer FEATHER of the
- *   half-side, where the patch meets the smooth body.
+ * - heights (m, relative to `heightRefM`, the mean around the square's edge): the HiRISE DTMs where they cover
+ *   (each faded in over ~1 km at its border), else the CTX DTMs (~500 m), else the HRSC DTMs blended, else MOLA,
+ *   each model shifted onto the first HiRISE one (or the lower layers) by their median difference; eased to 0
+ *   across the outer FEATHER of the half-side, where the patch meets the smooth body.
  * - colour: HRSC's red, green and blue reflectance, scaled so its mean matches the body's own map over the
- *   square, times the HiRISE image's luminance over its local mean (~100 m): HRSC's colour with HiRISE's detail,
+ *   square, times the HiRISE images' luminance over its local mean (~100 m): HRSC's colour with HiRISE's detail,
  *   labelled "reconstructed colour"; eased into the body's map near the edge and where HRSC has no data.
- * Levels: 0–3 everywhere, 4–5 where the HiRISE DTM covers, then down to `maxLevel` along the paths driven
+ * Levels: 0–3 everywhere, 4 where a CTX DTM covers, 4–5 where a HiRISE DTM covers, then down to `maxLevel` along
+ * the paths driven
  * (`detail.bufferM`) and around the sites (`detail.aroundSitesM`).
  */
 import { createHash } from 'node:crypto';
@@ -41,13 +42,22 @@ import {
   type TerrainEntry,
 } from '../../src/data/schemas';
 import { encodeHeights } from '../../src/data/terrainHeights';
-import { eqcWindow, globeMap, hrscImage, molaWindow, type Grid, type LatLonBox, type Raster } from './raster';
+import {
+  tiffWindow,
+  globeMap,
+  hrscImage,
+  molaWindow,
+  type Grid,
+  type LatLonBox,
+  type Raster,
+} from './raster';
 
 export const GRID = 129;
 export const TEX = 256;
 export const FEATHER = 0.15;
-/** Levels drawn everywhere, and where the HiRISE DTM covers. */
+/** Levels drawn everywhere, where a CTX DTM covers, and where a HiRISE DTM covers. */
 const BASE_LEVELS = 3;
+const CTX_LEVELS = 4;
 const HIRISE_LEVELS = 5;
 /** From this level, the fine (2 m heights, 1 m image) grids are sampled. */
 const FINE_LEVEL = 6;
@@ -176,31 +186,44 @@ async function build(entry: TerrainEntry, allSites: readonly LandingSite[]): Pro
   const mola = await molaWindow(box);
   const hrscDtms: Grid[] = [];
   for (const url of entry.elevation.hrsc) hrscDtms.push(await hrscImage(url));
-  const hiCoarse = entry.elevation.hirise ? await eqcWindow(entry.elevation.hirise, box, 16) : undefined;
-  const hiFine = entry.elevation.hirise ? await eqcWindow(entry.elevation.hirise, detailBox, 2) : undefined;
-  // Wide enough (~1 km of blend inside the HiRISE edge) that its offset from the HRSC model shows no step.
-  const hiValid = hiCoarse?.validity(60);
-  const [red, green, blue] = await Promise.all([
-    hrscImage(entry.image.colour.red),
-    hrscImage(entry.image.colour.green),
-    hrscImage(entry.image.colour.blue),
-  ]);
-  const colourValid = red.validity(8);
+  const hiUrls = entry.elevation.hirise ?? [];
+  const hiCoarse: Grid[] = [];
+  const hiFine: Grid[] = [];
+  for (const url of hiUrls) {
+    hiCoarse.push(await tiffWindow(url, box, 16));
+    hiFine.push(await tiffWindow(url, detailBox, 2));
+  }
+  // Wide enough (~1 km of blend inside each HiRISE edge) that its offset from the lower models shows no step.
+  const hiValid = hiCoarse.map((g) => g.validity(60));
+  const ctx: Grid[] = [];
+  for (const url of entry.elevation.ctx ?? []) ctx.push(await tiffWindow(url, box, 20));
+  const ctxValid = ctx.map((g) => g.validity(25));
+  const hrscColour = entry.image.colour;
+  const [red, green, blue] = hrscColour
+    ? await Promise.all([hrscImage(hrscColour.red), hrscImage(hrscColour.green), hrscImage(hrscColour.blue)])
+    : [undefined, undefined, undefined];
+  const colourValid = red?.validity(8);
   // HiRISE images: 0 is outside the image (black borders), never ground.
-  const detailOptions = {
-    luminance: true,
-    nodata: 0,
-    ...(entry.image.detailOverviews ? { overviews: entry.image.detailOverviews } : {}),
-  };
-  const lumCoarse = entry.image.detail
-    ? await eqcWindow(entry.image.detail, box, 8, detailOptions)
-    : undefined;
-  const lumFine = entry.image.detail
-    ? await eqcWindow(entry.image.detail, detailBox, 1, detailOptions)
-    : undefined;
-  const lumLow = lumCoarse?.boxBlur(6);
-  // The detail fades out over ~1 km at the edge of the image's coverage, so its end draws no line.
-  const lumValid = lumCoarse?.validity(120);
+  const details: { coarse: Grid; fine: Grid; low: Grid; wide?: Grid; valid: Grid }[] = [];
+  for (const d of entry.image.detail ?? []) {
+    const url = typeof d === 'string' ? d : d.url;
+    const options = {
+      luminance: true,
+      nodata: 0,
+      ...(typeof d === 'string' || !d.overviews ? {} : { overviews: d.overviews }),
+    };
+    const meanM = typeof d === 'string' ? undefined : d.meanM;
+    const coarse = await tiffWindow(url, box, 8, options);
+    const low = coarse.boxBlur(6);
+    // The detail fades out over ~1 km at the edge of each image's coverage, so its end draws no line.
+    details.push({
+      coarse,
+      fine: await tiffWindow(url, detailBox, 1, options),
+      low,
+      ...(meanM ? { wide: coarse.boxBlur(Math.round(meanM / 16)) } : {}),
+      valid: coarse.validity(120),
+    });
+  }
   const globe = await globeMap('public/textures/mars/color-4k.webp');
 
   // Offsets of the HRSC and MOLA models onto the reference (HiRISE when present, else the first HRSC).
@@ -212,7 +235,11 @@ async function build(entry: TerrainEntry, allSites: readonly LandingSite[]): Pro
       );
       samples.push([lat, lon]);
     }
-  const reference: Raster | undefined = hiCoarse ?? hrscDtms[0];
+  // The first model, finest first, that covers enough of the square for the others to be matched onto it (a small
+  // HiRISE model, Victoria crater's, overlapped too few HRSC samples: they were all dropped).
+  const coversEnough = (r: Raster): boolean =>
+    samples.filter(([lat, lon]) => !Number.isNaN(r.sample(lat, lon))).length >= samples.length / 10;
+  const reference: Raster | undefined = [...hiCoarse, ...ctx, ...hrscDtms].find(coversEnough);
   const offsetOnto = (r: Raster): number => {
     if (!reference || r === reference) return 0;
     const d: number[] = [];
@@ -253,14 +280,41 @@ async function build(entry: TerrainEntry, allSites: readonly LandingSite[]): Pro
     }
     return sum / weight;
   };
+  // The other CTX and HiRISE models: onto the reference where they overlap it, else onto the HRSC/MOLA ground.
+  const offsetOntoLow = (r: Raster): number => {
+    const d: number[] = [];
+    for (const [lat, lon] of samples) {
+      const b = r.sample(lat, lon);
+      if (!Number.isNaN(b)) d.push(lowHeight(lat, lon) - b);
+    }
+    return d.length ? median(d) : 0;
+  };
+  const layerOffset = (r: Raster): number => {
+    const o = offsetOnto(r);
+    return Number.isNaN(o) ? offsetOntoLow(r) : o;
+  };
+  const ctxOffsets = ctx.map(layerOffset);
+  const hiOffsets = hiCoarse.map(layerOffset);
+  if (ctx.length + hiCoarse.length)
+    console.log(
+      `  CTX offsets ${ctxOffsets.map((o) => o.toFixed(1)).join(', ') || '-'} m, HiRISE ${hiOffsets.map((o) => o.toFixed(1)).join(', ') || '-'} m`,
+    );
+  // Layers from the lowest priority up, each faded in from its edge: the first listed model wins on top.
   const height = (lat: number, lon: number, fine: boolean): number => {
-    const low = lowHeight(lat, lon);
-    if (!hiCoarse || !hiValid) return low;
-    const w = smooth(0.5, 1, hiValid.sample(lat, lon) || 0);
-    if (w <= 0) return low;
-    let hi = fine && hiFine ? hiFine.sample(lat, lon) : NaN;
-    if (Number.isNaN(hi)) hi = hiCoarse.sample(lat, lon);
-    return Number.isNaN(hi) ? low : low + (hi - low) * w;
+    let h = lowHeight(lat, lon);
+    for (let k = ctx.length - 1; k >= 0; k--) {
+      const w = smooth(0.5, 1, ctxValid[k]?.sample(lat, lon) || 0);
+      const v = w > 0 ? (ctx[k]?.sample(lat, lon) ?? NaN) : NaN;
+      if (!Number.isNaN(v)) h += (v + (ctxOffsets[k] ?? 0) - h) * w;
+    }
+    for (let k = hiCoarse.length - 1; k >= 0; k--) {
+      const w = smooth(0.5, 1, hiValid[k]?.sample(lat, lon) || 0);
+      if (w <= 0) continue;
+      let v = fine ? (hiFine[k]?.sample(lat, lon) ?? NaN) : NaN;
+      if (Number.isNaN(v)) v = hiCoarse[k]?.sample(lat, lon) ?? NaN;
+      if (!Number.isNaN(v)) h += (v + (hiOffsets[k] ?? 0) - h) * w;
+    }
+    return h;
   };
 
   // Reference height: the mean around the edge.
@@ -284,8 +338,12 @@ async function build(entry: TerrainEntry, allSites: readonly LandingSite[]): Pro
   // subtraction removes most of it (90 % of each channel's 0.5th percentile over the square), then gains match
   // the globe map's linear colour in mean, so the patch keeps the globe's tone and gains contrast.
   const valid: [number, number, number][] = [];
+  const hrscAt = (lat: number, lon: number): [number, number, number] =>
+    red && green && blue
+      ? [red.sample(lat, lon), green.sample(lat, lon), blue.sample(lat, lon)]
+      : [NaN, NaN, NaN];
   for (const [lat, lon] of samples) {
-    const v: [number, number, number] = [red.sample(lat, lon), green.sample(lat, lon), blue.sample(lat, lon)];
+    const v = hrscAt(lat, lon);
     if (!v.some((x) => Number.isNaN(x))) valid.push(v);
   }
   const haze = [0, 1, 2].map((k) => {
@@ -295,7 +353,7 @@ async function build(entry: TerrainEntry, allSites: readonly LandingSite[]): Pro
   const sumG: [number, number, number] = [0, 0, 0];
   const sumH: [number, number, number] = [0, 0, 0];
   for (const [lat, lon] of samples) {
-    const v = [red.sample(lat, lon), green.sample(lat, lon), blue.sample(lat, lon)];
+    const v = hrscAt(lat, lon);
     if (v.some((x) => Number.isNaN(x))) continue;
     const m = globe.sample(lat, lon);
     for (const k of [0, 1, 2] as const) {
@@ -322,38 +380,49 @@ async function build(entry: TerrainEntry, allSites: readonly LandingSite[]): Pro
   ): void => {
     const g = globe.sample(lat, lon);
     const base = [toLinear(g[0]), toLinear(g[1]), toLinear(g[2])];
-    let c = base;
-    const r = red.sample(lat, lon);
-    const gr = green.sample(lat, lon);
-    const b = blue.sample(lat, lon);
-    if (!Number.isNaN(r) && !Number.isNaN(gr) && !Number.isNaN(b)) {
-      let ratio = 1;
-      if (lumLow) {
-        let l = fine && lumFine ? lumFine.sample(lat, lon) : NaN;
-        if (Number.isNaN(l) && lumCoarse) l = lumCoarse.sample(lat, lon);
-        const low = lumLow.sample(lat, lon);
-        if (!Number.isNaN(l) && !Number.isNaN(low) && low > 0) ratio = Math.min(2.5, Math.max(0.3, l / low));
-        ratio = 1 + (ratio - 1) * smooth(0.5, 1, lumValid?.sample(lat, lon) || 0);
-      }
+    // Detail below ~100 m from the first image covering; the broader shading (~100 m to `meanM`) from the
+    // first image that has it, so a HiRISE strip inside a CTX image keeps the CTX's shading of larger features.
+    let ratio = 1;
+    let broad = 1;
+    for (let k = details.length - 1; k >= 0; k--) {
+      const d = details[k];
+      if (!d) continue;
+      const w = smooth(0.5, 1, d.valid.sample(lat, lon) || 0);
+      if (w <= 0) continue;
+      let l = fine ? d.fine.sample(lat, lon) : NaN;
+      if (Number.isNaN(l)) l = d.coarse.sample(lat, lon);
+      const low = d.low.sample(lat, lon);
+      if (!Number.isNaN(l) && !Number.isNaN(low) && low > 0)
+        ratio += (Math.min(2.5, Math.max(0.3, l / low)) - ratio) * w;
+      const wide = d.wide?.sample(lat, lon) ?? NaN;
+      if (!Number.isNaN(wide) && !Number.isNaN(low) && wide > 0)
+        broad += (Math.min(2, Math.max(0.5, low / wide)) - broad) * w;
+    }
+    ratio = Math.min(2.5, Math.max(0.3, ratio * broad));
+    // Where HRSC has no colour, the HiRISE detail still shades the globe's.
+    const detailed = base.map((v) => v * ratio);
+    let c = detailed;
+    const [r, gr, b] = hrscAt(lat, lon);
+    if (colourValid && !Number.isNaN(r) && !Number.isNaN(gr) && !Number.isNaN(b)) {
       const raw = [r, gr, b].map((v, k) => Math.max(0, v - (haze[k] ?? 0)) * (gains[k] ?? 1) * ratio);
       const lum = ((raw[0] ?? 0) + (raw[1] ?? 0) + (raw[2] ?? 0)) / 3;
       const own = raw.map((v, k) => v + (lum * (tone[k] ?? 1) - v) * SATURATION_PULL);
       const w = smooth(0.5, 1, colourValid.sample(lat, lon) || 0);
-      c = own.map((v, k) => (base[k] ?? 0) + (v - (base[k] ?? 0)) * w);
+      c = own.map((v, k) => (detailed[k] ?? 0) + (v - (detailed[k] ?? 0)) * w);
     }
     const we = edgeWeight(sizeM, FEATHER, x, y);
     for (let k = 0; k < 3; k++) out[o + k] = toSrgb((base[k] ?? 0) + ((c[k] ?? 0) - (base[k] ?? 0)) * we);
   };
 
   // Which tiles.
-  const hiBounds = hiCoarse
-    ? (() => {
-        const pts: [number, number][] = [];
-        for (const [lat, lon] of samples)
-          if (!Number.isNaN(hiCoarse.sample(lat, lon))) pts.push(toLocal(f, lat, lon));
-        return pts;
-      })()
-    : [];
+  const coverage = (grids: readonly Grid[]): [number, number][] => {
+    const pts: [number, number][] = [];
+    for (const [lat, lon] of samples)
+      if (grids.some((g) => !Number.isNaN(g.sample(lat, lon)))) pts.push(toLocal(f, lat, lon));
+    return pts;
+  };
+  const hiBounds = coverage(hiCoarse);
+  const ctxBounds = coverage(ctx);
   const cell = sizeM / 80;
   const nearAny = (
     pts: readonly [number, number][],
@@ -368,6 +437,7 @@ async function build(entry: TerrainEntry, allSites: readonly LandingSite[]): Pro
     if (level <= BASE_LEVELS) return true;
     const { x0, y0, sideM } = tileBoundsM(sizeM, level, i, j);
     if (level <= HIRISE_LEVELS && nearAny(hiBounds, x0, y0, sideM, cell)) return true;
+    if (level <= CTX_LEVELS && nearAny(ctxBounds, x0, y0, sideM, cell)) return true;
     if (level > entry.maxLevel) return false;
     return (
       nearAny(detailPts, x0, y0, sideM, entry.detail.bufferM) ||

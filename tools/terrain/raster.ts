@@ -1,8 +1,10 @@
 /**
  * Raster sources of the terrain tool, sampled by planetocentric latitude and east longitude (degrees):
- * - GeoTIFF mosaics in the USGS "Mars equirectangular, centre longitude 0, true-scale latitude 0" projection on
- *   the 3396.19 km sphere (HiRISE DTM/ortho mosaics), read over HTTP range requests, only the rows and columns of
- *   a window at a chosen step, and cached on disk (tools/terrain/src/cache/) so a rerun downloads nothing;
+ * - GeoTIFFs on the 3396.19 km sphere in the USGS "Mars equirectangular, centre longitude 0, true-scale latitude
+ *   0" projection (HiRISE DTM/ortho mosaics, the controlled HiRISE and CTX DTMs of the USGS analysis-ready data)
+ *   or its north/south polar stereographic one (Phoenix), read over HTTP range requests, only the rows and
+ *   columns of a window at a chosen step, and cached on disk (tools/terrain/src/cache/) so a rerun downloads
+ *   nothing;
  * - HRSC level-4 PDS3 images (sinusoidal or equirectangular), downloaded whole (tens of MB);
  * - the globe's own colour map (public/textures/mars/color-4k.webp), to balance the colours and fade into it.
  */
@@ -114,6 +116,42 @@ export const eqc = (latDeg: number, lonDeg: number): [number, number] => [
   EQC_RADIUS_M * latDeg * DEG,
 ];
 
+/** Polar stereographic on the same sphere, true scale at the pole (`north`: centred on the north pole). */
+export const polarStereographic =
+  (north: boolean, poleLonDeg: number) =>
+  (latDeg: number, lonDeg: number): [number, number] => {
+    const s = north ? 1 : -1;
+    const rho = 2 * EQC_RADIUS_M * Math.tan(Math.PI / 4 - (s * latDeg * DEG) / 2);
+    const l = (lonDeg - poleLonDeg) * DEG;
+    return [rho * Math.sin(l), -s * rho * Math.cos(l)];
+  };
+
+/** The projection of a GeoTIFF from its keys: only the two the USGS uses for Mars (see the header). */
+function projectionOf(
+  image: GeoTIFFImage,
+  url: string,
+): (latDeg: number, lonDeg: number) => [number, number] {
+  const k = image.getGeoKeys() as Record<string, number | string | undefined> | null;
+  const radius = Number(k?.['GeogSemiMajorAxisGeoKey'] ?? EQC_RADIUS_M);
+  if (Math.abs(radius - EQC_RADIUS_M) > 1) throw new Error(`${url}: sphere of radius ${radius} m`);
+  const transform = Number(k?.['ProjCoordTransGeoKey'] ?? 17);
+  if (transform === 17) {
+    const clon = Number(k?.['ProjCenterLongGeoKey'] ?? k?.['ProjNatOriginLongGeoKey'] ?? 0);
+    const latTs = Number(k?.['ProjStdParallel1GeoKey'] ?? 0);
+    if (clon !== 0 || latTs !== 0)
+      throw new Error(`${url}: equirectangular with clon ${clon}, latTs ${latTs}`);
+    return eqc;
+  }
+  if (transform === 15) {
+    const lat0 = Number(k?.['ProjNatOriginLatGeoKey'] ?? 90);
+    const scale = Number(k?.['ProjScaleAtNatOriginGeoKey'] ?? 1);
+    if (Math.abs(Math.abs(lat0) - 90) > 1e-9 || scale !== 1)
+      throw new Error(`${url}: polar stereographic ${lat0}, ${scale}`);
+    return polarStereographic(lat0 > 0, Number(k?.['ProjStraightVertPoleLongGeoKey'] ?? 0));
+  }
+  throw new Error(`${url}: projection ${transform} not supported`);
+}
+
 export interface LatLonBox {
   readonly south: number;
   readonly north: number;
@@ -147,10 +185,10 @@ async function pool<T>(items: readonly T[], size: number, run: (item: T) => Prom
 }
 
 /**
- * A window of an EQC GeoTIFF (band `band`, or the mean of the bands when `luminance`) at about `stepM` metres:
+ * A window of a GeoTIFF (equirectangular or polar stereographic, see the header) (band `band`, or the mean of the bands when `luminance`) at about `stepM` metres:
  * the overview whose pixels are closest to (not larger than) the step, every k-th row and column of it. Cached.
  */
-export async function eqcWindow(
+export async function tiffWindow(
   url: string,
   box: LatLonBox,
   stepM: number,
@@ -169,13 +207,24 @@ export async function eqcWindow(
       x0: number;
       y0: number;
       step: number;
+      polar?: { north: boolean; poleLonDeg: number };
     };
     const buf = await readFile(cacheFile);
     const data = new Float32Array(buf.buffer, buf.byteOffset, buf.byteLength / 4);
-    return new Grid(data, meta.width, meta.height, meta.x0, meta.y0, meta.step, eqc);
+    const project = meta.polar ? polarStereographic(meta.polar.north, meta.polar.poleLonDeg) : eqc;
+    return new Grid(data, meta.width, meta.height, meta.x0, meta.y0, meta.step, project);
   }
   const tiff = await openTiff(url, options.overviews);
   const base = await tiff.getImage(0);
+  const project = projectionOf(base, url);
+  const keys = base.getGeoKeys() as Record<string, number | undefined> | null;
+  const polar =
+    project === eqc
+      ? undefined
+      : {
+          north: Number(keys?.['ProjNatOriginLatGeoKey'] ?? 90) > 0,
+          poleLonDeg: Number(keys?.['ProjStraightVertPoleLongGeoKey'] ?? 0),
+        };
   const [resX] = base.getResolution();
   const nodata = options.nodata ?? base.getGDALNoData() ?? NaN;
   // Overviews: the coarsest whose pixel is still at most the step.
@@ -193,13 +242,29 @@ export async function eqcWindow(
   const k = Math.max(1, Math.round(stepM / res));
   const step = k * res;
   const [ox, oy] = base.getOrigin();
-  const [xw, yn] = eqc(box.north, box.west);
-  const [xe, ys] = eqc(box.south, box.east);
+  // The box's outline in projected metres (a polar projection bends its edges).
+  let xw = Infinity;
+  let xe = -Infinity;
+  let ys = Infinity;
+  let yn = -Infinity;
+  for (let a = 0; a <= 40; a++)
+    for (let b = 0; b <= 40; b++) {
+      if (a % 40 !== 0 && b % 40 !== 0) continue;
+      const [x, y] = project(
+        box.south + ((box.north - box.south) * a) / 40,
+        box.west + ((box.east - box.west) * b) / 40,
+      );
+      xw = Math.min(xw, x);
+      xe = Math.max(xe, x);
+      ys = Math.min(ys, y);
+      yn = Math.max(yn, y);
+    }
   const c0 = Math.max(0, Math.floor((xw - (ox ?? 0)) / res));
   const c1 = Math.min(image.getWidth(), Math.ceil((xe - (ox ?? 0)) / res) + 1);
   const r0 = Math.max(0, Math.floor(((oy ?? 0) - yn) / res));
   const r1 = Math.min(image.getHeight(), Math.ceil(((oy ?? 0) - ys) / res) + 1);
-  if (c1 <= c0 || r1 <= r0) throw new Error(`${url}: window outside the raster`);
+  // A box beside the raster (one of several models over a terrain): an empty grid.
+  if (c1 <= c0 || r1 <= r0) return new Grid(new Float32Array([NaN]), 1, 1, 0, 0, 1, project);
   const width = Math.ceil((c1 - c0) / k);
   const height = Math.ceil((r1 - r0) / k);
   const data = new Float32Array(width * height).fill(NaN);
@@ -249,8 +314,8 @@ export async function eqcWindow(
   const y0 = (oy ?? 0) - (r0 + 0.5) * res;
   await mkdir(dirname(cacheFile), { recursive: true });
   await writeFile(cacheFile, Buffer.from(data.buffer));
-  await writeFile(metaFile, JSON.stringify({ width, height, x0, y0, step }));
-  return new Grid(data, width, height, x0, y0, step, eqc);
+  await writeFile(metaFile, JSON.stringify({ width, height, x0, y0, step, ...(polar ? { polar } : {}) }));
+  return new Grid(data, width, height, x0, y0, step, project);
 }
 
 /** Downloads a file once into the cache. */

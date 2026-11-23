@@ -509,7 +509,7 @@ export const fr: Messages = {
   'info.sol': 'Sol',
   'info.odometry': 'Distance parcourue',
   'info.terrain': 'Terrain',
-  'info.terrainSources': 'Relief HiRISE et HRSC ; couleur reconstituée à partir de HRSC',
+  'info.terrainSources': 'Modèles de relief orbitaux (HiRISE, CTX, HRSC, MOLA) ; couleur reconstituée',
   'info.showTraverse': 'Montrer le trajet parcouru',
   'info.showTraverseKm': 'Montrer le trajet parcouru ({km} km)',
   'info.liveFeed': 'Position mise à jour chaque jour depuis le flux de points de passage de la NASA',

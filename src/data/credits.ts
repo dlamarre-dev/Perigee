@@ -105,10 +105,18 @@ export const DATA_CREDITS: readonly Credit[] = [
   {
     name: 'HiRISE (NASA/JPL/University of Arizona), USGS Astrogeology',
     detail: {
-      en: 'elevation and detail of the Gale and Jezero terrains (DTM and image mosaics)',
-      fr: 'relief et détail des terrains de Gale et Jezero (mosaïques de MNT et d’images)',
+      en: 'elevation and detail of the Mars landing-site terrains (DTMs and orthoimages, controlled by the USGS)',
+      fr: 'relief et détail des terrains des sites martiens (MNT et orthoimages, contrôlés par l’USGS)',
     },
     url: 'https://www.uahirise.org/',
+  },
+  {
+    name: 'CTX (NASA/JPL/Malin Space Science Systems), USGS Astrogeology',
+    detail: {
+      en: 'elevation around the HiRISE models of the Mars landing-site terrains (controlled DTMs)',
+      fr: 'relief autour des modèles HiRISE des terrains des sites martiens (MNT contrôlés)',
+    },
+    url: 'https://stac.astrogeology.usgs.gov/api/',
   },
   {
     name: 'HRSC (ESA/DLR/FU Berlin)',
