@@ -632,7 +632,7 @@ the "up" vector and causes gimbal lock at the poles).
   device; nothing is configurable; `?quality=` overrides for tests; `?debug=perf` shows the tier,
   reasons, GPU and frame rate; problem reports carry the tier. `tools/perf/bench.ts` measures main-thread cost
   per view (`--throttle 4` to approach a phone).
-- **Immersive effects** (high tier; sunspots from the medium tier, `MIN_TIER`; each switchable live in the settings window, remembered
+- **Immersive effects** (high tier; sunspots, terrain and light adaptation from the medium tier, `MIN_TIER`; each switchable live in the settings window, remembered
   per browser in `perigee-effects`; `src/render/effects.ts`, shared strength uniforms, no rebuild):
   - *Relief*: normal maps (east/north/up, linear UASTC KTX2 `normal-*`, ≤ 4k) from elevation models (Moon LOLA,
     Mars MOLA MEGDR, Mercury MESSENGER, Ceres Dawn; `tools/textures/normals.ts`, uncompressed int16 GeoTIFFs read
@@ -669,6 +669,13 @@ the "up" vector and causes gimbal lock at the poles).
     opaque pass at renderOrder 4: it dims the sky, the stars and the bodies, not the depth-tested markers
     (renderOrder 5), the transparent pass (lines, glare, which dims itself) or the labels. Without the
     effect the mesh is always drawn.
+  - *Light adaptation* (all views, medium tier and up, `src/render/lightAdaptation.ts`): one level (0 daylight,
+    1 dark) moves at a full transition per 0.5 s towards the dark while the Sun's disc is hidden (under 15 % in
+    sight: `SunGlare`'s measure, so a body, a terrain's relief or the selected model in front), towards daylight
+    otherwise, turning back from wherever it stands. Adapted to the dark, the body and terrain shaders add
+    starlight (12 % of the day colour on the dark side, `starlight` uniform), 3D models some ambient light, and
+    the sky's stars are 25 % brighter; back in the Sun a white veil at half strength (`DAZZLE`, `createDazzleVeil`, its own full-screen
+    additive pass drawn last, added by the shell) fades with the level: dazzled, then readjusted.
   - *Spacecraft window* (all views, `refract` and `glass` passes of `SunGlare`, drawn last): a frameless,
     slightly curved pane. Near the view's edges the frame (copied with `copyFramebufferToTexture`, canvas only,
     not the picking pass) is magnified a little with a faint colour fringe (HTML labels are not); then a faint

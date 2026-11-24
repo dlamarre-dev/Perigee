@@ -43,6 +43,7 @@ import type { Vec3 } from '../astro/vec3';
 import { ModelsCatalogSchema, type ModelEntry } from '../data/schemas';
 import { assetUrl } from './assetUrl';
 import { occludedBySphereAt } from './Labels';
+import { starlightAmbient } from './lightAdaptation';
 import { segmentBlocked, voxelize, type VoxelGrid } from './voxelGrid';
 
 /** A marker or label hidden by the model stays hidden this long after it was last behind it (ms). */
@@ -427,7 +428,8 @@ export class SceneModel {
           )
         : 1;
     this.sun.intensity = SUN_INTENSITY * lit;
-    this.ambient.intensity = space ? SPACE_AMBIENT_INTENSITY : AMBIENT_INTENSITY;
+    // Starlight for a camera adapted to the dark (src/render/lightAdaptation.ts).
+    this.ambient.intensity = (space ? SPACE_AMBIENT_INTENSITY : AMBIENT_INTENSITY) + starlightAmbient();
     this.scene.environmentIntensity = space ? SPACE_ENVIRONMENT_INTENSITY : ENVIRONMENT_INTENSITY;
     const cast = space && lit > 0;
     // Switching castShadow changes the lights' state: three recompiles the model's materials once.

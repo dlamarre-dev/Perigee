@@ -23,6 +23,7 @@ import type { Quat } from '../astro/quat';
 import type { Vec3 } from '../astro/vec3';
 import { CLOUD_GLSL, type CloudUniforms } from './clouds';
 import { effectUniform } from './effects';
+import { STARLIGHT_SHARE, STARLIGHT_UNIFORM } from './lightAdaptation';
 import { quality } from './quality';
 import { layerCycle, simTimeMs } from './simTime';
 import { placeholderTexture } from './textures';
@@ -60,6 +61,8 @@ const fragmentShader = /* glsl */ `
   uniform sampler2D nightMap;
   uniform float nightStrength;
   uniform float ambient;
+  // Light adaptation (src/render/lightAdaptation.ts): the dark side by starlight, 0–1.
+  uniform float starlight;
   uniform vec3 atmosphereColor;
   uniform float atmosphereStrength;
   uniform vec3 sunDirection;
@@ -194,11 +197,13 @@ const fragmentShader = /* glsl */ `
     #ifdef RELIEF
     if (relief > 0.0) cosLight = mix(cosSun, reliefCosSun(), relief);
     #endif
-    vec3 lit = day * (ambient + (1.0 - ambient) * clamp(cosLight * 1.15 + 0.1, 0.0, 1.0));
+    float starAmbient = starlight * ${STARLIGHT_SHARE.toFixed(3)};
+    float amb = ambient + starAmbient;
+    vec3 lit = day * (amb + (1.0 - amb) * clamp(cosLight * 1.15 + 0.1, 0.0, 1.0));
     #ifdef CLOUD_SHADOW
     if (clouds > 0.0 && cosSun > -0.1) lit *= 1.0 - 0.5 * cloudShadow();
     #endif
-    vec3 dark = night * nightStrength + day * ambient * 0.25;
+    vec3 dark = night * nightStrength + day * (ambient * 0.25 + starAmbient);
     vec3 color = mix(dark, lit, dayMix);
     vec3 viewDir = normalize(cameraPosition - vPositionW);
     float rim = pow(1.0 - max(dot(n, viewDir), 0.0), 3.0);
@@ -341,6 +346,7 @@ export class BodyMesh {
         nightMap: { value: o.nightMap },
         nightStrength: { value: o.nightStrength ?? 0 },
         ambient: { value: o.ambient ?? 0.06 },
+        starlight: STARLIGHT_UNIFORM,
         atmosphereColor: { value: new Vector3(...(o.atmosphereColor ?? [0, 0, 0])) },
         atmosphereStrength: { value: o.atmosphereStrength ?? 0 },
         sunDirection: { value: this.sunDirection },

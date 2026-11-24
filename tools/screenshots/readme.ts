@@ -1,5 +1,5 @@
 /**
- * README screenshots (docs/images): the views at 1920 × 1080 (comet included), a star's 3D map and the controls of the settings window for
+ * README screenshots (docs/images): the views at 1920 × 1080 (comet, Curiosity on its terrain and Apollo 17 included), a star's 3D map and the controls of the settings window for
  * Windows/Linux, macOS and touch screens. Needs the dev server (`npm run dev`), fresh data (`npm run data:pull`) and
  * a GPU (Chromium with ANGLE/D3D11 here, so the high quality tier and its effects are on).
  *
@@ -71,6 +71,27 @@ const shots: Record<string, () => Promise<void>> = {
     await drag(p, 960, 540, 1060, 470);
     await p.waitForTimeout(3000);
     await shot(p, 'comet');
+  },
+  async curiosity() {
+    // Curiosity by day (the Sun ~28° up over Gale), followed, then the camera brought down towards the horizon:
+    // the rover on its terrain, its path driven and the hills of Gale crater behind.
+    const p = await open('view=mars&sel=site:curiosity-current&rate=0', 9000, '2026-10-17T16:30:00Z');
+    await p.locator('.toolbar button[aria-controls="side-panel"]').click();
+    await p.keyboard.press('f');
+    await p.waitForTimeout(10000);
+    await p.mouse.move(960, 540);
+    await p.mouse.wheel(0, 200);
+    await p.waitForTimeout(300);
+    await drag(p, 960, 700, 960, 420);
+    await p.waitForTimeout(12000);
+    await shot(p, 'curiosity');
+  },
+  async 'apollo-17'() {
+    // The Apollo 17 site followed (framed from 20 km over its terrain) in the morning light of the valley.
+    const p = await open('view=moon&sel=site:apollo-17&follow=1&rate=0', 16000, '2026-11-23T21:15:00Z');
+    await p.locator('.toolbar button[aria-controls="side-panel"]').click();
+    await p.waitForTimeout(4000);
+    await shot(p, 'apollo-17');
   },
   async saturn() {
     const p = await open('view=solar&sel=saturn');

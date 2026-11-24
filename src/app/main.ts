@@ -26,6 +26,7 @@ import {
 } from '../camera/orbitMath';
 import { GuardianGrid } from '../render/GuardianGrid';
 import { WarpBubble } from '../render/WarpBubble';
+import { createDazzleVeil } from '../render/lightAdaptation';
 import { I18n, detectLang, type Lang, type MessageKey } from '../i18n';
 import { Renderer, WebGLUnavailableError } from '../render/Renderer';
 import { SkyMesh } from '../render/SkyMesh';
@@ -243,6 +244,9 @@ function main(): void {
   renderer.scene.add(guardian.group);
   const warp = new WarpBubble();
   renderer.scene.add(warp.mesh);
+  // Light adaptation's dazzle veil, over everything (src/render/lightAdaptation.ts).
+  const dazzleVeil = createDazzleVeil();
+  renderer.scene.add(dazzleVeil);
 
   const placeholderHome: OrbitState = orbitStateLookingFrom([0, 0, 0], [1, 0, 0], [0, 0, 1], 20_000);
   const controls = new QuaternionOrbitControls(renderer.canvas, {

@@ -35,9 +35,11 @@ export const fr: Messages = {
   'quality.low': 'Économie',
   'effects.highOnly': 'Les effets grisés demandent une qualité plus élevée.',
   'effects.sunGlare': 'Éblouissement du Soleil et reflets d’objectif',
+  'effects.lightAdaptation':
+    'Adaptation à la lumière (lueur des étoiles dans l’ombre, éblouissement au soleil)',
   'effects.glass': 'Vitre de vaisseau spatial',
   'effects.warp': 'Bulle de distorsion au-delà de la vitesse de la lumière',
-  'effects.terrain': 'Terrain des sites d’atterrissage martiens',
+  'effects.terrain': 'Terrain des sites d’atterrissage (Mars, Apollo)',
   'effects.relief': 'Relief',
   'effects.clouds': 'Nuages terrestres (illustratifs)',
   'effects.gasMotion': 'Gaz en mouvement (Vénus, géantes)',

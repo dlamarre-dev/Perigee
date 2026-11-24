@@ -40,8 +40,8 @@ working offline once visited.
 | View             | Contents                                                                                                                                                                                                                                                             |
 | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Earth**        | Every active catalogued satellite (~16,000), propagated with SGP4 from CelesTrak elements refreshed every 4 hours, and 30 orbital launch sites.                                                                                                                      |
-| **Moon**         | Active lunar orbiters from JPL Horizons ephemerides, the Earth at its true position, and 50+ landing and impact sites.                                                                                                                                               |
-| **Mars**         | Mars orbiters, Phobos and Deimos, landing sites and the latest positions of the Curiosity and Perseverance rovers.                                                                                                                                                   |
+| **Moon**         | Active lunar orbiters from JPL Horizons ephemerides, the Earth at its true position, and 50+ landing and impact sites; the six Apollo sites on their real terrain, with the paths of the Apollo 15–17 lunar rovers.                                                  |
+| **Mars**         | Mars orbiters, Phobos and Deimos, landing sites and the latest positions of the Curiosity and Perseverance rovers; real terrain around eleven landing sites, with the paths the rovers drove.                                                                        |
 | **Solar system** | The Sun, the planets, five dwarf planets, 28 of their moons (shown when you come close), 20+ interplanetary spacecraft and famous retired ones, 20 comets and 30 notable asteroids, with distances and light travel time. An optional logarithmic scale fits it all. |
 
 <table>
@@ -81,6 +81,14 @@ working offline once visited.
   <tr>
     <td colspan="2"><b>Comet Encke</b> near perihelion, with its tails (illustrative) and the list of comets.</td>
   </tr>
+  <tr>
+    <td><img src="docs/images/curiosity.jpg" alt="Curiosity on the slopes of Mount Sharp in Gale crater by day, seen from a few metres above the ground, with the hills of its real terrain behind it"></td>
+    <td><img src="docs/images/apollo-17.jpg" alt="The Apollo 17 landing site in the Taurus–Littrow valley seen from 20 km up, on its real relief, with the path driven by the lunar rover"></td>
+  </tr>
+  <tr>
+    <td><b>Curiosity</b> on Mount Sharp, on Gale crater's real terrain.</td>
+    <td><b>Apollo 17</b> from 20 km up, with the lunar rover's path.</td>
+  </tr>
 </table>
 
 Click any object to open its panel: identifiers (NORAD, COSPAR, Horizons), operator, country, launch date,
@@ -102,13 +110,23 @@ based on **stale** elements, are drawn dimmed or dashed and flagged in the panel
   Sun can be selected too: its main figures, its rotation and the day's active regions. Titan can be seen in
   visible light or in the near infrared, Venus by its cloud tops or its radar-mapped surface: a switch under the
   preview cross-fades between the two maps.
+- **Real terrain**: around the landing sites of Mars (Gale, Jezero, Gusev, Meridiani, the Viking, Pathfinder,
+  Phoenix, InSight, Zhurong and Beagle 2 landers) and the six Apollo sites, the ground is rebuilt from orbital
+  elevation models (HiRISE, CTX, HRSC and MOLA on Mars; LROC, Kaguya and LOLA on the Moon), with metre-scale
+  detail near the sites. Mars's colour is reconstructed from HRSC and HiRISE images, the Moon's from its global
+  map shaded by LROC and Kaguya images (labelled). The rovers stand on it, facing the way they last drove; the paths
+  driven by Curiosity and Perseverance (updated daily), Spirit, Opportunity and the Apollo 15–17 lunar rovers are
+  drawn on it; and the camera can come down to a few metres above the ground, where the Sun sets behind crater
+  rims and Mars has a daytime sky.
 - **Landing and impact sites** on the Moon and Mars, and on Mercury, Venus and Titan in the solar-system view:
   tick the box in a body's panel to mark them on its surface and list them, then pick one for its own tab, with
   its date, mission and a picture, while the camera stays on the body.
-- **Immersive effects** (high quality only, each switchable): relief from elevation models (Moon, Mars, Mercury,
+- **Immersive effects** (mostly high quality, each switchable): relief from elevation models (Moon, Mars, Mercury,
   Ceres), illustrative Earth clouds with their shadows, gas moving with the winds of Venus and the giant planets,
-  sunspots at the places NOAA reported them, and spacecraft lit by the Sun alone, with their own shadows and the
-  shadow of the body they orbit.
+  sunspots at the places NOAA reported them, spacecraft lit by the Sun alone, with their own shadows and the
+  shadow of the body they orbit, the Sun's glare and lens flare, and light adaptation: in a body's shadow the view
+  brightens in half a second so the ground shows by starlight and the stars shine brighter, and back in the Sun it
+  is dazzled for a moment.
 - **Comets**: tick _Show the comets_ for 20 comets, famous ones (Halley, 67P, Hale-Bopp, Tsuchinshan-ATLAS…) and
   the current telescope targets, listed by estimated brightness. Each is placed from JPL Horizons, with its orbit
   (open orbits too) and illustrative ion and dust tails; its panel gives its perihelion, period, distances,
@@ -140,7 +158,7 @@ based on **stale** elements, are drawn dimmed or dashed and flagged in the panel
   the Earth view the Moon can be selected too, with its phase.
 - **Honest pictures**: artists' impressions, hand-drawn maps and illustrative effects are labelled as such in
   the panels.
-- **Guides**: [perigee.info/en/](https://perigee.info/en/) ([français](https://perigee.info/fr/)) answers some 40
+- **Guides**: [perigee.info/en/](https://perigee.info/en/) ([français](https://perigee.info/fr/)) answers some 160
   common questions, one per page, live: where the ISS is, when it passes over you, how far Voyager 1 is, the
   Moon's phase, the spacecraft around Mars, how many satellites are in orbit, what to see tonight… Each page has
   the 3D view, the numbers computed in your browser every second, the ground track of Earth satellites, the data

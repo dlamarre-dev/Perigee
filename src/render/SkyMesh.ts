@@ -16,6 +16,7 @@ import {
   ShaderMaterial,
   type Texture,
 } from 'three';
+import { STAR_GAIN_UNIFORM } from './lightAdaptation';
 import { progressiveTexture } from './textures';
 
 const vertexShader = /* glsl */ `
@@ -31,9 +32,11 @@ const vertexShader = /* glsl */ `
 const fragmentShader = /* glsl */ `
   uniform sampler2D map;
   uniform float brightness;
+  // Light adaptation (src/render/lightAdaptation.ts): brighter stars for a camera adapted to the dark.
+  uniform float starGain;
   varying vec2 vUv;
   void main() {
-    gl_FragColor = vec4(texture2D(map, vUv).rgb * brightness, 1.0);
+    gl_FragColor = vec4(texture2D(map, vUv).rgb * brightness * starGain, 1.0);
     #include <colorspace_fragment>
   }
 `;
@@ -85,7 +88,11 @@ export class SkyMesh {
   constructor(options: SkyOptions) {
     let ready = false;
     const material = new ShaderMaterial({
-      uniforms: { map: { value: null as Texture | null }, brightness: { value: 0.375 } },
+      uniforms: {
+        map: { value: null as Texture | null },
+        brightness: { value: 0.375 },
+        starGain: STAR_GAIN_UNIFORM,
+      },
       vertexShader,
       fragmentShader,
       side: DoubleSide,

@@ -1692,6 +1692,8 @@ export class PlanetaryView implements View {
         : undefined;
     const notes = [site.note && !live ? site.note[i18n.lang] : undefined, terrainNote]
       .filter((n): n is string => n !== undefined)
+      // A short note ("Lunar Module descent stage") ends with a full stop before the terrain's credits.
+      .map((n) => (/[.!?…]$/.test(n) ? n : `${n}.`))
       .join(' ');
     return {
       title: site.name[i18n.lang],

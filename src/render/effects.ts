@@ -1,6 +1,7 @@
 /**
  * Immersive effects (relief from normal maps, Earth clouds, moving gas on Venus and the giant planets, sunspots,
- * spacecraft models lit by the Sun alone with self-shadowing, the Sun's glare and lens flare, a spacecraft window, a warp bubble):
+ * spacecraft models lit by the Sun alone with self-shadowing, the Sun's glare and lens flare, light adaptation in a
+ * body's shadow, a spacecraft window, a warp bubble):
  * high quality tier (sunspots from the medium tier), each switchable by the visitor (settings window, remembered
  * per browser). They apply live: every shader that draws an effect shares its strength uniform (0 off, 1 on), so
  * no material is rebuilt.
@@ -15,6 +16,7 @@ export type EffectName =
   | 'sunspots'
   | 'modelLighting'
   | 'sunGlare'
+  | 'lightAdaptation'
   | 'glass'
   | 'warp';
 export const EFFECT_NAMES: readonly EffectName[] = [
@@ -24,6 +26,7 @@ export const EFFECT_NAMES: readonly EffectName[] = [
   'gasMotion',
   'sunspots',
   'sunGlare',
+  'lightAdaptation',
   'glass',
   'warp',
   'modelLighting',
@@ -39,6 +42,8 @@ const MIN_TIER: Readonly<Record<EffectName, QualityTier>> = {
   sunspots: 'medium',
   modelLighting: 'high',
   sunGlare: 'high',
+  // A few shared uniforms (src/render/lightAdaptation.ts).
+  lightAdaptation: 'medium',
   glass: 'high',
   warp: 'high',
 };
