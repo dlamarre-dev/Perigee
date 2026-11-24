@@ -510,6 +510,8 @@ export const fr: Messages = {
   'info.odometry': 'Distance parcourue',
   'info.terrain': 'Terrain',
   'info.terrainSources': 'Modèles de relief orbitaux (HiRISE, CTX, HRSC, MOLA) ; couleur reconstituée',
+  'info.terrainSourcesMoon':
+    'Modèles de relief orbitaux (LROC NAC, LOLA) ; carte globale ombrée par les images LROC NAC',
   'info.showTraverse': 'Montrer le trajet parcouru',
   'info.showTraverseKm': 'Montrer le trajet parcouru ({km} km)',
   'info.liveFeed': 'Position mise à jour chaque jour depuis le flux de points de passage de la NASA',

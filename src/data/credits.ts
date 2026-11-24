@@ -127,6 +127,30 @@ export const DATA_CREDITS: readonly Credit[] = [
     url: 'https://pds-geosciences.wustl.edu/missions/mars_express/hrsc.htm',
   },
   {
+    name: 'LROC (NASA/GSFC/Arizona State University)',
+    detail: {
+      en: 'elevation and detail of the Apollo landing-site terrains (NAC DTMs and orthophotos)',
+      fr: 'relief et détail des terrains des sites Apollo (MNT et orthophotos NAC)',
+    },
+    url: 'https://www.lroc.im-ldi.com/',
+  },
+  {
+    name: 'Kaguya Terrain Camera (JAXA/SELENE), USGS Astrogeology, LOLA (NASA/GSFC)',
+    detail: {
+      en: 'elevation and detail around the LROC models of the Apollo landing-site terrains (DTMs and orthoimages, CC0; global LOLA DEM)',
+      fr: 'relief et détail autour des modèles LROC des terrains des sites Apollo (MNT et orthoimages, CC0 ; MNT global LOLA)',
+    },
+    url: 'https://stac.astrogeology.usgs.gov/api/',
+  },
+  {
+    name: 'Apollo Analyst’s Notebook (PDS Geosciences Node, Washington University in St. Louis)',
+    detail: {
+      en: 'the Apollo 15, 16 and 17 Lunar Roving Vehicle traverses',
+      fr: 'les trajets du véhicule lunaire d’Apollo 15, 16 et 17',
+    },
+    url: 'https://an.rsl.wustl.edu/apollo/',
+  },
+  {
     name: 'NASA MMGIS',
     detail: {
       en: 'positions and paths driven of Curiosity and Perseverance',

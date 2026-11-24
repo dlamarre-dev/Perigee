@@ -37,7 +37,7 @@ export const createMarsView: ViewFactory = (host) =>
     sunFromBodyKm: marsToSunKm,
     siteLabelDistanceKm: 9000,
     roverFeed: true,
-    terrains: TerrainsCatalogSchema.parse(terrainsJson).terrains,
+    terrains: TerrainsCatalogSchema.parse(terrainsJson).terrains.filter((t) => (t.body ?? 'mars') === 'mars'),
     keys: {
       panel: 'mars.panel',
       loading: 'mars.loading',

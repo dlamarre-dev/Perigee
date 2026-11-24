@@ -72,6 +72,10 @@
       "latDeg": 26.13239,
       "lonDeg": 3.6333,
       "note": { "en": "Lunar Module descent stage", "fr": "Étage de descente du module lunaire" },
+      "traverse": {
+        "path": "traverses/apollo-15.json",
+        "source": "https://an.rsl.wustl.edu/apollo/"
+      },
       "sources": [
         "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_sites.html",
         "https://lroc.im-ldi.com/images/938"
@@ -91,6 +95,10 @@
       "latDeg": -8.9734,
       "lonDeg": 15.5011,
       "note": { "en": "Lunar Module descent stage", "fr": "Étage de descente du module lunaire" },
+      "traverse": {
+        "path": "traverses/apollo-16.json",
+        "source": "https://an.rsl.wustl.edu/apollo/"
+      },
       "sources": [
         "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_sites.html",
         "https://lroc.im-ldi.com/images/938"
@@ -110,6 +118,10 @@
       "latDeg": 20.1911,
       "lonDeg": 30.7723,
       "note": { "en": "Lunar Module descent stage", "fr": "Étage de descente du module lunaire" },
+      "traverse": {
+        "path": "traverses/apollo-17.json",
+        "source": "https://an.rsl.wustl.edu/apollo/"
+      },
       "sources": [
         "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_sites.html",
         "https://lroc.im-ldi.com/images/938"

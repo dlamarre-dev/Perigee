@@ -629,6 +629,412 @@
         "https://ode.rsl.wustl.edu/mars/",
         "https://pds-geosciences.wustl.edu/missions/mars_express/hrsc.htm"
       ]
+    },
+    {
+      "id": "apollo-11",
+      "body": "moon",
+      "name": {
+        "en": "Mare Tranquillitatis (Apollo 11)",
+        "fr": "Mare Tranquillitatis (Apollo 11)"
+      },
+      "sites": ["apollo-11"],
+      "centre": {
+        "latDeg": 0.67416,
+        "lonDeg": 23.47314
+      },
+      "sizeKm": 32,
+      "maxLevel": 8,
+      "budgetMB": 25,
+      "detail": {
+        "missions": [],
+        "bufferM": 60,
+        "aroundSitesM": 600
+      },
+      "elevation": {
+        "hirise": [
+          "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/APOLLO11/NAC_DTM_APOLLO11.TIF"
+        ],
+        "hrsc": [],
+        "base": {
+          "url": "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Lunar_LRO_LOLA_Global_LDEM_118m_Mar2014.tif",
+          "scale": 0.5
+        },
+        "ctx": [
+          "https://astrogeo-ard.s3-us-west-2.amazonaws.com/moon/kaguya/terrain_camera/usgs_dtms_v2/TC1W2B0_01_02668N009E0239__TC2W2B0_01_02668N002E0239/TC1W2B0_01_02668N009E0239__TC2W2B0_01_02668N002E0239-DEM.tif"
+        ]
+      },
+      "image": {
+        "detail": [
+          {
+            "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/APOLLO11/NAC_DTM_APOLLO11_M150361817_50CM.IMG",
+            "coarse": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/APOLLO11/NAC_DTM_APOLLO11_M150361817_2M.IMG"
+          },
+          {
+            "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/moon/kaguya/terrain_camera/usgs_dtms_v2/TC1W2B0_01_02668N009E0239__TC2W2B0_01_02668N002E0239/TC1W2B0_01_02668N009E0239.ortho.tif",
+            "meanM": 1000
+          }
+        ]
+      },
+      "credits": [
+        {
+          "en": "Heights: LROC NAC DTM (NASA/GSFC/Arizona State University), Kaguya Terrain Camera DTMs (JAXA/SELENE, USGS, CC0), LOLA (NASA/GSFC, USGS)",
+          "fr": "Hauteurs : MNT LROC NAC (NASA/GSFC/Arizona State University), MNT de la Terrain Camera de Kaguya (JAXA/SELENE, USGS, CC0), LOLA (NASA/GSFC, USGS)"
+        },
+        {
+          "en": "Colour: the globe’s LROC WAC map, shaded by the luminance of LROC NAC orthophotos (NASA/GSFC/Arizona State University) and Kaguya Terrain Camera orthoimages (JAXA/SELENE, USGS)",
+          "fr": "Couleur : la carte globale LROC WAC, ombrée par la luminance d’orthophotos LROC NAC (NASA/GSFC/Arizona State University) et d’orthoimages de la Terrain Camera de Kaguya (JAXA/SELENE, USGS)"
+        }
+      ],
+      "sources": [
+        "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/APOLLO11/",
+        "https://astrogeology.usgs.gov/search/map/moon_lro_lola_dem_118m",
+        "https://stac.astrogeology.usgs.gov/api/"
+      ]
+    },
+    {
+      "id": "apollo-12",
+      "body": "moon",
+      "name": {
+        "en": "Oceanus Procellarum (Apollo 12)",
+        "fr": "Oceanus Procellarum (Apollo 12)"
+      },
+      "sites": ["apollo-12"],
+      "centre": {
+        "latDeg": -3.0128,
+        "lonDeg": -23.4219
+      },
+      "sizeKm": 32,
+      "maxLevel": 8,
+      "budgetMB": 25,
+      "detail": {
+        "missions": [],
+        "bufferM": 60,
+        "aroundSitesM": 600
+      },
+      "elevation": {
+        "hirise": [
+          "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/APOLLO12/NAC_DTM_APOLLO12.TIF"
+        ],
+        "hrsc": [],
+        "base": {
+          "url": "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Lunar_LRO_LOLA_Global_LDEM_118m_Mar2014.tif",
+          "scale": 0.5
+        },
+        "ctx": [
+          "https://astrogeo-ard.s3-us-west-2.amazonaws.com/moon/kaguya/terrain_camera/usgs_dtms_v2/TC1W2B0_01_05719S037E3367__TC2W2B0_01_05719S033E3367/TC1W2B0_01_05719S037E3367__TC2W2B0_01_05719S033E3367-DEM.tif",
+          "https://astrogeo-ard.s3-us-west-2.amazonaws.com/moon/kaguya/terrain_camera/usgs_dtms_v2/TC1W2B0_01_02712S026E3358__TC2W2B0_01_02712S035E3358/TC1W2B0_01_02712S026E3358__TC2W2B0_01_02712S035E3358-DEM.tif"
+        ]
+      },
+      "image": {
+        "detail": [
+          {
+            "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/APOLLO12/NAC_DTM_APOLLO12_M120005333_50CM.IMG",
+            "coarse": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/APOLLO12/NAC_DTM_APOLLO12_M120005333_2M.IMG"
+          },
+          {
+            "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/moon/kaguya/terrain_camera/usgs_dtms_v2/TC1W2B0_01_05719S037E3367__TC2W2B0_01_05719S033E3367/TC1W2B0_01_05719S037E3367.ortho.tif",
+            "meanM": 1000
+          },
+          {
+            "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/moon/kaguya/terrain_camera/usgs_dtms_v2/TC1W2B0_01_02712S026E3358__TC2W2B0_01_02712S035E3358/TC1W2B0_01_02712S026E3358.ortho.tif",
+            "meanM": 1000
+          }
+        ]
+      },
+      "credits": [
+        {
+          "en": "Heights: LROC NAC DTM (NASA/GSFC/Arizona State University), Kaguya Terrain Camera DTMs (JAXA/SELENE, USGS, CC0), LOLA (NASA/GSFC, USGS)",
+          "fr": "Hauteurs : MNT LROC NAC (NASA/GSFC/Arizona State University), MNT de la Terrain Camera de Kaguya (JAXA/SELENE, USGS, CC0), LOLA (NASA/GSFC, USGS)"
+        },
+        {
+          "en": "Colour: the globe’s LROC WAC map, shaded by the luminance of LROC NAC orthophotos (NASA/GSFC/Arizona State University) and Kaguya Terrain Camera orthoimages (JAXA/SELENE, USGS)",
+          "fr": "Couleur : la carte globale LROC WAC, ombrée par la luminance d’orthophotos LROC NAC (NASA/GSFC/Arizona State University) et d’orthoimages de la Terrain Camera de Kaguya (JAXA/SELENE, USGS)"
+        }
+      ],
+      "sources": [
+        "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/APOLLO12/",
+        "https://astrogeology.usgs.gov/search/map/moon_lro_lola_dem_118m",
+        "https://stac.astrogeology.usgs.gov/api/"
+      ]
+    },
+    {
+      "id": "apollo-14",
+      "body": "moon",
+      "name": {
+        "en": "Fra Mauro (Apollo 14)",
+        "fr": "Fra Mauro (Apollo 14)"
+      },
+      "sites": ["apollo-14"],
+      "centre": {
+        "latDeg": -3.64589,
+        "lonDeg": -17.47194
+      },
+      "sizeKm": 32,
+      "maxLevel": 8,
+      "budgetMB": 25,
+      "detail": {
+        "missions": [],
+        "bufferM": 60,
+        "aroundSitesM": 600
+      },
+      "elevation": {
+        "hirise": [
+          "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/APOLLO14/NAC_DTM_APOLLO14.TIF"
+        ],
+        "hrsc": [],
+        "base": {
+          "url": "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Lunar_LRO_LOLA_Global_LDEM_118m_Mar2014.tif",
+          "scale": 0.5
+        },
+        "ctx": [
+          "https://astrogeo-ard.s3-us-west-2.amazonaws.com/moon/kaguya/terrain_camera/usgs_dtms_v2/TC1W2B0_01_02706S040E3423__TC2W2B0_01_02706S035E3423/TC1W2B0_01_02706S040E3423__TC2W2B0_01_02706S035E3423-DEM.tif",
+          "https://astrogeo-ard.s3-us-west-2.amazonaws.com/moon/kaguya/terrain_camera/usgs_dtms_v2/TC1W2B0_01_05207S040E3425__TC2W2B0_01_05207S035E3425/TC1W2B0_01_05207S040E3425__TC2W2B0_01_05207S035E3425-DEM.tif"
+        ]
+      },
+      "image": {
+        "detail": [
+          {
+            "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/APOLLO14/NAC_DTM_APOLLO14_M150633128_50CM.IMG",
+            "coarse": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/APOLLO14/NAC_DTM_APOLLO14_M150633128_2M.IMG"
+          },
+          {
+            "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/moon/kaguya/terrain_camera/usgs_dtms_v2/TC1W2B0_01_02706S040E3423__TC2W2B0_01_02706S035E3423/TC1W2B0_01_02706S040E3423.ortho.tif",
+            "meanM": 1000
+          },
+          {
+            "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/moon/kaguya/terrain_camera/usgs_dtms_v2/TC1W2B0_01_05207S040E3425__TC2W2B0_01_05207S035E3425/TC1W2B0_01_05207S040E3425.ortho.tif",
+            "meanM": 1000
+          }
+        ]
+      },
+      "credits": [
+        {
+          "en": "Heights: LROC NAC DTM (NASA/GSFC/Arizona State University), Kaguya Terrain Camera DTMs (JAXA/SELENE, USGS, CC0), LOLA (NASA/GSFC, USGS)",
+          "fr": "Hauteurs : MNT LROC NAC (NASA/GSFC/Arizona State University), MNT de la Terrain Camera de Kaguya (JAXA/SELENE, USGS, CC0), LOLA (NASA/GSFC, USGS)"
+        },
+        {
+          "en": "Colour: the globe’s LROC WAC map, shaded by the luminance of LROC NAC orthophotos (NASA/GSFC/Arizona State University) and Kaguya Terrain Camera orthoimages (JAXA/SELENE, USGS)",
+          "fr": "Couleur : la carte globale LROC WAC, ombrée par la luminance d’orthophotos LROC NAC (NASA/GSFC/Arizona State University) et d’orthoimages de la Terrain Camera de Kaguya (JAXA/SELENE, USGS)"
+        }
+      ],
+      "sources": [
+        "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/APOLLO14/",
+        "https://astrogeology.usgs.gov/search/map/moon_lro_lola_dem_118m",
+        "https://stac.astrogeology.usgs.gov/api/"
+      ]
+    },
+    {
+      "id": "apollo-15",
+      "body": "moon",
+      "name": {
+        "en": "Hadley–Apennine (Apollo 15)",
+        "fr": "Hadley-Apennin (Apollo 15)"
+      },
+      "sites": ["apollo-15"],
+      "centre": {
+        "latDeg": 26.13239,
+        "lonDeg": 3.6333
+      },
+      "sizeKm": 32,
+      "maxLevel": 8,
+      "budgetMB": 25,
+      "detail": {
+        "missions": ["apollo-15"],
+        "bufferM": 60,
+        "aroundSitesM": 300
+      },
+      "elevation": {
+        "hirise": [
+          "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/APOLLO15/NAC_DTM_APOLLO15.TIF"
+        ],
+        "hrsc": [],
+        "base": {
+          "url": "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Lunar_LRO_LOLA_Global_LDEM_118m_Mar2014.tif",
+          "scale": 0.5
+        },
+        "ctx": [
+          "https://astrogeo-ard.s3-us-west-2.amazonaws.com/moon/kaguya/terrain_camera/usgs_dtms_v2/TC1W2B0_01_01686N258E0033__TC2W2B0_01_01686N255E0033/TC1W2B0_01_01686N258E0033__TC2W2B0_01_01686N255E0033-DEM.tif",
+          "https://astrogeo-ard.s3-us-west-2.amazonaws.com/moon/kaguya/terrain_camera/usgs_dtms_v2/TC1W2B0_01_01686N258E0033__TC2W2B0_01_01686N269E0033/TC1W2B0_01_01686N258E0033__TC2W2B0_01_01686N269E0033-DEM.tif"
+        ]
+      },
+      "image": {
+        "detail": [
+          {
+            "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/APOLLO15/NAC_DTM_APOLLO15_M111571816_50CM.IMG",
+            "coarse": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/APOLLO15/NAC_DTM_APOLLO15_M111571816_2M.IMG"
+          },
+          {
+            "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/moon/kaguya/terrain_camera/usgs_dtms_v2/TC1W2B0_01_01686N258E0033__TC2W2B0_01_01686N255E0033/TC1W2B0_01_01686N258E0033.ortho.tif",
+            "meanM": 1000
+          },
+          {
+            "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/moon/kaguya/terrain_camera/usgs_dtms_v2/TC1W2B0_01_01686N258E0033__TC2W2B0_01_01686N269E0033/TC1W2B0_01_01686N258E0033.ortho.tif",
+            "meanM": 1000
+          }
+        ]
+      },
+      "credits": [
+        {
+          "en": "Heights: LROC NAC DTM (NASA/GSFC/Arizona State University), Kaguya Terrain Camera DTMs (JAXA/SELENE, USGS, CC0), LOLA (NASA/GSFC, USGS)",
+          "fr": "Hauteurs : MNT LROC NAC (NASA/GSFC/Arizona State University), MNT de la Terrain Camera de Kaguya (JAXA/SELENE, USGS, CC0), LOLA (NASA/GSFC, USGS)"
+        },
+        {
+          "en": "Colour: the globe’s LROC WAC map, shaded by the luminance of LROC NAC orthophotos (NASA/GSFC/Arizona State University) and Kaguya Terrain Camera orthoimages (JAXA/SELENE, USGS)",
+          "fr": "Couleur : la carte globale LROC WAC, ombrée par la luminance d’orthophotos LROC NAC (NASA/GSFC/Arizona State University) et d’orthoimages de la Terrain Camera de Kaguya (JAXA/SELENE, USGS)"
+        }
+      ],
+      "sources": [
+        "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/APOLLO15/",
+        "https://astrogeology.usgs.gov/search/map/moon_lro_lola_dem_118m",
+        "https://stac.astrogeology.usgs.gov/api/"
+      ]
+    },
+    {
+      "id": "apollo-16",
+      "body": "moon",
+      "name": {
+        "en": "Descartes Highlands (Apollo 16)",
+        "fr": "Hauts plateaux de Descartes (Apollo 16)"
+      },
+      "sites": ["apollo-16"],
+      "centre": {
+        "latDeg": -8.9734,
+        "lonDeg": 15.5011
+      },
+      "sizeKm": 32,
+      "maxLevel": 8,
+      "budgetMB": 25,
+      "detail": {
+        "missions": ["apollo-16"],
+        "bufferM": 60,
+        "aroundSitesM": 300
+      },
+      "elevation": {
+        "hirise": [
+          "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/APOLLO16/NAC_DTM_APOLLO16.TIF"
+        ],
+        "hrsc": [],
+        "base": {
+          "url": "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Lunar_LRO_LOLA_Global_LDEM_118m_Mar2014.tif",
+          "scale": 0.5
+        },
+        "ctx": [
+          "https://astrogeo-ard.s3-us-west-2.amazonaws.com/moon/kaguya/terrain_camera/usgs_dtms_v2/TC1W2B0_01_05176S093E0154__TC2W2B0_01_05176S089E0154/TC1W2B0_01_05176S093E0154__TC2W2B0_01_05176S089E0154-DEM.tif",
+          "https://astrogeo-ard.s3-us-west-2.amazonaws.com/moon/kaguya/terrain_camera/usgs_dtms_v2/TC1W2B0_01_02676S084E0151__TC2W2B0_01_02676S092E0151/TC1W2B0_01_02676S084E0151__TC2W2B0_01_02676S092E0151-DEM.tif",
+          "https://astrogeo-ard.s3-us-west-2.amazonaws.com/moon/kaguya/terrain_camera/usgs_dtms_v2/TC2W2B0_01_07074S094E0155__TC1W2B0_01_07074S087E0155/TC2W2B0_01_07074S094E0155__TC1W2B0_01_07074S087E0155-DEM.tif"
+        ]
+      },
+      "image": {
+        "detail": [
+          {
+            "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/APOLLO16/NAC_DTM_APOLLO16_MOSAIC_50CM.IMG",
+            "coarse": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/APOLLO16/NAC_DTM_APOLLO16_MOSAIC_2M.IMG"
+          },
+          {
+            "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/moon/kaguya/terrain_camera/usgs_dtms_v2/TC1W2B0_01_05176S093E0154__TC2W2B0_01_05176S089E0154/TC1W2B0_01_05176S093E0154.ortho.tif",
+            "meanM": 1000
+          },
+          {
+            "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/moon/kaguya/terrain_camera/usgs_dtms_v2/TC1W2B0_01_02676S084E0151__TC2W2B0_01_02676S092E0151/TC1W2B0_01_02676S084E0151.ortho.tif",
+            "meanM": 1000
+          },
+          {
+            "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/moon/kaguya/terrain_camera/usgs_dtms_v2/TC2W2B0_01_07074S094E0155__TC1W2B0_01_07074S087E0155/TC2W2B0_01_07074S094E0155.ortho.tif",
+            "meanM": 1000
+          }
+        ]
+      },
+      "credits": [
+        {
+          "en": "Heights: LROC NAC DTM (NASA/GSFC/Arizona State University), Kaguya Terrain Camera DTMs (JAXA/SELENE, USGS, CC0), LOLA (NASA/GSFC, USGS)",
+          "fr": "Hauteurs : MNT LROC NAC (NASA/GSFC/Arizona State University), MNT de la Terrain Camera de Kaguya (JAXA/SELENE, USGS, CC0), LOLA (NASA/GSFC, USGS)"
+        },
+        {
+          "en": "Colour: the globe’s LROC WAC map, shaded by the luminance of LROC NAC orthophotos (NASA/GSFC/Arizona State University) and Kaguya Terrain Camera orthoimages (JAXA/SELENE, USGS)",
+          "fr": "Couleur : la carte globale LROC WAC, ombrée par la luminance d’orthophotos LROC NAC (NASA/GSFC/Arizona State University) et d’orthoimages de la Terrain Camera de Kaguya (JAXA/SELENE, USGS)"
+        }
+      ],
+      "sources": [
+        "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/APOLLO16/",
+        "https://astrogeology.usgs.gov/search/map/moon_lro_lola_dem_118m",
+        "https://stac.astrogeology.usgs.gov/api/"
+      ]
+    },
+    {
+      "id": "apollo-17",
+      "body": "moon",
+      "name": {
+        "en": "Taurus–Littrow (Apollo 17)",
+        "fr": "Taurus-Littrow (Apollo 17)"
+      },
+      "sites": ["apollo-17"],
+      "centre": {
+        "latDeg": 20.1911,
+        "lonDeg": 30.7723
+      },
+      "sizeKm": 32,
+      "maxLevel": 8,
+      "budgetMB": 25,
+      "detail": {
+        "missions": ["apollo-17"],
+        "bufferM": 60,
+        "aroundSitesM": 300
+      },
+      "elevation": {
+        "hirise": [
+          "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/APOLLO17/NAC_DTM_APOLLO17.TIF"
+        ],
+        "hrsc": [],
+        "base": {
+          "url": "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Lunar_LRO_LOLA_Global_LDEM_118m_Mar2014.tif",
+          "scale": 0.5
+        },
+        "ctx": [
+          "https://astrogeo-ard.s3-us-west-2.amazonaws.com/moon/kaguya/terrain_camera/usgs_dtms_v2/TC2W2B0_01_00823N194E0310__TC1W2B0_01_00823N200E0310/TC2W2B0_01_00823N194E0310__TC1W2B0_01_00823N200E0310-DEM.tif",
+          "https://astrogeo-ard.s3-us-west-2.amazonaws.com/moon/kaguya/terrain_camera/usgs_dtms_v2/TC2W2B0_01_00823N207E0310__TC1W2B0_01_00823N200E0310/TC2W2B0_01_00823N207E0310__TC1W2B0_01_00823N200E0310-DEM.tif",
+          "https://astrogeo-ard.s3-us-west-2.amazonaws.com/moon/kaguya/terrain_camera/usgs_dtms_v2/TC1W2B0_01_05161N207E0311__TC2W2B0_01_05161N198E0311/TC1W2B0_01_05161N207E0311__TC2W2B0_01_05161N198E0311-DEM.tif",
+          "https://astrogeo-ard.s3-us-west-2.amazonaws.com/moon/kaguya/terrain_camera/usgs_dtms_v2/TC1W2B0_01_02662N205E0306__TC2W2B0_01_02662N197E0306/TC1W2B0_01_02662N205E0306__TC2W2B0_01_02662N197E0306-DEM.tif"
+        ]
+      },
+      "image": {
+        "detail": [
+          {
+            "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/APOLLO17/NAC_DTM_APOLLO17_MOSAIC_120CM.IMG",
+            "coarse": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/APOLLO17/NAC_DTM_APOLLO17_MOSAIC_5M.IMG"
+          },
+          {
+            "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/moon/kaguya/terrain_camera/usgs_dtms_v2/TC2W2B0_01_00823N194E0310__TC1W2B0_01_00823N200E0310/TC2W2B0_01_00823N194E0310.ortho.tif",
+            "meanM": 1000
+          },
+          {
+            "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/moon/kaguya/terrain_camera/usgs_dtms_v2/TC2W2B0_01_00823N207E0310__TC1W2B0_01_00823N200E0310/TC2W2B0_01_00823N207E0310.ortho.tif",
+            "meanM": 1000
+          },
+          {
+            "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/moon/kaguya/terrain_camera/usgs_dtms_v2/TC1W2B0_01_05161N207E0311__TC2W2B0_01_05161N198E0311/TC1W2B0_01_05161N207E0311.ortho.tif",
+            "meanM": 1000
+          },
+          {
+            "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/moon/kaguya/terrain_camera/usgs_dtms_v2/TC1W2B0_01_02662N205E0306__TC2W2B0_01_02662N197E0306/TC1W2B0_01_02662N205E0306.ortho.tif",
+            "meanM": 1000
+          }
+        ]
+      },
+      "credits": [
+        {
+          "en": "Heights: LROC NAC DTM (NASA/GSFC/Arizona State University), Kaguya Terrain Camera DTMs (JAXA/SELENE, USGS, CC0), LOLA (NASA/GSFC, USGS)",
+          "fr": "Hauteurs : MNT LROC NAC (NASA/GSFC/Arizona State University), MNT de la Terrain Camera de Kaguya (JAXA/SELENE, USGS, CC0), LOLA (NASA/GSFC, USGS)"
+        },
+        {
+          "en": "Colour: the globe’s LROC WAC map, shaded by the luminance of LROC NAC orthophotos (NASA/GSFC/Arizona State University) and Kaguya Terrain Camera orthoimages (JAXA/SELENE, USGS)",
+          "fr": "Couleur : la carte globale LROC WAC, ombrée par la luminance d’orthophotos LROC NAC (NASA/GSFC/Arizona State University) et d’orthoimages de la Terrain Camera de Kaguya (JAXA/SELENE, USGS)"
+        }
+      ],
+      "sources": [
+        "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/APOLLO17/",
+        "https://astrogeology.usgs.gov/search/map/moon_lro_lola_dem_118m",
+        "https://stac.astrogeology.usgs.gov/api/"
+      ]
     }
   ]
 }

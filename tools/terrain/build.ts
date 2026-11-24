@@ -21,7 +21,7 @@ import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { gunzipSync, gzipSync } from 'node:zlib';
 import sharp from 'sharp';
-import { MARS_RADIUS_KM } from '../../src/astro/bodies';
+import { MARS_RADIUS_KM, MOON_RADIUS_KM } from '../../src/astro/bodies';
 import { latLonToUnit } from '../../src/astro/frames';
 import {
   dirToLatLonDeg,
@@ -43,7 +43,7 @@ import {
 } from '../../src/data/schemas';
 import { encodeHeights } from '../../src/data/terrainHeights';
 import {
-  tiffWindow,
+  rasterWindow,
   globeMap,
   hrscImage,
   molaWindow,
@@ -145,7 +145,8 @@ async function pathsOf(missions: readonly string[], sites: readonly LandingSite[
 
 async function build(entry: TerrainEntry, allSites: readonly LandingSite[]): Promise<void> {
   console.log(`terrain ${entry.id}`);
-  const radiusM = MARS_RADIUS_KM * 1000;
+  const body = entry.body ?? 'mars';
+  const radiusM = (body === 'moon' ? MOON_RADIUS_KM : MARS_RADIUS_KM) * 1000;
   const f = terrainFrame(entry.centre.latDeg, entry.centre.lonDeg, radiusM);
   const sizeM = entry.sizeKm * 1000;
   const half = sizeM / 2;
@@ -183,20 +184,24 @@ async function build(entry: TerrainEntry, allSites: readonly LandingSite[]): Pro
   );
 
   // Sources.
-  const mola = await molaWindow(box);
+  // The global model under everything: MOLA on Mars unless the entry names one (LOLA on the Moon).
+  const baseDem = entry.elevation.base;
+  const mola = baseDem
+    ? (await rasterWindow(baseDem.url, box, 100)).scaled(baseDem.scale ?? 1)
+    : await molaWindow(box);
   const hrscDtms: Grid[] = [];
   for (const url of entry.elevation.hrsc) hrscDtms.push(await hrscImage(url));
   const hiUrls = entry.elevation.hirise ?? [];
   const hiCoarse: Grid[] = [];
   const hiFine: Grid[] = [];
   for (const url of hiUrls) {
-    hiCoarse.push(await tiffWindow(url, box, 16));
-    hiFine.push(await tiffWindow(url, detailBox, 2));
+    hiCoarse.push(await rasterWindow(url, box, 16));
+    hiFine.push(await rasterWindow(url, detailBox, 2));
   }
   // Wide enough (~1 km of blend inside each HiRISE edge) that its offset from the lower models shows no step.
   const hiValid = hiCoarse.map((g) => g.validity(60));
   const ctx: Grid[] = [];
-  for (const url of entry.elevation.ctx ?? []) ctx.push(await tiffWindow(url, box, 20));
+  for (const url of entry.elevation.ctx ?? []) ctx.push(await rasterWindow(url, box, 20));
   const ctxValid = ctx.map((g) => g.validity(25));
   const hrscColour = entry.image.colour;
   const [red, green, blue] = hrscColour
@@ -213,18 +218,18 @@ async function build(entry: TerrainEntry, allSites: readonly LandingSite[]): Pro
       ...(typeof d === 'string' || !d.overviews ? {} : { overviews: d.overviews }),
     };
     const meanM = typeof d === 'string' ? undefined : d.meanM;
-    const coarse = await tiffWindow(url, box, 8, options);
+    const coarse = await rasterWindow((typeof d === 'string' ? undefined : d.coarse) ?? url, box, 8, options);
     const low = coarse.boxBlur(6);
     // The detail fades out over ~1 km at the edge of each image's coverage, so its end draws no line.
     details.push({
       coarse,
-      fine: await tiffWindow(url, detailBox, 1, options),
+      fine: await rasterWindow(url, detailBox, 1, options),
       low,
       ...(meanM ? { wide: coarse.boxBlur(Math.round(meanM / 16)) } : {}),
       valid: coarse.validity(120),
     });
   }
-  const globe = await globeMap('public/textures/mars/color-4k.webp');
+  const globe = await globeMap(`public/textures/${body}/color-4k.webp`);
 
   // Offsets of the HRSC and MOLA models onto the reference (HiRISE when present, else the first HRSC).
   const samples: [number, number][] = [];
@@ -551,9 +556,10 @@ async function build(entry: TerrainEntry, allSites: readonly LandingSite[]): Pro
 }
 
 const catalogue = TerrainsCatalogSchema.parse(JSON.parse(await readFile('catalog/terrains.json', 'utf8')));
-const mars = LandingSitesSchema.parse(JSON.parse(await readFile('catalog/landing-sites/mars.json', 'utf8')));
+const sitesOf = async (body: string): Promise<LandingSite[]> =>
+  LandingSitesSchema.parse(JSON.parse(await readFile(`catalog/landing-sites/${body}.json`, 'utf8'))).sites;
 const only = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 for (const entry of catalogue.terrains) {
   if (only.length && !only.includes(entry.id)) continue;
-  await build(entry, mars.sites);
+  await build(entry, await sitesOf(entry.body ?? 'mars'));
 }

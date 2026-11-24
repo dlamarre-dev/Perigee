@@ -288,7 +288,8 @@ No single API provides "active probes + landing sites". We maintain:
 - Mars landing-site terrain (added 2026-11-22, effect `terrain`, medium tier and up): `catalog/terrains.json` (64 km
   squares for the rovers: Gale for Curiosity, Jezero for Perseverance and Ingenuity, Gusev for Spirit, Meridiani for
   Opportunity and Schiaparelli; 32 km for the landers, added 2026-11-23: Viking 1 and 2, Pathfinder, Phoenix, InSight,
-  Zhurong, Beagle 2; none for Mars 2, 3 and 6, whose places are only approximate) built offline by
+  Zhurong, Beagle 2; none for Mars 2, 3 and 6, whose places are only approximate; Moon terrains added 2026-11-23,
+  `body: "moon"`: 32 km at the six Apollo sites, see below) built offline by
   `tools/terrain/build.ts` into `public/terrain/<id>/` (a square on the plane tangent at its centre, gnomonic,
   `src/astro/terrainFrame.ts`; quadtree of tiles with 129² heights, gzip `.bin`, and a 256² WebP colour image; levels
   0–3 everywhere, 4 where a CTX DTM covers, 4–5 where a HiRISE DTM covers, down to `maxLevel` (8 on 64 km: ≈2 m
@@ -310,7 +311,16 @@ No single API provides "active probes + landing sites". We maintain:
   are the derived tiles), easing into the globe map at the edge. `--count` lists the tiles planned, `--upto=<level>`
   builds a quick preview. Sources are read by HTTP range (only the rows and columns needed, cached in the ignored
   `tools/terrain/src/`); the ESA PSA now requires an account, so HRSC comes from the NASA PDS Geosciences Node
-  (found with the ODE REST API). Client: `src/render/TerrainPatch.ts` (tiles refined at > 5 px vertex spacing,
+  (found with the ODE REST API). Moon (Apollo 11, 12, 14–17): heights from the LROC NAC DTMs (2–5 m GeoTIFFs of
+  the PDS imaging archive, equirectangular at the site's latitude, downloaded whole: the archive's CloudFront
+  answers 429, Retry-After an hour, to thousands of small range requests), else the USGS Kaguya Terrain Camera DTMs
+  (~35 m, CC0), else the LOLA 118 m global DEM (`elevation.base`, half metres); no colour data: the globe's WAC map
+  shaded by the NAC orthophotos (PDS3 float32, read in 8 MB blocks by `imgWindow`; a 2 m or 5 m copy, `coarse`,
+  for the whole square) and the Kaguya orthoimages (~10 m, up to 4 so their shadows fill each other), both up to
+  1 km (`meanM`). The Apollo 15–17 Lunar Roving Vehicle traverses come from the Apollo Analyst's Notebook map
+  services (`tools/traverses/apollo.ts` → `public/traverses/apollo-1x.json`, pieces chained from the LM, `breaks`
+  where a gap exceeds 20 m: 23.6, 20.2 and 31.1 km mapped of the ~28, 27 and 36 km driven). Client:
+  `src/render/TerrainPatch.ts` (tiles refined at > 5 px vertex spacing,
   10 px below the high tier, at most 2 built per frame, those under the selected site requested and built first, parent kept in quadrants whose child is missing, skirts, double-sided; vertices on the
   globe's own facets plus height, relative to each tile's centre; the body's light, its map and atmosphere rim
   blended in at the edge), loaded within 400 km of a terrain; the body shader cuts out its square

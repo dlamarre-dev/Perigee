@@ -1146,6 +1146,7 @@ export class PlanetaryView implements View {
         data.lonLatDeg,
         (up) => this.terrain?.groundDistanceKm(up) ?? this.body.surfaceUnderKm(up),
         SITE_COLORS['rover-last-known'],
+        data.breaks,
       );
       this.siteGroup.add(line.line);
       this.traverse = { mission, line };
@@ -1679,7 +1680,11 @@ export class PlanetaryView implements View {
     if (site.country) rows.push([t('info.country'), countryName(i18n, site.country)]);
     rows.push([t('info.coordinates'), i18n.latLon(live?.latDeg ?? site.latDeg, live?.lonDeg ?? site.lonDeg)]);
     const terrain = this.config.terrains?.find((e) => e.sites.includes(site.id));
-    if (terrain && effectEnabled('terrain')) rows.push([t('info.terrain'), t('info.terrainSources')]);
+    if (terrain && effectEnabled('terrain'))
+      rows.push([
+        t('info.terrain'),
+        t(this.config.id === 'moon' ? 'info.terrainSourcesMoon' : 'info.terrainSources'),
+      ]);
     const terrainNote =
       terrain && effectEnabled('terrain')
         ? `${terrain.credits.map((c) => c[i18n.lang]).join('. ')}.`

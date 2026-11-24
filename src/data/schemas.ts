@@ -682,15 +682,19 @@ export type ImagesCatalog = z.infer<typeof ImagesCatalogSchema>;
 /**
  * catalog/terrains.json: real terrain around landing sites (tools/terrain/build.ts → public/terrain/<id>/,
  * src/render/TerrainPatch.ts). A square of `sizeKm` around `centre` on the body's tangent plane, tiled as a
- * quadtree: the coarse levels everywhere, finer ones where the HiRISE and CTX models cover, the finest along the
- * rovers' paths and around the sites. Heights from the HiRISE DTMs, else the CTX DTMs, else the HRSC DTMs, else
- * MOLA; colour from HRSC's red, green and blue channels, its detail from the HiRISE images' luminance.
+ * quadtree: the coarse levels everywhere, finer ones where the metre-scale and ~20 m models cover, the finest
+ * along the paths driven and around the sites. Mars: heights from the HiRISE DTMs, else the CTX DTMs, else the
+ * HRSC DTMs, else MOLA; colour from HRSC's red, green and blue channels, its detail from the HiRISE images'
+ * luminance. Moon: heights from the LROC NAC DTMs, else the LOLA global DEM (`base`); the globe's colour shaded by
+ * the NAC orthophotos' luminance.
  */
 export const TerrainsCatalogSchema = z.object({
   verified: isoDate,
   terrains: z.array(
     z.object({
       id: z.string().regex(/^[a-z0-9-]+$/),
+      /** The body (Mars when absent). */
+      body: z.enum(['mars', 'moon']).optional(),
       name: localized,
       /** Landing-site ids (catalog/landing-sites/<body>.json) drawn on this terrain. */
       sites: z.array(z.string()).min(1),
@@ -705,18 +709,24 @@ export const TerrainsCatalogSchema = z.object({
       }),
       elevation: z.object({
         /**
-         * USGS HiRISE DTMs or DTM mosaics (GeoTIFF, Mars equirectangular clon 0 or polar stereographic, metres
-         * above the areoid), first valid wins, each faded in from its edge.
+         * Metre-scale DTMs: USGS HiRISE DTMs or DTM mosaics on Mars, LROC NAC DTMs on the Moon (GeoTIFF,
+         * equirectangular or polar stereographic, metres above the areoid or the reference sphere), first valid
+         * wins, each faded in from its edge.
          */
         hirise: z.array(z.url()).optional(),
         /** USGS controlled CTX DTMs (same projections, ~20 m), between HiRISE and HRSC, first valid wins. */
         ctx: z.array(z.url()).optional(),
         /** HRSC level-4 DTMs (PDS3 `_da4.img`, metres above the areoid), blended. */
         hrsc: z.array(z.url()),
+        /**
+         * Global DEM under everything (GeoTIFF, values × `scale` in metres); Mars uses MOLA's MEGDR when absent.
+         */
+        base: z.object({ url: z.url(), scale: z.number().positive().optional() }).optional(),
       }),
       image: z.object({
         /**
-         * HiRISE (or CTX) orthoimages whose luminance gives the detail (GeoTIFF, same projections), first valid
+         * HiRISE (or CTX, or LROC NAC) orthoimages whose luminance gives the detail (GeoTIFF, or PDS3 `.IMG` for
+         * the NAC orthophotos; same projections), first valid
          * wins; `overviews`: a file's external overviews (GDAL `.ovr`), when it has none of its own; `meanM`: the
          * image also shades the ground between ~100 m and this scale (a CTX image where HRSC has no usable colour).
          */
@@ -727,6 +737,8 @@ export const TerrainsCatalogSchema = z.object({
               z.object({
                 url: z.url(),
                 overviews: z.url().optional(),
+                /** A coarser copy of the image, read for the whole square (the full one only where finest). */
+                coarse: z.url().optional(),
                 meanM: z.number().min(200).optional(),
               }),
             ]),
@@ -827,6 +839,11 @@ export const RoverTraversesSchema = z.record(
   z.string(),
   z.object({
     lonLatDeg: z.array(z.number()).refine((a) => a.length >= 4 && a.length % 2 === 0, 'pairs of lon, lat'),
+    /**
+     * Points (pair indices, ascending) that start a new piece: the path is not drawn from the point before
+     * (the Apollo roving-vehicle traverses are mapped in pieces).
+     */
+    breaks: z.array(z.number().int().positive()).optional(),
     /** Path length summed from the feed's segments, metres. */
     lengthM: z.number().nonnegative(),
     /** Latest sol in the feed, when its segments carry one. */
