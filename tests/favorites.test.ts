@@ -74,7 +74,7 @@ describe('favorites', () => {
 
   it('does not save one of the examples again', () => {
     const s = new MemoryStorage();
-    expect(addFavorite(s, `${APP}?sel=site%3Aapollo-11&view=moon`, APP)).toEqual({
+    expect(addFavorite(s, `${APP}?follow=1&sel=site%3Aapollo-17&view=moon`, APP)).toEqual({
       added: false,
       existed: true,
       full: false,
@@ -121,7 +121,7 @@ describe('favorites', () => {
   it('reads what a favorite shows', () => {
     expect(EXAMPLE_FAVORITES.map((f) => favoriteView(f.query))).toEqual([
       { view: 'earth', sel: '25544', follow: true, time: undefined, rate: 1 },
-      { view: 'moon', sel: 'site:apollo-11', follow: false, time: undefined, rate: 1 },
+      { view: 'moon', sel: 'site:apollo-17', follow: true, time: undefined, rate: 1 },
       { view: 'mars', sel: 'mro', follow: true, time: undefined, rate: 1 },
       { view: 'solar', sel: 'voyager-1', follow: true, time: undefined, rate: 1 },
     ]);

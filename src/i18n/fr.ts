@@ -113,9 +113,9 @@ export const fr: Messages = {
     'Chaque étoile du catalogue est placée à sa vraie distance autour du Soleil. Faites glisser pour tourner la carte, puis appuyez sur Suivant.',
   'tutorial.stars.mapClose': 'Fermez la carte.',
   'tutorial.favorites.open': 'Les favoris gardent les vues que vous aimez. Ouvrez-les.',
-  'tutorial.favorites.apollo': 'Choisissez Apollo 11 parmi les exemples.',
+  'tutorial.favorites.apollo': 'Choisissez Apollo 17 parmi les exemples.',
   'tutorial.favorites.observe':
-    'La vue Lune s’ouvre sur le site d’Apollo 11, où des humains ont marché sur la Lune pour la première fois en 1969.',
+    'La vue Lune s’ouvre au-dessus du site d’Apollo 17, dans la vallée de Taurus-Littrow, avec le trajet de la jeep lunaire des derniers astronautes en 1972.',
   'tutorial.settings.open': 'Dernière étape : ouvrez les réglages.',
   'tutorial.settings.close':
     'Voici la qualité d’image, les effets, les commandes, et le bouton pour refaire cette visite. Fermez la fenêtre.',
@@ -511,7 +511,7 @@ export const fr: Messages = {
   'info.terrain': 'Terrain',
   'info.terrainSources': 'Modèles de relief orbitaux (HiRISE, CTX, HRSC, MOLA) ; couleur reconstituée',
   'info.terrainSourcesMoon':
-    'Modèles de relief orbitaux (LROC NAC, LOLA) ; carte globale ombrée par les images LROC NAC',
+    'Modèles de relief orbitaux (LROC NAC, Kaguya, LOLA) ; carte globale ombrée par les images LROC NAC et Kaguya',
   'info.showTraverse': 'Montrer le trajet parcouru',
   'info.showTraverseKm': 'Montrer le trajet parcouru ({km} km)',
   'info.liveFeed': 'Position mise à jour chaque jour depuis le flux de points de passage de la NASA',

@@ -521,8 +521,8 @@ function main(): void {
       (m) =>
         new m.Tutorial(i18n, {
           openLink: (query) => openLink(query),
-          startFollow: () => {
-            if (!follow.active) view?.toggleFollow();
+          startFollow: (distanceKm) => {
+            if (!follow.active) view?.toggleFollow(distanceKm);
           },
           select: (sel) => void view?.selectId(sel),
         }),

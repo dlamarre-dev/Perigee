@@ -129,8 +129,11 @@ export interface View {
   /** Low-rate UI refresh (a few times per second). */
   uiTick(nowMs: number): void;
   click(xCss: number, yCss: number, double: boolean): void;
-  /** Keyboard F: follow the selected object, or stop following (no-op without a selection). */
-  toggleFollow(): void;
+  /**
+   * Keyboard F: follow the selected object, or stop following (no-op without a selection). `distanceKm`: frame it
+   * from this distance instead of its own (the guided tour; views may ignore it).
+   */
+  toggleFollow(distanceKm?: number): void;
   /**
    * Selects an object by its `sel` URL value (undefined clears the selection), as a link would; false when the
    * view does not know it. Used by the embed API (./embedApi.ts).

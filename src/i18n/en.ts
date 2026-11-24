@@ -106,9 +106,9 @@ export const en = {
     'Every star of the catalogue is placed at its true distance around the Sun. Drag to turn the map, then press Next.',
   'tutorial.stars.mapClose': 'Close the map.',
   'tutorial.favorites.open': 'Favorites keep views you like. Open them.',
-  'tutorial.favorites.apollo': 'Pick Apollo 11 among the examples.',
+  'tutorial.favorites.apollo': 'Pick Apollo 17 among the examples.',
   'tutorial.favorites.observe':
-    'The Moon view opens on the Apollo 11 landing site, where people first walked on the Moon in 1969.',
+    'The Moon view opens over the Apollo 17 landing site, in the Taurus–Littrow valley, with the path of the last astronauts’ lunar rover in 1972.',
   'tutorial.settings.open': 'Last stop: open the settings.',
   'tutorial.settings.close':
     'Here are the image quality, the effects, the controls, and the button to replay this tour. Close the window.',
@@ -496,7 +496,7 @@ export const en = {
   'info.terrain': 'Terrain',
   'info.terrainSources': 'Orbital elevation models (HiRISE, CTX, HRSC, MOLA); reconstructed colour',
   'info.terrainSourcesMoon':
-    'Orbital elevation models (LROC NAC, LOLA); the global map shaded by LROC NAC images',
+    'Orbital elevation models (LROC NAC, Kaguya, LOLA); the global map shaded by LROC NAC and Kaguya images',
   'info.showTraverse': 'Show the path driven',
   'info.showTraverseKm': 'Show the path driven ({km} km)',
   'info.liveFeed': 'Position updated daily from NASA’s rover waypoint feed',

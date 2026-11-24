@@ -476,7 +476,7 @@ the "up" vector and causes gimbal lock at the poles).
   sprite hidden except the starfield and the Sun's halo, `keepInPhoto`). Title (file name and PNG iTXt `Title`):
   brand, followed object (else the view's body), displayed date and time in the display zone. A toast confirms (3 s).
 - Favorites (star button between the languages and the settings, "Favorites" in the phone menu,
-  `src/ui/FavoritesDialog.ts`, About's frame): four fixed examples in real time (ISS followed, Apollo 11's site, MRO
+  `src/ui/FavoritesDialog.ts`, About's frame): four fixed examples in real time (ISS followed, Apollo 17's site followed from 20 km, MRO
   followed, Voyager 1 followed), then "Add the current view" (fifth row: the URL plus `follow=1` while following), then
   the saved views, each deletable after a confirmation, "Clear all" at the bottom (confirmed too). A web page cannot read or write the browser's bookmarks
   (extensions only; approved 2026-10-27), so saved favorites are Perigee links in `localStorage`
@@ -490,7 +490,7 @@ the "up" vector and causes gimbal lock at the poles).
   offering the guided tour or free exploration. The tour (`src/ui/tutorial/`, loaded on demand; also from the settings
   window and `?tutorial=1`) lights one control at a time in a dimmed top-layer popover that blocks everything else
   (moved into a modal dialog while one is open), then lets the visitor look around while following each object:
-  the ISS through the filters, LRO, Curiosity, Saturn, Voyager 1, Sirius and its star map, Apollo 11 from the
+  the ISS through the filters, LRO, Curiosity (followed from 5 km), Saturn, Voyager 1, Sirius and its star map, Apollo 17 from the
   favorites, the settings. Steps are selectors and URL/DOM done-signals (`steps.ts`); what hides a target (the ☰
   menu, a closed panel, a phone's detail sheet, a closed section) is lit first.
 - Machine interface (for AI teaching assistants): `src/engine/` is a headless engine (no DOM or WebGL) over the

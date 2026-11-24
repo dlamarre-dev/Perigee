@@ -14,6 +14,8 @@ export interface TutorialStep {
   readonly done?: () => boolean;
   /** Observe step: free camera and a Next button; `follow` first follows the selection. */
   readonly observe?: 'follow' | 'look';
+  /** With `observe: 'follow'`: the framing distance (km), instead of the object's own. */
+  readonly followKm?: number;
   /** A wider hole than the lit control (a whole window to read); clicks still reach only what is inside. */
   readonly hole?: string;
   /** False: the blocked part is not darkened (the 3D view must be seen, e.g. time running faster). */
@@ -89,8 +91,8 @@ export const TUTORIAL_STEPS: readonly TutorialStep[] = [
     target: 'button.result[data-site="curiosity-current"]',
     done: () => view() === 'mars' && param('sel') === 'site:curiosity-current',
   },
-  // A site on the ground: the camera glides to it, no following.
-  { text: 'tutorial.mars.observe', observe: 'look' },
+  // A rover on its terrain: followed from 5 km, the crater's relief around it.
+  { text: 'tutorial.mars.observe', observe: 'follow', followKm: 5 },
   // The solar system: Saturn, then Voyager 1.
   {
     text: 'tutorial.solar.tab',
@@ -136,16 +138,16 @@ export const TUTORIAL_STEPS: readonly TutorialStep[] = [
     target: 'dialog.star-map[open] .dialog-actions .btn:last-child',
     done: () => !isOpen('dialog.star-map'),
   },
-  // Favorites: Apollo 11.
+  // Favorites: Apollo 17 (the link follows its site, framed from 20 km).
   {
     text: 'tutorial.favorites.open',
     target: '.favorites-button',
-    done: () => isOpen('dialog.favorites') || param('sel') === 'site:apollo-11',
+    done: () => isOpen('dialog.favorites') || param('sel') === 'site:apollo-17',
   },
   {
     text: 'tutorial.favorites.apollo',
-    target: 'dialog.favorites[open] a.favorite-link[href*="apollo-11"]',
-    done: () => param('sel') === 'site:apollo-11' && !isOpen('dialog.favorites'),
+    target: 'dialog.favorites[open] a.favorite-link[href*="apollo-17"]',
+    done: () => param('sel') === 'site:apollo-17' && !isOpen('dialog.favorites'),
   },
   { text: 'tutorial.favorites.observe', observe: 'follow' },
   // Settings: open and close.

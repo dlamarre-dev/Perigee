@@ -1512,14 +1512,14 @@ export class PlanetaryView implements View {
     return undefined;
   }
 
-  toggleFollow(): void {
+  toggleFollow(distanceKm?: number): void {
     // Following supersedes a framing requested by the selection but not applied yet.
     this.pendingFrame = false;
     if (this.host.follow.active) this.host.follow.stop();
-    else if (this.selection) this.startFollowing();
+    else if (this.selection) this.startFollowing(distanceKm);
   }
 
-  private startFollowing(): void {
+  private startFollowing(framingKm?: number): void {
     const sel = this.selection;
     const pos = this.scenePositionOf(sel);
     if (!sel || !pos) return;
@@ -1532,6 +1532,7 @@ export class PlanetaryView implements View {
     const body = radiusKm !== undefined ? bodyFollow(radiusKm) : undefined;
     const modelKm = modelFollowDistanceKm(target);
     const distanceKm =
+      framingKm ??
       body?.distanceKm ??
       // A rover on the ground is seen from 20 m at least, so the terrain around it shows too.
       (modelKm !== undefined && sel.kind === 'site' ? Math.max(modelKm, GROUND_FOLLOW_KM) : modelKm) ??
