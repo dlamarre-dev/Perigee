@@ -168,7 +168,7 @@ based on **stale** elements, are drawn dimmed or dashed and flagged in the panel
 - **Time zone**: dates and times are shown in your computer's time zone; click the zone name in the time bar
   to pick UTC or any other zone.
 - **Favorites**: the star button in the top bar (_Favorites_ in the phone menu) opens a list of views to jump
-  to: four examples in real time (the ISS, Apollo 11's landing site, Mars Reconnaissance Orbiter and Voyager 1,
+  to: four examples in real time (the ISS, Apollo 17's landing site, Mars Reconnaissance Orbiter and Voyager 1,
   followed), then the views you saved with _Add the current view_ (view, date, selection, filters, following).
   Picking one switches to its view and date and glides to the object. Up to 50 saved favorites stay in your
   browser (a web page cannot write to the browser's own bookmarks); delete one, or clear them all, after a

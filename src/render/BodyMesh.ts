@@ -66,6 +66,14 @@ const fragmentShader = /* glsl */ `
   uniform vec3 patchDir;
   uniform float patchCos;
   uniform float patchSide;
+  // Terrain patch (src/render/TerrainPatch.ts): a square bounded by four great circles around terrainC, drawn
+  // by the terrain once faded in (the same screen-door dither on both sides, so the two never overlap or leave
+  // a hole while it fades).
+  uniform vec3 terrainC;
+  uniform vec3 terrainE;
+  uniform vec3 terrainN;
+  uniform float terrainTan;
+  uniform float terrainFade;
   varying vec2 vUv;
   varying vec3 vNormalW;
   varying vec3 vPositionW;
@@ -165,6 +173,13 @@ const fragmentShader = /* glsl */ `
   void main() {
     // Local patch (see BodyMesh.setLocalPatch): the sphere leaves the cap to the patch, the patch draws only it.
     if (patchSide != 0.0 && (dot(normalize(vBody), patchDir) > patchCos) == (patchSide > 0.0)) discard;
+    if (terrainTan > 0.0) {
+      vec3 tp = normalize(vBody);
+      float tc = dot(tp, terrainC);
+      float dither = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
+      if (tc > 0.0 && abs(dot(tp, terrainE)) < terrainTan * tc && abs(dot(tp, terrainN)) < terrainTan * tc &&
+          dither < terrainFade) discard;
+    }
     #include <logdepthbuf_fragment>
     vec3 n = normalize(vNormalW);
     float cosSun = dot(n, sunDirection);
@@ -241,6 +256,8 @@ const surfaceProbe = new Mesh(new BufferGeometry(), new MeshBasicMaterial({ side
 const PATCH_CAP_RAD = 0.01;
 /** Facets whose centre lies this far beyond the cap are included, so the patch covers the whole cap. */
 const PATCH_MARGIN_RAD = 0.05;
+/** The patch's own cap reaches this far beyond the sphere's cut-out (~0.7 km on Mars). */
+const PATCH_OVERLAP_RAD = 2e-4;
 
 /** Cross-fade between a body's two maps (s). */
 const ALT_FADE_S = 0.8;
@@ -331,6 +348,11 @@ export class BodyMesh {
         patchDir: { value: new Vector3(1, 0, 0) },
         patchCos: { value: 1 },
         patchSide: { value: 0 },
+        terrainC: { value: new Vector3(1, 0, 0) },
+        terrainE: { value: new Vector3(0, 1, 0) },
+        terrainN: { value: new Vector3(0, 0, 1) },
+        terrainTan: { value: 0 },
+        terrainFade: { value: 0 },
         ...o.clouds,
         ...(o.relief !== undefined && {
           normalMap: { value: placeholderTexture([128, 128, 255], true) },
@@ -464,6 +486,9 @@ export class BodyMesh {
         ...uniforms,
         patchOffset: { value: new Vector3(origin[0], origin[1], origin[2]) },
         patchSide: { value: -1 },
+        // A little wider than the sphere's cut-out: the two tests round differently in Float32, and a cap of
+        // exactly the same size left a dotted ring of pixels both discarded. The overlap draws the same facets.
+        patchCos: { value: Math.cos(PATCH_CAP_RAD + PATCH_OVERLAP_RAD) },
       },
       vertexShader,
       fragmentShader,
@@ -474,6 +499,52 @@ export class BodyMesh {
     (uniforms['patchDir'] as { value: Vector3 }).value.set(dir[0], dir[1], dir[2]);
     (uniforms['patchCos'] as { value: number }).value = Math.cos(PATCH_CAP_RAD);
     (uniforms['patchSide'] as { value: number }).value = 1;
+  }
+
+  /**
+   * Leaves a terrain patch's square to it (src/render/TerrainPatch.ts): the square of half-side `tanHalf` (in
+   * units of the radius) on the plane tangent at `c`, drawn by the terrain at `fade` (0–1); undefined: none.
+   */
+  setTerrainCut(frame: { c: Vec3; e: Vec3; n: Vec3 } | undefined, tanHalf = 0, fade = 0): void {
+    const u = this.mesh.material.uniforms;
+    (u['terrainTan'] as { value: number }).value = frame ? tanHalf : 0;
+    (u['terrainFade'] as { value: number }).value = fade;
+    if (!frame) return;
+    (u['terrainC'] as { value: Vector3 }).value.set(...frame.c);
+    (u['terrainE'] as { value: Vector3 }).value.set(...frame.e);
+    (u['terrainN'] as { value: Vector3 }).value.set(...frame.n);
+  }
+
+  /**
+   * The triangles of the full sphere within `angleRad` of a body-frame direction, as flat body-frame coordinates
+   * (km, nine per triangle): the ground a terrain patch rests on at its edge.
+   */
+  facetsNear(dirBody: Vec3, angleRad: number): Float64Array {
+    const geometry = this.full ?? this.mesh.geometry;
+    const pos = geometry.getAttribute('position');
+    const index = geometry.getIndex();
+    const count = index ? index.count : pos.count;
+    const vertex = (k: number): number => (index ? index.getX(k) : k);
+    const n = Math.hypot(dirBody[0], dirBody[1], dirBody[2]);
+    const cosSelect = Math.cos(angleRad);
+    const out: number[] = [];
+    for (let k = 0; k < count; k += 3) {
+      const a = vertex(k);
+      const b = vertex(k + 1);
+      const c = vertex(k + 2);
+      const cx = pos.getX(a) + pos.getX(b) + pos.getX(c);
+      const cy = pos.getY(a) + pos.getY(b) + pos.getY(c);
+      const cz = pos.getZ(a) + pos.getZ(b) + pos.getZ(c);
+      const cos = (cx * dirBody[0] + cy * dirBody[1] + cz * dirBody[2]) / (Math.hypot(cx, cy, cz) * n);
+      if (cos < cosSelect) continue;
+      for (const v of [a, b, c]) out.push(pos.getX(v), pos.getY(v), pos.getZ(v));
+    }
+    return Float64Array.from(out);
+  }
+
+  /** Whether the relief normal map is drawn (its shading is matched by a terrain patch's edge). */
+  get hasRelief(): boolean {
+    return this.mesh.material.defines['RELIEF'] !== undefined;
   }
 
   /** Largest distance from the centre to the drawn surface (the radius, or a shape's farthest vertex). */

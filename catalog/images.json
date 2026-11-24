@@ -825,6 +825,19 @@
       "sources": ["https://photojournal.jpl.nasa.gov/catalog/PIA05755"]
     },
     {
+      "id": "site-opportunity-last",
+      "target": "site:opportunity-last",
+      "kind": "illustration",
+      "file": "https://upload.wikimedia.org/wikipedia/commons/d/d8/NASA_Mars_Rover.jpg",
+      "credit": "NASA/JPL/Cornell University, Maas Digital LLC",
+      "licence": "public-domain",
+      "verified": "2026-11-23",
+      "sources": [
+        "https://commons.wikimedia.org/wiki/File:NASA_Mars_Rover.jpg",
+        "https://photojournal.jpl.nasa.gov/catalog/PIA04413"
+      ]
+    },
+    {
       "id": "site-phoenix",
       "target": "site:phoenix",
       "kind": "illustration",

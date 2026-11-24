@@ -20,10 +20,13 @@ export interface Favorite {
   readonly saved: boolean;
 }
 
-/** The fixed examples, in real time: the ISS followed, Apollo 11's site, MRO followed, Voyager 1 followed. */
+/**
+ * The fixed examples, in real time: the ISS followed, Apollo 17's site followed (framed from 20 km over its
+ * terrain), MRO followed, Voyager 1 followed.
+ */
 export const EXAMPLE_FAVORITES: readonly Favorite[] = [
   '?sel=25544&follow=1',
-  '?view=moon&sel=site%3Aapollo-11',
+  '?view=moon&sel=site%3Aapollo-17&follow=1',
   '?view=mars&sel=mro&follow=1',
   '?view=solar&sel=voyager-1&follow=1',
 ].map((query) => ({ query, saved: false }));

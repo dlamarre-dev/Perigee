@@ -1221,12 +1221,12 @@ export const TOPICS: readonly Topic[] = [
       'Six missions Apollo ont posé des astronautes sur la Lune entre 1969 et 1972 ; leurs sites d’alunissage sont montrés ci-dessous sur la Lune telle qu’elle tourne en ce moment.',
     ),
     description: L(
-      'The six Apollo landing sites on the Moon, with their coordinates, dates and photos, in a 3D view of the Moon.',
-      'Les six sites d’alunissage d’Apollo sur la Lune, avec leurs coordonnées, leurs dates et leurs photos, dans une vue 3D de la Lune.',
+      'The six Apollo landing sites, with coordinates, dates and photos, in a 3D view on their real lunar relief, with the lunar rovers’ paths.',
+      'Les six sites Apollo, avec coordonnées, dates et photos, dans une vue 3D sur leur relief lunaire réel, avec les trajets des jeeps lunaires.',
     ),
     intro: L(
-      'Between July 1969 and December 1972, six Apollo missions landed on the Moon and twelve astronauts walked on its surface. All the landings were on the side that faces the Earth, so that the crews could talk with Mission Control directly. The first sites were flat, safe plains; later missions, with more experience and the lunar rover, went to hills, valleys and mountains chosen by geologists. Apollo 13, in 1970, never landed after an explosion on the way. The sites are still there: the Lunar Reconnaissance Orbiter has photographed the descent stages, the rovers and the astronauts’ footpaths from orbit.',
-      'Entre juillet 1969 et décembre 1972, six missions Apollo se sont posées sur la Lune et douze astronautes ont marché à sa surface. Tous les alunissages ont eu lieu sur la face tournée vers la Terre, pour que les équipages puissent parler directement avec le centre de contrôle. Les premiers sites étaient des plaines plates et sûres ; les missions suivantes, avec plus d’expérience et la jeep lunaire, sont allées vers des collines, des vallées et des montagnes choisies par des géologues. Apollo 13, en 1970, ne s’est jamais posée après une explosion en route. Les sites sont toujours là : le Lunar Reconnaissance Orbiter a photographié depuis l’orbite les étages de descente, les jeeps et les sentiers des astronautes.',
+      'Between July 1969 and December 1972, six Apollo missions landed on the Moon and twelve astronauts walked on its surface. All the landings were on the side that faces the Earth, so that the crews could talk with Mission Control directly. The first sites were flat, safe plains; later missions, with more experience and the lunar rover, went to hills, valleys and mountains chosen by geologists. Apollo 13, in 1970, never landed after an explosion on the way. The sites are still there: the Lunar Reconnaissance Orbiter has photographed the descent stages, the rovers and the astronauts’ footpaths from orbit. In the 3D view, each site sits on its real relief, mapped from lunar orbit, and Apollo 15, 16 and 17 show the paths driven by their lunar rovers.',
+      'Entre juillet 1969 et décembre 1972, six missions Apollo se sont posées sur la Lune et douze astronautes ont marché à sa surface. Tous les alunissages ont eu lieu sur la face tournée vers la Terre, pour que les équipages puissent parler directement avec le centre de contrôle. Les premiers sites étaient des plaines plates et sûres ; les missions suivantes, avec plus d’expérience et la jeep lunaire, sont allées vers des collines, des vallées et des montagnes choisies par des géologues. Apollo 13, en 1970, ne s’est jamais posée après une explosion en route. Les sites sont toujours là : le Lunar Reconnaissance Orbiter a photographié depuis l’orbite les étages de descente, les jeeps et les sentiers des astronautes. Dans la vue 3D, chaque site repose sur son relief réel, cartographié depuis l’orbite lunaire, et Apollo 15, 16 et 17 montrent les trajets parcourus par leurs jeeps lunaires.',
     ),
     faq: [
       {
@@ -1259,8 +1259,8 @@ export const TOPICS: readonly Topic[] = [
       'Apollo 11 s’est posé le 20 juillet 1969 dans la mer de la Tranquillité, sur la face de la Lune toujours tournée vers la Terre ; le site est montré ci-dessous.',
     ),
     description: L(
-      'The Apollo 11 landing site in the Sea of Tranquillity: coordinates, photo and a 3D view of the place on the Moon.',
-      'Le site d’alunissage d’Apollo 11 dans la mer de la Tranquillité : coordonnées, photo et vue 3D de l’endroit sur la Lune.',
+      'The Apollo 11 landing site in the Sea of Tranquillity: coordinates, photo and a 3D view of the place on its real lunar relief.',
+      'Le site d’alunissage d’Apollo 11 dans la mer de la Tranquillité : coordonnées, photo et vue 3D de l’endroit sur son relief lunaire réel.',
     ),
     intro: L(
       'On 20 July 1969, the lunar module Eagle landed in the Sea of Tranquillity, a dark, flat plain of old lava near the Moon’s equator. Neil Armstrong and Buzz Aldrin spent about two and a half hours walking outside, collecting 21.5 kg of rocks and setting up experiments, while Michael Collins circled overhead in the command module Columbia. The plain had been chosen because it was smooth and lit by a low morning Sun, but Armstrong had to steer past a field of boulders by hand and landed with less than a minute of fuel to spare. One of their instruments, a mirror for laser beams sent from the Earth, still works today.',
@@ -1340,8 +1340,8 @@ export const TOPICS: readonly Topic[] = [
       'Le rover Perseverance de la NASA explore le cratère Jezero sur Mars depuis 2021 ; sa dernière position publiée est montrée ci-dessous.',
     ),
     description: L(
-      'The latest position of NASA’s Perseverance rover in Jezero crater, from NASA’s traverse map, with a 3D view of Mars.',
-      'La dernière position du rover Perseverance de la NASA dans le cratère Jezero, d’après la carte de trajet de la NASA, avec une vue 3D de Mars.',
+      'The latest position of NASA’s Perseverance rover in Jezero crater, from NASA’s traverse map, in 3D on the real terrain with the path it has driven.',
+      'La dernière position du rover Perseverance dans le cratère Jezero, d’après la carte de trajet de la NASA, en 3D sur le terrain réel avec le trajet parcouru.',
     ),
     intro: L(
       'Perseverance landed in Jezero crater on 18 February 2021. Billions of years ago, a river flowed into this crater and built a delta in a lake, the kind of place where traces of ancient microbial life could be preserved. The car-sized rover drills rock cores and seals them in tubes for a future mission to bring back to the Earth; it carried the small helicopter Ingenuity, the first aircraft to fly on another world. It has since climbed out of the crater onto its rim. The position here is the latest one published by NASA from the rover’s driving logs, so it can lag a few days behind.',
@@ -1378,8 +1378,8 @@ export const TOPICS: readonly Topic[] = [
       'Le rover Curiosity de la NASA gravit le mont Sharp dans le cratère Gale sur Mars depuis 2012 ; sa dernière position publiée est montrée ci-dessous.',
     ),
     description: L(
-      'The latest position of NASA’s Curiosity rover on Mount Sharp in Gale crater, from NASA’s traverse map, with a 3D view of Mars.',
-      'La dernière position du rover Curiosity de la NASA sur le mont Sharp dans le cratère Gale, d’après la carte de trajet de la NASA, avec une vue 3D de Mars.',
+      'The latest position of NASA’s Curiosity rover on Mount Sharp in Gale crater, from NASA’s traverse map, in 3D on the real terrain with its path driven.',
+      'La dernière position du rover Curiosity sur le mont Sharp, cratère Gale, d’après la carte de trajet de la NASA, en 3D sur le terrain réel avec le trajet parcouru.',
     ),
     intro: L(
       'Curiosity landed in Gale crater on 6 August 2012, lowered on cables by a hovering “sky crane”. Within months it found that the crater once held a lake whose water could have supported microbes. Since then the rover has been climbing Mount Sharp, a 5 km high mountain of layered rock in the middle of the crater: each layer is a page in the history of Mars’s climate, from wet to dry. Curiosity runs on the heat of decaying plutonium, like the Voyager probes, which lets it work through dusty seasons. The position here is the latest one NASA published from the rover’s driving logs.',

@@ -46,10 +46,12 @@ export function sunDiscVisible(
   for (const s of spheres) {
     const to: Vec3 = [s.centreKm[0] - cameraKm[0], s.centreKm[1] - cameraKm[1], s.centreKm[2] - cameraKm[2]];
     const d = Math.hypot(...to);
-    if (d <= s.radiusKm) return 0;
+    // A camera inside the sphere stands on ground that dips below it (a crater under a bound raised for the
+    // mountains): its horizon is then the plane through the camera, not a sky fully covered.
+    const radiusKm = Math.min(s.radiusKm, d * (1 - 1e-9));
     // Only what stands before the Sun.
-    if (d - s.radiusKm >= sunDistanceKm) continue;
-    const bodyAngle = Math.asin(s.radiusKm / d);
+    if (d - radiusKm >= sunDistanceKm) continue;
+    const bodyAngle = Math.asin(radiusKm / d);
     covered += discOverlap(sunAngle, bodyAngle, angleBetween(toSun, to)) / (Math.PI * sunAngle * sunAngle);
     if (covered >= 1) return 0;
   }

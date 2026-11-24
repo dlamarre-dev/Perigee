@@ -37,6 +37,7 @@ export const fr: Messages = {
   'effects.sunGlare': 'Éblouissement du Soleil et reflets d’objectif',
   'effects.glass': 'Vitre de vaisseau spatial',
   'effects.warp': 'Bulle de distorsion au-delà de la vitesse de la lumière',
+  'effects.terrain': 'Terrain des sites d’atterrissage martiens',
   'effects.relief': 'Relief',
   'effects.clouds': 'Nuages terrestres (illustratifs)',
   'effects.gasMotion': 'Gaz en mouvement (Vénus, géantes)',
@@ -112,9 +113,9 @@ export const fr: Messages = {
     'Chaque étoile du catalogue est placée à sa vraie distance autour du Soleil. Faites glisser pour tourner la carte, puis appuyez sur Suivant.',
   'tutorial.stars.mapClose': 'Fermez la carte.',
   'tutorial.favorites.open': 'Les favoris gardent les vues que vous aimez. Ouvrez-les.',
-  'tutorial.favorites.apollo': 'Choisissez Apollo 11 parmi les exemples.',
+  'tutorial.favorites.apollo': 'Choisissez Apollo 17 parmi les exemples.',
   'tutorial.favorites.observe':
-    'La vue Lune s’ouvre sur le site d’Apollo 11, où des humains ont marché sur la Lune pour la première fois en 1969.',
+    'La vue Lune s’ouvre au-dessus du site d’Apollo 17, dans la vallée de Taurus-Littrow, avec le trajet de la jeep lunaire des derniers astronautes en 1972.',
   'tutorial.settings.open': 'Dernière étape : ouvrez les réglages.',
   'tutorial.settings.close':
     'Voici la qualité d’image, les effets, les commandes, et le bouton pour refaire cette visite. Fermez la fenêtre.',
@@ -507,6 +508,12 @@ export const fr: Messages = {
   'info.semiAxes': 'Demi-axes',
   'info.sol': 'Sol',
   'info.odometry': 'Distance parcourue',
+  'info.terrain': 'Terrain',
+  'info.terrainSources': 'Modèles de relief orbitaux (HiRISE, CTX, HRSC, MOLA) ; couleur reconstituée',
+  'info.terrainSourcesMoon':
+    'Modèles de relief orbitaux (LROC NAC, Kaguya, LOLA) ; carte globale ombrée par les images LROC NAC et Kaguya',
+  'info.showTraverse': 'Montrer le trajet parcouru',
+  'info.showTraverseKm': 'Montrer le trajet parcouru ({km} km)',
   'info.liveFeed': 'Position mise à jour chaque jour depuis le flux de points de passage de la NASA',
 
   'mars.loading': 'Chargement des éphémérides martiennes…',
@@ -630,7 +637,7 @@ export const fr: Messages = {
   'music.frameTitle': 'Lecteur SoundCloud : NASA Explorers: Apollo Soundtrack',
   'music.note': 'Lecteur fourni par SoundCloud, chargé seulement à l’ouverture.',
   'app.canvasLabel':
-    'Vue 3D. Glissez ou utilisez les flèches ou ZQSD (WASD en QWERTY) pour tourner, Alt (Option) + glisser ou Alt + flèches pour déplacer la vue, A/E (Q/E en QWERTY) pour le roulis, +/− pour zoomer, R pour réinitialiser, F pour suivre la sélection. Les objets sont listés dans le panneau latéral.',
+    'Vue 3D. Glissez ou utilisez les flèches ou ZQSD (WASD en QWERTY) pour tourner, Alt (Option) + glisser ou Alt + flèches pour déplacer la vue (près du sol, haut et bas avancent et reculent), A/E (Q/E en QWERTY) pour le roulis, +/− pour zoomer, R pour réinitialiser, F pour suivre la sélection. Les objets sont listés dans le panneau latéral.',
   'app.offline': 'Hors ligne : données en cache',
   'app.updateReady': 'Une nouvelle version de Périgée est disponible.',
   'app.dataReady': 'Des données plus récentes sont disponibles.',

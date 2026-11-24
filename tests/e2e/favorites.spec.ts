@@ -10,7 +10,7 @@ test('favorites: examples, save the current view, open it from another view, del
   await expect(dialog).toBeVisible();
   // The four fixed examples, then the save button.
   await expect(dialog.locator('.favorite:not(.saved)')).toHaveCount(4);
-  await expect(dialog.locator('.favorite-name').nth(1)).toHaveText('Apollo 11');
+  await expect(dialog.locator('.favorite-name').nth(1)).toHaveText('Apollo 17');
   await expect(dialog.locator('.favorites-list > li').nth(4)).toContainText('Add the current view');
   await dialog.locator('.favorites-save').click();
   await expect(dialog.locator('.favorites-status')).toContainText('added');

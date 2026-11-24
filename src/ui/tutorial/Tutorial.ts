@@ -16,8 +16,8 @@ import { TUTORIAL_STEPS, type TutorialStep } from './steps';
 export interface TutorialHost {
   /** Moves the app to a link (query string), as a favorite does. */
   readonly openLink: (query: string) => Promise<void>;
-  /** Follows the current selection, when it is not followed yet. */
-  readonly startFollow: () => void;
+  /** Follows the current selection, when it is not followed yet (from `distanceKm` when given). */
+  readonly startFollow: (distanceKm?: number) => void;
   /** Selects an object of the current view by its URL id (its panel opens). */
   readonly select: (sel: string) => void;
 }
@@ -191,7 +191,7 @@ export class Tutorial {
     // The visitor may have closed the object's panel (or picked another) while looking around: bring it back.
     if (step?.select && new URLSearchParams(window.location.search).get('sel') !== step.select)
       this.app.select(step.select);
-    if (step?.observe === 'follow') this.app.startFollow();
+    if (step?.observe === 'follow') this.app.startFollow(step.followKm);
     this.render();
   }
 

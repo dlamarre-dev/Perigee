@@ -58,6 +58,11 @@ export interface DatasetToWrite {
   readonly shards?: { readonly path: string; readonly norad: (record: never) => number };
   /** Text index written next to the dataset (earth.gp names). */
   readonly names?: { readonly path: string; readonly text: string };
+  /**
+   * mars.rovers: the rovers' paths driven, written next to the dataset (entry field `traverses`). When absent, or
+   * when it shrinks below MIN_RATIO_VS_PREVIOUS of the published points, the previous file stays published.
+   */
+  readonly traverses?: { readonly path: string; readonly count: number; readonly payload: unknown };
 }
 
 /** Checks every dataset against the guard first, then writes all of them or none. */
@@ -91,6 +96,29 @@ export async function publishDatasets(
       await writeFile(namesFile, namesGz);
       namesSha256 = sha256(namesGz);
     }
+    const previousTraverses = manifest.datasets[d.key]?.traverses;
+    let traverses = previousTraverses;
+    if (d.traverses) {
+      if (d.traverses.count < (previousTraverses?.count ?? 0) * MIN_RATIO_VS_PREVIOUS) {
+        console.warn(
+          `${d.traverses.path}: ${d.traverses.count} points, fewer than half the published ones; kept`,
+        );
+      } else {
+        const tGz = gzipSync(Buffer.from(JSON.stringify(d.traverses.payload)), { level: 9 });
+        const tFile = join(dataDir, d.traverses.path);
+        await mkdir(dirname(tFile), { recursive: true });
+        await writeFile(tFile, tGz);
+        traverses = {
+          path: d.traverses.path,
+          fetchedAt: d.fetchedAt.toISOString(),
+          count: d.traverses.count,
+          sha256: sha256(tGz),
+        };
+        console.log(
+          `wrote ${d.traverses.path}: ${d.traverses.count} points, ${(tGz.byteLength / 1024).toFixed(0)} KiB`,
+        );
+      }
+    }
     next.datasets[d.key] = {
       path: d.path,
       source: d.source,
@@ -102,6 +130,7 @@ export async function publishDatasets(
         ? { shards: { count: SHARD_COUNT, path: d.shards.path, ...shardIndex } }
         : {}),
       ...(d.names && namesSha256 ? { names: d.names.path, namesSha256 } : {}),
+      ...(traverses ? { traverses } : {}),
     };
     console.log(`wrote ${d.path}: ${d.count} records, ${(gz.byteLength / 1024).toFixed(0)} KiB`);
   }

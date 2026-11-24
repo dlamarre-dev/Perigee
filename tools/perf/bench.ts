@@ -2,6 +2,7 @@
  * Performance bench: main-thread cost per view on the production build with the published data.
  *
  *   npm run data:pull && npm run build && npx tsx tools/perf/bench.ts [--throttle 4] [--seconds 10] [--quality low]
+ *     [--only <text>]
  *
  * Serves dist/ with `vite preview`, opens each scenario in headless Chromium (software WebGL, so GPU numbers are
  * not meaningful; main-thread numbers are) and reports, over a fixed window after loading: script and task time
@@ -32,7 +33,12 @@ interface Scenario {
   readonly query: string;
   /** Text the page shows once the view has its data. */
   readonly ready: string;
+  /** Turn the camera (left arrow held) during the measure. */
+  readonly turning?: boolean;
 }
+
+const GALE = 'lang=en&view=mars&rate=0&sel=site:curiosity-current&follow=1';
+const JEZERO = 'lang=en&view=mars&rate=0&sel=site:perseverance-current&follow=1';
 
 const SCENARIOS: readonly Scenario[] = [
   { name: 'earth ×1', query: 'lang=en', ready: 'shown of' },
@@ -43,7 +49,16 @@ const SCENARIOS: readonly Scenario[] = [
   { name: 'mars', query: 'lang=en&view=mars', ready: 'Mars Reconnaissance Orbiter' },
   { name: 'solar', query: 'lang=en&view=solar', ready: 'Jupiter' },
   { name: 'solar ×100000', query: 'lang=en&view=solar&rate=100000', ready: 'Jupiter' },
+  // Mars terrain (medium tier and up): on the ground at Gale and Jezero, still and turning.
+  { name: 'mars Gale ground', query: GALE, ready: 'Rover (last known position)' },
+  { name: 'mars Gale ground turning', query: GALE, ready: 'Rover (last known position)', turning: true },
+  { name: 'mars Jezero ground turning', query: JEZERO, ready: 'Rover (last known position)', turning: true },
 ];
+/** `--only <text>`: the scenarios whose name contains it. */
+const ONLY = ((): string | undefined => {
+  const i = args.indexOf('--only');
+  return i >= 0 ? args[i + 1] : undefined;
+})();
 
 /**
  * Counts WebGL contexts and messages to workers from the page's own scripts. Kept as source text: tsx would
@@ -95,7 +110,7 @@ async function run(): Promise<void> {
   const browser = await chromium.launch({ args: gpuArgs });
   const rows: Record<string, string | number>[] = [];
   try {
-    for (const s of SCENARIOS) {
+    for (const s of SCENARIOS.filter((x) => !ONLY || x.name.includes(ONLY))) {
       const context = await browser.newContext({
         viewport: { width: 1400, height: 850 },
         serviceWorkers: 'block',
@@ -112,7 +127,9 @@ async function run(): Promise<void> {
       await page.waitForTimeout(3000);
       const before = await metrics(cdp);
       const b0 = (await page.evaluate(START_FRAMES)) as number;
+      if (s.turning) await page.keyboard.down('ArrowLeft');
       await page.waitForTimeout(SECONDS * 1000);
+      if (s.turning) await page.keyboard.up('ArrowLeft');
       const after = await metrics(cdp);
       const end = (await page.evaluate(READ)) as { frames: number; messages: number; contexts: number };
       const per = (k: string): number => ((after[k] ?? 0) - (before[k] ?? 0)) / SECONDS;
@@ -127,6 +144,11 @@ async function run(): Promise<void> {
         'GL contexts': end.contexts,
       });
       await context.close();
+    }
+    if (ONLY) {
+      console.log(`CPU throttling ×${THROTTLE}, window ${SECONDS} s`);
+      console.table(rows);
+      return;
     }
     // WebGL contexts after switching views five times.
     const context = await browser.newContext({

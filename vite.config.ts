@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { runnerImport, type Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
@@ -74,7 +74,7 @@ function lastChange(...paths: string[]): string {
 function assetVersions(): Record<string, string> {
   if (process.env['VITEST']) return {};
   const versions: Record<string, string> = {};
-  for (const dir of ['textures', 'models', 'shapes', 'images', 'landing']) {
+  for (const dir of ['textures', 'models', 'shapes', 'images', 'landing', 'traverses']) {
     for (const entry of readdirSync(join('public', dir), { recursive: true, withFileTypes: true })) {
       if (!entry.isFile()) continue;
       const file = join(entry.parentPath, entry.name);
@@ -82,6 +82,16 @@ function assetVersions(): Record<string, string> {
       versions[path] = createHash('sha256').update(readFileSync(file)).digest('hex').slice(0, 10);
     }
   }
+  // Terrain tiles carry their index's content hash; only the indexes are listed here.
+  if (existsSync(join('public', 'terrain')))
+    for (const id of readdirSync(join('public', 'terrain'))) {
+      const file = join('public', 'terrain', id, 'terrain.json');
+      if (existsSync(file))
+        versions[`terrain/${id}/terrain.json`] = createHash('sha256')
+          .update(readFileSync(file))
+          .digest('hex')
+          .slice(0, 10);
+    }
   return versions;
 }
 
@@ -210,6 +220,9 @@ export default defineConfig({
     __PERIGEE_ASSETS__: JSON.stringify(assets),
   },
   plugins: [basisTranscoder(), versionFile(), apiDocuments(), landingPages()],
+  // The terrain tool's downloads (gigabytes) and the thousands of tiles it rewrites are not source files: watching
+  // them stalled the dev server during a build.
+  server: { watch: { ignored: ['**/tools/*/src/**', '**/public/terrain/**'] } },
   build: {
     target: 'es2022',
     sourcemap: true,

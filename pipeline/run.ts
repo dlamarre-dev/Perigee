@@ -21,6 +21,7 @@ import { LATEST_LEAP_SECOND } from '../src/astro/leapSeconds';
 import { slowBodyDue } from './refresh';
 import {
   LandingSitesSchema,
+  RoverTraversesSchema,
   LaunchSitesSchema,
   MissionsCatalogSchema,
   EarthScienceCatalogSchema,
@@ -101,7 +102,7 @@ import {
   type SmallBodyEphemerisToWrite,
 } from './publish';
 import { mergeSupplemental } from './supgp';
-import { fetchRoverPositions } from './rovers';
+import { fetchRoverPositions, fetchRoverTraverses } from './rovers';
 import { SWPC_REGIONS_URL, fetchSunRegions } from './sun';
 
 const LOCAL_MIN_INTERVAL_MS = 2 * 3600_000;
@@ -473,6 +474,23 @@ async function runRovers(dataDir: string): Promise<void> {
   for (const [id, p] of Object.entries(positions)) {
     console.log(`${id}: sol ${p.sol}, ${p.latDeg.toFixed(5)}, ${p.lonDeg.toFixed(5)}`);
   }
+  const traverses = await fetchRoverTraverses([mars]);
+  // A rover whose traverse failed this run keeps its published one.
+  const published = (await readManifest(dataDir)).datasets['mars.rovers']?.traverses;
+  if (published) {
+    try {
+      const previous = RoverTraversesSchema.parse(
+        JSON.parse(gunzipSync(await readFile(join(dataDir, published.path))).toString('utf8')),
+      );
+      for (const [id, t] of Object.entries(previous)) traverses[id] ??= t;
+    } catch (err) {
+      console.warn('Previous traverses unreadable:', err instanceof Error ? err.message : err);
+    }
+  }
+  const points = Object.values(traverses).reduce((n, t) => n + t.lonLatDeg.length / 2, 0);
+  for (const [id, t] of Object.entries(traverses)) {
+    console.log(`${id}: traverse of ${t.lonLatDeg.length / 2} points, ${(t.lengthM / 1000).toFixed(2)} km`);
+  }
   await publishDatasets(dataDir, [
     {
       key: 'mars.rovers',
@@ -481,6 +499,9 @@ async function runRovers(dataDir: string): Promise<void> {
       fetchedAt,
       count: Object.keys(positions).length,
       payload: positions,
+      ...(points > 0
+        ? { traverses: { path: 'mars/traverses.json.gz', count: points, payload: traverses } }
+        : {}),
     },
   ]);
 }

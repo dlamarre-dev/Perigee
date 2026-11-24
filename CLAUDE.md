@@ -285,6 +285,60 @@ No single API provides "active probes + landing sites". We maintain:
   2026-10-21, ticket CCR-171-85084): never copied; catalogue entries link to them instead (`model3d`, a
   `https://scifleet.esa.int/model/<id>/` viewer page, listed after the mission page in the panel's sources,
   hidden in the phone layout since the Unity viewer warns that phones are unsupported; their server sends no CORS headers, so the app cannot load them anyway).
+- Mars landing-site terrain (added 2026-11-22, effect `terrain`, medium tier and up): `catalog/terrains.json` (64 km
+  squares for the rovers: Gale for Curiosity, Jezero for Perseverance and Ingenuity, Gusev for Spirit, Meridiani for
+  Opportunity and Schiaparelli; 32 km for the landers, added 2026-11-23: Viking 1 and 2, Pathfinder, Phoenix, InSight,
+  Zhurong, Beagle 2; none for Mars 2, 3 and 6, whose places are only approximate; Moon terrains added 2026-11-23,
+  `body: "moon"`: 32 km at the six Apollo sites, see below) built offline by
+  `tools/terrain/build.ts` into `public/terrain/<id>/` (a square on the plane tangent at its centre, gnomonic,
+  `src/astro/terrainFrame.ts`; quadtree of tiles with 129² heights, gzip `.bin`, and a 256² WebP colour image; levels
+  0–3 everywhere, 4 where a CTX DTM covers, 4–5 where a HiRISE DTM covers, down to `maxLevel` (8 on 64 km: ≈2 m
+  vertices, ≈1 m pixels) along the paths driven and around the sites). Heights: USGS HiRISE DTM mosaics (MSL Gale
+  1 m, Mars 2020 TRN Jezero 1 m) or the controlled HiRISE DTMs of the USGS analysis-ready data (CC0 COGs found with
+  its STAC API, equirectangular or, at Phoenix, polar stereographic; several per terrain, first listed on top), else
+  controlled CTX DTMs (~20 m, same source), else HRSC level-4 DTMs (several blended by weights that fade over 20
+  cells from each one's valid edge, so their boundaries leave no step), else MOLA MEGDR 64 px/deg, each shifted by
+  its median difference onto the first model covering a tenth of the square (others onto the layers below), relative to the mean around the
+  edge (relative relief true, absolute altitude not: the globe has none) and eased to 0 over the outer 15 %. Height
+  grids are quantised to 1 % of the vertex spacing and stored as planar-prediction residuals, byte planes split
+  (`src/data/terrainHeights.ts`, ~4× smaller after gzip than plain 16-bit). Colour: HRSC red/green/blue reflectance,
+  haze removed (dark-object subtraction), scaled to the globe map's mean over the square and pulled 40 % towards
+  its grey (the raw channels over-saturate the dunes), times the luminance of HiRISE orthophotos (also over the globe's colour where HRSC has none; Gale: the
+  USGS 25 cm orthophoto with its external `.ovr` overviews; Jezero: the Mars 2020 TRN ortho; elsewhere the 1 m RED orthoimages
+  of the controlled DTMs) over its ~100 m mean; at Zhurong, whose HRSC images of the flat plain are 2–3 grey levels of
+  striped noise, the globe's colour shaded by the CTX orthoimage up to 2 km (`meanM`) and the HiRISE one
+  ("reconstructed colour", labelled; HRSC is CC BY-SA 3.0 IGO, approved for terrain textures 2026-11-22, and so
+  are the derived tiles), easing into the globe map at the edge. `--count` lists the tiles planned, `--upto=<level>`
+  builds a quick preview. Sources are read by HTTP range (only the rows and columns needed, cached in the ignored
+  `tools/terrain/src/`); the ESA PSA now requires an account, so HRSC comes from the NASA PDS Geosciences Node
+  (found with the ODE REST API). Moon (Apollo 11, 12, 14–17): heights from the LROC NAC DTMs (2–5 m GeoTIFFs of
+  the PDS imaging archive, equirectangular at the site's latitude, downloaded whole: the archive's CloudFront
+  answers 429, Retry-After an hour, to thousands of small range requests), else the USGS Kaguya Terrain Camera DTMs
+  (~35 m, CC0), else the LOLA 118 m global DEM (`elevation.base`, half metres); no colour data: the globe's WAC map
+  shaded by the NAC orthophotos (PDS3 float32, read in 8 MB blocks by `imgWindow`; a 2 m or 5 m copy, `coarse`,
+  for the whole square) and the Kaguya orthoimages (~10 m, up to 4 so their shadows fill each other), both up to
+  1 km (`meanM`). The Apollo 15–17 Lunar Roving Vehicle traverses come from the Apollo Analyst's Notebook map
+  services (`tools/traverses/apollo.ts` → `public/traverses/apollo-1x.json`, pieces chained from the LM, `breaks`
+  where a gap exceeds 20 m: 23.6, 20.2 and 31.1 km mapped of the ~28, 27 and 36 km driven). Client:
+  `src/render/TerrainPatch.ts` (tiles refined at > 5 px vertex spacing,
+  10 px below the high tier, at most 2 built per frame, those under the selected site requested and built first, parent kept in quadrants whose child is missing, skirts, double-sided; vertices on the
+  globe's own facets plus height, relative to each tile's centre; the body's light, its map and atmosphere rim
+  blended in at the edge), loaded within 400 km of a terrain; the body shader cuts out its square
+  (`BodyMesh.setTerrainCut`, four great circles) with the same screen-door dither as the fade, so it never pops.
+  Sites, rovers, the path driven (rebuilt at most every 1.5 s) and the camera's ground follow the drawn tiles
+  (`groundDistanceKm`, a quadtree walk); a site's model waits for a tile of its terrain under it and 2 s more (its
+  marker shows meanwhile; its label goes while followed and large enough, like a spacecraft's), then eases onto the finer ones (0.6 s); a rover faces along its last 5 m driven (`src/astro/pathHeading.ts`,
+  north without a path). Over a terrain the camera may come down to 4 m above the ground
+  (`View.closestApproachKm`, eased back to the usual limit 60 km beyond the square): the zoom is logarithmic in
+  the height over that ground (`OrbitLimits.zoomFromSurface`), rotation and keys slow with it, and within 20 km
+  of the pivot Alt + up/down walks along the view axis. Following a rover frames it from 20 m at least, a site without a model from 20 km (down to 20 m over its terrain); picking
+  another object while following hands the follow over, the glide rising over a long way between two close views
+  (`arcOrbit` in `src/camera/orbitMath.ts`). Below 8 km over a terrain, rays towards the Sun's disc test its
+  relief (`TerrainPatch.rayHitsGround`, every 150 ms), so the glare sets behind a crater rim. Mars's daytime sky
+  (`src/render/AtmosphereSky.ts`: butterscotch, paler at the horizon, a blue-white halo around the Sun; opacity
+  from the camera's height over an 11 km scale height and the Sun's elevation) hides the stars low in the
+  atmosphere and weakens the glare by up to 60 %. Index `terrain.json` lists the tiles and a content hash (`?v=`
+  on the tiles; only indexes are in the asset map).
 - Sky (all views): NASA SVS Deep Star Maps 2020 (`src/render/SkyMesh.ts`, J2000 plate carrée, EXR tone-mapped by
   `tools/textures/exr.ts`); 4k KTX2 by default, 8k UASTC (~25 MB) only on large high-density screens.
 - Sun: procedural photosphere shader (`src/render/SunMesh.ts`: limb darkening, granulation); sunspots from the
@@ -422,7 +476,7 @@ the "up" vector and causes gimbal lock at the poles).
   sprite hidden except the starfield and the Sun's halo, `keepInPhoto`). Title (file name and PNG iTXt `Title`):
   brand, followed object (else the view's body), displayed date and time in the display zone. A toast confirms (3 s).
 - Favorites (star button between the languages and the settings, "Favorites" in the phone menu,
-  `src/ui/FavoritesDialog.ts`, About's frame): four fixed examples in real time (ISS followed, Apollo 11's site, MRO
+  `src/ui/FavoritesDialog.ts`, About's frame): four fixed examples in real time (ISS followed, Apollo 17's site followed from 20 km, MRO
   followed, Voyager 1 followed), then "Add the current view" (fifth row: the URL plus `follow=1` while following), then
   the saved views, each deletable after a confirmation, "Clear all" at the bottom (confirmed too). A web page cannot read or write the browser's bookmarks
   (extensions only; approved 2026-10-27), so saved favorites are Perigee links in `localStorage`
@@ -436,7 +490,7 @@ the "up" vector and causes gimbal lock at the poles).
   offering the guided tour or free exploration. The tour (`src/ui/tutorial/`, loaded on demand; also from the settings
   window and `?tutorial=1`) lights one control at a time in a dimmed top-layer popover that blocks everything else
   (moved into a modal dialog while one is open), then lets the visitor look around while following each object:
-  the ISS through the filters, LRO, Curiosity, Saturn, Voyager 1, Sirius and its star map, Apollo 11 from the
+  the ISS through the filters, LRO, Curiosity (followed from 5 km), Saturn, Voyager 1, Sirius and its star map, Apollo 17 from the
   favorites, the settings. Steps are selectors and URL/DOM done-signals (`steps.ts`); what hides a target (the ☰
   menu, a closed panel, a phone's detail sheet, a closed section) is lit first.
 - Machine interface (for AI teaching assistants): `src/engine/` is a headless engine (no DOM or WebGL) over the
@@ -495,7 +549,7 @@ the "up" vector and causes gimbal lock at the poles).
   for the user follow `lang` (EN/FR: notes, warnings, highlights, labels in `src/engine/notes.ts`, compass points
   with O for west in French texts); codes stay English in every language (`direction: "WNW"`, `light: "umbra"`),
   with a localised label beside them where a person reads them. perigee-mcp
-  1.10.1 has 19 tools. Architecture, observability,
+  1.10.2 has 19 tools. Architecture, observability,
   load tests (`npm run mcp:load`, `tools/loadtest/mcp-load.ts`) and troubleshooting: `docs/machine-interface.md`.
 - Landing pages ("guides", added 2026-10-30): one common search per page (`src/landing/topics.ts`:
   `id`, theme, `kind` picking the live widgets, engine ids, the embedded view, EN/FR slug, question, description,
@@ -829,6 +883,13 @@ the audit flags:
   re-check its size, any moon, its MPC number and whether the IAU recognises it; likewise any IAU decision on the
   other candidates.
 - Mars rover positions come from NASA MMGIS waypoint feeds (`catalog/landing-sites/mars.json` `feed`, daily).
+  Their paths driven (added 2026-11-22) come from the MMGIS traverse GeoJSON (`feed.traverse`, fetched by the same
+  `rovers` run, reformatted only: segments joined, points < 0.5 m apart dropped; `data/mars/traverses.json.gz`,
+  extra field `traverses` of the `mars.rovers` manifest entry, kept when a run fails or shrinks), and for the
+  finished Spirit and Opportunity from the PDS Analyst's Notebook tables (`tools/traverses/mer.ts` →
+  `public/traverses/<mission>.json`, site field `traverse`). A selected site of the mission shows its path
+  (`src/render/TraverseLine.ts`: on the drawn ground, raised with the viewing distance for the log depth buffer),
+  behind a checkbox of its panel (URL `trav=0`). Zhurong has no public traverse table.
 
 ## 14. Code conventions
 

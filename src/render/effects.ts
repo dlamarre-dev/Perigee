@@ -8,9 +8,18 @@
 import { quality, type QualityTier } from './quality';
 
 export type EffectName =
-  'relief' | 'clouds' | 'gasMotion' | 'sunspots' | 'modelLighting' | 'sunGlare' | 'glass' | 'warp';
+  | 'relief'
+  | 'terrain'
+  | 'clouds'
+  | 'gasMotion'
+  | 'sunspots'
+  | 'modelLighting'
+  | 'sunGlare'
+  | 'glass'
+  | 'warp';
 export const EFFECT_NAMES: readonly EffectName[] = [
   'relief',
+  'terrain',
   'clouds',
   'gasMotion',
   'sunspots',
@@ -23,6 +32,8 @@ export const EFFECT_NAMES: readonly EffectName[] = [
 /** Lowest tier drawing each effect. Sunspots are cheap: a loop over a few groups on the Sun's pixels only. */
 const MIN_TIER: Readonly<Record<EffectName, QualityTier>> = {
   relief: 'high',
+  // Real terrain at the Mars landing sites: tiles loaded near a site only (src/render/TerrainPatch.ts).
+  terrain: 'medium',
   clouds: 'high',
   gasMotion: 'high',
   sunspots: 'medium',

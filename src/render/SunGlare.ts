@@ -260,6 +260,11 @@ export class SunGlare {
   private readonly viewport = new Vector4();
   private visible = 0;
   private power = 0;
+  /**
+   * Daytime sky around the camera (0–1, `AtmosphereSky.density`): the dust spreads the Sun's light into the sky,
+   * so the glare and the flare weaken (by up to 60 %).
+   */
+  haze = 0;
   /** Within NEAR_KM of the Sun (hysteresis): mesh drawn, window allowed. */
   private near = true;
   private dimProgress = 0;
@@ -401,8 +406,10 @@ export class SunGlare {
     sunKm: Vec3,
     spheres: readonly SunOccluderSphere[],
     modelBlocks?: (pointKm: Vec3) => boolean,
+    /** Share of the disc left by what the view tests itself (a terrain's relief). */
+    occlusionVisible = 1,
   ): void {
-    let visible = sunDiscVisible(cameraKm, sunKm, this.radiusKm, spheres);
+    let visible = sunDiscVisible(cameraKm, sunKm, this.radiusKm, spheres) * occlusionVisible;
     if (visible > 0 && modelBlocks) {
       const samples = sunDiscSamples(cameraKm, sunKm, this.radiusKm);
       const blocked = samples.filter((p) => modelBlocks(p)).length;
@@ -428,7 +435,10 @@ export class SunGlare {
     const discPx = on && front?.onScreen ? front.discPx : undefined;
     // Beyond the speed of light, no light comes from behind the motion (warp bubble).
     const seen = front
-      ? this.visible * this.power * warpFront(this.view.copy(this.world).sub(camera.position))
+      ? this.visible *
+        this.power *
+        (1 - 0.6 * this.haze) *
+        warpFront(this.view.copy(this.world).sub(camera.position))
       : 0;
     if (discPx !== undefined) vis.value = seen;
     (this.glass.material.uniforms['uSunLight'] as { value: number }).value =

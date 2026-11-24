@@ -115,6 +115,15 @@ export const DatasetEntrySchema = z.object({
     .string()
     .regex(/^[0-9a-f]{64}$/)
     .optional(),
+  /** mars.rovers: gzip JSON of the rovers' paths driven (RoverTraversesSchema), loaded when a rover is selected. */
+  traverses: z
+    .object({
+      path: z.string(),
+      fetchedAt: z.string(),
+      count: z.number().int().nonnegative(),
+      sha256: z.string().regex(/^[0-9a-f]{64}$/),
+    })
+    .optional(),
 });
 export type DatasetEntry = z.infer<typeof DatasetEntrySchema>;
 
@@ -670,6 +679,110 @@ export const ImagesCatalogSchema = z.object({
 export type ImagesCatalog = z.infer<typeof ImagesCatalogSchema>;
 
 /** catalog/landing-sites/<body>.json — planetocentric coordinates, east-positive longitudes. */
+/**
+ * catalog/terrains.json: real terrain around landing sites (tools/terrain/build.ts → public/terrain/<id>/,
+ * src/render/TerrainPatch.ts). A square of `sizeKm` around `centre` on the body's tangent plane, tiled as a
+ * quadtree: the coarse levels everywhere, finer ones where the metre-scale and ~20 m models cover, the finest
+ * along the paths driven and around the sites. Mars: heights from the HiRISE DTMs, else the CTX DTMs, else the
+ * HRSC DTMs, else MOLA; colour from HRSC's red, green and blue channels, its detail from the HiRISE images'
+ * luminance. Moon: heights from the LROC NAC DTMs, else the LOLA global DEM (`base`); the globe's colour shaded by
+ * the NAC orthophotos' luminance.
+ */
+export const TerrainsCatalogSchema = z.object({
+  verified: isoDate,
+  terrains: z.array(
+    z.object({
+      id: z.string().regex(/^[a-z0-9-]+$/),
+      /** The body (Mars when absent). */
+      body: z.enum(['mars', 'moon']).optional(),
+      name: localized,
+      /** Landing-site ids (catalog/landing-sites/<body>.json) drawn on this terrain. */
+      sites: z.array(z.string()).min(1),
+      centre: z.object({ latDeg: z.number().min(-90).max(90), lonDeg: z.number().min(-180).max(180) }),
+      sizeKm: z.number().positive().max(200),
+      maxLevel: z.number().int().min(3).max(10),
+      /** Finest levels: within `bufferM` of these missions' paths driven, and `aroundSitesM` of the sites. */
+      detail: z.object({
+        missions: z.array(z.string()),
+        bufferM: z.number().positive(),
+        aroundSitesM: z.number().positive(),
+      }),
+      elevation: z.object({
+        /**
+         * Metre-scale DTMs: USGS HiRISE DTMs or DTM mosaics on Mars, LROC NAC DTMs on the Moon (GeoTIFF,
+         * equirectangular or polar stereographic, metres above the areoid or the reference sphere), first valid
+         * wins, each faded in from its edge.
+         */
+        hirise: z.array(z.url()).optional(),
+        /** USGS controlled CTX DTMs (same projections, ~20 m), between HiRISE and HRSC, first valid wins. */
+        ctx: z.array(z.url()).optional(),
+        /** HRSC level-4 DTMs (PDS3 `_da4.img`, metres above the areoid), blended. */
+        hrsc: z.array(z.url()),
+        /**
+         * Global DEM under everything (GeoTIFF, values × `scale` in metres); Mars uses MOLA's MEGDR when absent.
+         */
+        base: z.object({ url: z.url(), scale: z.number().positive().optional() }).optional(),
+      }),
+      image: z.object({
+        /**
+         * HiRISE (or CTX, or LROC NAC) orthoimages whose luminance gives the detail (GeoTIFF, or PDS3 `.IMG` for
+         * the NAC orthophotos; same projections), first valid
+         * wins; `overviews`: a file's external overviews (GDAL `.ovr`), when it has none of its own; `meanM`: the
+         * image also shades the ground between ~100 m and this scale (a CTX image where HRSC has no usable colour).
+         */
+        detail: z
+          .array(
+            z.union([
+              z.url(),
+              z.object({
+                url: z.url(),
+                overviews: z.url().optional(),
+                /** A coarser copy of the image, read for the whole square (the full one only where finest). */
+                coarse: z.url().optional(),
+                meanM: z.number().min(200).optional(),
+              }),
+            ]),
+          )
+          .optional(),
+        /**
+         * HRSC level-4 reflectance channels (PDS3 `_re4`, `_gr4`, `_bl4`); none where the only images are flat
+         * noise (the globe's colour is used, shaded by the detail images).
+         */
+        colour: z.object({ red: z.url(), green: z.url(), blue: z.url() }).optional(),
+      }),
+      /** Size limit of the generated files (MB). */
+      budgetMB: z.number().positive(),
+      credits: z.array(localized).min(1),
+      sources: z.array(z.url()).min(1),
+    }),
+  ),
+});
+export type TerrainsCatalog = z.infer<typeof TerrainsCatalogSchema>;
+export type TerrainEntry = TerrainsCatalog['terrains'][number];
+
+/** public/terrain/<id>/terrain.json, written by tools/terrain/build.ts. */
+export const TerrainIndexSchema = z.object({
+  id: z.string(),
+  centre: z.object({ latDeg: z.number(), lonDeg: z.number() }),
+  /** Side of the square (m) on the tangent plane, radius of that plane (m). */
+  sizeM: z.number().positive(),
+  radiusM: z.number().positive(),
+  /** Vertices per tile side, colour pixels per tile side. */
+  grid: z.number().int().positive(),
+  tex: z.number().int().positive(),
+  /** Outer fraction of the half-side over which relief and colour ease into the body's. */
+  feather: z.number().min(0).max(1),
+  /** Tiles present, "level-i-j". */
+  tiles: z.array(z.string()),
+  /** Heights are stored relative to this (m above the areoid). */
+  heightRefM: z.number(),
+  /** Lowest and highest stored height (m, relative to heightRefM). */
+  heightRangeM: z.tuple([z.number(), z.number()]),
+  /** Hash of the tiles' contents, appended to their URLs (`?v=`). */
+  version: z.string(),
+});
+export type TerrainIndex = z.infer<typeof TerrainIndexSchema>;
+
 export const LandingSitesSchema = z.object({
   verified: isoDate,
   sites: z.array(
@@ -685,8 +798,18 @@ export const LandingSitesSchema = z.object({
       lonDeg: z.number().min(-180).max(180),
       /** Precision caveats or source discrepancies (shown in the info panel, so in both languages). */
       note: localized.optional(),
-      /** Live position feed (NASA MMGIS current waypoint, GeoJSON), refreshed daily by the pipeline. */
-      feed: z.object({ url: z.url(), solZeroDate: isoDate }).optional(),
+      /**
+       * Live position feed (NASA MMGIS current waypoint, GeoJSON), refreshed daily by the pipeline; `traverse`: the
+       * MMGIS GeoJSON of the whole path driven, fetched by the same run (data/mars/traverses.json.gz).
+       */
+      feed: z.object({ url: z.url(), solZeroDate: isoDate, traverse: z.url().optional() }).optional(),
+      /**
+       * A finished rover's path driven, a static file of public/ (RoverTraversesSchema entry) written by
+       * tools/traverses/; one site per mission carries it.
+       */
+      traverse: z
+        .object({ path: z.string().regex(/^traverses\/[a-z0-9-]+\.json$/), source: z.url() })
+        .optional(),
       sources: z.array(z.url()).min(1),
     }),
   ),
@@ -706,6 +829,29 @@ export const RoverPositionsSchema = z.record(
   }),
 );
 export type RoverPositions = z.infer<typeof RoverPositionsSchema>;
+
+/**
+ * data/mars/traverses.json.gz: the path each rover has driven, keyed by its `rover-last-known` site id, from the
+ * NASA MMGIS traverse GeoJSON (reformatted only: the segments joined in order, repeated points dropped).
+ * `lonLatDeg` is flat [lon, lat, lon, lat, …], planetocentric, east-positive in [-180, 180].
+ */
+export const RoverTraversesSchema = z.record(
+  z.string(),
+  z.object({
+    lonLatDeg: z.array(z.number()).refine((a) => a.length >= 4 && a.length % 2 === 0, 'pairs of lon, lat'),
+    /**
+     * Points (pair indices, ascending) that start a new piece: the path is not drawn from the point before
+     * (the Apollo roving-vehicle traverses are mapped in pieces).
+     */
+    breaks: z.array(z.number().int().positive()).optional(),
+    /** Path length summed from the feed's segments, metres. */
+    lengthM: z.number().nonnegative(),
+    /** Latest sol in the feed, when its segments carry one. */
+    lastSol: z.number().int().nonnegative().optional(),
+    source: z.url(),
+  }),
+);
+export type RoverTraverses = z.infer<typeof RoverTraversesSchema>;
 
 /**
  * data/sun/regions.json.gz: NOAA SWPC solar active regions, one record per region and observation day (the last

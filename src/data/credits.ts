@@ -103,9 +103,68 @@ export const DATA_CREDITS: readonly Credit[] = [
     url: 'https://commons.wikimedia.org',
   },
   {
+    name: 'HiRISE (NASA/JPL/University of Arizona), USGS Astrogeology',
+    detail: {
+      en: 'elevation and detail of the Mars landing-site terrains (DTMs and orthoimages, controlled by the USGS)',
+      fr: 'relief et détail des terrains des sites martiens (MNT et orthoimages, contrôlés par l’USGS)',
+    },
+    url: 'https://www.uahirise.org/',
+  },
+  {
+    name: 'CTX (NASA/JPL/Malin Space Science Systems), USGS Astrogeology',
+    detail: {
+      en: 'elevation around the HiRISE models of the Mars landing-site terrains (controlled DTMs)',
+      fr: 'relief autour des modèles HiRISE des terrains des sites martiens (MNT contrôlés)',
+    },
+    url: 'https://stac.astrogeology.usgs.gov/api/',
+  },
+  {
+    name: 'HRSC (ESA/DLR/FU Berlin)',
+    detail: {
+      en: 'colour and surrounding elevation of the Mars landing-site terrains, CC BY-SA 3.0 IGO',
+      fr: 'couleur et relief alentour des terrains des sites martiens, CC BY-SA 3.0 IGO',
+    },
+    url: 'https://pds-geosciences.wustl.edu/missions/mars_express/hrsc.htm',
+  },
+  {
+    name: 'LROC (NASA/GSFC/Arizona State University)',
+    detail: {
+      en: 'elevation and detail of the Apollo landing-site terrains (NAC DTMs and orthophotos)',
+      fr: 'relief et détail des terrains des sites Apollo (MNT et orthophotos NAC)',
+    },
+    url: 'https://www.lroc.im-ldi.com/',
+  },
+  {
+    name: 'Kaguya Terrain Camera (JAXA/SELENE), USGS Astrogeology, LOLA (NASA/GSFC)',
+    detail: {
+      en: 'elevation and detail around the LROC models of the Apollo landing-site terrains (DTMs and orthoimages, CC0; global LOLA DEM)',
+      fr: 'relief et détail autour des modèles LROC des terrains des sites Apollo (MNT et orthoimages, CC0 ; MNT global LOLA)',
+    },
+    url: 'https://stac.astrogeology.usgs.gov/api/',
+  },
+  {
+    name: 'Apollo Analyst’s Notebook (PDS Geosciences Node, Washington University in St. Louis)',
+    detail: {
+      en: 'the Apollo 15, 16 and 17 Lunar Roving Vehicle traverses',
+      fr: 'les trajets du véhicule lunaire d’Apollo 15, 16 et 17',
+    },
+    url: 'https://an.rsl.wustl.edu/apollo/',
+  },
+  {
     name: 'NASA MMGIS',
-    detail: { en: 'Mars rover traverses', fr: 'trajets des rovers martiens' },
+    detail: {
+      en: 'positions and paths driven of Curiosity and Perseverance',
+      fr: 'positions et trajets parcourus de Curiosity et Perseverance',
+    },
     url: 'https://mars.nasa.gov/maps/',
+  },
+  {
+    name: 'PDS Geosciences Node, MER Analyst’s Notebook',
+    detail: {
+      en: 'paths driven of Spirit and Opportunity',
+      fr: 'trajets parcourus de Spirit et Opportunity',
+    },
+    url: 'https://an.rsl.wustl.edu/mera/AN/pages/mer/mer_traverse.htm',
   },
   {
     name: 'Solar System Scope (INOVE)',

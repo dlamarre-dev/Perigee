@@ -1,6 +1,7 @@
 /** View B — Moon: lunar orbiters, landing/impact sites and the Earth at its true position. */
 import missionsJson from '../../catalog/missions.json';
 import sitesJson from '../../catalog/landing-sites/moon.json';
+import terrainsJson from '../../catalog/terrains.json';
 import type { ViewFactory } from '../app/View';
 import { Astronomy } from '../astro/astronomy';
 import { MOON_RADIUS_KM, moonToEarthKm, moonToSunKm } from '../astro/bodies';
@@ -8,7 +9,7 @@ import { DEG_TO_RAD } from '../astro/constants';
 import { latLonToUnit } from '../astro/frames';
 import { GM_KM3_S2 } from '../astro/kepler';
 import { PlanetaryView } from '../bodies/PlanetaryView';
-import { LandingSitesSchema, MissionsCatalogSchema } from '../data/schemas';
+import { LandingSitesSchema, MissionsCatalogSchema, TerrainsCatalogSchema } from '../data/schemas';
 
 export const createMoonView: ViewFactory = (host) =>
   new PlanetaryView(host, {
@@ -32,6 +33,7 @@ export const createMoonView: ViewFactory = (host) =>
     sunFromBodyKm: moonToSunKm,
     earthFromBodyKm: moonToEarthKm,
     siteLabelDistanceKm: 4500,
+    terrains: TerrainsCatalogSchema.parse(terrainsJson).terrains.filter((t) => t.body === 'moon'),
     keys: {
       panel: 'moon.panel',
       loading: 'moon.loading',

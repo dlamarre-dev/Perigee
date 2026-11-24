@@ -342,6 +342,12 @@ export async function describeView(
         ? 'Seuls les sites d’alunissage habités (Apollo) sont affichés.'
         : 'Only the crewed landing sites (Apollo) are shown.',
     );
+  if ((url.view === 'moon' || url.view === 'mars') && p.get('trav') === '0')
+    extra.push(
+      fr
+        ? 'Le trajet parcouru par le rover du site sélectionné est masqué.'
+        : 'The path driven by the selected site’s rover is hidden.',
+    );
   if (url.view === 'solar') {
     if (p.get('log') === '1') {
       extra.push(
