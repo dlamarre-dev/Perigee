@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { setRate } from './helpers';
 
 const card = (page: Page) => page.locator('.tutorial .tutorial-card');
 const ring = (page: Page) => page.locator('.tutorial .tutorial-ring');
@@ -34,9 +35,9 @@ test('the guided tour lights one control at a time and can be quit', async ({ pa
   // Time first: the 3D view is blocked but not darkened, so the speed-up shows.
   await expect(card(page)).toContainText('choose ×10');
   await expect(page.locator('.tutorial')).toHaveClass(/clear/);
-  await page.locator('.time-control button[data-rate="10"]').click();
+  await setRate(page, 10);
   await expect(card(page)).toContainText('choose ×1000');
-  await page.locator('.time-control button[data-rate="1000"]').click();
+  await setRate(page, 1000);
   await expect(page).toHaveURL(/rate=1000/);
   await expect(card(page)).toContainText('press Now');
   await page.locator('.time-control .now-button').click();
