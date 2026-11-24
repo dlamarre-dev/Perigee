@@ -355,6 +355,11 @@ describe('engine dwarf planets', () => {
     const v = JSON.stringify(await engine.describeView('?view=moon&sites=crewed', 'en'));
     expect(v).toMatch(/Only the crewed landing sites \(Apollo\) are shown/);
   });
+
+  it('says when the path driven is hidden', async () => {
+    const v = JSON.stringify(await engine.describeView('?view=moon&sel=site:apollo-17&trav=0', 'en'));
+    expect(v).toMatch(/path driven by the selected site’s rover is hidden/);
+  });
 });
 
 describe('engine asteroids', () => {

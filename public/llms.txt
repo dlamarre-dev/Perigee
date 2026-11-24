@@ -7,8 +7,8 @@ Site: https://perigee.info/ (English: `?lang=en`, French: `?lang=fr`). It is a s
 ## Views
 
 - [Earth](https://perigee.info/?lang=en): every active catalogued satellite (about 16,000), propagated with SGP4 from CelesTrak orbital elements (OMM), with launch sites, filters by operator, country, constellation, orbit type and object type, and the Moon.
-- [Moon](https://perigee.info/?lang=en&view=moon): active lunar orbiters from NASA/JPL Horizons ephemerides, and the landing and impact sites (Apollo, Luna, Chang'e, Chandrayaan, commercial landers).
-- [Mars](https://perigee.info/?lang=en&view=mars): Mars orbiters, Phobos and Deimos (Horizons), landing sites and the current rover positions (NASA MMGIS waypoint feeds).
+- [Moon](https://perigee.info/?lang=en&view=moon): active lunar orbiters from NASA/JPL Horizons ephemerides, and the landing and impact sites (Apollo, Luna, Chang'e, Chandrayaan, commercial landers); the six Apollo sites stand on real terrain (LROC NAC, Kaguya and LOLA elevation models, 32 km squares) with the Apollo 15–17 lunar rover paths.
+- [Mars](https://perigee.info/?lang=en&view=mars): Mars orbiters, Phobos and Deimos (Horizons), landing sites and the current rover positions (NASA MMGIS waypoint feeds); real terrain around the landing sites (HiRISE, CTX, HRSC and MOLA elevation models, 32–64 km squares, colour reconstructed from HRSC) and the paths driven by Curiosity, Perseverance, Spirit and Opportunity, on which the camera can come down to a few metres.
 - [Solar system](https://perigee.info/?lang=en&view=solar): planets and moons (astronomy-engine, JPL mean elements), dwarf planets and interplanetary probes (Horizons), with their trajectories; `candidates=1` draws and lists the dwarf planet candidates (Gonggong, Quaoar, Orcus, Sedna, 2026 ED138; ids `quaoar`, `2026-ed138`…).
 
 ## Guides (one question per page)
@@ -28,7 +28,7 @@ Static pages, each answering one common question live in the browser (where is t
 ## Links into the app
 
 URL parameters: `view` (`moon`, `mars`, `solar`; Earth by default), `lang` (`en`, `fr`), `sel` (selected object: a NORAD catalogue number such as `25544` for the ISS, a mission id, `site:<id>` for a landing site, or a planet id such as `jupiter`), `t` (ISO 8601 UTC instant, e.g. `2026-10-08T15:00:00Z`), `rate` (time multiplier, `0` pauses), `frame` (`inertial`).
-Example: https://perigee.info/?lang=en&view=moon&sel=site:apollo-11
+Example: https://perigee.info/?lang=en&view=moon&sel=site:apollo-17&follow=1 (a followed landing site is framed from 20 km over its terrain; a rover from 20 m; `trav=0` hides the path driven)
 More: `sel` also takes `moon:<id>` (moons in the solar view, e.g. `moon:titan`), `star:<id>` (named stars: `stars=1` names the bright ones, `nearby=1` those within 20 light-years; with `sel=star:<id>`, `map=1` opens the star's 3D map with the Sun and `pick=star:<id>` adds a star to compare, alone in the frame with `embed=1`), `comet:<id>` (comets: `comets=1` draws and lists them, positions from JPL Horizons, tails illustrative), `asteroid:<id>` (notable asteroids: `asteroids=1`), `sun`, and `moon` in the Earth view; `follow=1` follows the selected object. In the Mars view a rover's site (`sel=site:curiosity-current`, `site:perseverance-current`, `site:spirit-last`, `site:opportunity-last`) shows the path it has driven; `trav=0` hides it.
 
 ## For AI assistants and lesson pages: embed mode
