@@ -39,6 +39,7 @@ import {
 import { length, sub, type Vec3 } from '../astro/vec3';
 import type { TerrainIndex } from '../data/schemas';
 import { decodeHeights } from '../data/terrainHeights';
+import { STARLIGHT_SHARE, STARLIGHT_UNIFORM } from './lightAdaptation';
 
 /**
  * Vertex spacing on screen beyond which a tile gives way to its children (CSS px): 5 on the high tier, twice that
@@ -95,6 +96,7 @@ const fragmentShader = /* glsl */ `
   uniform float hasRelief;
   uniform vec3 sunDirection;
   uniform float ambient;
+  uniform float starlight;
   uniform float fade;
   uniform vec4 skip;
   varying vec2 vUv;
@@ -139,8 +141,10 @@ const fragmentShader = /* glsl */ `
     float cosUp = dot(normalize(vUpW), sunDirection);
     float dayMix = smoothstep(-0.09, 0.09, cosUp);
     float cosLight = mix(bodyCosSun(), dot(normalize(vNormalW), sunDirection), vEdge);
-    vec3 lit = day * (ambient + (1.0 - ambient) * clamp(cosLight * 1.15 + 0.1, 0.0, 1.0));
-    vec3 dark = day * ambient * 0.25;
+    float starAmbient = starlight * ${STARLIGHT_SHARE.toFixed(3)};
+    float amb = ambient + starAmbient;
+    vec3 lit = day * (amb + (1.0 - amb) * clamp(cosLight * 1.15 + 0.1, 0.0, 1.0));
+    vec3 dark = day * (ambient * 0.25 + starAmbient);
     vec3 color = mix(dark, lit, dayMix);
     // The body's atmosphere glow, from the sphere's normal like the body draws it.
     float rim = pow(1.0 - max(dot(normalize(vUpW), normalize(vViewDir)), 0.0), 3.0);
@@ -304,6 +308,7 @@ export class TerrainPatch {
     this.shared = {
       sunDirection: bodyUniforms['sunDirection'] ?? { value: null },
       ambient: bodyUniforms['ambient'] ?? { value: 0 },
+      starlight: STARLIGHT_UNIFORM,
       normalMap: bodyUniforms['normalMap'] ?? { value: null },
       dayMap: bodyUniforms['dayMap'] ?? { value: null },
       atmosphereColor: bodyUniforms['atmosphereColor'] ?? { value: new Color(0, 0, 0) },

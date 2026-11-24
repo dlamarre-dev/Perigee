@@ -697,6 +697,11 @@ h2[tabindex='-1']:focus {
   letter-spacing: 0.02em;
 }
 
+/* No badge for this object (a landing site): `display` would otherwise override the attribute. */
+.freshness[hidden] {
+  display: none;
+}
+
 .freshness::before {
   margin-top: 0.55em;
 }

@@ -37,6 +37,7 @@ import type { SunMesh } from './SunMesh';
 import type { Vec3 } from '../astro/vec3';
 import { effectUniform } from './effects';
 import { warpFront } from './WarpBubble';
+import { updateLightAdaptation } from './lightAdaptation';
 import { glarePower, sunDiscSamples, sunDiscVisible, type SunOccluderSphere } from './sunVisibility';
 
 /** Distance from the Sun's centre within which its mesh is drawn and the window dims (km), and the one beyond
@@ -427,6 +428,7 @@ export class SunGlare {
   }
 
   private prepare(renderer: WebGLRenderer, camera: Camera): void {
+    updateLightAdaptation(this.visible);
     const u = this.mesh.material.uniforms;
     const vis = u['uVis'] as { value: number };
     vis.value = 0;
