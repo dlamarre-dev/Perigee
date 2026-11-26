@@ -434,7 +434,8 @@ the "up" vector and causes gimbal lock at the poles).
   Camera position = `target + orientation · (0, 0, distance)`.
 - Left drag: **arcball** rotation around the centre — axis = `(Δy, Δx, 0)` expressed in the camera frame,
   angle ∝ displacement; `orientation = orientation · q(axis, angle)`, then normalise.
-- Right drag or two-finger twist: **roll** around the view axis (camera z).
+- Right drag or two-finger twist: **roll** around the view axis (camera z). The finger left after a pinch or a
+  three-finger drag turns nothing for 250 ms (fingers rarely lift together; `MULTI_TOUCH_GRACE_MS`).
 - Alt (Option) + left drag, Alt + arrows, or a three-finger drag (past a 12 px dead zone; two fingers only pinch
   and twist, a pinch moving their midpoint enough to pan by mistake): **pan** the pivot
   (`panVector`/`panBy`, the point under the pointer follows it); the pivot stays there on release, zoom, rotation

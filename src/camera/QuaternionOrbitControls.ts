@@ -85,6 +85,12 @@ const KEY_WALK_FRACTION = 0.1;
 const TOUCH_PAN_GAIN = 1;
 /** Three-finger drag: no pan until the fingers' centroid moved this far. */
 const TOUCH_PAN_DEAD_PX = 12;
+/**
+ * After a pinch or a three-finger drag, the finger left on the screen does not turn the view for this long: the
+ * fingers rarely lift together, and the last one's few pixels made a small turn (a streak flicking about in the
+ * warp bubble at solar-system scale).
+ */
+const MULTI_TOUCH_GRACE_MS = 250;
 
 type Direction = 'left' | 'right' | 'up' | 'down';
 
@@ -157,6 +163,8 @@ export class QuaternionOrbitControls {
   /** Three-finger gesture: centroid travel so far, and whether it has started panning. */
   private touchPanPx: [number, number] = [0, 0];
   private touchPanning = false;
+  /** When a multi-finger gesture last went down to one finger (event time, ms). */
+  private multiTouchEndMs = -Infinity;
   private readonly abort = new AbortController();
   private readonly fovYRad: number;
   /** A pan moved the pivot since the shell last asked (it then pushes the camera out of bodies by translation). */
@@ -481,6 +489,8 @@ export class QuaternionOrbitControls {
     prev.y = e.clientY;
     const dtS = Math.max(1e-3, (e.timeStamp - this.lastMoveTimeMs) / 1000);
     this.lastMoveTimeMs = e.timeStamp;
+    // The finger left after a pinch: followed, but no turn yet (the view resumes from where it stands then).
+    if (prev.touch && e.timeStamp - this.multiTouchEndMs < MULTI_TOUCH_GRACE_MS) return;
 
     if (prev.button === 2) {
       this.stateValue = this.bounded(roll(this.stateValue, dx * ROLL_RAD_PER_PX), this.stateValue);
@@ -544,7 +554,12 @@ export class QuaternionOrbitControls {
   }
 
   private onPointerUp(e: PointerEvent): void {
+    const wasMulti = this.pointers.size >= 2;
     this.pointers.delete(e.pointerId);
+    if (wasMulti && this.pointers.size === 1) {
+      this.multiTouchEndMs = e.timeStamp;
+      this.angularVelocity = [0, 0, 0];
+    }
     this.twistRad = 0;
     this.twistRolledRad = 0;
     // Stale velocity: the pointer stopped before being released.
