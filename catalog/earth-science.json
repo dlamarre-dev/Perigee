@@ -172,7 +172,9 @@
         "en": "ESA's X-ray Multi-Mirror Mission, with three X-ray telescopes and an optical/UV monitor, on a 48-hour elliptical orbit. Still observing more than 25 years after launch.",
         "fr": "Mission X-ray Multi-Mirror de l'ESA, dotée de trois télescopes à rayons X et d'un moniteur optique et UV, sur une orbite elliptique de 48 heures. Toujours en service plus de 25 ans après son lancement."
       },
-      "website": { "url": "https://www.esa.int/missions/about-us/directorates/science/xmm-newton/xmm-newton" },
+      "website": {
+        "url": "https://www.esa.int/missions/about-us/directorates/science/xmm-newton/xmm-newton"
+      },
       "model3d": {
         "url": "https://scifleet.esa.int/model/xmm_newton/"
       },
@@ -514,7 +516,9 @@
         "en": "ESA Earth Explorer carrying a radar altimeter. Still operating, well beyond its planned 3.5-year mission.",
         "fr": "Satellite Earth Explorer de l’ESA équipé d’un altimètre radar. Toujours en service, bien au-delà de sa mission prévue de 3 ans et demi."
       },
-      "website": { "url": "https://www.esa.int/missions/about-us/directorates/earth-observation-programmes/futureeo/cryosat" },
+      "website": {
+        "url": "https://www.esa.int/missions/about-us/directorates/earth-observation-programmes/futureeo/cryosat"
+      },
       "verified": "2026-11-14",
       "sources": [
         "https://www.esa.int/missions/about-us/directorates/earth-observation-programmes/futureeo/cryosat",

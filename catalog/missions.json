@@ -3046,7 +3046,9 @@
         "url": "https://scifleet.esa.int/model/comet_interceptor/"
       },
       "verified": "2026-10-31",
-      "sources": ["https://www.esa.int/missions/about-us/directorates/science/comet-interceptor/comet-interceptor"]
+      "sources": [
+        "https://www.esa.int/missions/about-us/directorates/science/comet-interceptor/comet-interceptor"
+      ]
     },
     {
       "id": "ceres",
