@@ -882,6 +882,8 @@ export const en = {
   'landing.unit.minS': '{m} min {s} s',
   'landing.unit.hMin': '{h} h {m} min',
   'landing.unit.dH': '{d} d {h} h',
+  'landing.unit.hMinS': '{h} h {m} min {s} s',
+  'landing.unit.dHMinS': '{d} d {h} h {m} min {s} s',
   'landing.unit.minutes': '{n} min',
   'landing.unit.hours': '{n} h',
   'landing.unit.days': '{n} days',

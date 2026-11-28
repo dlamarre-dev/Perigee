@@ -601,14 +601,14 @@
         "fr": "En orbite martienne depuis le 2003-12-25. Le comité du programme scientifique de l'ESA a approuvé une nouvelle prolongation en juin 2026 (auparavant confirmée jusqu'au 2026-12-31) ; un résumé de conférence de juillet 2026 décrit une prolongation proposée pour 2027–2029, avec des instruments en bon état technique. Publications d'images par l'ESA jusqu'en octobre 2026."
       },
       "website": {
-        "url": "https://www.esa.int/Science_Exploration/Space_Science/Mars_Express"
+        "url": "https://www.esa.int/missions/about-us/directorates/science/mars-express"
       },
       "model3d": {
         "url": "https://scifleet.esa.int/model/mars_express/"
       },
       "verified": "2026-11-07",
       "sources": [
-        "https://www.esa.int/Science_Exploration/Space_Science/Mars_Express",
+        "https://www.esa.int/missions/about-us/directorates/science/mars-express",
         "https://www.esa.int/Science_Exploration/Space_Science/ESA_science_missions_get_green_light_for_new_discoveries",
         "https://meetingorganizer.copernicus.org/EPSC2026/EPSC2026-1142.html",
         "https://en.wikipedia.org/wiki/Mars_Express",
@@ -701,7 +701,6 @@
       "verified": "2026-10-31",
       "sources": [
         "https://www.esa.int/Enabling_Support/Operations/ExoMars_TGO_operations",
-        "https://www.esa.int/Enabling_Support/Operations/A_Mars-velous_decade_Celebrating_ten_years_of_TGO",
         "https://ssd.jpl.nasa.gov/api/horizons_lookup.api?sstr=TGO"
       ]
     },
@@ -1478,7 +1477,7 @@
         "fr": "Arrivée à la comète le 2014-08-06; Philae s'est posé le 2014-11-12, a rebondi et s'est immobilisé dans un endroit ombragé, où il a fonctionné environ 60 heures. La comète s'éloignant du Soleil et l'énergie solaire diminuant, Rosetta a terminé sa mission par une descente contrôlée sur la comète le 2016-09-30; elle repose sur le petit lobe de 67P, comme Philae. JPL Horizons ne publie aucune trajectoire pour aujourd'hui : la sonde est donc listée sans position."
       },
       "website": {
-        "url": "https://www.esa.int/Science_Exploration/Space_Science/Rosetta"
+        "url": "https://www.esa.int/missions/about-us/directorates/science/rosetta/rosetta"
       },
       "model3d": {
         "url": "https://scifleet.esa.int/model/rosetta/"
@@ -1626,7 +1625,7 @@
         "fr": "Déplacé en août 2013 du point L2 Soleil-Terre vers une orbite de garage stable autour du Soleil; la dernière commande, envoyée le 2013-10-23 après l'épuisement du carburant restant, a éteint son émetteur. JPL Horizons publie sa trajectoire prédite : la position affichée est donc une prédiction, pas une mesure."
       },
       "website": {
-        "url": "https://www.esa.int/Science_Exploration/Space_Science/Planck"
+        "url": "https://www.esa.int/missions/about-us/directorates/science/planck/planck"
       },
       "model3d": {
         "url": "https://scifleet.esa.int/model/planck/"
@@ -1634,7 +1633,7 @@
       "verified": "2026-10-25",
       "sources": [
         "https://www.esa.int/Science_Exploration/Space_Science/Planck/Last_command_sent_to_ESA_s_Planck_space_telescope",
-        "https://www.esa.int/Science_Exploration/Space_Science/Planck",
+        "https://www.esa.int/missions/about-us/directorates/science/planck/planck",
         "https://ssd.jpl.nasa.gov/api/horizons_lookup.api?sstr=Planck"
       ]
     },
@@ -1670,7 +1669,7 @@
         "fr": "Fin des observations le 2013-04-29, à l'épuisement de son hélium liquide de refroidissement. Des poussées l'ont ensuite fait passer du point L2 Soleil-Terre à une orbite de garage autour du Soleil; la dernière commande, envoyée le 2013-06-17 après une ultime poussée qui avait vidé ses réservoirs, l'a éteint. JPL Horizons publie sa trajectoire prédite : la position affichée est donc une prédiction, pas une mesure."
       },
       "website": {
-        "url": "https://www.esa.int/Science_Exploration/Space_Science/Herschel"
+        "url": "https://www.esa.int/missions/about-us/directorates/science/herschel/herschel"
       },
       "model3d": {
         "url": "https://scifleet.esa.int/model/herschel/"
@@ -1754,7 +1753,7 @@
         "fr": "Confirmé : passivé et éteint le 2025-03-27 après avoir quitté L2 pour une orbite héliocentrique de retraite qui le maintient à plus de 10 millions de km de la Terre pendant au moins un siècle. Catalogue final pas avant fin 2030. JPL Horizons publie sa trajectoire héliocentrique prédite : la position affichée est donc une prévision."
       },
       "website": {
-        "url": "https://www.esa.int/Science_Exploration/Space_Science/Gaia"
+        "url": "https://www.esa.int/missions/about-us/directorates/science/gaia/gaia"
       },
       "model3d": {
         "url": "https://scifleet.esa.int/model/gaia/"
@@ -2103,7 +2102,7 @@
         "fr": "Prolongation approuvée par le Comité du programme scientifique de l'ESA (juin 2026). Survols de Vénus suivants 2028-03-18, 2029-06-10, 2030-09-02 pour atteindre 33° d'inclinaison. Prochain périhélie 2027-02-06 (0,28 UA)."
       },
       "website": {
-        "url": "https://www.esa.int/Science_Exploration/Space_Science/Solar_Orbiter"
+        "url": "https://www.esa.int/missions/about-us/directorates/science/solar-orbiter"
       },
       "model3d": {
         "url": "https://scifleet.esa.int/model/solar_orbiter/"
@@ -2152,7 +2151,7 @@
         "fr": "Module de transfert séparé le 2026-09-03, systèmes nominaux. Séparation de MPO (ESA) et Mio (JAXA) les 2026-12-09/10 ; phase scientifique à partir d'avril 2027. Arrivée retardée de 2025 par une anomalie d'alimentation des propulseurs en 2024."
       },
       "website": {
-        "url": "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo"
+        "url": "https://www.esa.int/missions/about-us/directorates/science/bepicolombo"
       },
       "model3d": {
         "url": "https://scifleet.esa.int/model/bepi_mcs/"
@@ -2201,7 +2200,7 @@
         "fr": "Troisième assistance gravitationnelle ; instruments allumés du 23 sept. au 3 oct. pour calibration sur la Terre et la Lune ; passage dans l'ombre de la Terre la nuit du 27 au 28 sept. Dernier survol de la Terre en janvier 2029, orbite de Ganymède en 2034."
       },
       "website": {
-        "url": "https://www.esa.int/Science_Exploration/Space_Science/Juice"
+        "url": "https://www.esa.int/missions/about-us/directorates/science/juice"
       },
       "model3d": {
         "url": "https://scifleet.esa.int/model/juice/"
@@ -2428,7 +2427,7 @@
         "fr": "L'ESA vise une arrivée en novembre 2026, un mois plus tôt que prévu (une page ESA plus ancienne mentionne un « rendez-vous impulsif » en octobre 2026). Deuxième manœuvre en espace lointain en mars 2026 (367 m/s). Étude de six mois des suites de l'impact de DART ; largage des CubeSats Milani et Juventas."
       },
       "website": {
-        "url": "https://www.esa.int/Space_Safety/Hera"
+        "url": "https://www.esa.int/missions/about-us/directorates/operations/space-safety/hera"
       },
       "verified": "2026-10-31",
       "sources": [
@@ -2594,7 +2593,7 @@
         "fr": "Prolongation approuvée par le Comité du programme scientifique de l'ESA les 10-11 juin 2026, l'une de 13 missions prolongées (BepiColombo, Cheops, Einstein Probe, Hinode, Hubble, IRIS, Mars Express, Proba-3, SOHO, Solar Orbiter, Webb, XMM-Newton, XRISM). Date de fin de la nouvelle extension toujours non précisée dans les sources consultées à ce jour."
       },
       "website": {
-        "url": "https://www.esa.int/Science_Exploration/Space_Science/SOHO"
+        "url": "https://www.esa.int/missions/about-us/directorates/science/soho/soho"
       },
       "model3d": {
         "url": "https://scifleet.esa.int/model/soho/"
@@ -2685,7 +2684,7 @@
         "fr": "Publication rapide Q2 (bulbe galactique) le 2026-06-24 ; DR1 complète mi-2027. Toujours en phase scientifique nominale (hors du cycle d'extension de juin 2026)."
       },
       "website": {
-        "url": "https://www.esa.int/Science_Exploration/Space_Science/Euclid"
+        "url": "https://www.esa.int/missions/about-us/directorates/science/euclid"
       },
       "model3d": {
         "url": "https://scifleet.esa.int/model/euclid/"
@@ -3041,13 +3040,15 @@
         "fr": "Trois engins (principal + deux sondes, dont une de la JAXA). Cible volontairement non choisie à l'avance."
       },
       "website": {
-        "url": "https://www.esa.int/Science_Exploration/Space_Science/Comet_Interceptor"
+        "url": "https://www.esa.int/missions/about-us/directorates/science/comet-interceptor/comet-interceptor"
       },
       "model3d": {
         "url": "https://scifleet.esa.int/model/comet_interceptor/"
       },
       "verified": "2026-10-31",
-      "sources": ["https://www.esa.int/Science_Exploration/Space_Science/Comet_Interceptor"]
+      "sources": [
+        "https://www.esa.int/missions/about-us/directorates/science/comet-interceptor/comet-interceptor"
+      ]
     },
     {
       "id": "ceres",

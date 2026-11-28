@@ -90,6 +90,8 @@ export interface Topic {
   readonly faq: readonly { readonly q: Localized; readonly a: Localized }[];
   /** The object shown (engine id). */
   readonly target?: string;
+  /** The target named as the live answer's subject, with its article ("The International Space Station (ISS)"). */
+  readonly subject?: Localized;
   /** The objects listed (`sites`), or the set of bodies (`bodies`). */
   readonly targets?: readonly string[];
   readonly bodySet?: 'planets' | 'dwarfs' | 'comets' | 'asteroids';
@@ -114,6 +116,7 @@ export const TOPICS: readonly Topic[] = [
     theme: 'earth',
     kind: 'satellite',
     target: '25544',
+    subject: L('The International Space Station (ISS)', 'La Station spatiale internationale (ISS)'),
     slug: L('where-is-the-iss', 'ou-est-la-station-spatiale'),
     question: L(
       'Where is the International Space Station now?',
@@ -162,6 +165,7 @@ export const TOPICS: readonly Topic[] = [
     theme: 'earth',
     kind: 'satellite',
     target: '25544',
+    subject: L('The International Space Station (ISS)', 'La Station spatiale internationale (ISS)'),
     focus: 'passes',
     slug: L('iss-passes-tonight', 'passages-iss-ce-soir'),
     question: L('When can I see the ISS pass tonight?', 'Quand voir passer l’ISS ce soir ?'),
@@ -201,6 +205,7 @@ export const TOPICS: readonly Topic[] = [
     theme: 'earth',
     kind: 'satellite',
     target: '48274',
+    subject: L('The Tiangong space station (CSS)', 'La station spatiale Tiangong (CSS)'),
     slug: L('where-is-tiangong', 'ou-est-tiangong'),
     question: L('Where is the Tiangong space station now?', 'Où est la station spatiale Tiangong ?'),
     lead: L(
@@ -242,6 +247,7 @@ export const TOPICS: readonly Topic[] = [
     theme: 'earth',
     kind: 'satellite',
     target: '20580',
+    subject: L('The Hubble Space Telescope (HST)', 'Le télescope spatial Hubble (HST)'),
     slug: L('where-is-hubble', 'ou-est-hubble'),
     question: L('Where is the Hubble Space Telescope now?', 'Où est le télescope spatial Hubble ?'),
     lead: L(

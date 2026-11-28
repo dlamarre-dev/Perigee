@@ -268,3 +268,34 @@ describe('ground-track map', () => {
     ).toBe('M350.00 90.00L359.00 89.00M8.00 88.00');
   });
 });
+
+describe('guide pages: live readings and facts', () => {
+  it('shows as many decimals as make the last digit move each second', async () => {
+    const { LivePrecision } = await import('../src/landing/format');
+    const p = new LivePrecision();
+    // 17 km/s: whole kilometres.
+    expect(p.decimals('a', 0, 0, 3)).toBe(0);
+    expect(p.decimals('a', 17, 1000, 3)).toBe(0);
+    // 0.05 km/s (the Moon's distance): tens of metres.
+    p.decimals('b', 384_000, 0, 3);
+    expect(p.decimals('b', 384_000.05, 1000, 3)).toBe(2);
+    // Capped, and the minimum while the value stands still.
+    p.decimals('c', 1, 0, 3, 1);
+    expect(p.decimals('c', 1 + 1e-9, 1000, 3, 1)).toBe(3);
+    p.decimals('d', 5, 0, 3, 1);
+    expect(p.decimals('d', 5, 1000, 3, 1)).toBe(1);
+  });
+
+  it('gives a natural body no mission status and lists the panel facts', async () => {
+    const { factsOf } = await import('../src/landing/facts');
+    const { I18n } = await import('../src/i18n');
+    const i18n = new I18n('en');
+    const phobos = factsOf(resolve('phobos'), i18n);
+    expect(phobos?.rows.map(([k]) => k)).not.toContain('Status');
+    expect(phobos?.rows.map(([k]) => k)).toContain('Mean radius');
+    const voyager = factsOf(resolve('voyager-1'), i18n);
+    expect(voyager?.rows.map(([k]) => k)).toEqual(expect.arrayContaining(['Status', 'JPL Horizons ID']));
+    expect(voyager?.sources.length).toBeGreaterThan(0);
+    expect(voyager?.verified).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+  });
+});

@@ -7,9 +7,9 @@
  *
  * One full-screen pass in the opaque list (renderOrder 4.5): it redraws a copy of the frame drawn so far (sky,
  * stars, bodies, the Sun, models), streaked by four off-screen passes, and comes before the markers, satellites
- * (renderOrder 5), the transparent pass (orbits, rings, glare) and the HTML labels, which stay untouched. The
- * glare reads `warpFront` to fade with the Sun behind the motion. The Sun's mesh, once drawn, is spared
- * (`warpSpare`): its disc keeps its full brightness, and so do the glare and the halo drawn over it.
+ * (renderOrder 5), the transparent pass (orbits, rings, glare) and the HTML labels, which stay untouched. The Sun
+ * is never dimmed: its mesh, while drawn, is spared (`warpSpare`), and the glare and the halo ignore the bubble
+ * (dimming them looked wrong); only the stars and bodies behind the motion darken.
  *
  * The speed is the camera's own motion, not the followed object's: following a planet at ×100 000 does not warp.
  */

@@ -525,7 +525,8 @@ the "up" vector and causes gimbal lock at the poles).
   whole file; new manifest information goes in extra entry fields, never new dataset keys (older clients' zod
   `partialRecord` rejects unknown keys). The Worker caps distance series at 100 samples and pass searches at
   3 days. `perigee_state` adds the ground point (`src/engine/ground.ts`: WGS 84 geodetic from TEME by GMST; country
-  or sea from Natural Earth 1:110m, public domain, `tools/geo/fetch-regions.ts` → `src/engine/regions.json`; Moon
+  or sea from Natural Earth 1:110m, public domain, `tools/geo/fetch-regions.ts` → `src/engine/regions.json`; open water its
+  marine polygons leave out takes the nearest named sea within 20°; Moon
   and Mars planetocentric) and the sunlit fraction; `perigee_orbit` gives SGP4 mean elements for Earth satellites,
   osculating elements otherwise (`src/engine/orbitTools.ts`); `perigee_passes` (`src/engine/passes.ts`) finds rise,
   culmination and set over a place (scan that jumps by the geometric lower bound on the time to rise, bisection,
@@ -582,7 +583,10 @@ the "up" vector and causes gimbal lock at the poles).
   address per language, no redirect: a banner suggests the other language when the browser prefers it
   (dismissal remembered, `perigee-landing-banner`). The page script runs the headless engine in the browser
   (`src/landing/live.ts`: answer sentence, cards and tables every second, searches every 10 min, provenance block
-  with sources, data age, validity and typical accuracy), embeds the app view (`?embed=1`), draws Earth
+  with sources, data age, validity and typical accuracy; card values are live readings whose decimals follow their rate
+  of change, so the last digit moves about once a second, `LivePrecision` in `src/landing/format.ts`; the sentence stays
+  rounded). The "About" section (`src/landing/facts.ts`) gives the info panel's date-independent rows (no status for
+  natural bodies), goals, notes, official site, sources and check date, embeds the app view (`?embed=1`), draws Earth
   satellites' ground track on an SVG map (`src/landing/GroundTrackMap.ts`: Natural Earth outline
   `public/landing/world.json` from `tools/geo/world-outline.ts`, night side from the subsolar point), reloads
   itself when a new build is deployed (`UpdateWatcher`, hourly) and has a dashboard mode (`?dashboard=1`: full
@@ -690,9 +694,9 @@ the "up" vector and causes gimbal lock at the poles).
     90° heading into the view, a fifth of that sideways, eased over 0.15 s). One full-screen pass in the opaque list (renderOrder 4.5) redraws a
     copy of the frame (sky, stars, bodies, the Sun, models), streaked by four off-screen max-of-8 passes (steps
     δ, 8δ, 64δ, 512δ: continuous streaks); markers and satellites (renderOrder 5), lines, rings, the glare and the Sun's
-    halo (dimmed by `warpFront` when the Sun is behind) and labels are drawn after it, untouched. The Sun's mesh,
-    while drawn (within 10 million km), is never dimmed: it spares its disc each frame (`warpSpare`, weighted by its
-    fade-in), in the pass and in `warpFront`, so the glare and the halo keep their light too.
+    halo and labels are drawn after it, untouched. The Sun is never dimmed (removed 2026-11-28: it looked wrong): its
+    mesh, while drawn at all (within 10 million km, fading in included), spares its disc each frame (`warpSpare`), and
+    the glare and the halo ignore the bubble; only the stars and bodies behind the motion darken.
   Clouds and gas follow the simulation clock (`src/render/simTime.ts`, set by the frame loop): two layers each
   drift for a cycle (clouds 2 days, gas 4 days) and cross-fade into the next (`layerCycle`); a cloud layer's
   next drawing is a new seed (tab seed + cycle number), so a date shows the same clouds in every view and a layer

@@ -172,12 +172,14 @@
         "en": "ESA's X-ray Multi-Mirror Mission, with three X-ray telescopes and an optical/UV monitor, on a 48-hour elliptical orbit. Still observing more than 25 years after launch.",
         "fr": "Mission X-ray Multi-Mirror de l'ESA, dotée de trois télescopes à rayons X et d'un moniteur optique et UV, sur une orbite elliptique de 48 heures. Toujours en service plus de 25 ans après son lancement."
       },
-      "website": { "url": "https://www.esa.int/Science_Exploration/Space_Science/XMM-Newton" },
+      "website": {
+        "url": "https://www.esa.int/missions/about-us/directorates/science/xmm-newton/xmm-newton"
+      },
       "model3d": {
         "url": "https://scifleet.esa.int/model/xmm_newton/"
       },
       "verified": "2026-10-03",
-      "sources": ["https://www.esa.int/Science_Exploration/Space_Science/XMM-Newton"]
+      "sources": ["https://www.esa.int/missions/about-us/directorates/science/xmm-newton/xmm-newton"]
     },
     {
       "id": "terra",
@@ -514,10 +516,12 @@
         "en": "ESA Earth Explorer carrying a radar altimeter. Still operating, well beyond its planned 3.5-year mission.",
         "fr": "Satellite Earth Explorer de l’ESA équipé d’un altimètre radar. Toujours en service, bien au-delà de sa mission prévue de 3 ans et demi."
       },
-      "website": { "url": "https://www.esa.int/Applications/Observing_the_Earth/FutureEO/CryoSat" },
+      "website": {
+        "url": "https://www.esa.int/missions/about-us/directorates/earth-observation-programmes/futureeo/cryosat"
+      },
       "verified": "2026-11-14",
       "sources": [
-        "https://www.esa.int/Applications/Observing_the_Earth/FutureEO/CryoSat",
+        "https://www.esa.int/missions/about-us/directorates/earth-observation-programmes/futureeo/cryosat",
         "https://earth.esa.int/eogateway/missions/cryosat"
       ]
     },
@@ -772,7 +776,7 @@
       "website": { "url": "https://www.eoportal.org/satellite-missions/swarm" },
       "verified": "2026-11-28",
       "sources": [
-        "https://www.esa.int/Applications/Observing_the_Earth/FutureEO/Swarm",
+        "https://www.esa.int/missions/about-us/directorates/earth-observation-programmes/futureeo/swarm",
         "https://www.eoportal.org/satellite-missions/swarm",
         "https://space.oscar.wmo.int/satellites/view/swarm_b"
       ]
@@ -800,7 +804,7 @@
       "website": { "url": "https://www.eoportal.org/satellite-missions/swarm" },
       "verified": "2026-11-28",
       "sources": [
-        "https://www.esa.int/Applications/Observing_the_Earth/FutureEO/Swarm",
+        "https://www.esa.int/missions/about-us/directorates/earth-observation-programmes/futureeo/swarm",
         "https://www.eoportal.org/satellite-missions/swarm"
       ]
     },
@@ -827,7 +831,7 @@
       "website": { "url": "https://www.eoportal.org/satellite-missions/swarm" },
       "verified": "2026-11-28",
       "sources": [
-        "https://www.esa.int/Applications/Observing_the_Earth/FutureEO/Swarm",
+        "https://www.esa.int/missions/about-us/directorates/earth-observation-programmes/futureeo/swarm",
         "https://www.eoportal.org/satellite-missions/swarm"
       ]
     },
@@ -1237,13 +1241,13 @@
         "en": "Solar wind Magnetosphere Ionosphere Link Explorer, a joint ESA–Chinese Academy of Sciences mission taking the first global X-ray images of Earth's magnetosphere. Reached its 121,000 km-apogee orbit on 20 June 2026. ESA declared it ready for science on 23 September 2026 and its instruments switched to science operations on 4 October 2026: the ultraviolet imager (UVI) captured the full northern auroral oval in ultraviolet light, the first such global image since 2008, and the soft X-ray imager (SXI) returned its first images.",
         "fr": "Solar wind Magnetosphere Ionosphere Link Explorer, mission conjointe de l'ESA et de l'Académie chinoise des sciences qui prend les premières images X globales de la magnétosphère terrestre. Arrivé sur son orbite (apogée de 121 000 km) le 20 juin 2026. L'ESA l'a déclaré prêt pour la science le 23 septembre 2026, et ses instruments sont passés en mode scientifique le 4 octobre 2026 : l'imageur ultraviolet (UVI) a capturé l'ovale auroral boréal complet en lumière ultraviolette, une première image globale de ce genre depuis 2008, et l'imageur à rayons X mous (SXI) a renvoyé ses premières images."
       },
-      "website": { "url": "https://www.esa.int/Science_Exploration/Space_Science/Smile" },
+      "website": { "url": "https://www.esa.int/missions/about-us/directorates/science/smile" },
       "model3d": {
         "url": "https://scifleet.esa.int/model/smile/"
       },
       "verified": "2026-11-28",
       "sources": [
-        "https://www.esa.int/Science_Exploration/Space_Science/Smile",
+        "https://www.esa.int/missions/about-us/directorates/science/smile",
         "https://www.esa.int/ESA_Multimedia/Images/2026/06/Smile_reaches_science_orbit",
         "https://www.ucl.ac.uk/mathematical-physical-sciences/news/2026/oct/smile-mission-starts-mapping-how-earth-responds-solar-wind",
         "https://earthsky.org/todays-image/smile-mission-1st-aurora-footage/"

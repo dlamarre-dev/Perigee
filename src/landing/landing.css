@@ -250,6 +250,7 @@ h3 {
   display: flex;
   flex-direction: column;
   gap: 2px;
+  min-width: 0;
   padding: 10px 12px;
   border: 1px solid var(--line);
   border-left: 2px solid var(--accent);
@@ -271,6 +272,27 @@ h3 {
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   color: #fff;
+}
+
+/* Live readings: one line, shrunk to fit by the page script, never wrapped (the card keeps its height). */
+.lp-card-value,
+.lp-card-sub {
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/*
+ * One digit in a box a little wider than the widest (Rajdhani has no tabular figures): the unit after it stays put,
+ * and the digits keep some air between them.
+ */
+.lp-d {
+  display: inline-block;
+  width: 0.5em;
+  text-align: center;
+}
+
+.lp-card-sub .lp-d {
+  width: 0.66em;
 }
 
 .lp-card-sub {
@@ -708,6 +730,12 @@ h3 {
   margin: 0;
 }
 
+.lp-facts .lp-sources {
+  margin: 0;
+  padding-left: 18px;
+  overflow-wrap: anywhere;
+}
+
 .lp-faq {
   margin: 26px 0;
 }
@@ -915,6 +943,11 @@ h3 {
   font-size: clamp(24px, 2.4vw, 40px);
 }
 
+/* The dashboard's large readings: one card under the other, each the column's full width. */
+.lp-dashboard .lp-cards {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .lp-dashboard .lp-map,
 .lp-dashboard .lp-place {
   grid-column: auto;
@@ -945,8 +978,9 @@ h3 {
     margin-left: 0;
   }
 
+  /* Wide enough for a live distance and its rounded reading in astronomical units: one card per row on phones. */
   .lp-cards {
-    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
   }
 
   .lp-hub-thumb {

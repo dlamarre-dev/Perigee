@@ -36,7 +36,6 @@ import {
 import type { SunMesh } from './SunMesh';
 import type { Vec3 } from '../astro/vec3';
 import { effectUniform } from './effects';
-import { warpFront } from './WarpBubble';
 import { updateLightAdaptation } from './lightAdaptation';
 import { glarePower, sunDiscSamples, sunDiscVisible, type SunOccluderSphere } from './sunVisibility';
 
@@ -435,13 +434,8 @@ export class SunGlare {
     const on = (u['uStrength'] as { value: number }).value > 0;
     const front = this.place(renderer, camera);
     const discPx = on && front?.onScreen ? front.discPx : undefined;
-    // Beyond the speed of light, no light comes from behind the motion (warp bubble).
-    const seen = front
-      ? this.visible *
-        this.power *
-        (1 - 0.6 * this.haze) *
-        warpFront(this.view.copy(this.world).sub(camera.position))
-      : 0;
+    // Not dimmed beyond the speed of light: the warp bubble darkens the stars behind the motion, never the Sun.
+    const seen = front ? this.visible * this.power * (1 - 0.6 * this.haze) : 0;
     if (discPx !== undefined) vis.value = seen;
     (this.glass.material.uniforms['uSunLight'] as { value: number }).value =
       seen * (1 - 0.85 * (u['uDim'] as { value: number }).value);
