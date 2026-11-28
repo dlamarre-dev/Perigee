@@ -240,7 +240,7 @@
       "website": {
         "url": "https://www.nasa.gov/smallspacecraft/capstone/"
       },
-      "verified": "2026-11-21",
+      "verified": "2026-11-28",
       "sources": [
         "https://www.nasa.gov/technology/space-comms/nasas-capstone-completes-extended-mission-testing-lunar-technologies/",
         "https://advancedspace.com/advanced-spaces-resilient-capstone-mission-for-nasa-is-operating-at-the-moon-for-445-days-continues-to-transform-exploration-with-cutting-edge-technology/",
@@ -741,13 +741,14 @@
       "website": {
         "url": "https://space.gov.ae/en/projects-and-initiatives/space-exploration/emirates-mars-mission"
       },
-      "verified": "2026-09-27",
+      "verified": "2026-11-28",
       "recheckDays": 60,
       "sources": [
         "https://www.thenationalnews.com/news/uae/2026/02/17/uae-extends-hope-probes-mars-mission-to-2028/",
         "https://www.thenationalnews.com/uae/uae-in-space/2023/02/09/uaes-hope-probe-moves-to-new-orbit-to-study-mars-tiny-moon-deimos/",
         "https://www.eoportal.org/satellite-missions/emm-hope",
         "https://en.wikipedia.org/wiki/Emirates_Mars_Mission",
+        "https://www.khaleejtimes.com/uae-mbr-explorer-5-billion-km-asteroid-mission",
         "https://ssd.jpl.nasa.gov/api/horizons_lookup.api?sstr=EMM"
       ]
     },
@@ -962,11 +963,13 @@
       "website": {
         "url": "https://www.mmx.jaxa.jp/en/"
       },
-      "verified": "2026-11-21",
+      "verified": "2026-11-28",
       "sources": [
         "https://global.jaxa.jp/press/2026/08/20260820-1_e.html",
         "https://global.jaxa.jp/press/2026/10/20261021-1_e.html",
         "https://mmx-news.isas.jaxa.jp/?p=2753",
+        "https://mmx-news.isas.jaxa.jp/?p=2919",
+        "https://www.isas.jaxa.jp/en/topics/keywords/martian_moons",
         "https://www.mmx.jaxa.jp/en/",
         "https://www.nippon.com/en/news/yjj2026102000118/japan-successfully-launches-rocket-with-martian-moon-probe.html",
         "https://ssd.jpl.nasa.gov/api/horizons_lookup.api?sstr=MMX"
@@ -2596,7 +2599,7 @@
       "model3d": {
         "url": "https://scifleet.esa.int/model/soho/"
       },
-      "verified": "2026-11-21",
+      "verified": "2026-11-28",
       "sources": [
         "https://www.esa.int/Science_Exploration/Space_Science/ESA_science_missions_get_green_light_for_new_discoveries",
         "https://www.esa.int/Science_Exploration/Space_Science/SOHO/SOHO_overview",
@@ -2770,7 +2773,7 @@
       "website": {
         "url": "https://science.nasa.gov/mission/imap/"
       },
-      "verified": "2026-11-21",
+      "verified": "2026-11-28",
       "sources": [
         "https://science.nasa.gov/blogs/imap/2026/01/12/nasas-imap-mission-reaches-its-destination/",
         "https://science.nasa.gov/blogs/imap/2026/08/07/nasas-imap-mission-releases-new-data-from-7-science-instruments/",
