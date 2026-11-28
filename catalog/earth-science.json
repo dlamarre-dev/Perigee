@@ -123,8 +123,11 @@
         "fr": "Petit satellite Explorer qui a étudié l'eau, l'oxygène moléculaire et le carbone des nuages interstellaires. Sa mission scientifique a pris fin en 2004 ; il a été brièvement réactivé en 2005 pour observer l'impact de Deep Impact sur une comète, puis remis en hibernation."
       },
       "website": { "url": "https://science.nasa.gov/mission/swas/" },
-      "verified": "2026-10-03",
-      "sources": ["https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1998-071A"]
+      "verified": "2026-11-28",
+      "sources": [
+        "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1998-071A",
+        "https://science.nasa.gov/mission/swas/"
+      ]
     },
     {
       "id": "chandra",
@@ -193,12 +196,16 @@
         "fr": "Terra a été conçu pour comprendre comment la Terre change et ce que ces changements signifient pour la vie, en observant ensemble l'atmosphère, les terres, les glaces, les océans et le bilan énergétique de la planète, qui façonnent le climat. Ses longues séries de mesures cohérentes servent aussi à des besoins concrets : suivre les feux de forêt, les éruptions volcaniques et la pollution de l'air, surveiller les cultures et la sécurité alimentaire, et améliorer les modèles climatiques."
       },
       "notes": {
-        "en": "Flagship of NASA's Earth Observing System, with Japanese and Canadian instruments. Drifting to an earlier overpass time with less power, it switched off MOPITT in April 2025, but MODIS, MISR, CERES and ASTER's visible camera still operate.",
-        "fr": "Satellite phare du système d'observation de la Terre de la NASA, avec des instruments japonais et canadiens. Son heure de passage dérive et sa puissance diminue : MOPITT a été éteint en avril 2025, mais MODIS, MISR, CERES et la caméra visible d'ASTER fonctionnent toujours."
+        "en": "Flagship of NASA's Earth Observing System, with Japanese and Canadian instruments. Drifting to an earlier overpass time with less power, it switched off MOPITT in April 2025. ASTER's thermal-infrared (TIR) channel was permanently turned off on 2026-01-16 for lack of power (its visible/near-infrared channel resumed 2026-02-09); MODIS, MISR and CERES still operate. NASA will stop Terra's science data collection on 2026-12-01 and power off all spacecraft systems in January 2027, ending the 27-year mission.",
+        "fr": "Satellite phare du système d'observation de la Terre de la NASA, avec des instruments japonais et canadiens. Son heure de passage dérive et sa puissance diminue : MOPITT a été éteint en avril 2025. Le canal infrarouge thermique (TIR) d'ASTER a été définitivement éteint le 2026-01-16 faute de puissance (son canal visible/proche infrarouge a repris le 2026-02-09) ; MODIS, MISR et CERES fonctionnent toujours. La NASA cessera la collecte de données scientifiques de Terra le 2026-12-01 et coupera tous les systèmes de l'engin en janvier 2027, mettant fin à sa mission de 27 ans."
       },
       "website": { "url": "https://terra.nasa.gov/" },
-      "verified": "2026-10-03",
-      "sources": ["https://terra.nasa.gov/"]
+      "verified": "2026-11-28",
+      "sources": [
+        "https://terra.nasa.gov/",
+        "https://www.earthdata.nasa.gov/data/alerts-outages/terra-asters-tir-instrument-permanently-turned-off-vnir-data-collection-resumes",
+        "https://science.nasa.gov/blogs/science-news/2026/02/12/terra-adjusts-instrument-operations-to-extend-mission-life"
+      ]
     },
     {
       "id": "timed",
@@ -316,8 +323,12 @@
         "fr": "Atmospheric Chemistry Experiment : mesure l'ozone et des dizaines de gaz traces en observant les levers et couchers de Soleil à travers l'atmosphère. Conçu pour 2 ans, il fonctionne depuis plus de 20 ans ; l'équipe scientifique publiait encore de nouveaux produits en 2026."
       },
       "website": { "url": "https://www.asc-csa.gc.ca/eng/satellites/scisat/about.asp" },
-      "verified": "2026-10-03",
-      "sources": ["https://www.asc-csa.gc.ca/eng/satellites/scisat/about.asp", "https://databace.scisat.ca/"]
+      "verified": "2026-11-28",
+      "sources": [
+        "https://www.asc-csa.gc.ca/eng/satellites/scisat/about.asp",
+        "https://databace.scisat.ca/",
+        "https://space.oscar.wmo.int/satellites/view/scisat_1"
+      ]
     },
     {
       "id": "swift",
@@ -326,7 +337,7 @@
       "agency": "NASA",
       "country": "us",
       "launchDate": "2004-11-20",
-      "status": "active",
+      "status": "ended",
       "purpose": {
         "en": "Gamma-ray burst observatory (gamma, X, UV)",
         "fr": "Observatoire des sursauts gamma (gamma, X, UV)"
@@ -336,14 +347,17 @@
         "fr": "Swift a été conçu pour capter les sursauts gamma, les explosions les plus puissantes de l'Univers, nées de l'effondrement d'étoiles massives ou de la fusion d'étoiles à neutrons, et pour étudier leur lueur avant qu'elle ne s'éteigne. Comprendre ces sursauts éclaire la formation des trous noirs et, comme ils sont visibles de très loin, l'Univers jeune; Swift surveille aussi bien d'autres phénomènes soudains du ciel."
       },
       "notes": {
-        "en": "Detects gamma-ray bursts and swings within minutes to observe them in X-rays and UV. A commercial reboost attempt (Katalyst LINK) was called off in August 2026; Swift resumed full science in September 2026 and is expected to re-enter in late 2026.",
-        "fr": "Détecte les sursauts gamma et pivote en quelques minutes pour les observer en rayons X et en UV. Une tentative commerciale de rehaussement d'orbite (Katalyst LINK) a été abandonnée en août 2026 ; Swift a repris toute sa science en septembre 2026 et devrait rentrer dans l'atmosphère d'ici la fin de 2026."
+        "en": "Detected gamma-ray bursts and swung within minutes to observe them in X-rays and UV. A commercial reboost attempt (Katalyst LINK) was called off in August 2026; Swift resumed full science in September 2026, but NASA concluded operations on 2026-10-23 and the observatory re-entered Earth's atmosphere on 2026-11-04, almost 22 years after launch.",
+        "fr": "Détectait les sursauts gamma et pivotait en quelques minutes pour les observer en rayons X et en UV. Une tentative commerciale de rehaussement d'orbite (Katalyst LINK) a été abandonnée en août 2026 ; Swift a repris toute sa science en septembre 2026, mais la NASA a mis fin aux opérations le 2026-10-23 et l'observatoire est rentré dans l'atmosphère terrestre le 2026-11-04, presque 22 ans après son lancement."
       },
       "website": { "url": "https://science.nasa.gov/mission/swift/" },
-      "verified": "2026-10-03",
+      "verified": "2026-11-28",
       "sources": [
         "https://science.nasa.gov/blogs/swift/2026/09/25/nasas-swift-powers-on-third-instrument-restarts-automated-slewing/",
-        "https://science.nasa.gov/mission/swift/"
+        "https://science.nasa.gov/mission/swift/",
+        "https://science.nasa.gov/blogs/swift/2026/10/23/nasas-swift-mission-ends-ahead-of-re-entry/",
+        "https://science.nasa.gov/blogs/swift/2026/11/02/NASAs-swift-observatory-to-re-enter-atmosphere/",
+        "https://celestrak.org/satcat/records.php?CATNR=28485&FORMAT=JSON"
       ]
     },
     {
@@ -394,7 +408,7 @@
         "en": "Second pair of the Shijian-6 series. No official statement on its current status: listed as unknown.",
         "fr": "Deuxième paire de la série Shijian-6. Aucune information officielle sur son état actuel : statut inconnu."
       },
-      "verified": "2026-10-03",
+      "verified": "2026-11-28",
       "sources": [
         "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2006-046A",
         "https://space.skyrocket.de/doc_sdat/sj-6.htm"
@@ -420,7 +434,7 @@
         "en": "Companion of Shijian-6 02A, launched on the same rocket. No official statement on its current status: listed as unknown.",
         "fr": "Compagnon de Shijian-6 02A, lancé par la même fusée. Aucune information officielle sur son état actuel : statut inconnu."
       },
-      "verified": "2026-10-03",
+      "verified": "2026-11-28",
       "sources": [
         "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2006-046B",
         "https://space.skyrocket.de/doc_sdat/sj-6.htm"
@@ -477,7 +491,7 @@
         "fr": "Depuis une orbite géosynchrone inclinée, SDO photographie le Soleil entier dans plusieurs longueurs d'onde toutes les quelques secondes et cartographie son champ magnétique, au service de la météo spatiale. Toujours en service."
       },
       "website": { "url": "https://science.nasa.gov/mission/sdo/" },
-      "verified": "2026-10-03",
+      "verified": "2026-11-28",
       "sources": ["https://science.nasa.gov/mission/sdo/"]
     },
     {
@@ -732,7 +746,7 @@
         "fr": "Satellite coréen de science et technologie no 3, doté d'un télescope spatial infrarouge et d'un spectromètre imageur compact. La Corée a déclaré sa mission d'observation terminée en décembre 2015 ; il reste en orbite."
       },
       "website": { "url": "https://satrec.kaist.ac.kr/e_02_07.php" },
-      "verified": "2026-10-03",
+      "verified": "2026-11-28",
       "sources": ["https://www.eoportal.org/satellite-missions/stsat-3"]
     },
     {
@@ -755,9 +769,13 @@
         "en": "One of the three Swarm satellites measuring Earth's magnetic field from the core, crust and oceans to the ionosphere. Swarm B flies alone in a higher orbit than the A/C pair. Still operating.",
         "fr": "L'un des trois satellites Swarm qui mesurent le champ magnétique terrestre, du noyau, de la croûte et des océans jusqu'à l'ionosphère. Swarm B vole seul, sur une orbite plus haute que la paire A/C. Toujours en service."
       },
-      "website": { "url": "https://www.esa.int/Applications/Observing_the_Earth/FutureEO/Swarm" },
-      "verified": "2026-10-03",
-      "sources": ["https://www.esa.int/Applications/Observing_the_Earth/FutureEO/Swarm"]
+      "website": { "url": "https://www.eoportal.org/satellite-missions/swarm" },
+      "verified": "2026-11-28",
+      "sources": [
+        "https://www.esa.int/Applications/Observing_the_Earth/FutureEO/Swarm",
+        "https://www.eoportal.org/satellite-missions/swarm",
+        "https://space.oscar.wmo.int/satellites/view/swarm_b"
+      ]
     },
     {
       "id": "swarm-a",
@@ -779,9 +797,12 @@
         "en": "One of the three Swarm satellites measuring Earth's magnetic field and the ionosphere. Swarm A flies side by side with Swarm C to measure field gradients. Still operating.",
         "fr": "L'un des trois satellites Swarm qui mesurent le champ magnétique terrestre et l'ionosphère. Swarm A vole côte à côte avec Swarm C pour mesurer les gradients du champ. Toujours en service."
       },
-      "website": { "url": "https://www.esa.int/Applications/Observing_the_Earth/FutureEO/Swarm" },
-      "verified": "2026-10-03",
-      "sources": ["https://www.esa.int/Applications/Observing_the_Earth/FutureEO/Swarm"]
+      "website": { "url": "https://www.eoportal.org/satellite-missions/swarm" },
+      "verified": "2026-11-28",
+      "sources": [
+        "https://www.esa.int/Applications/Observing_the_Earth/FutureEO/Swarm",
+        "https://www.eoportal.org/satellite-missions/swarm"
+      ]
     },
     {
       "id": "swarm-c",
@@ -803,9 +824,12 @@
         "en": "One of the three Swarm satellites measuring Earth's magnetic field and the ionosphere. Swarm C flies side by side with Swarm A to measure field gradients. Still operating.",
         "fr": "L'un des trois satellites Swarm qui mesurent le champ magnétique terrestre et l'ionosphère. Swarm C vole côte à côte avec Swarm A pour mesurer les gradients du champ. Toujours en service."
       },
-      "website": { "url": "https://www.esa.int/Applications/Observing_the_Earth/FutureEO/Swarm" },
-      "verified": "2026-10-03",
-      "sources": ["https://www.esa.int/Applications/Observing_the_Earth/FutureEO/Swarm"]
+      "website": { "url": "https://www.eoportal.org/satellite-missions/swarm" },
+      "verified": "2026-11-28",
+      "sources": [
+        "https://www.esa.int/Applications/Observing_the_Earth/FutureEO/Swarm",
+        "https://www.eoportal.org/satellite-missions/swarm"
+      ]
     },
     {
       "id": "brite-toronto",
@@ -1058,7 +1082,7 @@
         "fr": "Nanosatellite d'imagerie de 5 kg (résolution de 80 m) construit par des étudiants de l'Université PES de Bengaluru avec l'appui de l'ISRO, lancé par PSLV-C35. Aucun état officiel récent : statut inconnu."
       },
       "website": { "url": "https://www.isro.gov.in/Stud_pisat.html" },
-      "verified": "2026-10-03",
+      "verified": "2026-11-28",
       "sources": ["https://news.pes.edu/10125/", "https://www.eoportal.org/satellite-missions/pisat"]
     },
     {
@@ -1163,7 +1187,7 @@
         "fr": "Spectrum Analysis Satellite de la TU Berlin : cartographie l'utilisation des fréquences VHF, UHF et bande S dans le monde pour repérer les interférences ; ses données ont alimenté une carte mondiale en libre accès publiée en 2024. Aucun état officiel récent : statut inconnu."
       },
       "website": { "url": "https://www.tu.berlin/en/raumfahrttechnik/research/current-projects/salsat" },
-      "verified": "2026-10-03",
+      "verified": "2026-11-28",
       "sources": [
         "https://www.tu.berlin/en/news/reports/salsat-mission",
         "https://www.tu.berlin/en/news/press-release/combating-interference-in-orbit"
@@ -1210,17 +1234,19 @@
         "fr": "SMILE veut comprendre comment le bouclier magnétique de la Terre réagit au vent solaire, le flot de particules soufflé par le Soleil. La mission étudiera ce qui se passe là où le vent solaire frappe ce bouclier, ce qui déclenche les brusques perturbations appelées sous-orages du côté nuit, et comment les orages magnétiques naissent et s'éteignent, dans l'espoir de prévoir un jour les tempêtes spatiales dangereuses plusieurs jours à l'avance, au lieu d'environ une heure."
       },
       "notes": {
-        "en": "Solar wind Magnetosphere Ionosphere Link Explorer, a joint ESA–Chinese Academy of Sciences mission taking the first global X-ray images of Earth's magnetosphere. Reached its 121,000 km-apogee orbit on 20 June 2026; science was to begin in September 2026 after commissioning.",
-        "fr": "Solar wind Magnetosphere Ionosphere Link Explorer, mission conjointe de l'ESA et de l'Académie chinoise des sciences qui prend les premières images X globales de la magnétosphère terrestre. Arrivé sur son orbite (apogée de 121 000 km) le 20 juin 2026 ; la science devait commencer en septembre 2026, après la mise en service."
+        "en": "Solar wind Magnetosphere Ionosphere Link Explorer, a joint ESA–Chinese Academy of Sciences mission taking the first global X-ray images of Earth's magnetosphere. Reached its 121,000 km-apogee orbit on 20 June 2026. ESA declared it ready for science on 23 September 2026 and its instruments switched to science operations on 4 October 2026: the ultraviolet imager (UVI) captured the full northern auroral oval in ultraviolet light, the first such global image since 2008, and the soft X-ray imager (SXI) returned its first images.",
+        "fr": "Solar wind Magnetosphere Ionosphere Link Explorer, mission conjointe de l'ESA et de l'Académie chinoise des sciences qui prend les premières images X globales de la magnétosphère terrestre. Arrivé sur son orbite (apogée de 121 000 km) le 20 juin 2026. L'ESA l'a déclaré prêt pour la science le 23 septembre 2026, et ses instruments sont passés en mode scientifique le 4 octobre 2026 : l'imageur ultraviolet (UVI) a capturé l'ovale auroral boréal complet en lumière ultraviolette, une première image globale de ce genre depuis 2008, et l'imageur à rayons X mous (SXI) a renvoyé ses premières images."
       },
       "website": { "url": "https://www.esa.int/Science_Exploration/Space_Science/Smile" },
       "model3d": {
         "url": "https://scifleet.esa.int/model/smile/"
       },
-      "verified": "2026-10-03",
+      "verified": "2026-11-28",
       "sources": [
         "https://www.esa.int/Science_Exploration/Space_Science/Smile",
-        "https://www.esa.int/ESA_Multimedia/Images/2026/06/Smile_reaches_science_orbit"
+        "https://www.esa.int/ESA_Multimedia/Images/2026/06/Smile_reaches_science_orbit",
+        "https://www.ucl.ac.uk/mathematical-physical-sciences/news/2026/oct/smile-mission-starts-mapping-how-earth-responds-solar-wind",
+        "https://earthsky.org/todays-image/smile-mission-1st-aurora-footage/"
       ]
     }
   ]
