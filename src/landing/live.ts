@@ -10,7 +10,20 @@ import type { Engine, Provenance } from '../engine';
 import { compassLabel } from '../engine/notes';
 import type { I18n } from '../i18n';
 import { systemZone } from '../i18n/timeZone';
-import { au, countdown, distance, kmh, kms, lightTime, span } from './format';
+import {
+  LivePrecision,
+  au,
+  auLive,
+  countdown,
+  distance,
+  kmLive,
+  kmh,
+  kmhLive,
+  kmsLive,
+  lightTime,
+  lightTimeLive,
+  span,
+} from './format';
 import { eclipseWidget } from './eclipse';
 import { GroundTrackMap } from './GroundTrackMap';
 import type { Place } from './observer';
@@ -50,6 +63,20 @@ function make<K extends keyof HTMLElementTagNameMap>(
 class Cards {
   private readonly root = $('lp-cards');
   private readonly cards = new Map<string, { value: HTMLElement; sub: HTMLElement }>();
+  private readonly resize =
+    typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(() => this.refit());
+
+  constructor() {
+    // The web fonts arrive after the first readings: fit again with their widths.
+    void document.fonts?.ready.then(() => this.refit());
+  }
+
+  private refit(): void {
+    for (const c of this.cards.values()) {
+      fitLine(c.value, true);
+      fitLine(c.sub, true);
+    }
+  }
 
   set(key: string, label: string, value: string, sub = ''): void {
     if (!this.root) return;
@@ -63,10 +90,64 @@ class Cards {
       this.root.append(box);
       card = { value: v, sub: s };
       this.cards.set(key, card);
+      this.resize?.observe(box);
     }
-    if (card.value.textContent !== value) card.value.textContent = value;
-    if (card.sub.textContent !== sub) card.sub.textContent = sub;
+    setDigits(card.value, value);
+    setDigits(card.sub, sub);
   }
+}
+
+/**
+ * Writes a live reading with each digit in a box of fixed width (the display font has no tabular figures), so the
+ * unit after it stays put while the digits change, then fits the line to its card.
+ */
+function setDigits(el: HTMLElement, text: string): void {
+  if (el.dataset['text'] === text) return;
+  const lengthChanged = (el.dataset['text'] ?? '').length !== text.length;
+  el.dataset['text'] = text;
+  const parts: Node[] = [];
+  let run = '';
+  for (const ch of text) {
+    if (ch >= '0' && ch <= '9') {
+      if (run) parts.push(document.createTextNode(run));
+      run = '';
+      parts.push(make('span', 'lp-d', ch));
+    } else run += ch;
+  }
+  if (run) parts.push(document.createTextNode(run));
+  el.replaceChildren(...parts);
+  el.setAttribute('aria-label', text);
+  // With fixed digit boxes the width changes only with the number of characters: start again from the CSS size
+  // then, else only shrink if it no longer fits (a card narrowed as others were added).
+  fitLine(el, lengthChanged);
+}
+
+/** Shrinks a one-line value until it fits its card (never wraps, so the card's height stays the same). */
+function fitLine(el: HTMLElement, reset: boolean): void {
+  if (reset) el.style.removeProperty('font-size');
+  const width = el.clientWidth;
+  if (!width || el.scrollWidth <= width) return;
+  const size = parseFloat(getComputedStyle(el).fontSize);
+  el.style.fontSize = `${Math.max(10, Math.floor(size * (width / el.scrollWidth) * 10) / 10)}px`;
+}
+
+/** Live card values (./format.ts `LivePrecision`): the last digit moves about once a second. */
+function liveFormats(i18n: I18n): {
+  km(key: string, km: number, now: Date): string;
+  au(key: string, km: number, now: Date): string | undefined;
+  light(key: string, s: number, now: Date): string;
+  kmh(key: string, kmS: number, now: Date): string;
+  kms(key: string, kmS: number, now: Date): string;
+} {
+  const p = new LivePrecision();
+  const t = (now: Date): number => now.getTime();
+  return {
+    km: (key, km, now) => kmLive(i18n, km, p.decimals(key, km, t(now), 3)),
+    au: (key, km, now) => auLive(i18n, km, p.decimals(`${key}.au`, km / 149_597_870.7, t(now), 9, 3)),
+    light: (key, s, now) => lightTimeLive(i18n, s, p.decimals(key, s, t(now), 6)),
+    kmh: (key, kmS, now) => kmhLive(i18n, kmS, p.decimals(key, kmS * 3600, t(now), 3)),
+    kms: (key, kmS, now) => kmsLive(i18n, kmS, p.decimals(`${key}.s`, kmS, t(now), 6, 2)),
+  };
 }
 
 function setAnswer(text: string): void {
@@ -96,6 +177,7 @@ function satelliteWidget(ctx: LiveContext): Widget {
   const { engine, i18n, topic } = ctx;
   const id = topic.target ?? '';
   const cards = new Cards();
+  const live = liveFormats(i18n);
   let name = '';
   let prov: readonly Provenance[] = [];
   let map: GroundTrackMap | undefined;
@@ -269,14 +351,19 @@ function satelliteWidget(ctx: LiveContext): Widget {
             : ` ${i18n.t(s.sunlitFraction > 0.5 ? 'landing.answer.satelliteLit' : 'landing.answer.satelliteDark')}`;
         setAnswer(
           `${i18n.format('landing.answer.satellite', {
-            name: name || id,
+            name: topic.subject?.[i18n.lang] ?? (name || id),
             over,
             altitude: distance(i18n, s.altitudeKm),
             speed: kmh(i18n, s.speedKmS),
           })}${lit}`,
         );
-        cards.set('alt', i18n.t('landing.card.altitude'), distance(i18n, s.altitudeKm));
-        cards.set('speed', i18n.t('landing.card.speed'), kmh(i18n, s.speedKmS), kms(i18n, s.speedKmS));
+        cards.set('alt', i18n.t('landing.card.altitude'), live.km('alt', s.altitudeKm, now));
+        cards.set(
+          'speed',
+          i18n.t('landing.card.speed'),
+          live.kmh('speed', s.speedKmS, now),
+          live.kms('speed', s.speedKmS, now),
+        );
         cards.set('over', i18n.t('landing.card.over'), over, i18n.latLon(g.latDeg, g.lonDeg));
         if (s.sunlitFraction !== undefined)
           cards.set(
@@ -325,6 +412,7 @@ function distanceWidget(ctx: LiveContext): Widget {
   const { engine, i18n, topic } = ctx;
   const id = topic.target ?? '';
   const cards = new Cards();
+  const live = liveFormats(i18n);
   let name = id;
   let prov: readonly Provenance[] = [];
   void engine.describe(id, i18n.lang).then((d) => {
@@ -356,6 +444,9 @@ function distanceWidget(ctx: LiveContext): Widget {
         return;
       }
       const dEarth = distance(i18n, fromEarth.distanceKm);
+      // Under the live kilometres: the rounded reading, and in astronomical units beyond a tenth of one.
+      const earthSub = (km: number): string =>
+        [distance(i18n, km), live.au('earth', km, now)].filter(Boolean).join(' · ');
       if (topic.kind === 'planetMoon' && state.distanceKm !== undefined) {
         if (planetId !== state.centre) {
           planetId = state.centre;
@@ -374,22 +465,23 @@ function distanceWidget(ctx: LiveContext): Widget {
         cards.set(
           'centre',
           i18n.format('landing.card.distanceCentre', { body }),
+          live.km('centre', state.distanceKm, now),
           distance(i18n, state.distanceKm),
         );
         if (state.speedKmS !== undefined)
           cards.set(
             'speedBody',
             i18n.format('landing.card.speedCentre', { body }),
-            kmh(i18n, state.speedKmS),
-            kms(i18n, state.speedKmS),
+            live.kmh('speedBody', state.speedKmS, now),
+            live.kms('speedBody', state.speedKmS, now),
           );
         cards.set(
           'earth',
           i18n.t('landing.card.distanceEarth'),
-          dEarth,
-          au(i18n, fromEarth.distanceKm) ?? '',
+          live.km('earth', fromEarth.distanceKm, now),
+          earthSub(fromEarth.distanceKm),
         );
-        cards.set('light', i18n.t('landing.card.lightTime'), lightTime(i18n, fromEarth.lightTimeS));
+        cards.set('light', i18n.t('landing.card.lightTime'), live.light('light', fromEarth.lightTimeS, now));
         return;
       }
       const sunKm = state.centre === 'sun' ? state.distanceKm : undefined;
@@ -419,25 +511,39 @@ function distanceWidget(ctx: LiveContext): Widget {
       );
       if (lastKnown) cards.set('last', i18n.t('landing.card.lastKnown'), i18n.dateTime(lastKnown));
       if (body !== undefined && altitudeKm !== undefined) {
-        cards.set('alt', i18n.format('landing.card.altitudeAbove', { body }), distance(i18n, altitudeKm));
+        cards.set(
+          'alt',
+          i18n.format('landing.card.altitudeAbove', { body }),
+          live.km('alt', altitudeKm, now),
+        );
         if (state.speedKmS !== undefined)
           cards.set(
             'speedBody',
             i18n.format('landing.card.speedCentre', { body }),
-            kmh(i18n, state.speedKmS),
-            kms(i18n, state.speedKmS),
+            live.kmh('speedBody', state.speedKmS, now),
+            live.kms('speedBody', state.speedKmS, now),
           );
       }
-      cards.set('earth', i18n.t('landing.card.distanceEarth'), dEarth, au(i18n, fromEarth.distanceKm) ?? '');
-      cards.set('light', i18n.t('landing.card.lightTime'), lightTime(i18n, fromEarth.lightTimeS));
+      cards.set(
+        'earth',
+        i18n.t('landing.card.distanceEarth'),
+        live.km('earth', fromEarth.distanceKm, now),
+        earthSub(fromEarth.distanceKm),
+      );
+      cards.set('light', i18n.t('landing.card.lightTime'), live.light('light', fromEarth.lightTimeS, now));
       if (sunKm !== undefined)
-        cards.set('sun', i18n.t('landing.card.distanceSun'), distance(i18n, sunKm), au(i18n, sunKm) ?? '');
+        cards.set(
+          'sun',
+          i18n.t('landing.card.distanceSun'),
+          live.km('sun', sunKm, now),
+          [distance(i18n, sunKm), live.au('sun', sunKm, now)].filter(Boolean).join(' · '),
+        );
       if (state.speedKmS !== undefined && state.centre === 'sun')
         cards.set(
           'speed',
           i18n.t('landing.card.speedSun'),
-          kmh(i18n, state.speedKmS),
-          kms(i18n, state.speedKmS),
+          live.kmh('speed', state.speedKmS, now),
+          live.kms('speed', state.speedKmS, now),
         );
     },
     provenance: () => prov,
@@ -448,6 +554,7 @@ function distanceWidget(ctx: LiveContext): Widget {
 function moonWidget(ctx: LiveContext): Widget {
   const { engine, i18n, topic } = ctx;
   const cards = new Cards();
+  const live = liveFormats(i18n);
   let prov: readonly Provenance[] = [];
   let eventsAt = 0;
   return {
@@ -474,8 +581,8 @@ function moonWidget(ctx: LiveContext): Widget {
         cards.set(
           'dist',
           i18n.t('landing.card.distanceEarth'),
-          distance(i18n, km),
-          lightTime(i18n, d.lightTimeS ?? 0),
+          live.km('dist', km, now),
+          live.light('light', d.lightTimeS ?? 0, now),
         );
       if (topic.focus === 'distance') distanceCard();
       cards.set('phase', i18n.t('landing.card.phase'), moon.phase);

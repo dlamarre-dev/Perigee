@@ -118,12 +118,34 @@ function find(list: readonly RegionShape[], lon: number, lat: number): Region | 
   return undefined;
 }
 
-/** The country, else the named sea or ocean, at a point of the Earth (undefined: open water without a name). */
+/** Wraps a longitude in hundredths of a degree into [−18 000, 18 000). */
+const wrapLon = (lon: number): number => ((((lon + 18_000) % 36_000) + 36_000) % 36_000) - 18_000;
+
+/**
+ * The country, else the named sea or ocean, at a point of the Earth. The 1:110m marine polygons leave some open
+ * water out (the Sargasso Sea, the North and Barents seas…): there, the nearest named sea or ocean, searched on
+ * rings 1° apart out to 20° (undefined beyond).
+ */
 export function regionAt(latRad: number, lonRad: number): Region | undefined {
   shapes ??= loadShapes();
-  const lon = Math.round(((((lonRad * RAD_TO_DEG + 180) % 360) + 360) % 360) * 100 - 18_000);
+  const lon = wrapLon(Math.round(lonRad * RAD_TO_DEG * 100));
   const lat = Math.round(latRad * RAD_TO_DEG * 100);
-  return find(shapes.countries, lon, lat) ?? find(shapes.seas, lon, lat);
+  const here = find(shapes.countries, lon, lat) ?? find(shapes.seas, lon, lat);
+  if (here) return here;
+  for (let ringDeg = 1; ringDeg <= 20; ringDeg++) {
+    const steps = 8 * ringDeg;
+    for (let k = 0; k < steps; k++) {
+      const a = (2 * Math.PI * k) / steps;
+      const pLat = lat + Math.round(ringDeg * 100 * Math.sin(a));
+      if (pLat > 9_000 || pLat < -9_000) continue;
+      // East-west steps widen towards the poles, so the ring stays about round on the ground.
+      const cosLat = Math.max(0.2, Math.cos((pLat / 100) * (Math.PI / 180)));
+      const pLon = wrapLon(lon + Math.round((ringDeg * 100 * Math.cos(a)) / cosLat));
+      const sea = find(shapes.seas, pLon, pLat);
+      if (sea) return sea;
+    }
+  }
+  return undefined;
 }
 
 /** Compass point of an azimuth (radians from north, clockwise): "N", "NNE"… */

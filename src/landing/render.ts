@@ -15,6 +15,7 @@ import {
 import { LICENCES } from '../data/licences';
 import { isInactiveMission } from '../data/schemas';
 import { catalogs, imageOf, resolve, type ObjectRef } from '../engine/objects';
+import { factsOf } from './facts';
 import { I18n, type Lang, type MessageKey } from '../i18n';
 import {
   THEMES,
@@ -168,71 +169,35 @@ function figure(ref: ObjectRef | undefined, i18n: I18n, ctx: RenderContext): str
 </figure>`;
 }
 
-/** Catalogue facts of the object (goals, current notes, agency, launch, official site). */
+/** Catalogue facts of the object (./facts.ts): rows, goals, current notes, official site, sources, check date. */
 function facts(ref: ObjectRef | undefined, i18n: I18n): string {
-  if (!ref) return '';
-  const lang = i18n.lang;
-  const rows: [string, string][] = [];
-  let goals: string | undefined;
-  let notes: string | undefined;
-  let website: string | undefined;
-  if (ref.kind === 'mission') {
-    const m = ref.mission;
-    if (m.agency) rows.push([i18n.t('info.agency'), m.agency]);
-    if (m.launchDate) rows.push([i18n.t('landing.facts.launched'), m.launchDate]);
-    rows.push([i18n.t('info.status'), i18n.maybe(`mission.status.${m.status}`) ?? m.status]);
-    goals = m.goals?.[lang];
-    notes = m.notes?.[lang];
-    website = m.website?.url;
-  } else if (ref.kind === 'satellite' && ref.curated) {
-    const s = ref.curated;
-    rows.push([i18n.t('info.agency'), s.agency]);
-    if (s.launchDate) rows.push([i18n.t('landing.facts.launched'), s.launchDate]);
-    goals = s.goals?.[lang] ?? s.purpose[lang];
-    notes = s.notes?.[lang];
-    website = s.website?.url;
-  } else if (ref.kind === 'site') {
-    const s = ref.site;
-    rows.push([i18n.t('landing.table.kind'), i18n.maybe(`site.${s.type}`) ?? s.type]);
-    rows.push([i18n.t('info.agency'), s.agency]);
-    rows.push([i18n.t('landing.table.date'), s.date]);
-    rows.push([i18n.t('landing.table.coords'), i18n.latLon(s.latDeg, s.lonDeg)]);
-    notes = s.note?.[lang];
-  } else if (ref.kind === 'comet') {
-    const c = ref.comet;
-    rows.push([i18n.t('comet.designation'), c.designation]);
-    rows.push([i18n.t('comet.kind'), i18n.t(c.kind === 'periodic' ? 'comet.periodic' : 'comet.longPeriod')]);
-    if (c.discovered) rows.push([i18n.t('comet.discovered'), c.discovered]);
-    if (c.nucleusKm) rows.push([i18n.t('comet.nucleus'), `${i18n.number(c.nucleusKm)} km`]);
-    notes = c.notes[lang];
-  } else if (ref.kind === 'asteroid') {
-    const a = ref.asteroid;
-    rows.push([i18n.t('asteroid.designation'), a.designation]);
-    rows.push([i18n.t('asteroid.group'), i18n.t(`asteroid.group.${a.group}`)]);
-    if (a.diameterKm) rows.push([i18n.t('asteroid.diameter'), `${i18n.number(a.diameterKm)} km`]);
-    if (a.rotationHours) rows.push([i18n.t('asteroid.rotation'), `${i18n.number(a.rotationHours)} h`]);
-    if (a.discovered)
-      rows.push([
-        i18n.t('comet.discovered'),
-        a.discoverer ? `${a.discovered} (${a.discoverer})` : a.discovered,
-      ]);
-    notes = a.notes[lang];
-  } else if (ref.kind === 'moon') {
-    rows.push([i18n.t('info.radius'), `${i18n.number(ref.moon.radiusKm)} km`]);
-  } else {
-    return '';
-  }
-  const name = nameOf(ref, lang) ?? '';
+  const f = factsOf(ref, i18n);
+  if (!f) return '';
+  const name = nameOf(ref, i18n.lang) ?? '';
+  // A source's label: its site and path, shortened ("nasa.gov/mission/voyager-1/…").
+  const label = (u: string): string => {
+    try {
+      const url = new URL(u);
+      const text = `${url.hostname.replace(/^www[.]/, '')}${url.pathname.replace(/[/]$/, '')}`;
+      return text.length > 60 ? `${text.slice(0, 59)}…` : text;
+    } catch {
+      return u;
+    }
+  };
+  const sources = f.sources.length
+    ? `<h3>${esc(i18n.t('info.sources'))}</h3><ul class="lp-sources">${f.sources.map((u) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(label(u))}</a></li>`).join('')}</ul>`
+    : '';
   return `<section class="lp-facts panel">
   <h2>${esc(i18n.format('landing.facts.about', { name }))}</h2>
-  ${rows.length ? `<dl>${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>` : ''}
-  ${goals ? `<h3>${esc(i18n.t('landing.facts.goals'))}</h3><p>${esc(goals)}</p>` : ''}
-  ${notes ? `<h3>${esc(i18n.t('landing.facts.now'))}</h3><p>${esc(notes)}</p>` : ''}
-  ${website ? `<p><a href="${esc(website)}" target="_blank" rel="noopener">${esc(i18n.t('landing.facts.website'))} ↗</a></p>` : ''}
+  ${f.rows.length ? `<dl>${f.rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>` : ''}
+  ${f.goals ? `<h3>${esc(i18n.t('landing.facts.goals'))}</h3><p>${esc(f.goals)}</p>` : ''}
+  ${f.notes ? `<h3>${esc(i18n.t('landing.facts.now'))}</h3><p>${esc(f.notes)}</p>` : ''}
+  ${f.website ? `<p><a href="${esc(f.website)}" target="_blank" rel="noopener">${esc(i18n.t('landing.facts.website'))} ↗</a></p>` : ''}
+  ${sources}
+  ${f.verified ? `<p class="lp-note">${esc(i18n.format('info.verified', { date: f.verified }))}</p>` : ''}
 </section>`;
 }
 
-/** Rows of the objects a list topic shows (names from the catalogues; live columns filled by the script). */
 export function listedObjects(topic: Topic): readonly string[] {
   if (topic.kind === 'sites') return topic.targets ?? [];
   if (topic.kind === 'around') {

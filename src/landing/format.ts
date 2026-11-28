@@ -65,3 +65,67 @@ export function countdown(i18n: I18n, ms: number): string {
     });
   return i18n.format('landing.unit.dH', { d: Math.floor(s / 86_400), h: Math.floor((s % 86_400) / 3600) });
 }
+
+/** A number with exactly `decimals` fraction digits (a live reading keeps its width). */
+function fixed(i18n: I18n, v: number, decimals: number): string {
+  return v.toLocaleString(i18n.locale, { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+}
+
+/**
+ * Live readings of the cards: each shows as many decimals as make its last digit move about once a second, from
+ * the rate measured between ticks (smoothed, capped per unit), so a distance changing by 17 km/s reads in whole
+ * kilometres and the Moon's in metres. The answer sentence keeps the rounded forms above.
+ */
+export class LivePrecision {
+  private readonly readings = new Map<string, { v: number; tMs: number; rate?: number; decimals: number }>();
+
+  /** Decimals for this reading (`min` until a rate is known or while the value stands still). */
+  decimals(key: string, value: number, tMs: number, max: number, min = 0): number {
+    const r = this.readings.get(key);
+    if (!r) {
+      this.readings.set(key, { v: value, tMs, decimals: min });
+      return min;
+    }
+    const dtS = (tMs - r.tMs) / 1000;
+    if (dtS > 0.2) {
+      const rate = Math.abs(value - r.v) / dtS;
+      r.rate = r.rate === undefined ? rate : r.rate * 0.6 + rate * 0.4;
+      r.v = value;
+      r.tMs = tMs;
+      const needed = r.rate > 0 ? Math.ceil(-Math.log10(r.rate)) : min;
+      r.decimals = Math.min(max, Math.max(min, needed));
+    }
+    return r.decimals;
+  }
+}
+
+/** "418.27 km", "25,763,412,345 km". */
+export function kmLive(i18n: I18n, km: number, decimals: number): string {
+  return i18n.format('landing.unit.km', { n: fixed(i18n, km, decimals) });
+}
+
+/** "172.2123457 au" (beyond a tenth of an au). */
+export function auLive(i18n: I18n, km: number, decimals: number): string | undefined {
+  const v = km / AU_KM;
+  return v >= 0.1 ? i18n.format('landing.unit.au', { n: fixed(i18n, v, decimals) }) : undefined;
+}
+
+/** Light time with its seconds to `decimals`: "1.2834 s", "23 h 52 min 12.3456 s". */
+export function lightTimeLive(i18n: I18n, seconds: number, decimals: number): string {
+  const m = Math.floor(seconds / 60);
+  const s = fixed(i18n, seconds - m * 60, decimals);
+  if (m === 0) return i18n.format('landing.unit.s', { s });
+  if (m < 60) return i18n.format('landing.unit.minS', { m, s });
+  const h = Math.floor(m / 60);
+  if (h < 24) return i18n.format('landing.unit.hMinS', { h, m: m % 60, s });
+  return i18n.format('landing.unit.dHMinS', { d: Math.floor(h / 24), h: h % 24, m: m % 60, s });
+}
+
+/** A speed in km/s as km/h with `decimals`. */
+export function kmhLive(i18n: I18n, kmS: number, decimals: number): string {
+  return i18n.format('landing.unit.kmh', { n: fixed(i18n, kmS * 3600, decimals) });
+}
+
+export function kmsLive(i18n: I18n, kmS: number, decimals: number): string {
+  return i18n.format('landing.unit.kms', { n: fixed(i18n, kmS, decimals) });
+}

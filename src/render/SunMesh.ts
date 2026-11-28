@@ -24,7 +24,7 @@ import {
 } from 'three';
 import { effectUniform } from './effects';
 import { SunGlare } from './SunGlare';
-import { warpFront, warpSpare } from './WarpBubble';
+import { warpSpare } from './WarpBubble';
 import type { Vec3 } from '../astro/vec3';
 
 const vertexShader = /* glsl */ `
@@ -173,9 +173,10 @@ export class SunMesh {
     this.mesh.onBeforeRender = (_renderer, _scene, camera) => {
       const uniform = material.uniforms['uTime'];
       if (uniform) uniform.value = (performance.now() / 1000) % 100_000;
-      // Once drawn, the photosphere keeps its brightness beyond the speed of light (warp bubble).
+      // The Sun is never dimmed beyond the speed of light (warp bubble): its photosphere is spared in full while it
+      // is drawn at all, even fading in; only the stars and bodies behind the motion darken.
       this.mesh.getWorldPosition(toSun).sub(camera.position);
-      warpSpare(toSun, radiusKm, (material.uniforms['uOpacity'] as { value: number }).value);
+      warpSpare(toSun, radiusKm, (material.uniforms['uOpacity'] as { value: number }).value > 0 ? 1 : 0);
     };
   }
 
@@ -249,12 +250,6 @@ export function createSunGlow(screenFraction = 0.05): Sprite {
   );
   glow.scale.set(screenFraction, screenFraction, 1);
   glow.name = 'sun-glow';
-  // Drawn after the warp bubble's pass (transparent): fades by itself when the Sun is behind the motion.
-  const toSun = new Vector3();
-  glow.onBeforeRender = (_renderer, _scene, camera) => {
-    glow.getWorldPosition(toSun).sub(camera.position);
-    glow.material.opacity = warpFront(toSun);
-  };
   // Part of the Sun's look: kept in the photo without markers.
   keepInPhoto(glow);
   return glow;

@@ -905,6 +905,8 @@ export const fr: Messages = {
   'landing.unit.minS': '{m} min {s} s',
   'landing.unit.hMin': '{h} h {m} min',
   'landing.unit.dH': '{d} j {h} h',
+  'landing.unit.hMinS': '{h} h {m} min {s} s',
+  'landing.unit.dHMinS': '{d} j {h} h {m} min {s} s',
   'landing.unit.minutes': '{n} min',
   'landing.unit.hours': '{n} h',
   'landing.unit.days': '{n} jours',

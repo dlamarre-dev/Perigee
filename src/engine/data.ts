@@ -76,8 +76,13 @@ async function gunzipText(bytes: Uint8Array): Promise<string> {
   return new Response(stream).text();
 }
 
-/** Lower-case hex SHA-256 (Web Crypto: browsers, Node 20+, Workers). */
-export async function sha256Hex(buf: ArrayBuffer): Promise<string> {
+/**
+ * Lower-case hex SHA-256 (Web Crypto: browsers, Node 20+, Workers). Undefined where Web Crypto is missing: a page
+ * served over plain HTTP from a LAN address (the dev server opened from a phone) is not a secure context, so it has
+ * no `crypto.subtle`; its files are then used unchecked rather than not at all.
+ */
+export async function sha256Hex(buf: ArrayBuffer): Promise<string | undefined> {
+  if (typeof crypto === 'undefined' || !crypto.subtle) return undefined;
   const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', buf));
   return Array.from(digest, (b) => b.toString(16).padStart(2, '0')).join('');
 }
@@ -167,14 +172,16 @@ export class PublishedData {
     const key = `${file.path}@${file.version.slice(0, 16)}`;
     const cached = await this.cache?.get(key);
     if (cached) {
-      if (!file.sha256 || (await sha256Hex(cached)) === file.sha256) return cached;
+      const hash = file.sha256 && (await sha256Hex(cached));
+      if (!file.sha256 || hash === undefined || hash === file.sha256) return cached;
       await this.cache?.delete?.(key);
     }
     const buf = await this.download(`${this.url(file.path)}?v=${file.version.slice(0, 12)}`);
     // A server that sends .gz files with Content-Encoding: gzip (Vite's dev and preview servers; not GitHub Pages)
     // hands over the decompressed bytes, whose hash cannot be checked: used as they are, never cached.
     if (file.path.endsWith('.gz') && !isGzip(new Uint8Array(buf))) return buf;
-    if (file.sha256 && (await sha256Hex(buf)) !== file.sha256) {
+    const hash = file.sha256 && (await sha256Hex(buf));
+    if (file.sha256 && hash !== undefined && hash !== file.sha256) {
       this.manifestValue = undefined;
       throw new DataError(
         `${file.path} does not match the published manifest: Perigee's data are being updated, try again in a few minutes`,
