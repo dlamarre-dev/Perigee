@@ -30,18 +30,28 @@ describe('external cron trigger', () => {
       'data-audit.yml': at('2026-11-27T21:05:00Z'),
       'maintenance-watchdog.yml': at('2026-11-28T14:02:00Z'),
     };
-    expect(dueWorkflows(now, at('2026-11-28T15:43:48Z'), lastRuns).sort()).toEqual([
+    // One data workflow per tick (they share the data-branch concurrency group): CelesTrak GP first.
+    expect(dueWorkflows(now, at('2026-11-28T15:43:48Z'), lastRuns)).toEqual([
       'data-celestrak.yml',
-      'data-rovers.yml',
-      'data-satcat.yml',
-      'data-sun.yml',
       'mcp-monitor.yml',
     ]);
+    // An hour later, with GP and the monitor done: the next data workflow.
+    const later = at('2026-11-30T07:50:00Z');
+    const ran = {
+      ...lastRuns,
+      'data-celestrak.yml': at('2026-11-30T06:51:00Z'),
+      'mcp-monitor.yml': at('2026-11-30T07:42:00Z'),
+    };
+    expect(dueWorkflows(later, undefined, ran)).toEqual(['data-satcat.yml']);
   });
 
   it('stands down while GitHub runs its own schedules', () => {
     const now = at('2026-11-30T06:50:00Z');
     expect(dueWorkflows(now, new Date(now.getTime() - GITHUB_HEALTHY_MS + 60_000), {})).toEqual([]);
-    expect(dueWorkflows(now, new Date(now.getTime() - GITHUB_HEALTHY_MS - 60_000), {})).toHaveLength(8);
+    expect(dueWorkflows(now, new Date(now.getTime() - GITHUB_HEALTHY_MS - 60_000), {})).toEqual([
+      'data-celestrak.yml',
+      'maintenance-watchdog.yml',
+      'mcp-monitor.yml',
+    ]);
   });
 });
