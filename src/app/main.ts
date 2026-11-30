@@ -107,7 +107,11 @@ function registerServiceWorker(baseUrl: string): void {
     const urls = performance
       .getEntriesByType('resource')
       .map((e) => e.name)
-      .filter((u) => u.startsWith(window.location.origin));
+      .filter(
+        (u) =>
+          u.startsWith(window.location.origin) ||
+          (__PERIGEE_ASSET_BASE__ !== '' && u.startsWith(__PERIGEE_ASSET_BASE__)),
+      );
     navigator.serviceWorker.controller?.postMessage({
       type: 'cache-urls',
       urls: [...urls, window.location.href],

@@ -22,6 +22,7 @@
     "images": "tsx tools/images/fetch-images.ts",
     "data:fetch": "tsx pipeline/run.ts gp && tsx pipeline/run.ts satcat && tsx pipeline/run.ts horizons && tsx pipeline/run.ts rovers && tsx pipeline/run.ts sun",
     "data:pull": "tsx pipeline/pull.ts",
+    "assets:push": "tsx tools/assets/push.ts",
     "data:audit": "tsx pipeline/run.ts audit",
     "icons": "tsx tools/icons/make-icons.ts",
     "moons:anchor": "tsx tools/moons/anchor.ts",
@@ -37,6 +38,7 @@
     "zod": "^4.6.5"
   },
   "devDependencies": {
+    "@aws-sdk/client-s3": "^3.1180.0",
     "@eslint/js": "^10.0.1",
     "@gltf-transform/core": "^4.5.1",
     "@gltf-transform/extensions": "^4.5.1",

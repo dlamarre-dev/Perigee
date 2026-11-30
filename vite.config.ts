@@ -1,9 +1,10 @@
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { runnerImport, type Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
+import { readManifest, remoteFiles, unitDigests, unpushedUnits } from './tools/assets/remote';
 
 // GitHub Pages serves the site under /<repo>/. Override with PERIGEE_BASE=/ for a custom domain.
 const base = process.env['PERIGEE_BASE'] ?? '/Perigee/';
@@ -53,6 +54,11 @@ function buildInfo(): { version: string; commit: string; date: string } {
 
 const buildStamp = buildInfo();
 const assets = assetVersions();
+/**
+ * Asset host of the heavy files (src/render/remoteAssets.ts), set by the production deployment only
+ * (.github/workflows/deploy.yml): other builds serve them from public/.
+ */
+const assetBase = process.env['PERIGEE_ASSET_BASE'] ?? '';
 
 /** Date (YYYY-MM-DD) of the last commit touching these paths; the build commit's date without git history. */
 function lastChange(...paths: string[]): string {
@@ -93,6 +99,31 @@ function assetVersions(): Record<string, string> {
           .slice(0, 10);
     }
   return versions;
+}
+
+/**
+ * With an asset host: refuses to build when a heavy file differs from what `assets.json` says the host has (run
+ * `npm run assets:push` first), and leaves those files out of dist/ (GitHub Pages serves the rest).
+ */
+function remoteAssets(): Plugin {
+  return {
+    name: 'perigee-remote-assets',
+    apply: 'build',
+    buildStart() {
+      if (!assetBase) return;
+      const missing = unpushedUnits(unitDigests(), readManifest());
+      if (missing.length)
+        throw new Error(
+          `Not on the asset host yet (run npm run assets:push): ${missing.slice(0, 10).join(', ')}` +
+            (missing.length > 10 ? ` and ${missing.length - 10} more` : ''),
+        );
+    },
+    closeBundle() {
+      if (!assetBase) return;
+      rmSync(join('dist', 'terrain'), { recursive: true, force: true });
+      for (const path of remoteFiles()) rmSync(join('dist', path), { force: true });
+    },
+  };
 }
 
 /**
@@ -218,8 +249,9 @@ export default defineConfig({
   define: {
     __PERIGEE_BUILD__: JSON.stringify(buildStamp),
     __PERIGEE_ASSETS__: JSON.stringify(assets),
+    __PERIGEE_ASSET_BASE__: JSON.stringify(assetBase),
   },
-  plugins: [basisTranscoder(), versionFile(), apiDocuments(), landingPages()],
+  plugins: [basisTranscoder(), versionFile(), apiDocuments(), landingPages(), remoteAssets()],
   // The terrain tool's downloads (gigabytes) and the thousands of tiles it rewrites are not source files: watching
   // them stalled the dev server during a build.
   server: { watch: { ignored: ['**/tools/*/src/**', '**/public/terrain/**'] } },
