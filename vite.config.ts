@@ -4,7 +4,7 @@ import { existsSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { runnerImport, type Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
-import { readManifest, remoteFiles, unitDigests, unpushedUnits } from './tools/assets/remote';
+import { readManifest, remoteFiles, unitDigests, unpushedUnits } from './tools/assets/remote.ts';
 
 // GitHub Pages serves the site under /<repo>/. Override with PERIGEE_BASE=/ for a custom domain.
 const base = process.env['PERIGEE_BASE'] ?? '/Perigee/';

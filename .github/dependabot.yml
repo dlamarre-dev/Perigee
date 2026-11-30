@@ -1,0 +1,14 @@
+# Dependabot (security updates of npm dependencies are enabled in the repository settings, grouped).
+# Version updates: the GitHub Actions used by the workflows, weekly, in one pull request.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      actions:
+        patterns: ['*']
+    commit-message:
+      prefix: ci

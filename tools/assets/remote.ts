@@ -9,7 +9,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
-import { isRemoteAsset } from '../../src/render/remoteAssets';
+import { isRemoteAsset } from '../../src/render/remoteAssets.ts';
 
 /** The production asset host (Cloudflare R2 bucket perigee-assets behind its custom domain). */
 export const ASSET_HOST = 'https://assets.perigee.info/';
