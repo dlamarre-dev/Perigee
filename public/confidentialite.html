@@ -11,16 +11,17 @@
     <link rel="canonical" href="https://perigee.info/confidentialite.html" />
     <link rel="alternate" hreflang="en" href="https://perigee.info/privacy.html" />
     <link rel="alternate" hreflang="fr" href="https://perigee.info/confidentialite.html" />
+    <link rel="alternate" hreflang="x-default" href="https://perigee.info/privacy.html" />
     <link rel="icon" href="icons/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="legal.css" />
   </head>
   <body>
     <main>
       <p class="top">
-        <a href="./?lang=fr">← Périgée</a> · <a href="privacy.html" hreflang="en" lang="en">English</a>
+        <a href="./">← Périgée</a> · <a href="privacy.html" hreflang="en" lang="en">English</a>
       </p>
       <h1>Politique de confidentialité</h1>
-      <p class="updated">Dernière mise à jour : 30 octobre 2026</p>
+      <p class="updated">Dernière mise à jour : 29 novembre 2026</p>
 
       <p>
         Périgée (<a href="https://perigee.info/">perigee.info</a>) est un visualiseur libre et gratuit des
@@ -73,7 +74,7 @@
         panneau reste fermé, rien n’est chargé depuis SoundCloud.
       </p>
 
-      <h2>Hébergement (GitHub Pages)</h2>
+      <h2>Hébergement (GitHub Pages et Cloudflare)</h2>
       <p>
         Le site et ses données sont servis par <a href="https://pages.github.com/">GitHub Pages</a>. Comme
         tout hébergeur, GitHub reçoit votre adresse IP et les détails de votre navigateur quand vous chargez
@@ -82,6 +83,18 @@
           >déclaration de confidentialité de GitHub</a
         >. Votre navigateur ne contacte jamais les fournisseurs de données (CelesTrak, NASA/JPL Horizons,
         NOAA) : les données sont copiées sur le site lui-même.
+      </p>
+      <p>
+        Les fichiers les plus lourds (le relief autour des sites d’atterrissage, les cartes les plus
+        détaillées de la Terre, de la Lune, de Mars et du ciel, le modèle complet de l’ISS) viennent de
+        <code>assets.perigee.info</code>, l’espace de fichiers du site chez
+        <a href="https://www.cloudflare.com/fr-fr/">Cloudflare</a> R2. Votre navigateur ne les demande que
+        lorsqu’il en a besoin (près d’une surface, sur un appareil assez puissant). Cloudflare reçoit votre
+        adresse IP et les détails de votre navigateur à chaque requête, selon la
+        <a href="https://www.cloudflare.com/fr-fr/privacypolicy/"
+          >politique de confidentialité de Cloudflare</a
+        >
+        ; le responsable du site ne journalise pas ces requêtes.
       </p>
 
       <h2>Assistants d’IA (serveur MCP)</h2>

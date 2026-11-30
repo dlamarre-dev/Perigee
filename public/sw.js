@@ -1,7 +1,8 @@
 /*
  * Périgée service worker — offline support (CLAUDE.md §8, M5).
  *
- * Same-origin requests only; third parties (e.g. the SoundCloud player) are never intercepted.
+ * Same-origin requests only, plus the versioned files of the asset host (the heavy terrain tiles, 8k maps and
+ * full-quality models, src/render/remoteAssets.ts); third parties (e.g. the SoundCloud player) are never intercepted.
  * - page navigations: network first, revalidated past the HTTP cache (GitHub Pages sends max-age=600, so a reload
  *   right after a deployment would otherwise get the old page), cached copy when offline;
  * - hashed build assets (assets/*), versioned data (data/*?v=<sha256>) and versioned textures, models and shapes
@@ -26,6 +27,8 @@ const LIMITS = { [IMMUTABLE]: 200, [RUNTIME]: 80 };
 const HISTORY_COPIES = 3;
 /** Static files versioned by a content hash in their URL. */
 const VERSIONED_DIRS = ['data/', 'textures/', 'models/', 'shapes/', 'traverses/', 'terrain/'];
+/** The asset host of the production build (CORS responses, readable and cacheable like same-origin ones). */
+const ASSET_ORIGINS = ['https://assets.perigee.info'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -73,7 +76,7 @@ async function trim(cacheName) {
 }
 
 async function put(cacheName, request, response) {
-  if (!response || response.status !== 200 || response.type !== 'basic') return;
+  if (!response || response.status !== 200 || (response.type !== 'basic' && response.type !== 'cors')) return;
   const cache = await caches.open(cacheName);
   if (cacheName === DATA) {
     // A new version of a file replaces the older ones (same path, other ?v=).
@@ -139,8 +142,15 @@ async function staleWhileRevalidate(request, cacheName) {
   return cached ?? (await refresh) ?? Response.error();
 }
 
-/** Cache for a same-origin URL, or undefined when it must not be cached (other origins, the worker itself). */
+/**
+ * Cache for a same-origin URL or a versioned file of the asset host, or undefined when it must not be cached
+ * (other origins, the worker itself).
+ */
 function cacheFor(url) {
+  if (ASSET_ORIGINS.includes(url.origin)) {
+    const path = url.pathname.slice(1);
+    return url.searchParams.has('v') && VERSIONED_DIRS.some((d) => path.startsWith(d)) ? DATA : undefined;
+  }
   if (url.origin !== self.location.origin) return undefined;
   const path = url.pathname.slice(new URL(self.registration.scope).pathname.length);
   if (path === 'sw.js' || path === 'version.json') return undefined;

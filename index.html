@@ -4,7 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <!-- Static metadata for search engines and link previews, in English (the default language); the app sets
-         the title, description, canonical URL and lang for the language it shows (src/app/main.ts). -->
+         the title, description and lang for the language it shows (src/app/main.ts). The canonical URL is the site
+         root for every variant of the app (?lang=, ?view=, ?sel=…): the language home pages are the guide hubs
+         /en/ and /fr/, so the app has no hreflang alternates. -->
     <title>Perigee - objects in orbit, in real time</title>
     <meta
       name="description"
@@ -12,9 +14,6 @@
     />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="canonical" href="https://perigee.info/" />
-    <link rel="alternate" hreflang="en" href="https://perigee.info/?lang=en" />
-    <link rel="alternate" hreflang="fr" href="https://perigee.info/?lang=fr" />
-    <link rel="alternate" hreflang="x-default" href="https://perigee.info/" />
     <meta name="author" content="David Fugère-Lamarre" />
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#02050a" />
@@ -65,11 +64,20 @@
     <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
 
-    <script
-      data-goatcounter="https://perigeeinfo.goatcounter.com/count"
-      async
-      src="//gc.zgo.at/count.js"
-    ></script>
+    <!-- GoatCounter page views, not counted for automated browsers (WebDriver, headless Chrome) or the e2e tests. -->
+    <script>
+      if (
+        !navigator.webdriver &&
+        !/HeadlessChrome/.test(navigator.userAgent) &&
+        !new URLSearchParams(location.search).has('e2e')
+      ) {
+        const gc = document.createElement('script');
+        gc.async = true;
+        gc.src = '//gc.zgo.at/count.js';
+        gc.dataset.goatcounter = 'https://perigeeinfo.goatcounter.com/count';
+        document.head.append(gc);
+      }
+    </script>
   </head>
   <body>
     <main id="app">

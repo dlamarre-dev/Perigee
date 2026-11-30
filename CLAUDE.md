@@ -44,7 +44,9 @@ Cross-cutting features:
 3. **Respect the providers.** The user's browser **never** contacts CelesTrak or Horizons directly. See §4 for why.
    The only third-party request the app makes on its own is the "Report" form (`src/ui/ReportDialog.ts`), sent to
    Web3Forms (which e-mails the maintainer) only when the visitor submits it, plus the GoatCounter page-view counter
-   (`index.html`, `perigeeinfo.goatcounter.com`: cookie-less, privacy-friendly analytics).
+   (`index.html`, `perigeeinfo.goatcounter.com`: cookie-less, privacy-friendly analytics; not loaded for automated
+   browsers: `navigator.webdriver`, HeadlessChrome, `?e2e`).
+   The heaviest files come from the site's own asset host on Cloudflare R2 (§4.5, `assets.perigee.info`).
    Both are named in the About dialog and described, with what stays in browser storage and SoundCloud's
    music player (loaded only when its panel opens), in the static privacy pages `public/privacy.html` (EN) and
    `public/confidentialite.html` (FR), with the MCP server and its hosted endpoint: update them whenever the site
@@ -252,6 +254,22 @@ No single API provides "active probes + landing sites". We maintain:
   wrappers cap images at ~12 Mpixel. 8k levels (Earth day/night, Moon, Mars) are KTX2-only and load on demand
   when the camera is within one radius of the surface (`BodyMesh.requestDetail()` / `ProgressiveTexture`), on the
   high quality tier only (§7).
+- **Asset host** (added 2026-11-29, after a GitHub account suspension whose cause was never given): the heaviest
+  files of `public/` (`src/render/remoteAssets.ts`: `terrain/`, the `*-8k.ktx2` maps, `models/*-high.glb`; about
+  360 MB and 29,600 files) are served in production from Cloudflare R2 (bucket `perigee-assets`, custom domain
+  `https://assets.perigee.info/`, zone perigee.info on Cloudflare DNS since that day, GitHub Pages records "DNS
+  only"; bucket CORS for perigee.info, localhost:5173/4173 and the maintainer's LAN; a cache rule makes the
+  host's files eligible for the edge cache). `assetUrl` points them there when the build sets
+  `PERIGEE_ASSET_BASE` (only `deploy.yml`), keeping `?v=<hash>`; local, CI and test builds serve them from
+  `public/`. `npm run assets:push` (`tools/assets/push.ts`, R2 token in `~/.perigee/r2.env`, outside the
+  repository) uploads new or changed files (size + MD5 against the bucket listing; `Cache-Control: immutable`;
+  `--dry-run`, `--prune`) and writes `assets.json` (a SHA-256 per terrain directory or file); the production
+  build fails when a file differs from it, and leaves those files out of `dist/` (deploy fails above 400 MB).
+  **Whenever a change adds, rebuilds or re-encodes a terrain, an 8k map or a `-high` model, run
+  `npm run assets:push` and commit `assets.json` in the same PR**: CI (`npm run assets:check`, no network) fails
+  otherwise, naming the files.
+  The Service Worker caches the host's versioned files like same-origin ones. The 2k/4k levels stay on Pages, so
+  the globes still draw if the host is down. The files are still committed (a later step may move them out).
 - Ellipsoids where the flattening shows (`radiiKm`: `src/astro/planets.ts` for the giants, NASA fact sheets
   1-bar radii; `catalog/` for Ceres (Dawn), Haumea (2017 occultation) and Mimas (Thomas 2010)): the BodyMesh
   sphere is scaled along its body axes (x prime meridian or towards the planet, z pole), normals from the
@@ -608,8 +626,13 @@ the "up" vector and causes gimbal lock at the poles).
   a row can name its term when the text is ambiguous (only the Moon's "Phase" is defined, not a probe's).
 - Search and sharing (site at https://perigee.info/, GitHub Pages custom domain): static English metadata in
   `index.html` (description, Open Graph/Twitter card with `public/og-image.jpg`, hreflang, JSON-LD WebApplication);
-  the app sets title, description, `lang` and the canonical URL (language + view only) for what it shows.
-  `public/robots.txt`, `public/sitemap.xml` (one URL per view and language, with alternates) and `public/llms.txt`.
+  the app sets title, description and `lang` for what it shows. One canonical URL for the app, the site root, for
+  every variant (`?lang=`, `?view=`, `?sel=`…; static in `index.html`, never rewritten by the script; no hreflang:
+  the language home pages are the guide hubs `/en/` and `/fr/`, linked by the guides' logo; `?embed=1` gets
+  `noindex` from the script). GitHub Pages already redirects http and www to https://perigee.info/ (301); it cannot
+  redirect by query parameter. `public/robots.txt`, the build's `sitemap.xml` (canonical https URLs only, never a
+  parameter: the root once, then the guides with their hreflang pairs; `tests/seo.test.ts` checks canonicals,
+  reciprocal pairs and the sitemap) and `public/llms.txt`.
 - Bilingual **EN/FR** interface (see §0), strings in `src/i18n/`. Brand: "Perigee" in English, "Périgée" in French.
 - Visual style: sci-fi HUD inspired by recent Halo games (chamfered translucent panels, corner brackets, cyan
   accents, condensed uppercase labels) in `src/styles.css`. Fonts: Rajdhani (display) and Saira Semi Condensed
@@ -825,6 +848,8 @@ npm run data:fetch     # runs the pipeline locally — WARNING: respect the Cele
                        # do not run in a loop; prefer `npm run data:pull`
 npm run data:pull      # downloads the latest published `data` branch (normal development use)
 npm run textures       # offline texture pre-processing (downloads NASA sources, writes public/textures/)
+npm run assets:push    # uploads changed terrain tiles, 8k maps and HD models to R2 (before merging them; §4.5)
+npm run assets:check   # CI: assets.json matches public/ (no network)
 npm run mcp:build      # bundles the MCP server into mcp/dist/perigee-mcp.js
 npx tsx tools/screenshots/readme.ts docs/images   # README screenshots (dev server, data:pull, a GPU)
 npx tsx tools/screenshots/og.ts [topic,…]        # guide pages' view captures (dev server, data:pull, a GPU)

@@ -39,6 +39,9 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      # Terrain tiles, 8k maps and full-quality models are served from Cloudflare R2: a change must be uploaded
+      # (npm run assets:push, which rewrites assets.json) before it can merge.
+      - run: npm run assets:check
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run test

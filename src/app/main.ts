@@ -107,7 +107,11 @@ function registerServiceWorker(baseUrl: string): void {
     const urls = performance
       .getEntriesByType('resource')
       .map((e) => e.name)
-      .filter((u) => u.startsWith(window.location.origin));
+      .filter(
+        (u) =>
+          u.startsWith(window.location.origin) ||
+          (__PERIGEE_ASSET_BASE__ !== '' && u.startsWith(__PERIGEE_ASSET_BASE__)),
+      );
     navigator.serviceWorker.controller?.postMessage({
       type: 'cache-urls',
       urls: [...urls, window.location.href],
@@ -160,20 +164,18 @@ function main(): void {
   document.documentElement.classList.toggle('embed-panel', embed && embedUi.has('panel'));
   document.documentElement.classList.toggle('embed-time', embed && embedUi.has('time'));
 
-  // Canonical URL: language and view only (as in public/sitemap.xml), so the countless shared links with a
-  // selection, a time or filters fold into one page per view and language.
-  function updateCanonical(): void {
-    const query = `?lang=${i18n.lang}${viewId === 'earth' ? '' : `&view=${viewId}`}`;
-    const href = new URL(query, window.location.origin + import.meta.env.BASE_URL).href;
-    document.querySelector('link[rel="canonical"]')?.setAttribute('href', href);
+  // Canonical URL: the site root for every variant of the app (language, view, selection, time, filters), as in
+  // the static index.html; the language home pages are the guide hubs /en/ and /fr/. Embedded views are not indexed.
+  if (embed) {
+    const robots = document.querySelector('meta[name="robots"]');
+    robots?.setAttribute('content', 'noindex, follow');
   }
 
   const applyDocumentLang = (): void => {
     document.documentElement.lang = i18n.lang;
     document.title = i18n.t('app.title');
-    // Search engines render the page: description and canonical URL follow the language shown.
+    // Search engines render the page: the description follows the language shown.
     document.querySelector('meta[name="description"]')?.setAttribute('content', i18n.t('app.description'));
-    updateCanonical();
     document.querySelector('canvas')?.setAttribute('aria-label', i18n.t('app.canvasLabel'));
     setSheetGrabLabel(i18n.t('panel.collapse'));
   };
@@ -787,7 +789,6 @@ function main(): void {
       const params = viewParams ?? (firstView && id === url.view ? startParams : new URLSearchParams());
       firstView = false;
       viewId = id;
-      updateCanonical();
       toolbar.setView(id);
       const factory = await VIEW_LOADERS[id]().catch((err: unknown) => {
         // A tab opened before a deployment asks for chunks that no longer exist: reload on the new build (once).

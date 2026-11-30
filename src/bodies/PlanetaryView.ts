@@ -1029,7 +1029,7 @@ export class PlanetaryView implements View {
     if (!index || this.disposed) return undefined;
     return new TerrainPatch(
       index,
-      (file) => `${base}terrain/${entry.id}/${file}?v=${index.version}`,
+      (file) => `${assetUrl(base, `terrain/${entry.id}/${file}`)}?v=${index.version}`,
       (dir, angle) => this.body.facetsNear(dir, angle),
       this.body.mesh.material.uniforms,
       this.host.renderer.renderer.capabilities.getMaxAnisotropy(),

@@ -11,17 +11,18 @@
     <link rel="canonical" href="https://perigee.info/privacy.html" />
     <link rel="alternate" hreflang="en" href="https://perigee.info/privacy.html" />
     <link rel="alternate" hreflang="fr" href="https://perigee.info/confidentialite.html" />
+    <link rel="alternate" hreflang="x-default" href="https://perigee.info/privacy.html" />
     <link rel="icon" href="icons/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="legal.css" />
   </head>
   <body>
     <main>
       <p class="top">
-        <a href="./?lang=en">← Perigee</a> ·
+        <a href="./">← Perigee</a> ·
         <a href="confidentialite.html" hreflang="fr" lang="fr">Français</a>
       </p>
       <h1>Privacy policy</h1>
-      <p class="updated">Last updated: 30 October 2026</p>
+      <p class="updated">Last updated: 29 November 2026</p>
 
       <p>
         Perigee (<a href="https://perigee.info/">perigee.info</a>) is a free, open-source viewer of objects in
@@ -69,7 +70,7 @@
         SoundCloud while the panel stays closed.
       </p>
 
-      <h2>Hosting (GitHub Pages)</h2>
+      <h2>Hosting (GitHub Pages and Cloudflare)</h2>
       <p>
         The site and its data are served by <a href="https://pages.github.com/">GitHub Pages</a>. Like any web
         host, GitHub receives your IP address and browser details when you load a file, and may log them for
@@ -78,6 +79,15 @@
           >GitHub privacy statement</a
         >. Your browser never contacts the data providers (CelesTrak, NASA/JPL Horizons, NOAA): the data are
         mirrored on the same site.
+      </p>
+      <p>
+        The largest files (the relief around the landing sites, the most detailed maps of the Earth, the Moon,
+        Mars and the sky, the full-quality ISS model) come from <code>assets.perigee.info</code>, the site's
+        own file store on <a href="https://www.cloudflare.com/">Cloudflare</a> R2. Your browser asks for them
+        only when it needs them (close to a surface, on a capable device). Cloudflare receives your IP address
+        and browser details with each request, under the
+        <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare privacy policy</a>; the maintainer does
+        not log these requests.
       </p>
 
       <h2>AI assistants (MCP server)</h2>

@@ -1,0 +1,28 @@
+{
+  "host": "https://assets.perigee.info/",
+  "units": {
+    "models/iss-high.glb": "b4f2235ef38cfea8d9341443e433fcf40ab0935638fefd1b7dc257033e9e24a7",
+    "terrain/apollo-11/": "e72aebff5e85934a8bfbd98f0b4d92f08ae648a0823ecdc7950c654cebedcced",
+    "terrain/apollo-12/": "2769c817cc6a5edd088b721d5e6a250aa24814bbef08ecf015a513a73710b75d",
+    "terrain/apollo-14/": "4262878b4be76003fb55b9536aacb97fddde2724105f6f0749c6274e29279ded",
+    "terrain/apollo-15/": "267a7a5b3533f7d43edd4bd05b2f9030092f18be7a10e11bdcaf2ebbaeb42b96",
+    "terrain/apollo-16/": "558f7ec570e21fdcc7b514cea84bfefde35f03989ec70bc110ad34eb4d053d0e",
+    "terrain/apollo-17/": "bb3af292bc0028230ba3f44ce90d62ef100eda0be5d13fc92297fe67970ad7c2",
+    "terrain/ares-vallis/": "46f50fac0991f5b6498b96d40f75c2296035d1c510a8d014b34e9d32d8563298",
+    "terrain/beagle-2/": "2dcd1c63a81cfde477cdff86dd8255b0254325d5bebf9c9c7647c17fdb3642e1",
+    "terrain/gale/": "84f3600aae1ee561995b9af17c96c6d554e1acbb53a8c4413d9739c628d545b2",
+    "terrain/gusev/": "ab145c79587bc72108eecfb24972c53423fa272745ddd031778ec70e90400644",
+    "terrain/insight/": "221c20ad0cde98a32003e3fc79fbbc9325ac32ec25549a1341281ac6574dc1fb",
+    "terrain/jezero/": "70fa7d266afa67d56601e5af43ef628af6194d0aa91cdb9d701d68c67a2b4deb",
+    "terrain/meridiani/": "0a3a61eb31956a4f0931a5a18e2709ba87108579b51d00145e5d3b2e5321ddc1",
+    "terrain/phoenix/": "e15bb0b0724cd67671b2344977d65a264e94fcd25284467675c73669df11a46d",
+    "terrain/viking-1/": "f8f32e4120b8b3cda89d9bba94b063dbfa15b729ac86e9dd91f01cbecefa3eba",
+    "terrain/viking-2/": "277346fa899c9d0f442c4c063e49537e0f9d116784386047bc0d412112a8e897",
+    "terrain/zhurong/": "678bf8de1f6cefbd08bc59dc639b746efbcacb56aec8b36144f2e17975efb068",
+    "textures/earth/day-8k.ktx2": "6a01e14537022c80dbe598a64ad7d127e14cdabe9abf78996b6cf124a8229ab3",
+    "textures/earth/night-8k.ktx2": "0366501a07a64e332f1614d6657a73728f44f24fe5328831ebd475c59220e43c",
+    "textures/mars/color-8k.ktx2": "c8290a61b4256dcf096f7ab552f3b84b1e2755c8b73cf14ed6ce7031e43327ae",
+    "textures/moon/color-8k.ktx2": "1437d9582e88e31c088da8b78586b490eb2e4ce0798953ce2cd221acd5cc7c38",
+    "textures/sky/stars-8k.ktx2": "d4a4b1e77b4f56cf94607cd4af9e5667424d4c7f86253333aebd31da2bdbad67"
+  }
+}
