@@ -268,7 +268,10 @@ No single API provides "active probes + landing sites". We maintain:
   **Whenever a change adds, rebuilds or re-encodes a terrain, an 8k map or a `-high` model, run
   `npm run assets:push` and commit `assets.json` in the same PR**: CI (`npm run assets:check`, no network) fails
   otherwise, naming the files.
-  The Service Worker caches the host's versioned files like same-origin ones. The 2k/4k levels stay on Pages, so
+  The Service Worker caches the host's versioned files like same-origin ones. R2 has no spending limit: the hourly
+  `mcp-monitor.yml` also runs `tools/monitor/r2.ts` (GraphQL `r2OperationsAdaptiveGroups`/`r2StorageAdaptiveGroups`,
+  same token) and opens an `asset-host` issue when this month's Class A or B operations or the storage reach half
+  of the free tier (1 M, 10 M, 10 GB); a Cloudflare budget alert at $1 is the backstop. The 2k/4k levels stay on Pages, so
   the globes still draw if the host is down. The files are still committed (a later step may move them out).
 - Ellipsoids where the flattening shows (`radiiKm`: `src/astro/planets.ts` for the giants, NASA fact sheets
   1-bar radii; `catalog/` for Ceres (Dawn), Haumea (2017 occultation) and Mimas (Thomas 2010)): the BodyMesh
