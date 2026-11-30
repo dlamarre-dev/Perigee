@@ -9,6 +9,8 @@ export default tseslint.config(
       'mcp/dist/',
       'workers/mcp/dist/',
       'workers/mcp/.wrangler/',
+      'workers/cron/dist/',
+      'workers/cron/.wrangler/',
       'node_modules/',
       '.venv/',
       'playwright-report/',
