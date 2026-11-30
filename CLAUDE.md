@@ -44,7 +44,8 @@ Cross-cutting features:
 3. **Respect the providers.** The user's browser **never** contacts CelesTrak or Horizons directly. See §4 for why.
    The only third-party request the app makes on its own is the "Report" form (`src/ui/ReportDialog.ts`), sent to
    Web3Forms (which e-mails the maintainer) only when the visitor submits it, plus the GoatCounter page-view counter
-   (`index.html`, `perigeeinfo.goatcounter.com`: cookie-less, privacy-friendly analytics).
+   (`index.html`, `perigeeinfo.goatcounter.com`: cookie-less, privacy-friendly analytics; not loaded for automated
+   browsers: `navigator.webdriver`, HeadlessChrome, `?e2e`).
    The heaviest files come from the site's own asset host on Cloudflare R2 (§4.5, `assets.perigee.info`).
    Both are named in the About dialog and described, with what stays in browser storage and SoundCloud's
    music player (loaded only when its panel opens), in the static privacy pages `public/privacy.html` (EN) and
@@ -622,8 +623,13 @@ the "up" vector and causes gimbal lock at the poles).
   a row can name its term when the text is ambiguous (only the Moon's "Phase" is defined, not a probe's).
 - Search and sharing (site at https://perigee.info/, GitHub Pages custom domain): static English metadata in
   `index.html` (description, Open Graph/Twitter card with `public/og-image.jpg`, hreflang, JSON-LD WebApplication);
-  the app sets title, description, `lang` and the canonical URL (language + view only) for what it shows.
-  `public/robots.txt`, `public/sitemap.xml` (one URL per view and language, with alternates) and `public/llms.txt`.
+  the app sets title, description and `lang` for what it shows. One canonical URL for the app, the site root, for
+  every variant (`?lang=`, `?view=`, `?sel=`…; static in `index.html`, never rewritten by the script; no hreflang:
+  the language home pages are the guide hubs `/en/` and `/fr/`, linked by the guides' logo; `?embed=1` gets
+  `noindex` from the script). GitHub Pages already redirects http and www to https://perigee.info/ (301); it cannot
+  redirect by query parameter. `public/robots.txt`, the build's `sitemap.xml` (canonical https URLs only, never a
+  parameter: the root once, then the guides with their hreflang pairs; `tests/seo.test.ts` checks canonicals,
+  reciprocal pairs and the sitemap) and `public/llms.txt`.
 - Bilingual **EN/FR** interface (see §0), strings in `src/i18n/`. Brand: "Perigee" in English, "Périgée" in French.
 - Visual style: sci-fi HUD inspired by recent Halo games (chamfered translucent panels, corner brackets, cyan
   accents, condensed uppercase labels) in `src/styles.css`. Fonts: Rajdhani (display) and Saira Semi Condensed

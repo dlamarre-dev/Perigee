@@ -196,6 +196,7 @@ function landingPages(): Plugin {
     version: buildStamp.version,
     assets,
     landingDate: lastChange('src/landing'),
+    privacyDate: lastChange('public/privacy.html', 'public/confidentialite.html'),
   };
   const renderer = async (): Promise<typeof import('./src/landing/render')> =>
     (

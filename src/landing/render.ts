@@ -41,6 +41,8 @@ export interface RenderContext {
   readonly assets?: Readonly<Record<string, string>>;
   /** Last change of the landing pages' texts and templates (YYYY-MM-DD, the last commit touching src/landing/). */
   readonly landingDate?: string;
+  /** Date (YYYY-MM-DD) of the last change to the privacy pages (sitemap lastmod). */
+  readonly privacyDate?: string;
 }
 
 /** Size of the topic captures (Open Graph images and the 3D view's poster). */
@@ -288,7 +290,7 @@ function header(i18n: I18n, ctx: RenderContext, otherHref: string, dashboard: bo
   const lang = i18n.lang;
   const o = other(lang);
   return `<header class="lp-top panel">
-  <a class="brand" href="${ctx.base}?lang=${lang}">${BRAND[lang]}</a>
+  <a class="brand" href="${ctx.base}${lang}/">${BRAND[lang]}</a>
   <nav class="lp-nav" aria-label="${esc(BRAND[lang])}">
     <a href="${ctx.base}${lang}/">${esc(i18n.t('landing.guides'))}</a>
     <a href="${ctx.base}?lang=${lang}">${esc(i18n.t('landing.openApp'))}</a>
@@ -334,8 +336,8 @@ function footer(i18n: I18n, ctx: RenderContext): string {
 </footer>`;
 }
 
-const GOATCOUNTER_TAG =
-  '<script data-goatcounter="https://perigeeinfo.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>';
+/** GoatCounter page views, not counted for automated browsers (WebDriver, headless Chrome) or the e2e tests. */
+const GOATCOUNTER_TAG = `<script>if(!navigator.webdriver&&!/HeadlessChrome/.test(navigator.userAgent)&&!new URLSearchParams(location.search).has('e2e')){const gc=document.createElement('script');gc.async=true;gc.src='//gc.zgo.at/count.js';gc.dataset.goatcounter='https://perigeeinfo.goatcounter.com/count';document.head.append(gc)}</script>`;
 
 function headTags(
   title: string,
@@ -475,7 +477,7 @@ export function renderTopic(template: string, topic: Topic, lang: Lang, ctx: Ren
   const hasPlace = topicHasPlace(topic);
   const body = `${header(i18n, ctx, `${ctx.base}${paths[o]}`, true)}
 <main class="lp" id="lp-main">
-  <nav class="lp-crumbs" aria-label="breadcrumb"><a href="${ctx.base}?lang=${lang}">${BRAND[lang]}</a> › <a href="${ctx.base}${lang}/">${esc(i18n.t('landing.guides'))}</a> › <span>${esc(theme?.name[lang] ?? '')}</span></nav>
+  <nav class="lp-crumbs" aria-label="breadcrumb"><a href="${ctx.base}">${BRAND[lang]}</a> › <a href="${ctx.base}${lang}/">${esc(i18n.t('landing.guides'))}</a> › <span>${esc(theme?.name[lang] ?? '')}</span></nav>
   <h1>${esc(topic.question[lang])}</h1>
   <p class="lp-answer" id="lp-answer" aria-live="polite"><span class="lp-live-dot" aria-hidden="true"></span><span id="lp-answer-text">${esc(topic.lead[lang])}</span></p>
   <noscript><p class="lp-noscript">${esc(i18n.t('landing.noscript'))}</p></noscript>
@@ -642,7 +644,7 @@ export function renderCredits(template: string, lang: Lang, ctx: RenderContext):
   ];
   const body = `${header(i18n, ctx, `${ctx.base}${CREDITS_PATHS[o]}`, false)}
 <main class="lp lp-credits-page" id="lp-main">
-  <nav class="lp-crumbs" aria-label="breadcrumb"><a href="${ctx.base}?lang=${lang}">${BRAND[lang]}</a> › <a href="${ctx.base}${lang}/">${esc(i18n.t('landing.guides'))}</a></nav>
+  <nav class="lp-crumbs" aria-label="breadcrumb"><a href="${ctx.base}">${BRAND[lang]}</a> › <a href="${ctx.base}${lang}/">${esc(i18n.t('landing.guides'))}</a></nav>
   <h1>${esc(i18n.t('landing.footer.sources'))}</h1>
   <p class="lp-intro">${esc(i18n.t('landing.credits.intro'))}</p>
   <section class="lp-credits-list">
@@ -699,7 +701,10 @@ export function renderPath(template: string, path: string, ctx: RenderContext): 
 
 const NL = '\n';
 
-/** sitemap.xml: the app's views (both languages) and every landing page, each with its alternate. */
+/**
+ * sitemap.xml: canonical https URLs only, never with parameters: the app once (its canonical URL is the site root
+ * for every variant), then every landing page with its alternate in the other language.
+ */
 export function renderSitemap(ctx: RenderContext, buildDate: string): string {
   const entry = (
     paths: Record<Lang, string>,
@@ -716,9 +721,11 @@ ${LANGS.map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${esc(
     <priority>${priority}</priority>
   </url>`,
     ).join(NL);
-  const views = ['', '&view=moon', '&view=mars', '&view=solar'].map((v) =>
-    entry({ en: `?lang=en${v}`, fr: `?lang=fr${v}` }, v ? `?${v.slice(1)}` : '', v ? '0.8' : '1.0'),
-  );
+  const app = `  <url>
+    <loc>${esc(ctx.site)}</loc>
+    <lastmod>${buildDate}</lastmod>
+    <priority>1.0</priority>
+  </url>`;
   // A page changes when its texts do or when its catalogue entries are re-verified, not at every commit.
   const landingDate = ctx.landingDate ?? buildDate;
   const topicDate = (t: Topic): string =>
@@ -730,13 +737,18 @@ ${LANGS.map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${esc(
   const topics = TOPICS.map((t) =>
     entry({ en: topicPath(t, 'en'), fr: topicPath(t, 'fr') }, topicPath(t, 'en'), '0.8', topicDate(t)),
   );
-  const privacy = entry({ en: PRIVACY_PAGES.en, fr: PRIVACY_PAGES.fr }, PRIVACY_PAGES.en, '0.3');
+  const privacy = entry(
+    { en: PRIVACY_PAGES.en, fr: PRIVACY_PAGES.fr },
+    PRIVACY_PAGES.en,
+    '0.3',
+    ctx.privacyDate ?? buildDate,
+  );
   const credits = entry(CREDITS_PATHS, CREDITS_PATHS.en, '0.3', landingDate);
   return `<?xml version="1.0" encoding="UTF-8"?>
-<!-- Written at build time (src/landing/render.ts): one URL per app view and language (the other URL parameters
-     are not indexed), the guides and their pages, the privacy and credits pages. -->
+<!-- Written at build time (src/landing/render.ts): the app (one canonical URL, no parameters), the guides and their
+     pages, the privacy and credits pages. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${[...views, hubs, ...themes, ...topics, privacy, credits].join(NL)}
+${[app, hubs, ...themes, ...topics, privacy, credits].join(NL)}
 </urlset>
 `;
 }

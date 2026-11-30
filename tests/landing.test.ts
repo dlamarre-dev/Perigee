@@ -199,7 +199,8 @@ describe('landing pages', () => {
       expect(xml).toContain(`<loc>https://perigee.info/${topicPath(t, 'en')}</loc>`);
       expect(xml).toContain(`<loc>https://perigee.info/${topicPath(t, 'fr')}</loc>`);
     }
-    expect(xml).toContain('<loc>https://perigee.info/?lang=fr&amp;view=moon</loc>');
+    expect(xml).toContain('<loc>https://perigee.info/</loc>');
+    expect(xml).not.toMatch(/<loc>[^<]*\?/);
     expect(xml).toContain('<loc>https://perigee.info/fr/</loc>');
     expect(xml).toContain(`<loc>https://perigee.info/${CREDITS_PATHS.en}</loc>`);
     // Each page carries its own date: its texts' or its catalogue entries' latest verification, not the build's.

@@ -207,7 +207,7 @@ test('the photo button downloads the view and the objects only, then confirms', 
   await expect(toast).toBeHidden({ timeout: 5_000 });
 });
 
-test('search metadata follow the language and view; robots, sitemap and llms files are served', async ({
+test('search metadata follow the language, one canonical URL; robots, sitemap and llms files are served', async ({
   page,
   request,
 }) => {
@@ -217,18 +217,16 @@ test('search metadata follow the language and view; robots, sitemap and llms fil
     'content',
     /^Voyez tous les satellites/,
   );
-  // One canonical page per view and language, whatever the selection or time.
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
-    'href',
-    /\/Perigee\/\?lang=fr&view=moon$/,
-  );
+  // One canonical URL, the site root, for every variant of the app (language, view, selection, time).
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://perigee.info/');
+  await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(0);
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
     'content',
     'https://perigee.info/og-image.jpg',
   );
   for (const [file, text] of [
     ['robots.txt', 'Sitemap: https://perigee.info/sitemap.xml'],
-    ['sitemap.xml', '<loc>https://perigee.info/?lang=fr&amp;view=moon</loc>'],
+    ['sitemap.xml', '<loc>https://perigee.info/</loc>'],
     ['llms.txt', '# Perigee'],
   ]) {
     const res = await request.get(`./${file}`);
