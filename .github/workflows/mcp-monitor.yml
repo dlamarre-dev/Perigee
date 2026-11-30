@@ -1,6 +1,7 @@
 # Hourly check of the hosted MCP endpoint (workers/mcp/monitor.ts): today's requests against the free plan's daily
 # quota, requests stopped by the CPU limit, error spikes. An alert opens an issue assigned to the maintainer (or
-# comments the open one, at most every 6 hours). Needs CLOUDFLARE_API_TOKEN with "Account Analytics: Read" and
+# comments the open one, at most every 6 hours). Then the asset host (tools/monitor/r2.ts): this month's R2
+# operations and storage against half of the free tier (own issue, commented at most once a day). Needs CLOUDFLARE_API_TOKEN with "Account Analytics: Read" and
 # CLOUDFLARE_ACCOUNT_ID; without them the job only warns. Playbook: docs/mcp-hosted.md#playbook.
 name: MCP monitor
 
@@ -54,4 +55,28 @@ jobs:
           else
             gh label create mcp-endpoint --color D93F0B --force >/dev/null
             gh issue create --title "$title" --label mcp-endpoint --assignee "${{ github.repository_owner }}" --body-file report.md
+          fi
+      - name: Check the asset host's usage (R2)
+        id: r2
+        run: |
+          set +e
+          npx tsx tools/monitor/r2.ts > r2.md
+          code=$?
+          cat r2.md
+          cat r2.md >> "$GITHUB_STEP_SUMMARY"
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          if [ "$code" = "1" ]; then echo "::warning::The R2 monitor could not read Cloudflare's analytics (token permission Account Analytics: Read?)"; fi
+          exit 0
+      - name: Open or comment the R2 alert issue
+        if: steps.r2.outputs.code == '2'
+        run: |
+          title="Asset host (R2): free tier alert"
+          existing=$(gh issue list --state open --label asset-host --search "$title in:title" --json number --jq '.[0].number')
+          if [ -n "$existing" ]; then
+            last=$(gh issue view "$existing" --json comments,createdAt --jq '([.createdAt] + [.comments[].createdAt]) | max')
+            age=$(( $(date +%s) - $(date -d "$last" +%s) ))
+            if [ "$age" -ge 86400 ]; then gh issue comment "$existing" --body-file r2.md; fi
+          else
+            gh label create asset-host --color D93F0B --force >/dev/null
+            gh issue create --title "$title" --label asset-host --assignee "${{ github.repository_owner }}" --body-file r2.md
           fi
