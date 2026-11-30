@@ -265,6 +265,9 @@ No single API provides "active probes + landing sites". We maintain:
   repository) uploads new or changed files (size + MD5 against the bucket listing; `Cache-Control: immutable`;
   `--dry-run`, `--prune`) and writes `assets.json` (a SHA-256 per terrain directory or file); the production
   build fails when a file differs from it, and leaves those files out of `dist/` (deploy fails above 400 MB).
+  **Whenever a change adds, rebuilds or re-encodes a terrain, an 8k map or a `-high` model, run
+  `npm run assets:push` and commit `assets.json` in the same PR**: CI (`npm run assets:check`, no network) fails
+  otherwise, naming the files.
   The Service Worker caches the host's versioned files like same-origin ones. The 2k/4k levels stay on Pages, so
   the globes still draw if the host is down. The files are still committed (a later step may move them out).
 - Ellipsoids where the flattening shows (`radiiKm`: `src/astro/planets.ts` for the giants, NASA fact sheets
@@ -846,6 +849,7 @@ npm run data:fetch     # runs the pipeline locally — WARNING: respect the Cele
 npm run data:pull      # downloads the latest published `data` branch (normal development use)
 npm run textures       # offline texture pre-processing (downloads NASA sources, writes public/textures/)
 npm run assets:push    # uploads changed terrain tiles, 8k maps and HD models to R2 (before merging them; §4.5)
+npm run assets:check   # CI: assets.json matches public/ (no network)
 npm run mcp:build      # bundles the MCP server into mcp/dist/perigee-mcp.js
 npx tsx tools/screenshots/readme.ts docs/images   # README screenshots (dev server, data:pull, a GPU)
 npx tsx tools/screenshots/og.ts [topic,…]        # guide pages' view captures (dev server, data:pull, a GPU)
