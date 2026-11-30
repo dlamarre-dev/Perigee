@@ -35,9 +35,12 @@ async function github(env: Env, path: string, init: RequestInit = {}): Promise<R
   return res;
 }
 
+/** Creation of the latest run that was not cancelled (a run cancelled while pending never started). */
 async function latestRun(env: Env, query: string): Promise<Date | undefined> {
-  const body = (await (await github(env, query)).json()) as { workflow_runs?: { created_at: string }[] };
-  const created = body.workflow_runs?.[0]?.created_at;
+  const body = (await (await github(env, query)).json()) as {
+    workflow_runs?: { created_at: string; conclusion: string | null }[];
+  };
+  const created = body.workflow_runs?.find((r) => r.conclusion !== 'cancelled')?.created_at;
   return created ? new Date(created) : undefined;
 }
 
@@ -46,10 +49,10 @@ export async function tick(env: Env, now: Date): Promise<string[]> {
     console.log(JSON.stringify({ outcome: 'no-token' }));
     return [];
   }
-  const lastScheduled = await latestRun(env, '/actions/runs?event=schedule&per_page=1');
+  const lastScheduled = await latestRun(env, '/actions/runs?event=schedule&per_page=10');
   const lastRuns: Record<string, Date | undefined> = {};
   for (const file of Object.keys(SCHEDULE))
-    lastRuns[file] = await latestRun(env, `/actions/workflows/${file}/runs?per_page=1`);
+    lastRuns[file] = await latestRun(env, `/actions/workflows/${file}/runs?per_page=10`);
   const due = dueWorkflows(now, lastScheduled, lastRuns);
   for (const file of due)
     await github(env, `/actions/workflows/${file}/dispatches`, {

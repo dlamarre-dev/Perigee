@@ -22,6 +22,13 @@ export const SCHEDULE: Readonly<Record<string, string>> = {
  */
 export const GITHUB_HEALTHY_MS = 3 * 3_600_000;
 
+/**
+ * Workflows calling data-pipeline.yml share its `data-branch` concurrency group, where GitHub keeps one pending run
+ * and cancels the others: at most one of them is dispatched per tick (the first due, in SCHEDULE order), the next
+ * one an hour later.
+ */
+export const isDataWorkflow = (file: string): boolean => file.startsWith('data-');
+
 /** Furthest back a slot is looked for (the weekly workflows). */
 const LOOKBACK_HOURS = 8 * 24;
 
@@ -60,7 +67,9 @@ export function latestSlot(cron: string, now: Date): Date | undefined {
 /**
  * Workflows to dispatch now: none while GitHub's schedules work (a `schedule` run within GITHUB_HEALTHY_MS);
  * otherwise each workflow whose latest slot passed without any run of it (any event, failed ones included, so a
- * failing provider is never retried in a loop) started since. `lastRuns` maps a file to its latest run's creation.
+ * failing provider is never retried in a loop; cancelled ones excluded by the caller, since a run cancelled while
+ * pending never started) started since, with at most one data workflow (isDataWorkflow). `lastRuns` maps a file to
+ * its latest run's creation.
  */
 export function dueWorkflows(
   now: Date,
@@ -74,5 +83,6 @@ export function dueWorkflows(
       const last = lastRuns[file];
       return slot !== undefined && (!last || last < slot);
     })
-    .map(([file]) => file);
+    .map(([file]) => file)
+    .filter((file, _, due) => !isDataWorkflow(file) || file === due.find(isDataWorkflow));
 }

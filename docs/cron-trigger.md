@@ -18,7 +18,11 @@ current.
      failing provider is never retried in a loop) is dispatched on `master`. A run missed for days is started once,
      not once per missed slot.
 - The dispatched run is the very run the cron would have started: one request per provider resource, stop on any
-  error (CLAUDE.md §8). Data runs share the `data-branch` concurrency group, so they queue rather than overlap.
+  error (CLAUDE.md §8).
+- The `data-*` workflows share data-pipeline.yml's `data-branch` concurrency group, where GitHub keeps a single
+  pending run and cancels the others (the first tick, on 2026-11-30, lost SATCAT, Horizons and Sun that way): at
+  most one of them is dispatched per tick, in the table's order, the next one an hour later. A cancelled run never
+  started, so it does not count as a run.
 - Logs: Workers → perigee-cron → Logs (one JSON line per tick: `dispatched`, `nothing-due` or `no-token`).
 
 ## Setup (once)
