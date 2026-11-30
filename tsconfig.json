@@ -26,6 +26,7 @@
     "mcp/src",
     "workers/mcp/src",
     "workers/mcp/monitor.ts",
+    "workers/cron/src",
     "*.ts"
   ]
 }

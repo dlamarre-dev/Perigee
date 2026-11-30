@@ -745,7 +745,13 @@ the "up" vector and causes gimbal lock at the poles).
   data-audit.yml       # Friday 21:00 UTC: maintenance audit → audit.json / audit.md on the data branch
   maintenance-watchdog.yml  # Saturday 14:00 UTC: alert issue if the agent did not report or its PR is stuck
   deploy.yml           # Vite build + Pages deployment (triggered on main and after data updates)
+  cron-worker.yml      # deploys workers/cron (external trigger of the scheduled workflows, below)
 ```
+
+Since the account suspension of 2026-11-28, GitHub has not started the `schedule` workflows. A Cloudflare Worker
+(`workers/cron/`, `perigee-cron`, hourly Cron Trigger at :50) dispatches each one whose slot passed without a run,
+and stands down while GitHub's own schedules run (a `schedule` run within 3 hours). Its table copies the cron lines
+(`tests/cronWorker.test.ts` checks them): change both together. Setup and removal: `docs/cron-trigger.md`.
 
 Weekly maintenance (hands-off):
 - `pipeline/audit.ts` (`npm run data:audit`) compares published data and a few upstream lists (CelesTrak index

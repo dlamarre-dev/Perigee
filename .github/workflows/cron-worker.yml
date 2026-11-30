@@ -1,0 +1,45 @@
+# Deploys the external trigger of the scheduled workflows (workers/cron, docs/cron-trigger.md) when it changes on
+# master. Same secrets as mcp-worker.yml (CLOUDFLARE_API_TOKEN "Edit Cloudflare Workers", CLOUDFLARE_ACCOUNT_ID);
+# without them the job only checks the bundle. Uses the wrangler of workers/mcp.
+name: Cron worker
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'workers/cron/**'
+      - '.github/workflows/cron-worker.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cron-worker
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            workers/mcp/package-lock.json
+      - run: npm ci
+      - run: npm ci
+        working-directory: workers/mcp
+      - run: npx vitest run tests/cronWorker.test.ts
+      - run: ../mcp/node_modules/.bin/wrangler deploy --dry-run --outdir dist
+        working-directory: workers/cron
+      - if: env.CLOUDFLARE_API_TOKEN != ''
+        run: ../mcp/node_modules/.bin/wrangler deploy
+        working-directory: workers/cron
