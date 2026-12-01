@@ -1,13 +1,11 @@
 /**
- * External trigger of the scheduled workflows (docs/cron-trigger.md). Since the GitHub account's suspension of
- * 2026-11-28, GitHub no longer starts this repository's `schedule` workflows (push, pull request and manual runs
- * still work). This Worker's Cron Trigger runs every hour at :50 and dispatches (`workflow_dispatch`) each workflow
- * whose slot passed without a run (src/schedule.ts), so the published data stay current. It stands down by itself
- * as soon as GitHub runs a scheduled workflow again. Each workflow still makes its one request per provider and
- * stops on errors: a dispatched run is the same run the cron would have started.
+ * Scheduler of the repository's periodic workflows (docs/cron-trigger.md). GitHub's `schedule` trigger ran them
+ * hours late or not at all (and not at all after the account suspension of 2026-11-28), so none uses it: this
+ * Worker's Cron Trigger runs every hour at :50 and dispatches (`workflow_dispatch`) each workflow whose slot passed
+ * without a run (src/schedule.ts). Each workflow still makes its one request per provider and stops on errors.
  *
  * Secret GITHUB_DISPATCH_TOKEN: a fine-grained token limited to dlamarre-dev/Perigee, permission "Actions: Read
- * and write" (dashboard: Workers → perigee-cron → Settings → Variables and Secrets).
+ * and write", no expiry (dashboard: Workers → perigee-cron → Settings → Variables and Secrets).
  */
 import { dueWorkflows, SCHEDULE } from './schedule';
 
@@ -49,11 +47,10 @@ export async function tick(env: Env, now: Date): Promise<string[]> {
     console.log(JSON.stringify({ outcome: 'no-token' }));
     return [];
   }
-  const lastScheduled = await latestRun(env, '/actions/runs?event=schedule&per_page=10');
   const lastRuns: Record<string, Date | undefined> = {};
   for (const file of Object.keys(SCHEDULE))
     lastRuns[file] = await latestRun(env, `/actions/workflows/${file}/runs?per_page=10`);
-  const due = dueWorkflows(now, lastScheduled, lastRuns);
+  const due = dueWorkflows(now, lastRuns);
   for (const file of due)
     await github(env, `/actions/workflows/${file}/dispatches`, {
       method: 'POST',
@@ -63,7 +60,6 @@ export async function tick(env: Env, now: Date): Promise<string[]> {
     JSON.stringify({
       outcome: due.length ? 'dispatched' : 'nothing-due',
       dispatched: due,
-      lastScheduled: lastScheduled?.toISOString() ?? null,
     }),
   );
   return due;

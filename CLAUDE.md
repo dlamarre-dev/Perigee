@@ -738,20 +738,26 @@ the "up" vector and causes gimbal lock at the poles).
 
 ```
 .github/workflows/
-  data-celestrak.yml   # cron every 4 h: GP active (+ filter groups) — 1 request per group
-  data-satcat.yml      # daily cron: active SATCAT
-  data-horizons.yml    # daily cron: vectors for the missions, moons (mean-element) and comets of catalog/
-  data-sun.yml         # daily cron: NOAA SWPC solar active regions (sunspots effect) — 1 request
+  data-celestrak.yml   # every 4 h: GP active (+ filter groups) — 1 request per group
+  data-satcat.yml      # daily: active SATCAT
+  data-horizons.yml    # daily: vectors for the missions, moons (mean-element) and comets of catalog/
+  data-sun.yml         # daily: NOAA SWPC solar active regions (sunspots effect) — 1 request
+  data-rovers.yml      # daily: Mars rover positions and paths driven (NASA MMGIS)
   data-audit.yml       # Friday 21:00 UTC: maintenance audit → audit.json / audit.md on the data branch
   maintenance-watchdog.yml  # Saturday 14:00 UTC: alert issue if the agent did not report or its PR is stuck
+  mcp-monitor.yml      # hourly: hosted MCP endpoint and R2 asset host alerts
   deploy.yml           # Vite build + Pages deployment (triggered on main and after data updates)
-  cron-worker.yml      # deploys workers/cron (external trigger of the scheduled workflows, below)
+  cron-worker.yml      # deploys workers/cron (the scheduler of the workflows above, below)
+  cron-watchdog.yml    # every 6 h, GitHub schedule: alert issue if the scheduler stopped
 ```
 
-Since the account suspension of 2026-11-28, GitHub has not started the `schedule` workflows. A Cloudflare Worker
-(`workers/cron/`, `perigee-cron`, hourly Cron Trigger at :50) dispatches each one whose slot passed without a run,
-and stands down while GitHub's own schedules run (a `schedule` run within 3 hours). Its table copies the cron lines
-(`tests/cronWorker.test.ts` checks them): change both together. Setup and removal: `docs/cron-trigger.md`.
+No workflow uses GitHub's `schedule` trigger except `cron-watchdog.yml`: GitHub started them hours late or not at
+all (and not at all after the account suspension of 2026-11-28). A Cloudflare Worker (`workers/cron/`,
+`perigee-cron`, hourly Cron Trigger at :50) dispatches each periodic workflow whose slot passed without a run (any
+event, failed runs included; at most one `data-*` per tick, since they share one concurrency group). The times live
+only in `workers/cron/src/schedule.ts` (each workflow names its line in a comment, checked by
+`tests/cronWorker.test.ts`): change both together. `cron-watchdog.yml` opens a `cron-worker` issue when the hourly
+MCP monitor has not run for 3 hours. Setup and troubleshooting: `docs/cron-trigger.md`.
 
 Weekly maintenance (hands-off):
 - `pipeline/audit.ts` (`npm run data:audit`) compares published data and a few upstream lists (CelesTrak index

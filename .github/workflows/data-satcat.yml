@@ -2,8 +2,7 @@
 name: Data — CelesTrak SATCAT and groups
 
 on:
-  schedule:
-    - cron: '43 5 * * *'
+  # Started by the perigee-cron Worker (workers/cron/src/schedule.ts: '43 5 * * *' UTC), not by a GitHub schedule.
   workflow_dispatch:
 
 permissions:

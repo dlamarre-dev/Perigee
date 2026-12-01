@@ -2,8 +2,7 @@
 name: Data — CelesTrak GP
 
 on:
-  schedule:
-    - cron: '17 */4 * * *'
+  # Started by the perigee-cron Worker (workers/cron/src/schedule.ts: '17 */4 * * *' UTC), not by a GitHub schedule.
   workflow_dispatch:
 
 permissions:

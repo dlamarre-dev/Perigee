@@ -1,15 +1,21 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { dueWorkflows, GITHUB_HEALTHY_MS, latestSlot, SCHEDULE } from '../workers/cron/src/schedule';
+import { dueWorkflows, latestSlot, SCHEDULE } from '../workers/cron/src/schedule';
 
 const at = (iso: string): Date => new Date(iso);
 
-describe('external cron trigger', () => {
-  it('copies every scheduled workflow and its cron line', () => {
+describe('cron Worker scheduler', () => {
+  it('starts every periodic workflow, none of which keeps a GitHub schedule', () => {
     for (const [file, cron] of Object.entries(SCHEDULE)) {
       const yml = readFileSync(`.github/workflows/${file}`, 'utf8');
-      expect(yml, file).toContain(`- cron: '${cron}'`);
+      expect(yml, file).toContain('workflow_dispatch:');
+      expect(yml, file).toContain(`(workers/cron/src/schedule.ts: '${cron}' UTC)`);
     }
+    // Only the Worker's own backstop runs on a GitHub schedule: it must not depend on the Worker.
+    const scheduled = readdirSync('.github/workflows').filter((file) =>
+      /^\s+schedule:/m.test(readFileSync(`.github/workflows/${file}`, 'utf8')),
+    );
+    expect(scheduled).toEqual(['cron-watchdog.yml']);
   });
 
   it('finds the latest slot of each cron form', () => {
@@ -31,10 +37,7 @@ describe('external cron trigger', () => {
       'maintenance-watchdog.yml': at('2026-11-28T14:02:00Z'),
     };
     // One data workflow per tick (they share the data-branch concurrency group): CelesTrak GP first.
-    expect(dueWorkflows(now, at('2026-11-28T15:43:48Z'), lastRuns)).toEqual([
-      'data-celestrak.yml',
-      'mcp-monitor.yml',
-    ]);
+    expect(dueWorkflows(now, lastRuns)).toEqual(['data-celestrak.yml', 'mcp-monitor.yml']);
     // An hour later, with GP and the monitor done: the next data workflow.
     const later = at('2026-11-30T07:50:00Z');
     const ran = {
@@ -42,13 +45,11 @@ describe('external cron trigger', () => {
       'data-celestrak.yml': at('2026-11-30T06:51:00Z'),
       'mcp-monitor.yml': at('2026-11-30T07:42:00Z'),
     };
-    expect(dueWorkflows(later, undefined, ran)).toEqual(['data-satcat.yml']);
+    expect(dueWorkflows(later, ran)).toEqual(['data-satcat.yml']);
   });
 
-  it('stands down while GitHub runs its own schedules', () => {
-    const now = at('2026-11-30T06:50:00Z');
-    expect(dueWorkflows(now, new Date(now.getTime() - GITHUB_HEALTHY_MS + 60_000), {})).toEqual([]);
-    expect(dueWorkflows(now, new Date(now.getTime() - GITHUB_HEALTHY_MS - 60_000), {})).toEqual([
+  it('dispatches everything due on a fresh repository, one data workflow first', () => {
+    expect(dueWorkflows(at('2026-11-30T06:50:00Z'), {})).toEqual([
       'data-celestrak.yml',
       'maintenance-watchdog.yml',
       'mcp-monitor.yml',

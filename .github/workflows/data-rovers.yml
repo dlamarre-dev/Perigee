@@ -2,8 +2,7 @@
 name: Data — Mars rovers
 
 on:
-  schedule:
-    - cron: '47 7 * * *'
+  # Started by the perigee-cron Worker (workers/cron/src/schedule.ts: '47 7 * * *' UTC), not by a GitHub schedule.
   workflow_dispatch:
 
 permissions:

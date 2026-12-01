@@ -6,8 +6,7 @@
 name: MCP monitor
 
 on:
-  schedule:
-    - cron: '41 * * * *'
+  # Started by the perigee-cron Worker (workers/cron/src/schedule.ts: '41 * * * *' UTC), not by a GitHub schedule.
   workflow_dispatch:
 
 permissions:

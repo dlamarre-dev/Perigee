@@ -4,8 +4,7 @@
 name: Data — maintenance audit
 
 on:
-  schedule:
-    - cron: '0 21 * * 5'
+  # Started by the perigee-cron Worker (workers/cron/src/schedule.ts: '0 21 * * 5' UTC), not by a GitHub schedule.
   workflow_dispatch:
 
 permissions:
