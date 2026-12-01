@@ -1,10 +1,11 @@
 /**
- * Schedule of the external trigger (workers/cron, docs/cron-trigger.md): the scheduled workflows of the repository
- * and their cron lines, copied from their `on.schedule` (tests/cronWorker.test.ts checks they match), and the pure
- * decision of which ones to dispatch now. Pure: no fetch, no Workers types.
+ * Schedule of the repository's periodic workflows (workers/cron, docs/cron-trigger.md): the single source of their
+ * times, since none has a GitHub `schedule` trigger any more (each names its line in a comment, which
+ * tests/cronWorker.test.ts checks), and the pure decision of which ones to dispatch now. Pure: no fetch, no Workers
+ * types.
  */
 
-/** Workflow file → its cron line (UTC), exactly as in .github/workflows/<file>. */
+/** Workflow file → its cron line (UTC). */
 export const SCHEDULE: Readonly<Record<string, string>> = {
   'data-celestrak.yml': '17 */4 * * *',
   'data-satcat.yml': '43 5 * * *',
@@ -15,12 +16,6 @@ export const SCHEDULE: Readonly<Record<string, string>> = {
   'maintenance-watchdog.yml': '0 14 * * 6',
   'mcp-monitor.yml': '41 * * * *',
 };
-
-/**
- * GitHub's own schedules count as working when a `schedule` run started this recently (mcp-monitor runs hourly):
- * the trigger then stands down entirely, so it never doubles a provider request once GitHub is back.
- */
-export const GITHUB_HEALTHY_MS = 3 * 3_600_000;
 
 /**
  * Workflows calling data-pipeline.yml share its `data-branch` concurrency group, where GitHub keeps one pending run
@@ -65,18 +60,12 @@ export function latestSlot(cron: string, now: Date): Date | undefined {
 }
 
 /**
- * Workflows to dispatch now: none while GitHub's schedules work (a `schedule` run within GITHUB_HEALTHY_MS);
- * otherwise each workflow whose latest slot passed without any run of it (any event, failed ones included, so a
- * failing provider is never retried in a loop; cancelled ones excluded by the caller, since a run cancelled while
- * pending never started) started since, with at most one data workflow (isDataWorkflow). `lastRuns` maps a file to
- * its latest run's creation.
+ * Workflows to dispatch now: each one whose latest slot passed without any run of it (any event, failed ones
+ * included, so a failing provider is never retried in a loop; cancelled ones excluded by the caller, since a run
+ * cancelled while pending never started) started since, with at most one data workflow (isDataWorkflow). A manual
+ * run after the slot counts too. `lastRuns` maps a file to its latest run's creation.
  */
-export function dueWorkflows(
-  now: Date,
-  lastScheduledRun: Date | undefined,
-  lastRuns: Readonly<Record<string, Date | undefined>>,
-): string[] {
-  if (lastScheduledRun && now.getTime() - lastScheduledRun.getTime() < GITHUB_HEALTHY_MS) return [];
+export function dueWorkflows(now: Date, lastRuns: Readonly<Record<string, Date | undefined>>): string[] {
   return Object.entries(SCHEDULE)
     .filter(([file, cron]) => {
       const slot = latestSlot(cron, now);

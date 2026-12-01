@@ -1,4 +1,4 @@
-// External trigger of the scheduled workflows (docs/cron-trigger.md). Deployed by .github/workflows/cron-worker.yml
+// Scheduler of the periodic workflows (docs/cron-trigger.md). Deployed by .github/workflows/cron-worker.yml
 // with the wrangler of workers/mcp.
 {
   "$schema": "../mcp/node_modules/wrangler/config-schema.json",

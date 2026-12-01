@@ -1,4 +1,4 @@
-# Deploys the external trigger of the scheduled workflows (workers/cron, docs/cron-trigger.md) when it changes on
+# Deploys the scheduler of the periodic workflows (workers/cron, docs/cron-trigger.md) when it changes on
 # master. Same secrets as mcp-worker.yml (CLOUDFLARE_API_TOKEN "Edit Cloudflare Workers", CLOUDFLARE_ACCOUNT_ID);
 # without them the job only checks the bundle. Uses the wrangler of workers/mcp.
 name: Cron worker

@@ -1,0 +1,42 @@
+# Backstop of the perigee-cron Worker (workers/cron, docs/cron-trigger.md), which starts every periodic workflow:
+# if the hourly MCP monitor has not started for 3 hours, the Worker stopped dispatching (token revoked, Cloudflare
+# outage, deployment broken) and an issue is opened (or commented) for the maintainer. The only workflow left on a
+# GitHub schedule, on purpose: it must not depend on the Worker, and a late or skipped run only delays the alert.
+name: Cron watchdog
+
+on:
+  schedule:
+    - cron: '7 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  issues: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check that the Worker still dispatches
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          last=$(gh run list --workflow mcp-monitor.yml --limit 10 --json createdAt,conclusion \
+            --jq '[.[] | select(.conclusion != "cancelled")][0].createdAt // ""')
+          since=$(date -u -d '-3 hours' +%Y-%m-%dT%H:%M:%SZ)
+          if [ -n "$last" ] && [[ "$last" > "$since" ]]; then
+            echo "Last MCP monitor run: $last. All good."
+            exit 0
+          fi
+          title="The perigee-cron Worker stopped starting the workflows"
+          body=$(printf "Run: %s/%s/actions/runs/%s\n\nNo MCP monitor run since %s (last: %s): the data are no longer refreshed.\nCheck Workers → perigee-cron → Logs (\`no-token\`, HTTP 401/403: the \`GITHUB_DISPATCH_TOKEN\` secret), then docs/cron-trigger.md." \
+            "$GITHUB_SERVER_URL" "$GH_REPO" "$GITHUB_RUN_ID" "$since" "${last:-none}")
+          gh label create cron-worker --color D93F0B --force >/dev/null
+          existing=$(gh issue list --state open --label cron-worker --json number --jq '.[0].number')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body "$body"
+          else
+            gh issue create --title "$title" --label cron-worker --assignee "$OWNER" --body "$body"
+          fi
