@@ -125,16 +125,12 @@ async function main(): Promise<void> {
     // The first time the view is ready: frame the tracked objects.
     if (event === 'ready' && !fitted && tracked().length) {
       fitted = true;
-      void embed.set({ fit: 'tracked' }).catch(() => undefined);
+      void globalView();
     }
   });
 
   const globalBtn = el('button', { type: 'button', class: 'btn global' });
-  globalBtn.addEventListener('click', () => {
-    void embed
-      .set({ view: 'solar', bare: true, sel: null, fit: 'tracked' })
-      .catch((e: unknown) => console.warn(e));
-  });
+  globalBtn.addEventListener('click', () => void globalView());
   const langBtn = el('button', { type: 'button', class: 'btn lang' });
   langBtn.addEventListener('click', () => void setLang(i18n.lang === 'en' ? 'fr' : 'en'));
   const title = el('h1', { class: 'title' });
@@ -394,6 +390,28 @@ async function main(): Promise<void> {
     for (const other of slots) renderSlot(other);
     void tick();
     await update(state, true);
+  }
+
+  /**
+   * The smallest view holding every tracked object: their common view when they share one (three Earth
+   * satellites: the Earth view), else the solar system with the Sun and the planets only.
+   */
+  async function globalView(): Promise<void> {
+    const engine = await engineReady;
+    const views = new Set(
+      tracked().map((o) => {
+        try {
+          return engine.viewOf(o.id).view;
+        } catch {
+          return 'solar';
+        }
+      }),
+    );
+    const [only] = views;
+    const view = views.size === 1 && only ? only : 'solar';
+    await embed
+      .set({ view, sel: null, fit: 'tracked', ...(view === 'solar' ? { bare: true } : {}) })
+      .catch((e: unknown) => console.warn(e));
   }
 
   async function follow(o: SlotObject): Promise<void> {

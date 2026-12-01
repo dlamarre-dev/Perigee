@@ -4,7 +4,7 @@ import type { Lang } from '../../src/i18n';
 const en = {
   title: 'Live tracker',
   globalView: 'Global view',
-  globalViewHint: 'Frame the tracked objects together, over the Sun and the planets',
+  globalViewHint: 'Frame the tracked objects together, in the smallest view holding them all',
   slot: 'Object {n}',
   searchPlaceholder: 'Name, NORAD, COSPAR or JPL id',
   searchLabel: 'Track an object',
@@ -45,7 +45,7 @@ type Strings = typeof en;
 const fr: Strings = {
   title: 'Suivi en direct',
   globalView: 'Vue globale',
-  globalViewHint: 'Cadrer ensemble les objets suivis, sur le Soleil et les planètes',
+  globalViewHint: 'Cadrer ensemble les objets suivis, dans la plus petite vue qui les contient',
   slot: 'Objet {n}',
   searchPlaceholder: 'Nom, NORAD, COSPAR ou id JPL',
   searchLabel: 'Suivre un objet',
