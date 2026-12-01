@@ -185,7 +185,11 @@ const SET_PARAMS_SCHEMA = {
       description:
         'Objects drawn in every view with their own colour and label (default colours amber, magenta, green); an empty array removes them.',
     },
-    bare: { type: 'boolean', description: 'The solar view shows the Sun and the planets only.' },
+    bare: {
+      type: 'boolean',
+      description:
+        'The solar view shows the Sun and the planets only; the Earth view leaves out the launch sites.',
+    },
     fit: {
       enum: ['tracked'],
       description: 'Frame the tracked objects together (after the other parameters).',
@@ -295,7 +299,11 @@ function interfaceDoc(site: string, header: object): object {
           description:
             'Up to 3 tracked objects of any kind, drawn in every view with their own colour (hex, optional) and label.',
         },
-        bare: { values: ['1'], description: 'The solar view with the Sun and the planets only.' },
+        bare: {
+          values: ['1'],
+          description:
+            'The solar view with the Sun and the planets only; the Earth view without the launch sites.',
+        },
         embed: { values: ['1'], description: 'Embed mode: the 3D view alone, with a link to the full app.' },
         ui: {
           values: ['panel', 'time', 'panel,time'],

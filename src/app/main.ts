@@ -817,7 +817,7 @@ function main(): void {
       const params = new URLSearchParams(
         viewParams ?? (firstView && id === url.view ? startParams : new URLSearchParams()),
       );
-      if (id === 'solar' && bare) params.set('bare', '1');
+      if (bare) params.set('bare', '1');
       firstView = false;
       viewId = id;
       toolbar.setView(id);
@@ -1002,9 +1002,16 @@ ${
     if (!view || !points.length) return;
     follow.stop();
     const reachKm = Math.max(...points.map((p) => length(p)));
+    // Around the Earth, the Moon or Mars, seen from the objects' side of the body (none hides behind it); in the
+    // solar view, from the current direction.
+    const mean = points.reduce((a, p) => add(a, p), [0, 0, 0] as Vec3);
+    const orientation =
+      viewId !== 'solar' && length(mean) > 0
+        ? orbitStateLookingFrom([0, 0, 0], mean, [0, 0, 1], 1).orientation
+        : controls.orientation;
     const fit = fitPoints(
       points,
-      controls.orientation,
+      orientation,
       (renderer.camera.fov * Math.PI) / 180,
       renderer.camera.aspect,
       0.15,
@@ -1014,7 +1021,7 @@ ${
     controls.flyTo({
       targetKm: fit.targetKm,
       distanceKm: Math.min(view.limits.maxDistanceKm, fit.distanceKm),
-      orientation: controls.orientation,
+      orientation,
     });
   }
 
@@ -1057,18 +1064,22 @@ ${
           if (targetView !== viewId || params.sel !== undefined) {
             const sel = params.sel ?? undefined;
             // Same view: select in place; another view, or an object it does not know: build the view with it.
-            if (targetView !== viewId || (bareChanged && viewId === 'solar') || !view?.selectId(sel)) {
+            if (
+              targetView !== viewId ||
+              (bareChanged && viewId !== 'moon' && viewId !== 'mars') ||
+              !view?.selectId(sel)
+            ) {
               const p = new URLSearchParams();
               if (sel) p.set('sel', sel);
               await switchView(targetView, p);
               rebuilt = true;
             }
           }
-          // The solar view's content changed: rebuild it, keeping its selection.
-          if (bareChanged && viewId === 'solar' && !rebuilt) {
+          // The view's content changed (solar and Earth views): rebuild it, keeping its selection.
+          if (bareChanged && (viewId === 'solar' || viewId === 'earth') && !rebuilt) {
             const p = new URLSearchParams();
             if (currentSel) p.set('sel', currentSel);
-            await switchView('solar', p);
+            await switchView(viewId, p);
           }
           if (params.observer !== undefined) {
             observer = params.observer ?? undefined;

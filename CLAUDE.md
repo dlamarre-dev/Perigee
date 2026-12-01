@@ -527,7 +527,8 @@ the "up" vector and causes gimbal lock at the poles).
   others (`src/render/TrackedLayer.ts`, owned by the shell: the view's own position when it draws the object,
   `View.trackedScenePosition`, else the engine's `state` relative to the view's body, sampled and Hermite-interpolated,
   through `View.sceneFromEqj`); `set { fit: 'tracked' }` frames them together (`fitPoints`); `bare=1` keeps the
-  Sun and the planets only in the solar view; both survive view switches. Views select in place through `View.selectId`. Documented in `public/llms.txt`; the build
+  Sun and the planets only in the solar view and leaves out the launch sites in the Earth view; both survive view
+  switches. Around the Earth, the Moon or Mars the fit looks from the objects' side of the body. Views select in place through `View.selectId`. Documented in `public/llms.txt`; the build
   also writes `api/catalog.json`, `images.json`, `glossary.json`, `interface.json` and `llms-full.txt` from the
   catalogues (`src/engine/apiDocs.ts`, Vite plugin `apiDocuments`; no positions). MCP server `mcp/` (npm
   `perigee-mcp`, own semver, stdio, `@modelcontextprotocol/sdk`): tools `perigee_find`, `_object` (optional image),

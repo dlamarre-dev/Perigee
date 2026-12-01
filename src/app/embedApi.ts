@@ -32,7 +32,7 @@ export interface EmbedState {
   readonly following: boolean;
   /** Tracked objects, with their colours. */
   readonly track: readonly TrackedObject[];
-  /** The solar view shows the Sun and the planets only. */
+  /** The solar view shows the Sun and the planets only; the Earth view, no launch sites. */
   readonly bare: boolean;
   /** Link to the same view in the full app. */
   readonly url: string;
@@ -58,7 +58,7 @@ export interface SetParams {
   readonly observer?: ObserverPlace | null;
   /** Tracked objects (up to 3); an empty list removes them. */
   readonly track?: readonly TrackedObject[];
-  /** Sun and planets only in the solar view. */
+  /** Sun and planets only in the solar view; no launch sites in the Earth view. */
   readonly bare?: boolean;
   /** Frame the tracked objects (after the other parameters apply). */
   readonly fit?: 'tracked';
