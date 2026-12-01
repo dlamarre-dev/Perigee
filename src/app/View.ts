@@ -144,6 +144,16 @@ export interface View {
    * surface, never written to the URL. Views without the Earth ignore it.
    */
   setObserver?(observer: ObserverPlace | undefined): void;
+  /**
+   * Tracked objects (src/render/TrackedLayer.ts): the scene position of an object this view draws itself, by its
+   * engine id (undefined otherwise: the engine places it).
+   */
+  trackedScenePosition?(id: string): Vec3 | undefined;
+  /**
+   * EQJ position relative to the central body (km) → scene frame, for tracked objects the view does not draw
+   * (default: the shell's scene ← inertial rotation).
+   */
+  sceneFromEqj?(eqjKm: Vec3): Vec3;
   writeUrl(params: URLSearchParams): void;
   /** Hashes of the published data this view loaded (src/app/updates.ts keys), to detect newer data. */
   dataVersions?(): ReadonlyMap<string, string>;

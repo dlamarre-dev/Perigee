@@ -435,6 +435,11 @@ class SolarView implements View {
   private showStars: boolean;
   /** Dwarf planet candidates drawn (URL `candidates=1`; off by default). */
   private showCandidates: boolean;
+  /**
+   * The Sun and the planets only (URL `bare=1`, embed mode: the browser extension's default view): no spacecraft,
+   * dwarf planet or moon unless selected. Tracked objects (src/render/TrackedLayer.ts) are drawn by the shell.
+   */
+  private readonly bare: boolean;
   /** Landing and impact sites of the bodies that have some (Venus, Titan), by body id. */
   private readonly surfaceSites = new Map<string, SurfaceSites>();
   /** The site described in the detail panel's second tab, on the selected body (which stays followed). */
@@ -489,6 +494,7 @@ class SolarView implements View {
     this.showSites = host.initialParams.get('sites') === '1';
     this.showNearbyStars = host.initialParams.get('nearby') === '1';
     this.showCandidates = host.initialParams.get('candidates') === '1';
+    this.bare = host.initialParams.get('bare') === '1';
     this.shown = {
       comet: host.initialParams.get('comets') === '1',
       asteroid: host.initialParams.get('asteroids') === '1',
@@ -959,7 +965,7 @@ class SolarView implements View {
       // A spacecraft selected from the URL has no position until its ephemeris loads: keep the request until then.
       if (pos || this.ephemeridesSettled) this.pendingFrame = false;
     }
-    const trajectoriesKey = `${this.logScale}|${this.probes.map((t) => (t.entry ? 1 : 0)).join('')}|${this.probes.map((t) => t.sample.kind).join()}`;
+    const trajectoriesKey = `${this.bare ? selectionKey(this.selection) : ''}|${this.logScale}|${this.probes.map((t) => (t.entry ? 1 : 0)).join('')}|${this.probes.map((t) => t.sample.kind).join()}`;
     if (trajectoriesKey !== this.trajectoriesKey) {
       this.trajectoriesKey = trajectoriesKey;
       for (const t of this.probes) this.refreshTrajectory(t, map);
@@ -1265,6 +1271,7 @@ class SolarView implements View {
     if (this.shown.comet) p.set('comets', '1');
     if (this.shown.asteroid) p.set('asteroids', '1');
     if (this.showCandidates) p.set('candidates', '1');
+    if (this.bare) p.set('bare', '1');
     // A site shown in the second tab: its body is implied (selectId resolves it).
     if (this.site && this.detailTab === 'sub') p.set('sel', `site:${this.site.id}`);
     if (this.logScale) p.set('log', '1');
@@ -1483,7 +1490,11 @@ class SolarView implements View {
     const table = t.track.table;
     const kind = t.sample.kind;
     // Small bodies show their osculating orbit instead (their ephemeris window covers only a small arc).
-    t.line.visible = table !== undefined && !t.natural && !this.hiddenMissions.has(t.mission.id);
+    t.line.visible =
+      table !== undefined &&
+      !t.natural &&
+      !this.hiddenMissions.has(t.mission.id) &&
+      this.missionDrawn(t.mission);
     if (!table || t.natural) return;
     t.captured ??= this.capturedRows(table);
     // Segment pairs (LineSegments), densified with the same Hermite interpolation as the marker; captured
@@ -1750,6 +1761,7 @@ class SolarView implements View {
   /** Dwarf planet candidates are drawn while their box is ticked, or the selected one; everything else always. */
   private missionDrawn(m: Mission): boolean {
     const sel = this.selection;
+    if (this.bare) return sel?.kind === 'mission' && sel.mission.id === m.id;
     return (
       m.dwarfStatus !== 'candidate' ||
       this.showCandidates ||
@@ -2266,6 +2278,20 @@ class SolarView implements View {
     else this.renderDetail(options.focus ?? false);
     if (sel && options.follow) this.startFollowing();
     this.host.syncUrl();
+  }
+
+  trackedScenePosition(id: string): Vec3 | undefined {
+    if (id === 'sun') return [0, 0, 0];
+    const planet = this.planets.find((p) => p.info.id === id);
+    if (planet) return planet.scene;
+    const probe = this.probes.find((t) => t.mission.id === id);
+    if (probe) return probe.scene;
+    if (id.startsWith('moon:')) return this.moons.find((m) => `moon:${m.moon.id}` === id && m.shown)?.scene;
+    return this.smallBodies.find((b) => smallBodyKey(b) === id)?.scene;
+  }
+
+  sceneFromEqj(eqjKm: Vec3): Vec3 {
+    return quatRotate(this.sceneQ, this.logScale ? logScalePosition(eqjKm) : eqjKm);
   }
 
   private scenePositionOf(sel: Selection): Vec3 | undefined {
@@ -2843,7 +2869,7 @@ class SolarView implements View {
       if (m.scene && m.state) {
         const aKm = m.moon.elements?.aKm ?? length(m.state.posKm);
         const toPlanet = Math.max(1, length(rel(m.planet.scene)));
-        shown = selected || (aKm / toPlanet) * focalPx >= MOON_MIN_ORBIT_PX;
+        shown = selected || (!this.bare && (aKm / toPlanet) * focalPx >= MOON_MIN_ORBIT_PX);
       }
       m.shown = shown;
       m.mesh.mesh.visible = shown;

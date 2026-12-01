@@ -20,6 +20,7 @@ import {
   heightAboveKm,
   keepOutside,
   keepOutsideByTranslation,
+  fitPoints,
   orbitStateLookingFrom,
   type OrbitLimits,
   type OrbitState,
@@ -70,6 +71,8 @@ import {
 import type { FollowApi, View, ViewFactory, ViewHost } from './View';
 import type { Engine } from '../engine';
 import { EmbedApi, engineIdOf, type EmbedState, type ObserverPlace, type SetParams } from './embedApi';
+import { parseTrack, serializeTrack } from './tracked';
+import { TrackedLayer } from '../render/TrackedLayer';
 
 const UI_REFRESH_S = 0.25;
 /** A pointer that moved less than this between down and up is a click, not a drag. */
@@ -79,6 +82,14 @@ const FOLLOW_MIN_DISTANCE_KM = 10;
 const TERRAIN_PIVOT_MIN_DISTANCE_KM = 0.01;
 /** The camera stays this far above any body's surface (2 m: below a rover's mast). */
 const CAMERA_CLEARANCE_KM = 0.002;
+
+/** Engine id of each view's central body (tracked objects are placed relative to it). */
+const VIEW_CENTRES: Record<ViewId, string> = {
+  earth: 'earth',
+  moon: 'moon:moon',
+  mars: 'mars',
+  solar: 'sun',
+};
 
 const VIEW_LOADERS: Record<ViewId, () => Promise<ViewFactory>> = {
   earth: () => import('../earth/EarthView').then((m) => m.createEarthView),
@@ -261,6 +272,16 @@ function main(): void {
   let view: View | undefined;
   // The visitor's place, sent by an embedding page (embed API); kept across view switches, never in the URL.
   let observer: ObserverPlace | undefined;
+  // Tracked objects (`trk=`, embed API `track`) and the solar view with the Sun and planets only (`bare=1`): kept
+  // across view switches (src/render/TrackedLayer.ts).
+  let bare = startParams.get('bare') === '1';
+  const tracked = new TrackedLayer(
+    renderer.scene,
+    () => getEngine(),
+    () => i18n.lang,
+  );
+  /** The selection's `sel` value at the last URL sync (its tracked label gives way to the view's own). */
+  let currentSel: string | null = null;
   let viewDom: HTMLElement[] = [];
   let panelToggle: (() => boolean) | undefined;
 
@@ -288,6 +309,10 @@ function main(): void {
       },
       (p) => {
         view?.writeUrl(p);
+        currentSel = p.get('sel');
+        const trk = serializeTrack(tracked.list);
+        if (trk) p.set('trk', trk);
+        if (bare) p.set('bare', '1');
         // Test hooks, a forced quality tier and the perf overlay survive the URL rewrites (and update reloads).
         if (startParams.has('e2e')) p.set('e2e', '');
         for (const key of ['quality', 'debug', 'embed', 'ui']) {
@@ -519,6 +544,8 @@ function main(): void {
     (engine ??= import('../engine').then((m) =>
       m.createEngine({ baseUrl: new URL(import.meta.env.BASE_URL, window.location.origin).href }),
     ));
+  tracked.set(parseTrack(startParams.get('trk')));
+  i18n.onChange(() => void tracked.loadNames());
   const guides = new GuidesDialog(i18n, import.meta.env.BASE_URL);
   // Guided tour (src/ui/tutorial/Tutorial.ts), loaded on first use: from the welcome window, the settings or ?tutorial=1.
   let tutorial: Promise<Tutorial> | undefined;
@@ -670,6 +697,7 @@ function main(): void {
     favorites.element,
     toast,
     report.element,
+    tracked.labels.element,
   );
   if (embed) {
     embedRecenter.addEventListener('click', () => {
@@ -786,7 +814,10 @@ function main(): void {
       host.setPanelToggle(undefined);
       showNotice(undefined);
       // The page's URL parameters (selection, filters…) apply to the first view only.
-      const params = viewParams ?? (firstView && id === url.view ? startParams : new URLSearchParams());
+      const params = new URLSearchParams(
+        viewParams ?? (firstView && id === url.view ? startParams : new URLSearchParams()),
+      );
+      if (id === 'solar' && bare) params.set('bare', '1');
       firstView = false;
       viewId = id;
       toolbar.setView(id);
@@ -926,7 +957,9 @@ ${
     changeFrame(state.frame);
     const sel = p.get('sel') ?? undefined;
     const viewParams = new URLSearchParams(p);
-    for (const key of ['view', 'lang', 't', 'rate', 'frame', 'follow']) viewParams.delete(key);
+    for (const key of ['view', 'lang', 't', 'rate', 'frame', 'follow', 'trk']) viewParams.delete(key);
+    if (p.has('trk')) tracked.set(parseTrack(p.get('trk')));
+    bare = p.get('bare') === '1';
     let inPlace = false;
     if (state.view === viewId && view) {
       const current = new URLSearchParams();
@@ -955,6 +988,36 @@ ${
     syncUrl();
   }
 
+  /**
+   * Frames the tracked objects (embed API `set { fit: 'tracked' }`): the smallest view holding them all, seen from
+   * the camera's current direction. Waits up to 6 s for positions still loading.
+   */
+  async function fitTracked(): Promise<void> {
+    const deadline = performance.now() + 6000;
+    let points = tracked.positions();
+    while (points.length < tracked.list.length && performance.now() < deadline) {
+      await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+      points = tracked.positions();
+    }
+    if (!view || !points.length) return;
+    follow.stop();
+    const reachKm = Math.max(...points.map((p) => length(p)));
+    const fit = fitPoints(
+      points,
+      controls.orientation,
+      (renderer.camera.fov * Math.PI) / 180,
+      renderer.camera.aspect,
+      0.15,
+      Math.max(100, reachKm * 0.02),
+    );
+    if (!fit) return;
+    controls.flyTo({
+      targetKm: fit.targetKm,
+      distanceKm: Math.min(view.limits.maxDistanceKm, fit.distanceKm),
+      orientation: controls.orientation,
+    });
+  }
+
   // Embed API: only when framed by another page.
   if (window.parent !== window) {
     const embedState = (): EmbedState => {
@@ -969,6 +1032,8 @@ ${
         frame,
         lang: i18n.lang,
         following: follow.active,
+        track: tracked.list,
+        bare,
         url: fullAppUrl(),
       };
     };
@@ -984,15 +1049,26 @@ ${
           else if (params.time) clock.jumpTo(new Date(params.time));
           if (params.rate !== undefined) clock.setRate(params.rate);
           if (params.frame) changeFrame(params.frame);
+          if (params.track) tracked.set(params.track);
+          const bareChanged = params.bare !== undefined && params.bare !== bare;
+          if (params.bare !== undefined) bare = params.bare;
           const targetView = params.view ?? viewId;
+          let rebuilt = false;
           if (targetView !== viewId || params.sel !== undefined) {
             const sel = params.sel ?? undefined;
             // Same view: select in place; another view, or an object it does not know: build the view with it.
-            if (targetView !== viewId || !view?.selectId(sel)) {
+            if (targetView !== viewId || (bareChanged && viewId === 'solar') || !view?.selectId(sel)) {
               const p = new URLSearchParams();
               if (sel) p.set('sel', sel);
               await switchView(targetView, p);
+              rebuilt = true;
             }
+          }
+          // The solar view's content changed: rebuild it, keeping its selection.
+          if (bareChanged && viewId === 'solar' && !rebuilt) {
+            const p = new URLSearchParams();
+            if (currentSel) p.set('sel', currentSel);
+            await switchView('solar', p);
           }
           if (params.observer !== undefined) {
             observer = params.observer ?? undefined;
@@ -1002,6 +1078,7 @@ ${
           if (params.follow) resumeFollowUntilMs = Date.now() + 20_000;
           timeControl.update();
           syncUrl();
+          if (params.fit === 'tracked') await fitTracked();
         },
         async snapshot(kind) {
           if (!view) throw new Error('The view is not ready');
@@ -1061,6 +1138,12 @@ ${
         sceneFromInertial: sceneQ,
       };
       v.update(frameInfo);
+      tracked.update(nowMs, clock.rate, {
+        centre: VIEW_CENTRES[viewId],
+        native: (id) => v.trackedScenePosition?.(id),
+        fromEqj: (eqj) => v.sceneFromEqj?.(eqj) ?? quatRotate(sceneQ, eqj),
+        obstacles: [],
+      });
       // Over real terrain the camera may come down to the ground drawn (and rises with it).
       if (!followEnd && v.closestApproachKm) {
         const wanted = viewLimits(v);
@@ -1076,6 +1159,7 @@ ${
       controls.update(dtS);
       // The R key resets the controls directly; restore the view limits when following ends that way.
       if (wasFollowing && !controls.following) endFollow();
+      if (wasFollowing !== controls.following) embedApi?.changed();
       wasFollowing = controls.following;
       // Never inside a planet, moon or the Sun: the camera slides along the surface instead.
       const obstacles = v.cameraObstacles?.() ?? [];
@@ -1088,6 +1172,14 @@ ${
       controls.applyTo(renderer.camera);
       const originKm: Vec3 = controls.cameraPositionKm;
       v.placeOrigin(originKm);
+      tracked.place(
+        originKm,
+        renderer.camera,
+        renderer.canvas.clientWidth,
+        renderer.canvas.clientHeight,
+        obstacles,
+        currentSel ? engineIdOf(viewId, currentSel) : undefined,
+      );
       guardian.update(originKm, controls.limits.boundsHalfKm);
       const jumped = v !== warpView || frame !== warpFrame || controls.cuts !== warpCuts;
       warpView = v;

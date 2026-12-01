@@ -191,6 +191,39 @@ export function orbitStateLookingFrom(
   return { targetKm, distanceKm, orientation: quatFromBasis(xAxis, yAxis, zAxis) };
 }
 
+/**
+ * Tightest framing of several scene points seen with a given camera orientation (the tracked objects' "fit all"):
+ * the target is centred on their extent across the view, and the distance is the smallest at which each point
+ * lies inside the field of view (its narrower side shrunk by `marginFrac`), never under `minDistanceKm`.
+ */
+export function fitPoints(
+  pointsKm: readonly Vec3[],
+  orientation: Quat,
+  fovYRad: number,
+  aspect: number,
+  marginFrac: number,
+  minDistanceKm: number,
+): { targetKm: Vec3; distanceKm: number } | undefined {
+  if (!pointsKm.length) return undefined;
+  // Camera axes: right, up, and back (from the target towards the camera).
+  const right = quatRotate(orientation, [1, 0, 0]);
+  const up = quatRotate(orientation, [0, 1, 0]);
+  const back = quatRotate(orientation, [0, 0, 1]);
+  const coords = pointsKm.map((p) => [dot(p, right), dot(p, up), dot(p, back)] as const);
+  const mid = (k: 0 | 1 | 2): number =>
+    (Math.min(...coords.map((c) => c[k])) + Math.max(...coords.map((c) => c[k]))) / 2;
+  const [xc, yc, zc] = [mid(0), mid(1), mid(2)];
+  const tanY = Math.tan(fovYRad / 2) * (1 - marginFrac);
+  const tanX = Math.tan(fovYRad / 2) * aspect * (1 - marginFrac);
+  // Point at depth D + zc − z from the camera: |x − xc| ≤ tanX·depth and |y − yc| ≤ tanY·depth.
+  let distanceKm = minDistanceKm;
+  for (const [x, y, z] of coords) {
+    distanceKm = Math.max(distanceKm, Math.abs(x - xc) / tanX + z - zc, Math.abs(y - yc) / tanY + z - zc);
+  }
+  const targetKm = add(add(scale(right, xc), scale(up, yc)), scale(back, zc));
+  return { targetKm, distanceKm };
+}
+
 /** orientation ← normalize(orientation · q(axisCam, angle)), axis expressed in the camera frame. */
 export function rotateLocal(state: OrbitState, axisCam: Vec3, angleRad: number): OrbitState {
   if (angleRad === 0) return state;

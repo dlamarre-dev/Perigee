@@ -8,10 +8,13 @@
  *
  * Methods: `get` (state; `{ details: true }` adds the selected object's facts and position with provenance),
  * `set` (any of view, sel, time, rate, frame, lang, follow, observer: the visitor's place marked on the Earth, never
- * put in the URL), `snapshot` (PNG data URL of the 3D view, `kind:
- * 'shown' | 'objects'`), `ping`. Events, posted to the parent: `ready`, `view`, `selection`, `time`.
+ * put in the URL; track: up to 3 `{ id, color? }` drawn in every view with their colour and label; bare: the solar
+ * view with the Sun and planets only; fit: "tracked" frames the tracked objects), `snapshot` (PNG data URL of the
+ * 3D view, `kind: 'shown' | 'objects'`), `ping`. Events, posted to the parent: `ready`, `view`, `selection`,
+ * `time`, `following` (following started or stopped).
  */
 import type { Lang } from '../i18n';
+import { isTrackId, MAX_TRACKED, normalizeColor, TRACK_COLORS, type TrackedObject } from './tracked';
 import { MAX_ABS_RATE, VIEW_IDS, type FrameMode, type ViewId } from './urlState';
 
 export const EMBED_PROTOCOL = 'perigee:v1';
@@ -27,6 +30,10 @@ export interface EmbedState {
   readonly frame: FrameMode;
   readonly lang: Lang;
   readonly following: boolean;
+  /** Tracked objects, with their colours. */
+  readonly track: readonly TrackedObject[];
+  /** The solar view shows the Sun and the planets only. */
+  readonly bare: boolean;
   /** Link to the same view in the full app. */
   readonly url: string;
 }
@@ -49,6 +56,12 @@ export interface SetParams {
   readonly follow?: boolean;
   /** The visitor's place, marked on the Earth (never in the URL); null removes it. */
   readonly observer?: ObserverPlace | null;
+  /** Tracked objects (up to 3); an empty list removes them. */
+  readonly track?: readonly TrackedObject[];
+  /** Sun and planets only in the solar view. */
+  readonly bare?: boolean;
+  /** Frame the tracked objects (after the other parameters apply). */
+  readonly fit?: 'tracked';
 }
 
 export interface EmbedHost {
@@ -94,6 +107,39 @@ export function parseSetParams(raw: unknown): SetParams {
         break;
       case 'follow':
         if (typeof v !== 'boolean') throw new EmbedError('follow must be a boolean');
+        break;
+      case 'track': {
+        if (!Array.isArray(v) || v.length > MAX_TRACKED)
+          throw new EmbedError(`track must be an array of at most ${MAX_TRACKED} { id, color? }`);
+        const list: TrackedObject[] = [];
+        for (const [i, item] of v.entries()) {
+          const id: unknown = isObject(item) ? item['id'] : undefined;
+          const color: unknown = isObject(item) ? item['color'] : undefined;
+          if (
+            !isObject(item) ||
+            Object.keys(item).some((k) => k !== 'id' && k !== 'color') ||
+            typeof id !== 'string' ||
+            !isTrackId(id) ||
+            list.some((o) => o.id === id)
+          )
+            throw new EmbedError('track items must be { id, color? } with distinct ids');
+          const c =
+            color === undefined
+              ? TRACK_COLORS[i]
+              : typeof color === 'string'
+                ? normalizeColor(color)
+                : undefined;
+          if (!c) throw new EmbedError('track colors must be "#rrggbb"');
+          list.push({ id, color: c });
+        }
+        out[key] = list;
+        continue;
+      }
+      case 'bare':
+        if (typeof v !== 'boolean') throw new EmbedError('bare must be a boolean');
+        break;
+      case 'fit':
+        if (v !== 'tracked') throw new EmbedError('fit must be "tracked"');
         break;
       case 'observer': {
         if (v === null) break;
@@ -149,6 +195,7 @@ export class EmbedApi {
     this.last = s;
     if (s.view !== was.view) this.emit('view', s);
     if (s.sel !== was.sel) this.emit('selection', s);
+    if (s.following !== was.following) this.emit('following', s);
     if (s.live !== was.live || s.rate !== was.rate || (!s.live && s.time !== was.time)) this.emit('time', s);
   }
 

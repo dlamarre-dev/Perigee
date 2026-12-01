@@ -1502,6 +1502,15 @@ export class PlanetaryView implements View {
     this.host.syncUrl();
   }
 
+  trackedScenePosition(id: string): Vec3 | undefined {
+    if (id.startsWith('site:')) {
+      const site = this.sites.find((x) => `site:${x.id}` === id);
+      return site ? this.scenePositionOf({ kind: 'site', site }) : undefined;
+    }
+    const t = this.trackedFor(id);
+    return t && !this.hiddenMissions.has(id) ? t.scene : undefined;
+  }
+
   private scenePositionOf(sel: Selection): Vec3 | undefined {
     if (sel?.kind === 'mission') return this.trackedFor(sel.mission.id)?.scene;
     if (sel?.kind === 'site') {

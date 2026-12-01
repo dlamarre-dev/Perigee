@@ -72,6 +72,9 @@ describe('machine documents', () => {
       'lang',
       'follow',
       'observer',
+      'track',
+      'bare',
+      'fit',
     ]);
     expect(Object.keys(doc.provenance.models)).toContain('sgp4-gp');
     expect(Object.keys(doc.provenance.states)).toContain('extrapolated');

@@ -17,6 +17,8 @@ const base: EmbedState = {
   frame: 'fixed',
   lang: 'en',
   following: false,
+  track: [],
+  bare: false,
   url: 'https://perigee.info/',
 };
 
@@ -67,6 +69,39 @@ describe('embed API', () => {
     expect(() => parseSetParams({ time: 'tomorrow' })).toThrow(/time/);
     expect(() => parseSetParams({ rate: 1e9 })).toThrow(/rate/);
     expect(() => parseSetParams({ zoom: 2 })).toThrow(/unknown parameter/);
+  });
+
+  it('validates tracked objects, bare and fit', () => {
+    expect(
+      parseSetParams({
+        track: [{ id: '25544' }, { id: 'voyager-1', color: '#00FF00' }],
+        bare: true,
+        fit: 'tracked',
+      }),
+    ).toEqual({
+      track: [
+        { id: '25544', color: '#ffb020' },
+        { id: 'voyager-1', color: '#00ff00' },
+      ],
+      bare: true,
+      fit: 'tracked',
+    });
+    expect(parseSetParams({ track: [] })).toEqual({ track: [] });
+    expect(() => parseSetParams({ track: [{ id: 'a' }, { id: 'b' }, { id: 'c' }, { id: 'd' }] })).toThrow();
+    expect(() => parseSetParams({ track: [{ id: 'a' }, { id: 'a' }] })).toThrow();
+    expect(() => parseSetParams({ track: [{ id: 'a b' }] })).toThrow();
+    expect(() => parseSetParams({ track: [{ id: 'a', color: 'red' }] })).toThrow();
+    expect(() => parseSetParams({ track: [{ id: 'a', extra: 1 }] })).toThrow();
+    expect(() => parseSetParams({ bare: 1 })).toThrow();
+    expect(() => parseSetParams({ fit: 'all' })).toThrow();
+  });
+
+  it('posts a following event when following starts or stops', async () => {
+    const { events, api, host } = setup();
+    api.ready();
+    host.state = { ...host.state, following: true };
+    api.changed();
+    expect(events.at(-1)).toMatchObject({ event: 'following', data: { following: true } });
   });
 
   it('answers to the caller origin with the request id', async () => {

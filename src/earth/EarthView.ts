@@ -186,6 +186,8 @@ class EarthView implements View {
   /** NASA 3D model of the selected satellite, drawn once it covers a few pixels. */
   private readonly sceneModel: SceneModel;
   private frameAngleRad = 0;
+  /** scene ← EQD (the inertial frame of SGP4, of date) ← EQJ, for tracked objects placed by the engine. */
+  private sceneFromEqjQ: Quat = QUAT_IDENTITY;
   private disposed = false;
   /** Frame the selection once its position is known (next update). */
   private pendingFrame = false;
@@ -312,6 +314,15 @@ class EarthView implements View {
     return earthOrientation(date);
   }
 
+  trackedScenePosition(id: string): Vec3 | undefined {
+    if (id === 'moon:moon') return this.moon.sceneKm;
+    return id.startsWith('launch:') ? this.launch.scenePosition(id.slice(7)) : undefined;
+  }
+
+  sceneFromEqj(eqjKm: Vec3): Vec3 {
+    return quatRotate(this.sceneFromEqjQ, eqjKm);
+  }
+
   update(f: ViewFrame): void {
     const date = new Date(f.nowMs);
     const gmst = gmstRad(date);
@@ -321,6 +332,7 @@ class EarthView implements View {
     this.earth.setSunDirection(this.sunScene);
     this.moon.update(date, f.sceneFromInertial, this.sunScene);
     this.frameAngleRad = f.frame === 'fixed' ? -gmst : 0;
+    this.sceneFromEqjQ = quatMultiply(f.sceneFromInertial, eqdFromEqj(date));
     this.sats?.update(f.nowMs, f.rate, f.clockEpoch, this.frameAngleRad);
     this.followElementSet(f.nowMs);
     if (this.pendingFrame && this.sats) {
