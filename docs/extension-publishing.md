@@ -52,8 +52,8 @@ For local work against the dev server, open the panel page with `?site=http://lo
    - Description: the detailed description.
    - Category: Education. Language: English (add French).
    - Graphic assets: icon 128 × 128 (`extension/public/icons/icon-128.png`), screenshots 1280 × 800
-     (`extension/store/images/<lang>/screenshot-*.png`, up to 5 per language), small promo tile 440 × 280
-     (`promo-440x280.png`), marquee 1400 × 560 (`marquee-1400x560.png`, optional).
+     (`extension/store/images/<lang>/screenshot-*.jpg`, up to 5 per language), small promo tile 440 × 280
+     (`promo-440x280.jpg`), marquee 1400 × 560 (`marquee-1400x560.jpg`, optional).
    - Official URL / homepage: https://perigee.info/ ; support URL: https://github.com/dlamarre-dev/Perigee/issues
 4. **Privacy practices**:
    - Single purpose: _Show Perigee's live 3D view of objects in space and track up to three of them in the side

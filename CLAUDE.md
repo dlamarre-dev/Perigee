@@ -886,6 +886,7 @@ npm run mcp:build      # bundles the MCP server into mcp/dist/perigee-mcp.js
 npm run ext:build      # builds the browser extension into extension/dist + its store zip
 npx tsx tools/screenshots/readme.ts docs/images   # README screenshots (dev server, data:pull, a GPU)
 npx tsx tools/screenshots/og.ts [topic,…]        # guide pages' view captures (dev server, data:pull, a GPU)
+npx tsx tools/screenshots/store.ts               # extension store images, EN/FR (dev server, data:pull, ext:build, a GPU)
 ```
 
 ## 12. Required reference tests
