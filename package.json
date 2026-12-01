@@ -28,6 +28,7 @@
     "icons": "tsx tools/icons/make-icons.ts",
     "moons:anchor": "tsx tools/moons/anchor.ts",
     "mcp:build": "vite build -c mcp/vite.config.ts",
+    "ext:build": "vite build -c extension/vite.config.ts && tsx tools/extension/zip.ts",
     "mcp:load": "tsx tools/loadtest/mcp-load.ts"
   },
   "dependencies": {

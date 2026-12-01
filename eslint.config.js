@@ -10,6 +10,7 @@ export default tseslint.config(
       'workers/mcp/dist/',
       'workers/mcp/.wrangler/',
       'workers/cron/dist/',
+      'extension/dist/',
       'workers/cron/.wrangler/',
       'node_modules/',
       '.venv/',

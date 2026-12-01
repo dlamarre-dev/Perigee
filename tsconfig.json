@@ -28,6 +28,8 @@
     "workers/mcp/src",
     "workers/mcp/monitor.ts",
     "workers/cron/src",
+    "extension/src",
+    "extension/vite.config.ts",
     "*.ts"
   ]
 }

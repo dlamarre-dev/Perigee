@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "Périgée – suivi en direct",
+    "description": "Extension name in the store and the browser."
+  },
+  "extDescription": {
+    "message": "Suivez l'ISS, Voyager 1, un orbiteur martien ou 16 000 autres objets en direct et en 3D, dans le panneau latéral du navigateur.",
+    "description": "Store summary, 132 characters at most."
+  },
+  "actionTitle": {
+    "message": "Ouvrir Périgée – suivi en direct",
+    "description": "Tooltip of the toolbar button."
+  }
+}

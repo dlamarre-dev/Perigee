@@ -1,0 +1,52 @@
+# Builds the browser extension (extension/, "Perigee live tracker") when a tag ext-v<version> is pushed, and attaches
+# perigee-live-tracker-<version>.zip to a GitHub release. Uploading it to the Chrome Web Store and Edge Add-ons stays
+# a manual step (docs/extension-publishing.md): the run summary links the two dashboards.
+name: Extension release
+
+on:
+  push:
+    tags: ['ext-v*']
+
+permissions:
+  contents: write
+
+# GitHub sometimes delivers a tag push more than once: runs for the same tag wait for each other.
+concurrency:
+  group: ext-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Tag matches extension/package.json and the manifest
+        run: |
+          version=$(node -p "require('./extension/package.json').version")
+          test "ext-v$version" = "$GITHUB_REF_NAME" || { echo "Tag $GITHUB_REF_NAME does not match $version"; exit 1; }
+          test "$(node -p "require('./extension/public/manifest.json').version")" = "$version" || { echo "manifest.json version differs"; exit 1; }
+      - run: npm run typecheck
+      - run: npx vitest run tests/suggest.test.ts tests/extensionStore.test.ts tests/engine.test.ts
+      - run: npm run ext:build
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(node -p "require('./extension/package.json').version")
+          zip="extension/perigee-live-tracker-$version.zip"
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" "$zip" --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" "$zip" --title "Perigee live tracker $version" \
+              --notes "Browser extension package for the Chrome Web Store and Edge Add-ons (docs/extension-publishing.md)."
+          fi
+          {
+            echo "### Manual step: upload \`perigee-live-tracker-$version.zip\`"
+            echo "- Chrome Web Store: https://chrome.google.com/webstore/devconsole"
+            echo "- Edge Add-ons: https://partner.microsoft.com/dashboard/microsoftedge/overview"
+          } >> "$GITHUB_STEP_SUMMARY"
