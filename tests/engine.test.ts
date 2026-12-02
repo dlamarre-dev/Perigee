@@ -7,6 +7,8 @@ import { AU_KM } from '../src/astro/constants';
 import { GM_KM3_S2 } from '../src/astro/kepler';
 import { SHARD_COUNT, shardOf } from '../src/data/shards';
 import { createEngine } from '../src/engine';
+import { I18n } from '../src/i18n';
+import { liveFormats, readingsFor } from '../src/landing/readings';
 import type { FetchLike } from '../src/engine/data';
 
 const J2000_JD = 2_451_545.0;
@@ -668,5 +670,47 @@ describe('engine data integrity', () => {
     await e.state('100830', '2026-09-26T06:00:00Z');
     expect(e.data.memoryEntries().shards).toBe(1);
     expect(e.data.memoryEntries().shardIndexes).toBe(1);
+  });
+});
+
+describe('live readings (browser extension slots)', () => {
+  const i18n = new I18n('en', 'UTC');
+  it('a satellite: altitude, speed, ground point, sunlight', async () => {
+    const r = await readingsFor(
+      engine,
+      '25544',
+      'satellite',
+      new Date('2026-09-26T10:00:00Z'),
+      i18n,
+      liveFormats(i18n),
+    );
+    expect(r.readings.map((x) => x.key)).toEqual(['alt', 'speed', 'over', 'light']);
+    expect(r.readings[0]?.value).toMatch(/km$/);
+    expect(r.provenance[0]?.model).toBe('sgp4-gp');
+  });
+
+  it('a probe: distances from the Earth and the Sun, light time, speed', async () => {
+    const r = await readingsFor(
+      engine,
+      'voyager-1',
+      'mission',
+      new Date('2026-09-26T00:30:00Z'),
+      i18n,
+      liveFormats(i18n),
+    );
+    expect(r.readings.map((x) => x.key)).toEqual(['earth', 'light', 'sun', 'speed']);
+    expect(r.lastKnown).toBeUndefined();
+  });
+
+  it('a planet, without a reading of its distance to itself', async () => {
+    const r = await readingsFor(
+      engine,
+      'earth',
+      'planet',
+      new Date('2026-09-26T00:30:00Z'),
+      i18n,
+      liveFormats(i18n),
+    );
+    expect(r.readings.map((x) => x.key)).toEqual(['sun', 'speed']);
   });
 });

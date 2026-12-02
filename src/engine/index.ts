@@ -48,9 +48,10 @@ import * as Astronomy from 'astronomy-engine';
 import { localTime } from './timeFormat';
 import { helioState, missionTrack, satelliteElementsAt } from './state';
 import { utcToTdbJd } from '../astro/time';
+import { suggestObjects, type Suggestion } from './suggest';
 
 export { DISCLAIMER, ACCURACY };
-export type { Provenance, FoundObject, ObjectRef };
+export type { Provenance, FoundObject, ObjectRef, Suggestion };
 
 const LIGHT_SPEED_KM_S = 299_792.458;
 type Lang = 'en' | 'fr';
@@ -218,6 +219,15 @@ export class Engine {
       }
     }
     return found.slice(0, limit);
+  }
+
+  /**
+   * Suggestions as one types (from the first character): every object by name, NORAD number, COSPAR id or JPL
+   * Horizons id, ranked (./suggest.ts). Curated objects only until the satellite name index has loaded.
+   */
+  async suggest(query: string, limit = 8): Promise<Suggestion[]> {
+    const names = await this.data.satelliteNames().catch(() => undefined);
+    return suggestObjects(query, names, limit);
   }
 
   /** Facts about an object: names, mission goals and status, identifiers, sources, image, link to its view. */
@@ -1339,6 +1349,11 @@ export class Engine {
   describeView(link: string, lang: Lang = 'en', timeZone?: string): Promise<Record<string, unknown>> {
     if (timeZone) new Intl.DateTimeFormat('en', { timeZone }); // throws on an unknown zone
     return describeView(this, link, lang, timeZone).then((r) => ({ ...r, disclaimer: DISCLAIMER }));
+  }
+
+  /** The app view showing an object and its `sel` value there (throws on an unknown id). */
+  viewOf(id: string): { view: 'earth' | 'moon' | 'mars' | 'solar'; sel: string } {
+    return viewOf(resolve(id));
   }
 
   /** Link to the view showing an object (optionally at a date, followed, embedded). */

@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "Perigee live tracker",
+    "description": "Extension name in the store and the browser."
+  },
+  "extDescription": {
+    "message": "Follow the ISS, Voyager 1, a Mars orbiter or any of 16,000 objects live in 3D, in your browser's side panel.",
+    "description": "Store summary, 132 characters at most."
+  },
+  "actionTitle": {
+    "message": "Open Perigee live tracker",
+    "description": "Tooltip of the toolbar button."
+  }
+}

@@ -47,6 +47,8 @@ jobs:
       - run: npm run test
       - run: npm run build
       - run: npm run mcp:build
+      # The browser extension (extension/): built and zipped; tests/e2e/extension.spec.ts loads it.
+      - run: npm run ext:build
       # Tool Definition Quality Score lint (tdqs.dev rules, local: no model, no network request).
       - run: npx tdqs lint --command "node mcp/dist/perigee-mcp.js" --server-name Perigee --fail-on error --format markdown >> "$GITHUB_STEP_SUMMARY"
       - run: npx playwright install --with-deps chromium

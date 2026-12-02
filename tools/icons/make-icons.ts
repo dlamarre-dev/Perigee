@@ -1,6 +1,7 @@
 /**
- * Generates the app icons (PWA manifest, favicon) from one SVG drawing: a dark disc, an orbit ellipse in the
- * interface cyan and a satellite at perigee. Run with `npm run icons` (offline, output committed).
+ * Generates the app icons (PWA manifest, favicon) and the browser extension's (extension/public/icons) from one
+ * SVG drawing: a dark disc, an orbit ellipse in the interface cyan and a satellite at perigee. Run with
+ * `npm run icons` (offline, output committed).
  */
 import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
@@ -43,4 +44,12 @@ await sharp(Buffer.from(svg(false)))
   .resize(180, 180)
   .png()
   .toFile(join(out, 'apple-touch-icon.png'));
-console.log(`icons written to ${out}`);
+const extension = join(here, '..', '..', 'extension', 'public', 'icons');
+await mkdir(extension, { recursive: true });
+for (const size of [16, 32, 48, 128]) {
+  await sharp(Buffer.from(svg(false)))
+    .resize(size, size)
+    .png()
+    .toFile(join(extension, `icon-${size}.png`));
+}
+console.log(`icons written to ${out} and ${extension}`);

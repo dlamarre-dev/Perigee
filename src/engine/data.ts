@@ -343,6 +343,31 @@ export class PublishedData {
       }
       return out;
     }
+    const names = await this.namesIndex();
+    if (!names) return out;
+    const { raw, upper } = names;
+    for (let i = upper.indexOf(q); i >= 0 && out.length < limit; i = upper.indexOf(q, i)) {
+      const start = upper.lastIndexOf('\n', i) + 1;
+      let end = upper.indexOf('\n', i);
+      if (end < 0) end = upper.length;
+      const [n = '', name = '', cospar = ''] = raw.slice(start, end).split('\t');
+      if (matches(n, name, cospar)) out.push({ norad: Number(n), name, cospar });
+      i = end;
+    }
+    return out;
+  }
+
+  /**
+   * The satellite name index (`earth/gp-names.txt.gz`: NORAD, name, COSPAR per line), as published with the
+   * current elements; undefined when the manifest has none.
+   */
+  async satelliteNames(): Promise<string | undefined> {
+    return (await this.namesIndex())?.raw;
+  }
+
+  private async namesIndex(): Promise<{ raw: string; upper: string } | undefined> {
+    const entry = (await this.manifest()).datasets['earth.gp'];
+    if (!entry?.names) return undefined;
     const key = `${entry.names}@${entry.sha256}`;
     if (this.namesValue?.key !== key) {
       const file: FileRef = {
@@ -357,16 +382,7 @@ export class PublishedData {
       text.catch(() => (this.namesValue = undefined));
       this.namesValue = { key, text };
     }
-    const { raw, upper } = await this.namesValue.text;
-    for (let i = upper.indexOf(q); i >= 0 && out.length < limit; i = upper.indexOf(q, i)) {
-      const start = upper.lastIndexOf('\n', i) + 1;
-      let end = upper.indexOf('\n', i);
-      if (end < 0) end = upper.length;
-      const [n = '', name = '', cospar = ''] = raw.slice(start, end).split('\t');
-      if (matches(n, name, cospar)) out.push({ norad: Number(n), name, cospar });
-      i = end;
-    }
-    return out;
+    return this.namesValue.text;
   }
 
   /** Counts of the active catalogue written by the pipeline (src/earth/stats.ts), or undefined if unpublished. */

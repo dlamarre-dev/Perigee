@@ -528,7 +528,17 @@ the "up" vector and causes gimbal lock at the poles).
   `View.trackedScenePosition`, else the engine's `state` relative to the view's body, sampled and Hermite-interpolated,
   through `View.sceneFromEqj`); `set { fit: 'tracked' }` frames them together (`fitPoints`); `bare=1` keeps the
   Sun and the planets only in the solar view and leaves out the launch sites in the Earth view; both survive view
-  switches. Around the Earth, the Moon or Mars the fit looks from the objects' side of the body. Views select in place through `View.selectId`. Documented in `public/llms.txt`; the build
+  switches. Around the Earth, the Moon or Mars the fit looks from the objects' side of the body.
+  Browser extension "Perigee live tracker" (`extension/`, added 2026-12-01; Chrome and Edge, Manifest V3, own
+  semver, `ext-v<version>` tags, `docs/extension-publishing.md`): the side panel shows perigee.info in embed mode
+  (`bare=1`, the slots as `trk=`) above three slots, each tracking any object chosen by a search that suggests from
+  the first letter (`Engine.suggest`, `src/engine/suggest.ts`: names in both languages, NORAD prefix, COSPAR
+  prefix, JPL Horizons id; ranked), with its live readings (`src/landing/readings.ts`, shared with the guide
+  pages' formats), "Follow" (`set { view, sel, follow }` in the object's own view) and "View in Perigee"; "Global
+  view" fits the tracked objects in their common view, else over the Sun and planets. The headless engine runs in the panel (zod jitless,
+  satellite.js WebAssembly left out) on the published data (perigee.info sends `Access-Control-Allow-Origin: *`,
+  so no host permission); permissions `sidePanel` and `storage` only; English by default. Store texts and images:
+  `extension/store/` (`tools/screenshots/store.ts`). The privacy pages describe it (`#extension`). Views select in place through `View.selectId`. Documented in `public/llms.txt`; the build
   also writes `api/catalog.json`, `images.json`, `glossary.json`, `interface.json` and `llms-full.txt` from the
   catalogues (`src/engine/apiDocs.ts`, Vite plugin `apiDocuments`; no positions). MCP server `mcp/` (npm
   `perigee-mcp`, own semver, stdio, `@modelcontextprotocol/sdk`): tools `perigee_find`, `_object` (optional image),
@@ -853,6 +863,7 @@ Rules:
 │  └─ i18n/
 ├─ mcp/                # MCP server (npm perigee-mcp) over the headless engine src/engine/
 ├─ workers/mcp/        # hosted MCP endpoint (Cloudflare Worker), same tools
+├─ extension/          # browser extension "Perigee live tracker" (Chrome, Edge side panel)
 └─ tests/              # vitest (reference values), playwright
 ```
 
@@ -872,6 +883,7 @@ npm run textures       # offline texture pre-processing (downloads NASA sources,
 npm run assets:push    # uploads changed terrain tiles, 8k maps and HD models to R2 (before merging them; §4.5)
 npm run assets:check   # CI: assets.json matches public/ (no network)
 npm run mcp:build      # bundles the MCP server into mcp/dist/perigee-mcp.js
+npm run ext:build      # builds the browser extension into extension/dist + its store zip
 npx tsx tools/screenshots/readme.ts docs/images   # README screenshots (dev server, data:pull, a GPU)
 npx tsx tools/screenshots/og.ts [topic,…]        # guide pages' view captures (dev server, data:pull, a GPU)
 ```

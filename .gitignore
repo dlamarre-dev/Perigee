@@ -24,3 +24,6 @@ tools/images/src/
 
 # Wrangler (workers/mcp)
 .wrangler/
+
+# Browser extension packages (npm run ext:build; attached to the ext-v* releases)
+extension/*.zip

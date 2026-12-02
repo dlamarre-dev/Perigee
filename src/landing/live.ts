@@ -10,22 +10,10 @@ import type { Engine, Provenance } from '../engine';
 import { compassLabel } from '../engine/notes';
 import type { I18n } from '../i18n';
 import { systemZone } from '../i18n/timeZone';
-import {
-  LivePrecision,
-  au,
-  auLive,
-  countdown,
-  distance,
-  kmLive,
-  kmh,
-  kmhLive,
-  kmsLive,
-  lightTime,
-  lightTimeLive,
-  span,
-} from './format';
+import { au, countdown, distance, kmh, lightTime, span } from './format';
 import { eclipseWidget } from './eclipse';
 import { GroundTrackMap } from './GroundTrackMap';
+import { centreName, liveFormats } from './readings';
 import type { Place } from './observer';
 import type { Topic } from './topics';
 
@@ -129,25 +117,6 @@ function fitLine(el: HTMLElement, reset: boolean): void {
   if (!width || el.scrollWidth <= width) return;
   const size = parseFloat(getComputedStyle(el).fontSize);
   el.style.fontSize = `${Math.max(10, Math.floor(size * (width / el.scrollWidth) * 10) / 10)}px`;
-}
-
-/** Live card values (./format.ts `LivePrecision`): the last digit moves about once a second. */
-function liveFormats(i18n: I18n): {
-  km(key: string, km: number, now: Date): string;
-  au(key: string, km: number, now: Date): string | undefined;
-  light(key: string, s: number, now: Date): string;
-  kmh(key: string, kmS: number, now: Date): string;
-  kms(key: string, kmS: number, now: Date): string;
-} {
-  const p = new LivePrecision();
-  const t = (now: Date): number => now.getTime();
-  return {
-    km: (key, km, now) => kmLive(i18n, km, p.decimals(key, km, t(now), 3)),
-    au: (key, km, now) => auLive(i18n, km, p.decimals(`${key}.au`, km / 149_597_870.7, t(now), 9, 3)),
-    light: (key, s, now) => lightTimeLive(i18n, s, p.decimals(key, s, t(now), 6)),
-    kmh: (key, kmS, now) => kmhLive(i18n, kmS, p.decimals(key, kmS * 3600, t(now), 3)),
-    kms: (key, kmS, now) => kmsLive(i18n, kmS, p.decimals(`${key}.s`, kmS, t(now), 6, 2)),
-  };
 }
 
 function setAnswer(text: string): void {
@@ -394,13 +363,6 @@ function satelliteWidget(ctx: LiveContext): Widget {
     },
     provenance: () => prov,
   };
-}
-
-/** The name of an orbiter's centre in a sentence ("the Moon", "Mars"); undefined around the Sun or the Earth. */
-function centreName(i18n: I18n, centre: string): string | undefined {
-  if (centre === 'moon:moon') return i18n.lang === 'fr' ? 'la Lune' : 'the Moon';
-  if (centre === 'mars') return 'Mars';
-  return undefined;
 }
 
 /**
