@@ -527,17 +527,20 @@ the "up" vector and causes gimbal lock at the poles).
   others (`src/render/TrackedLayer.ts`, owned by the shell: the view's own position when it draws the object,
   `View.trackedScenePosition`, else the engine's `state` relative to the view's body, sampled and Hermite-interpolated,
   through `View.sceneFromEqj`); `set { fit: 'tracked' }` frames them together (`fitPoints`); `bare=1` keeps the
-  Sun and the planets only in the solar view and leaves out the launch sites in the Earth view; both survive view
+  Sun, the planets and the IAU dwarf planets only in the solar view and leaves out the launch sites in the Earth view; both survive view
   switches. Around the Earth, the Moon or Mars the fit looks from the objects' side of the body.
-  Browser extension "Perigee live tracker" (`extension/`, added 2026-12-01; Chrome and Edge, Manifest V3, own
+  Browser extension "Perigee.info – space live tracker" (`extension/`, added 2026-12-01; Chrome and Edge, Manifest V3, own
   semver, `ext-v<version>` tags, `docs/extension-publishing.md`): the side panel shows perigee.info in embed mode
   (`bare=1`, the slots as `trk=`) above three slots, each tracking any object chosen by a search that suggests from
   the first letter (`Engine.suggest`, `src/engine/suggest.ts`: names in both languages, NORAD prefix, COSPAR
   prefix, JPL Horizons id; ranked), with its live readings (`src/landing/readings.ts`, shared with the guide
-  pages' formats), "Follow" (`set { view, sel, follow }` in the object's own view) and "View in Perigee"; "Global
-  view" fits the tracked objects in their common view, else over the Sun and planets. The headless engine runs in the panel (zod jitless,
+  pages' formats; km and au, never "billion km"; a site's place "on Mars"; a rover's latest feed place and distance
+  driven, `Engine.rover`), "Follow" (`set { view, sel, follow }` in the object's own view) and "View in Perigee"; the embed's Recenter
+  button (and `fit: 'tracked'` without a view) frames the tracked objects in their common view, else the solar view.
+  The headless engine runs in the panel (zod jitless,
   satellite.js WebAssembly left out) on the published data (perigee.info sends `Access-Control-Allow-Origin: *`,
-  so no host permission); permissions `sidePanel` and `storage` only; English by default. Store texts and images:
+  so no host permission); permissions `sidePanel` and `storage` only; the browser's language (French, else English) until the
+  visitor picks one. Store texts and images:
   `extension/store/` (`tools/screenshots/store.ts`). The privacy pages describe it (`#extension`). Views select in place through `View.selectId`. Documented in `public/llms.txt`; the build
   also writes `api/catalog.json`, `images.json`, `glossary.json`, `interface.json` and `llms-full.txt` from the
   catalogues (`src/engine/apiDocs.ts`, Vite plugin `apiDocuments`; no positions). MCP server `mcp/` (npm
@@ -733,12 +736,12 @@ the "up" vector and causes gimbal lock at the poles).
     skipped, `controls.cuts`) beyond the speed of light dims the hemisphere behind the motion by half (soft edge,
     full from ~3 c, in and out in 0.2 s; a quick reversal fades it out and back in, from the averaged heading's
     length, which fades to zero below c so a new move starts from its own direction) and streaks the light ahead away from the direction of motion (from ~2 c, full at 100 000 c; 0.6 rad at
-    90° heading into the view, a fifth of that sideways, eased over 0.15 s). One full-screen pass in the opaque list (renderOrder 4.5) redraws a
-    copy of the frame (sky, stars, bodies, the Sun, models), streaked by four off-screen max-of-8 passes (steps
-    δ, 8δ, 64δ, 512δ: continuous streaks); markers and satellites (renderOrder 5), lines, rings, the glare and the Sun's
-    halo and labels are drawn after it, untouched. The Sun is never dimmed (removed 2026-11-28: it looked wrong): its
-    mesh, while drawn at all (within 10 million km, fading in included), spares its disc each frame (`warpSpare`), and
-    the glare and the halo ignore the bubble; only the stars and bodies behind the motion darken.
+    90° heading into the view, a fifth of that sideways, eased over 0.15 s). One full-screen pass in the opaque list (renderOrder −0.5) redraws a
+    copy of the starry background only (sky map −2, stars and Mars's daytime sky −1), streaked by four off-screen
+    max-of-8 passes (steps δ, 8δ, 64δ, 512δ: continuous streaks); the bodies, the Sun and the models (0; dimming the
+    planets looked wrong, 2026-12-02), markers and satellites (renderOrder 5), lines, rings, the glare and the Sun's
+    halo and labels are drawn after it, untouched. The Sun's mesh still spares its disc of sky (`warpSpare`) while
+    it fades in; only the stars behind the motion darken.
   Clouds and gas follow the simulation clock (`src/render/simTime.ts`, set by the frame loop): two layers each
   drift for a cycle (clouds 2 days, gas 4 days) and cross-fade into the next (`layerCycle`); a cloud layer's
   next drawing is a new seed (tab seed + cycle number), so a date shows the same clouds in every view and a layer
@@ -863,7 +866,7 @@ Rules:
 │  └─ i18n/
 ├─ mcp/                # MCP server (npm perigee-mcp) over the headless engine src/engine/
 ├─ workers/mcp/        # hosted MCP endpoint (Cloudflare Worker), same tools
-├─ extension/          # browser extension "Perigee live tracker" (Chrome, Edge side panel)
+├─ extension/          # browser extension "Perigee.info – space live tracker" (Chrome, Edge side panel)
 └─ tests/              # vitest (reference values), playwright
 ```
 

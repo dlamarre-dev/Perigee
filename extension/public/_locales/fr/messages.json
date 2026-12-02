@@ -1,6 +1,6 @@
 {
   "extName": {
-    "message": "Périgée – suivi en direct",
+    "message": "Perigee.info – suivi de l’espace en direct",
     "description": "Extension name in the store and the browser."
   },
   "extDescription": {
@@ -8,7 +8,7 @@
     "description": "Store summary, 132 characters at most."
   },
   "actionTitle": {
-    "message": "Ouvrir Périgée – suivi en direct",
+    "message": "Ouvrir Perigee.info – suivi de l’espace en direct",
     "description": "Tooltip of the toolbar button."
   }
 }

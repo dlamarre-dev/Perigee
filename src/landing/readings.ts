@@ -3,11 +3,12 @@
  * ./live.ts follow the same choices): altitude, speed, sunlight and ground point for an Earth satellite; altitude
  * and speed around the Moon or Mars for their orbiters; distance from the Earth, light time, distance from the Sun
  * and speed around it for probes, planets and small bodies; distance from its planet for a moon. A spacecraft whose
- * public trajectory has ended gives its last published position, dated.
+ * public trajectory has ended gives its last published position, dated. A site gives its place on its body; a rover
+ * its latest published place and the distance it has driven. Distances in km and au only (no "billion km").
  */
 import type { Engine, Provenance } from '../engine';
 import type { I18n } from '../i18n';
-import { LivePrecision, auLive, distance, kmLive, kmhLive, kmsLive, lightTimeLive } from './format';
+import { LivePrecision, auLive, kmLive, kmhLive, kmsLive, lightTimeLive } from './format';
 
 export interface Reading {
   readonly key: string;
@@ -23,6 +24,8 @@ export interface Readings {
   readonly provenance: readonly Provenance[];
   /** The last published position's date, when the public trajectory has ended. */
   readonly lastKnown?: Date;
+  /** The object is a rover (a landing site of type `rover-last-known`). */
+  readonly rover?: boolean;
 }
 
 export interface LiveFormats {
@@ -52,6 +55,16 @@ export function centreName(i18n: I18n, centre: string): string | undefined {
   if (centre === 'mars') return 'Mars';
   return undefined;
 }
+
+/** The body a site stands on, in a sentence ("on the Moon"): engine centres. */
+const SURFACE: Record<string, { en: string; fr: string }> = {
+  earth: { en: 'the Earth', fr: 'la Terre' },
+  'moon:moon': { en: 'the Moon', fr: 'la Lune' },
+  mars: { en: 'Mars', fr: 'Mars' },
+  mercury: { en: 'Mercury', fr: 'Mercure' },
+  venus: { en: 'Venus', fr: 'Vénus' },
+  'moon:titan': { en: 'Titan', fr: 'Titan' },
+};
 
 const sunlight = (i18n: I18n, fraction: number): string =>
   i18n.t(fraction >= 0.99 ? 'landing.lit' : fraction <= 0.01 ? 'landing.dark' : 'landing.penumbra');
@@ -99,10 +112,25 @@ export async function readingsFor(
   }
 
   if (kind === 'site' || kind === 'launch') {
-    const s = await engine.state(id, now);
+    const [s, rover] = await Promise.all([
+      engine.state(id, now),
+      kind === 'site' ? engine.rover(id) : Promise.resolve(undefined),
+    ]);
     const g = s.groundPoint;
-    if (g) add('pos', i18n.t('landing.card.position'), i18n.latLon(g.latDeg, g.lonDeg));
-    return { readings: out, provenance: s.provenance };
+    const on = SURFACE[s.centre]?.[i18n.lang];
+    const label = on ? i18n.format('landing.card.positionOn', { body: on }) : i18n.t('landing.card.position');
+    // A rover's latest published place (sol), else the catalogue's.
+    if (rover?.latDeg !== undefined && rover.lonDeg !== undefined)
+      add(
+        'pos',
+        label,
+        i18n.latLon(rover.latDeg, rover.lonDeg),
+        rover.sol !== undefined ? i18n.format('landing.card.sol', { sol: String(rover.sol) }) : undefined,
+      );
+    else if (g) add('pos', label, i18n.latLon(g.latDeg, g.lonDeg));
+    if (rover?.distanceM !== undefined)
+      add('driven', i18n.t('info.odometry'), `${i18n.number(rover.distanceM / 1000, 2)} km`);
+    return { readings: out, provenance: s.provenance, ...(rover ? { rover: true } : {}) };
   }
 
   if (kind === 'star') return { readings: out, provenance: [] };
@@ -138,7 +166,6 @@ export async function readingsFor(
       'centre',
       i18n.format('landing.card.distanceCentre', { body }),
       live.km('centre', state.distanceKm, at),
-      distance(i18n, state.distanceKm),
     );
   }
   const body = centreName(i18n, state.centre);
@@ -157,9 +184,7 @@ export async function readingsFor(
       'earth',
       i18n.t('landing.card.distanceEarth'),
       live.km('earth', fromEarth.distanceKm, at),
-      [distance(i18n, fromEarth.distanceKm), live.au('earth', fromEarth.distanceKm, at)]
-        .filter(Boolean)
-        .join(' · '),
+      live.au('earth', fromEarth.distanceKm, at),
     );
     if (fromEarth.lightTimeS !== undefined)
       add('light', i18n.t('landing.card.lightTime'), live.light('light', fromEarth.lightTimeS, at));
@@ -169,7 +194,7 @@ export async function readingsFor(
       'sun',
       i18n.t('landing.card.distanceSun'),
       live.km('sun', state.distanceKm, at),
-      [distance(i18n, state.distanceKm), live.au('sun', state.distanceKm, at)].filter(Boolean).join(' · '),
+      live.au('sun', state.distanceKm, at),
     );
     if (state.speedKmS !== undefined)
       add(

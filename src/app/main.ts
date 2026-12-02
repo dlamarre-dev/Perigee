@@ -702,6 +702,11 @@ function main(): void {
   if (embed) {
     embedRecenter.addEventListener('click', () => {
       follow.stop();
+      // With tracked objects (the browser extension): all of them, as close as their common view allows.
+      if (tracked.list.length) {
+        void recenterTracked();
+        return;
+      }
       controls.reset();
       void openLink(embedStartQuery());
     });
@@ -712,6 +717,7 @@ function main(): void {
   app.querySelector('.loading')?.remove();
 
   const host: ViewHost = {
+    isTracked: (id) => tracked.list.some((o) => o.id === id),
     renderer,
     controls,
     clock,
@@ -994,9 +1000,14 @@ ${
    */
   async function fitTracked(): Promise<void> {
     const deadline = performance.now() + 6000;
+    const nextFrame = (): Promise<void> =>
+      new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+    // Positions from a frame of the current view (after a view switch, the last ones are the previous view's).
+    await nextFrame();
+    await nextFrame();
     let points = tracked.positions();
     while (points.length < tracked.list.length && performance.now() < deadline) {
-      await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+      await nextFrame();
       points = tracked.positions();
     }
     if (!view || !points.length) return;
@@ -1023,6 +1034,31 @@ ${
       distanceKm: Math.min(view.limits.maxDistanceKm, fit.distanceKm),
       orientation,
     });
+  }
+
+  /**
+   * Frames every tracked object in their common view (three Earth satellites: the Earth view), else the solar
+   * view, with no selection: the embed's Recenter and `set { fit: 'tracked' }` without a view.
+   */
+  async function recenterTracked(): Promise<void> {
+    if (!tracked.list.length) return;
+    const e = await getEngine();
+    const views = new Set(
+      tracked.list.map((o): ViewId => {
+        try {
+          return e.viewOf(o.id).view;
+        } catch {
+          return 'solar';
+        }
+      }),
+    );
+    const [only] = views;
+    const target: ViewId = views.size === 1 && only ? only : 'solar';
+    follow.stop();
+    if (target !== viewId || !view) await switchView(target, new URLSearchParams());
+    else if (currentSel) view.selectId(undefined);
+    syncUrl();
+    await fitTracked();
   }
 
   // Embed API: only when framed by another page.
@@ -1089,7 +1125,11 @@ ${
           if (params.follow) resumeFollowUntilMs = Date.now() + 20_000;
           timeControl.update();
           syncUrl();
-          if (params.fit === 'tracked') await fitTracked();
+          if (params.fit === 'tracked') {
+            // A view given: frame them there; else in their common view.
+            if (params.view !== undefined) await fitTracked();
+            else await recenterTracked();
+          }
         },
         async snapshot(kind) {
           if (!view) throw new Error('The view is not ready');

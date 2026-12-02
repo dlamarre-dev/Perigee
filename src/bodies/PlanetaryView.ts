@@ -1410,7 +1410,8 @@ export class PlanetaryView implements View {
       const selected = sel?.kind === 'mission' && sel.mission.id === t.mission.id;
       // A followed spacecraft's label goes once its 3D model is large enough to name itself; a natural
       // satellite's (Phobos, Deimos) once its disc is.
-      const modelNamed = selected && this.followedNamesItself(t);
+      const modelNamed =
+        (selected && this.followedNamesItself(t)) || (!selected && this.host.isTracked(t.mission.id));
       this.labels.place(
         `m:${t.mission.id}`,
         modelNamed ? undefined : r,
@@ -1435,7 +1436,8 @@ export class PlanetaryView implements View {
         if (!near && !selected) return;
         // A followed rover's label goes once its 3D model is large enough to name itself, like a spacecraft's.
         const modelNamed =
-          selected && this.host.follow.active && this.sceneModel.shownSizePx > MODEL_LABEL_MAX_PX;
+          (selected && this.host.follow.active && this.sceneModel.shownSizePx > MODEL_LABEL_MAX_PX) ||
+          (!selected && this.host.isTracked(`site:${site.id}`));
         this.labels.place(
           `s:${site.id}`,
           modelNamed ? undefined : sub(s, o),

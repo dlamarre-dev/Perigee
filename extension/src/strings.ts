@@ -3,8 +3,6 @@ import type { Lang } from '../../src/i18n';
 
 const en = {
   title: 'Live tracker',
-  globalView: 'Global view',
-  globalViewHint: 'Frame the tracked objects together, in the smallest view holding them all',
   slot: 'Object {n}',
   searchPlaceholder: 'Name, NORAD, COSPAR or JPL id',
   searchLabel: 'Track an object',
@@ -33,6 +31,7 @@ const en = {
     mission: 'Spacecraft',
     satellite: 'Earth satellite',
     site: 'Landing site',
+    rover: 'Rover',
     launch: 'Launch site',
     star: 'Star',
     comet: 'Comet',
@@ -44,8 +43,6 @@ type Strings = typeof en;
 
 const fr: Strings = {
   title: 'Suivi en direct',
-  globalView: 'Vue globale',
-  globalViewHint: 'Cadrer ensemble les objets suivis, dans la plus petite vue qui les contient',
   slot: 'Objet {n}',
   searchPlaceholder: 'Nom, NORAD, COSPAR ou id JPL',
   searchLabel: 'Suivre un objet',
@@ -75,6 +72,7 @@ const fr: Strings = {
     mission: 'Engin spatial',
     satellite: 'Satellite terrestre',
     site: 'Site d’atterrissage',
+    rover: 'Robot d’exploration',
     launch: 'Site de lancement',
     star: 'Étoile',
     comet: 'Comète',

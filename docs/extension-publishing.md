@@ -1,4 +1,4 @@
-# Publishing the browser extension (Perigee live tracker)
+# Publishing the browser extension (Perigee.info – space live tracker)
 
 The extension (`extension/`) shows Perigee's 3D view and three live object trackers in the side panel of Chrome
 and Edge. The same package goes to the Chrome Web Store and to Edge Add-ons; the listing texts and images are in
@@ -19,7 +19,7 @@ and Edge. The same package goes to the Chrome Web Store and to Edge Add-ons; the
   Cache Storage holds the published data files (`extension/src/cache.ts`).
 - **No remote code**: everything is bundled (Vite, unminified for review); the iframe is a web page, not code
   run by the extension. satellite.js's WebAssembly builds are left out (`extension/src/noWasm.ts`).
-- **Languages**: English (default) and French (`_locales/`, `extension/src/strings.ts`, `src/i18n`).
+- **Languages**: the browser's language, French or else English, until the visitor picks one (`_locales/`, `extension/src/strings.ts`, `src/i18n`).
 
 ## Building
 
@@ -34,6 +34,16 @@ unpacked → `extension/dist`, then click the toolbar icon (pin it first).
 For local work against the dev server, open the panel page with `?site=http://localhost:5173/Perigee/` (only
 `localhost` and `127.0.0.1` are accepted); the dev server sends no CORS header to `chrome-extension://` pages, so
 `tests/e2e/extension.spec.ts` and `tools/screenshots/store.ts` add it with a Playwright route.
+
+To try the real side panel against a local build of the site (before a deploy):
+
+```bash
+npm run build
+node --input-type=module -e "import { preview } from 'vite'; (await preview({ preview: { port: 4180, cors: true } })).printUrls();"
+PERIGEE_EXT_SITE=http://localhost:4180/Perigee/ npm run ext:build   # development copy, no store zip
+```
+
+then reload `extension/dist` in `chrome://extensions`. Run `npm run ext:build` again before zipping for a store.
 
 ## Releasing
 

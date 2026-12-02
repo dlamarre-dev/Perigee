@@ -11,7 +11,7 @@
 import type { Object3D, PerspectiveCamera } from 'three';
 import { hermite } from '../astro/hermite';
 import { length, sub, type Vec3 } from '../astro/vec3';
-import type { TrackedObject } from '../app/tracked';
+import { shortLabel, type TrackedObject } from '../app/tracked';
 import type { CameraObstacle } from '../camera/orbitMath';
 import type { Engine } from '../engine';
 import { LabelLayer, LabelPriority, occludedBySphereAt } from './Labels';
@@ -50,6 +50,8 @@ interface Track {
 }
 
 const MARKER_PX = 13;
+/** Apparent radius (CSS px) below which a body hides nothing tracked behind it. */
+const MIN_OCCLUDER_PX = 3;
 /** Leader of a tracked label (CSS px): it stands off its anchor, where the planet's own label is. */
 const LEADER_PX = 18;
 const MS_PER_DAY = 86_400_000;
@@ -124,7 +126,7 @@ export class TrackedLayer {
     this.labels.setItems(
       this.tracks.map((t) => ({
         id: t.obj.id,
-        text: t.name,
+        text: shortLabel(t.name),
         className: 'label-tracked',
         leaderPx: LEADER_PX,
         color: t.obj.color,
@@ -216,14 +218,18 @@ export class TrackedLayer {
     selectedId: string | undefined,
   ): void {
     this.labels.begin();
+    const focalPx = heightCss / (2 * Math.tan((camera.fov * Math.PI) / 360));
+    // A body hides a tracked object only when it is drawn large enough to see (an orbiter of the Moon, seen from
+    // across the solar system, stays in sight) and does not hold it (in the solar view an orbiter of the Earth or
+    // Mars may fall inside its body, drawn far larger than to scale).
+    const hides = (o: CameraObstacle, p: Vec3): boolean =>
+      (o.radiusKm / Math.max(1e-9, length(sub(o.centreKm, originKm)))) * focalPx >= MIN_OCCLUDER_PX &&
+      length(sub(p, o.centreKm)) > o.radiusKm &&
+      occludedBySphereAt(originKm, p, o.centreKm, o.radiusKm);
     for (let i = 0; i < 3; i++) {
       const t = this.tracks[i];
       const p = t?.scene;
-      const hidden =
-        !t ||
-        !p ||
-        t.obj.id === selectedId ||
-        obstacles.some((o) => occludedBySphereAt(originKm, p, o.centreKm, o.radiusKm));
+      const hidden = !t || !p || t.obj.id === selectedId || obstacles.some((o) => hides(o, p));
       if (!t || !p || hidden) {
         this.markers.hide(i);
         continue;

@@ -157,6 +157,9 @@ const files: Record<string, Buffer> = {
   'data/ephem/past/voyager-1.bin': ephemPast,
   'data/ephem/comets/halley.bin': ephem,
   'data/ephem/asteroids/4-vesta.bin': ephem,
+  'traverses/mer-spirit.json': Buffer.from(
+    JSON.stringify({ lonLatDeg: [175.5, -14.6, 175.4, -14.6], lengthM: 6802 }),
+  ),
   ...history.files,
 };
 const requested: string[] = [];
@@ -712,5 +715,22 @@ describe('live readings (browser extension slots)', () => {
       liveFormats(i18n),
     );
     expect(r.readings.map((x) => x.key)).toEqual(['sun', 'speed']);
+    // Distances in km, with au under them (no "million km").
+    expect(r.readings[0]?.sub).toMatch(/^[\d.]+ au$/);
+  });
+
+  it('a rover: its place on Mars and the distance it drove', async () => {
+    const now = new Date('2026-09-26T00:30:00Z');
+    const r = await readingsFor(engine, 'site:spirit-last', 'site', now, i18n, liveFormats(i18n));
+    expect(r.rover).toBe(true);
+    expect(r.readings.map((x) => [x.key, x.label])).toEqual([
+      ['pos', 'Position on Mars'],
+      ['driven', 'Distance driven'],
+    ]);
+    expect(r.readings[1]?.value).toBe('6.8 km');
+    // A landing site: no rover, its place on the Moon.
+    const site = await readingsFor(engine, 'site:apollo-11', 'site', now, i18n, liveFormats(i18n));
+    expect(site.rover).toBeUndefined();
+    expect(site.readings.map((x) => x.label)).toEqual(['Position on the Moon']);
   });
 });

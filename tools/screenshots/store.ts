@@ -13,11 +13,13 @@ import { createServer } from 'node:http';
 import { mkdirSync, readdirSync, readFileSync, existsSync } from 'node:fs';
 import { extname, join, normalize } from 'node:path';
 import { chromium, type Browser, type Page } from '@playwright/test';
+import { createEngine } from '../../src/engine';
 
 const out = process.argv[2] ?? 'extension/store/images';
 const langs = (process.argv[3] ?? 'en,fr').split(',') as ('en' | 'fr')[];
 const only = process.argv[4]?.split(',');
-const SITE = 'http://localhost:5173/Perigee/';
+/** The site captured and embedded: the dev server, or a preview of the build (`PERIGEE_SITE`). */
+const SITE = process.env['PERIGEE_SITE'] ?? 'http://localhost:5173/Perigee/';
 const PORT = 5180;
 const STATIC = `http://localhost:${PORT}/`;
 const T = '2026-10-17T20:30:00Z';
@@ -26,9 +28,14 @@ const T = '2026-10-17T20:30:00Z';
 const W = 1280;
 const H = 800;
 const PANEL_W = 380;
-const TOP_BAR = 70;
-const SITE_W = W - 32 - PANEL_W;
-const SITE_H = H - 32 - TOP_BAR;
+/** Chrome's tab strip and toolbar. */
+const TOP_BAR = 82;
+/** The page and the side panel are rounded cards set in the window, this far apart and from its edges. */
+const PANEL_GAP = 8;
+const PANEL_HEAD = 44;
+const SITE_W = W - 32 - PANEL_W - 3 * PANEL_GAP;
+const SITE_H = H - 32 - TOP_BAR - PANEL_GAP;
+const PANEL_H = SITE_H;
 /** The side panel is drawn at this scale, so its three slots fit the window. */
 const PANEL_SCALE = 0.86;
 
@@ -71,6 +78,37 @@ async function drag(page: Page, x0: number, y0: number, x1: number, y1: number):
 const cx = SITE_W / 2;
 const cy = SITE_H / 2;
 
+/**
+ * The middle of an object's next full stretch in sunlight (ISO UTC), from the headless engine on the captured
+ * site's data: the ISS over the day side, LRO and MRO lit by the Sun rather than dark silhouettes.
+ */
+async function sunlitMiddle(id: string): Promise<string> {
+  const answer = (await createEngine({ baseUrl: SITE }).shadow(id, { hours: 6 })) as {
+    changes: readonly { time: string; from: string; to: string }[];
+  };
+  const changes = answer.changes;
+  const startAt = changes.findIndex((c) => c.to === 'sunlight');
+  const start = changes[startAt];
+  const end = changes.find((c, i) => i > startAt && c.from === 'sunlight');
+  if (!start || !end) throw new Error(`${id}: no full sunlit stretch in the next hours`);
+  const ms = (Date.parse(start.time) + Date.parse(end.time)) / 2;
+  return new Date(Math.round(ms / 1000) * 1000).toISOString().replace('.000Z', 'Z');
+}
+const ISS_LIT = await sunlitMiddle('25544');
+const MRO_LIT = await sunlitMiddle('mro');
+const LRO_LIT = await sunlitMiddle('lro');
+console.log('Sunlit: ISS', ISS_LIT, '· MRO', MRO_LIT, '· LRO', LRO_LIT);
+
+/** Moves the panel's embedded view to a date (embed API `set { time }`), the clock running from there. */
+async function panelTime(f: ReturnType<Page['frameLocator']>, time: string): Promise<void> {
+  await f.locator('iframe').evaluate((frame: HTMLIFrameElement, t: string) => {
+    frame.contentWindow?.postMessage(
+      { type: 'perigee:v1', id: 'store-shot', method: 'set', params: { time: t, rate: 1 } },
+      '*',
+    );
+  }, time);
+}
+
 const SHOTS: readonly Shot[] = [
   {
     name: 'iss',
@@ -81,7 +119,8 @@ const SHOTS: readonly Shot[] = [
     },
     site: {
       params: 'view=earth&sel=25544&follow=1',
-      t: null,
+      // Current elements, at a moment the ISS is in sunlight over the day side.
+      t: ISS_LIT,
       act: async (p) => {
         await closeFilters(p);
         await minimizeInfo(p);
@@ -131,7 +170,16 @@ const SHOTS: readonly Shot[] = [
     },
     slots: ',25544,voyager-1',
     panel: async (f) => {
-      await f.locator('.slot').first().locator('input').fill('star');
+      const slot = f.locator('.slot').first();
+      await slot.locator('input').fill('star');
+      // The list opens upwards when the panel has little room below the first slot, over the 3D view: shown
+      // downwards here, over the other slots, so the view stays in sight.
+      const list = slot.locator('.suggestions');
+      await list.locator('li').first().waitFor();
+      await list.evaluate((ul: HTMLElement) => {
+        ul.classList.remove('up');
+        ul.style.maxHeight = '300px';
+      });
     },
     panelWait: 12000,
   },
@@ -154,6 +202,7 @@ const SHOTS: readonly Shot[] = [
     slots: 'lro,danuri,chandrayaan-2',
     panel: async (f) => {
       await f.locator('.slot').first().locator('.follow').click();
+      await panelTime(f, LRO_LIT);
     },
     panelWait: 16000,
   },
@@ -181,6 +230,7 @@ const SHOTS: readonly Shot[] = [
     slots: 'mro,site:perseverance-current,exomars-tgo',
     panel: async (f) => {
       await f.locator('.slot').first().locator('.follow').click();
+      await panelTime(f, MRO_LIT);
     },
     panelWait: 16000,
   },
@@ -235,45 +285,97 @@ const FONTS = `
 const esc = (s: string): string => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const panelUrl = (slots: string, lang: string): string =>
   `${STATIC}panel.html?site=${encodeURIComponent(SITE)}&slots=${encodeURIComponent(slots)}&lang=${lang}`;
-const extName = { en: 'Perigee live tracker', fr: 'Périgée – suivi en direct' };
+/** The side panel's header shows the manifest's short_name. */
+const extName = { en: 'Perigee.info', fr: 'Perigee.info' };
+/** The extension's full name (manifest `name`), on the promo tiles. */
+const fullName = {
+  en: 'Perigee.info – space live tracker',
+  fr: 'Perigee.info – suivi de l’espace en direct',
+};
 
-/** The browser window, a site picture on the left and the side panel on the right. */
+/** Inline icons of the browser frame (Material-like outlines, as Chrome draws them). */
+const svg = (d: string, size = 16): string =>
+  `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+const ICONS = {
+  back: 'M19 12H5M11 6l-6 6 6 6',
+  forward: 'M5 12h14M13 6l6 6-6 6',
+  reload: 'M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5',
+  lock: 'M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6z',
+  /** Chrome's Extensions button: a puzzle piece, knobs up and to the right. */
+  puzzle:
+    'M6 7h3.2V5.6a2.1 2.1 0 0 1 4.2 0V7h3.4a1 1 0 0 1 1 1v3.3h1.3a2.1 2.1 0 0 1 0 4.2h-1.3V19a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z',
+  more: 'M12 5.5v.01M12 12v.01M12 18.5v.01',
+  minimize: 'M5 12h14',
+  maximize: 'M6 6h12v12H6z',
+  close: 'M6 6l12 12M18 6L6 18',
+  /** Unpin (the extension is pinned to the toolbar): a pin struck through. */
+  unpin: 'M9 4h6l-1 6 3 3v1H7v-1l3-3-1-6zM12 14v6M4 4l16 16',
+  star: 'M12 4l2.4 5 5.4.6-4 3.7 1.1 5.3L12 16l-4.9 2.6 1.1-5.3-4-3.7 5.4-.6z',
+  plus: 'M12 6v12M6 12h12',
+};
+
+/** Chrome's side panel button: a rounded window, a divider at its left and an arrowhead pointing to it. */
+const SIDE_PANEL_ICON = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9.5 4v16"/><path d="M16 8.5L12.5 12L16 15.5Z" fill="currentColor" stroke-width="1"/></svg>`;
+
+/** The browser window (Chrome's dark theme, unbranded), a site picture on the left and the side panel on the right. */
 function windowPage(lang: 'en' | 'fr', siteImg: string, shot: Shot): string {
   return `<!doctype html><html><head><meta charset="utf-8"><style>${FONTS}
   * { box-sizing: border-box; }
-  body { margin: 0; width: ${W}px; height: ${H}px; overflow: hidden; background: radial-gradient(circle at 30% 20%, #0d2236, #02050a 70%); font-family: Saira, sans-serif; color: #dbe8f3; }
-  .win { position: absolute; left: 16px; top: 16px; width: ${W - 32}px; height: ${H - 32}px; border: 1px solid #22384c; border-radius: 10px; overflow: hidden; background: #0b141e; box-shadow: 0 20px 60px rgb(0 0 0 / 60%); }
-  .bar { height: ${TOP_BAR}px; background: #101b27; border-bottom: 1px solid #22384c; }
-  .tabs { height: 36px; display: flex; align-items: flex-end; gap: 8px; padding: 0 12px; }
-  .lights { display: flex; gap: 7px; margin: 0 10px 12px 2px; }
-  .lights i { width: 11px; height: 11px; border-radius: 50%; background: #2a3c4e; display: block; }
-  .tab { height: 28px; padding: 0 14px; display: flex; align-items: center; gap: 8px; background: #0b141e; border-radius: 8px 8px 0 0; font-size: 12px; color: #c9d8e6; }
-  .tab img { width: 14px; height: 14px; }
-  .addr { height: 34px; display: flex; align-items: center; gap: 10px; padding: 0 14px; }
-  .addr .url { flex: 1; height: 24px; border-radius: 12px; background: #0b141e; display: flex; align-items: center; padding: 0 14px; font-size: 12px; color: #93a8bb; }
-  .addr .ext { width: 24px; height: 24px; border-radius: 6px; background: #1d3a52; display: grid; place-items: center; }
-  .addr .ext img { width: 16px; height: 16px; }
-  .content { position: absolute; top: ${TOP_BAR}px; left: 0; right: 0; bottom: 0; display: flex; }
-  .site { width: ${SITE_W}px; height: ${SITE_H}px; position: relative; }
+  body { margin: 0; width: ${W}px; height: ${H}px; overflow: hidden; background: radial-gradient(circle at 30% 20%, #0d2236, #02050a 70%); font-family: 'Segoe UI', Saira, sans-serif; color: #e3e3e3; }
+  .win { position: absolute; left: 16px; top: 16px; width: ${W - 32}px; height: ${H - 32}px; border-radius: 12px; overflow: hidden; background: #3c3c3c; box-shadow: 0 0 0 1px rgb(255 255 255 / 8%), 0 24px 70px rgb(0 0 0 / 70%); }
+  .tabs { height: 40px; display: flex; align-items: flex-end; padding: 0 0 0 10px; background: #202124; }
+  .tab { position: relative; height: 34px; width: 220px; padding: 0 12px; display: flex; align-items: center; gap: 8px; background: #3c3c3c; border-radius: 10px 10px 0 0; font-size: 12px; color: #e3e3e3; }
+  .tab img { width: 16px; height: 16px; }
+  .tab span { flex: 1; }
+  .tab svg { color: #c4c7c5; }
+  .tab::before, .tab::after { content: ''; position: absolute; bottom: 0; width: 10px; height: 10px; background: radial-gradient(circle at var(--x) 0, transparent 9.5px, #3c3c3c 10px); }
+  .tab::before { left: -10px; --x: 0; }
+  .tab::after { right: -10px; --x: 10px; }
+  .new-tab { width: 28px; height: 28px; margin: 0 0 3px 14px; display: grid; place-items: center; color: #c4c7c5; }
+  .spacer { flex: 1; }
+  .ctl { width: 46px; height: 40px; display: grid; place-items: center; align-self: flex-start; color: #c4c7c5; }
+  .toolbar { height: ${TOP_BAR - 40}px; display: flex; align-items: center; gap: 4px; padding: 0 8px; background: #3c3c3c; }
+  .ib { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; color: #c4c7c5; }
+  .ib.dim { color: #7c7f82; }
+  .ib.on { background: rgb(168 199 250 / 18%); color: #a8c7fa; }
+  .ib img { width: 18px; height: 18px; }
+  .omni { flex: 1; height: 34px; margin: 0 6px; border-radius: 17px; background: #282828; display: flex; align-items: center; gap: 10px; padding: 0 8px 0 14px; font-size: 14px; color: #e3e3e3; }
+  .omni .url { flex: 1; }
+  .omni svg { color: #c4c7c5; }
+  .avatar { width: 26px; height: 26px; margin: 0 4px; border-radius: 50%; background: linear-gradient(135deg, #5ad7ff, #1d6fa5); }
+  .content { position: absolute; top: ${TOP_BAR}px; left: 0; right: 0; bottom: 0; }
+  .site { position: absolute; left: ${PANEL_GAP}px; top: 0; width: ${SITE_W}px; height: ${SITE_H}px; border-radius: 12px; overflow: hidden; }
   .site img { display: block; width: 100%; height: 100%; }
-  .head { position: absolute; left: 0; right: 0; bottom: 0; padding: 60px 28px 24px; background: linear-gradient(180deg, transparent, rgb(2 5 10 / 88%) 55%); }
+  .head { position: absolute; left: 0; right: 0; bottom: 0; padding: 60px 28px 24px; background: linear-gradient(180deg, transparent, rgb(2 5 10 / 88%) 55%); font-family: Saira, sans-serif; }
   .head h1 { margin: 0; font-family: Rajdhani, sans-serif; font-weight: 700; font-size: 38px; letter-spacing: 0.06em; text-transform: uppercase; color: #9fe6ff; text-shadow: 0 0 14px rgb(90 215 255 / 45%); }
   .head p { margin: 4px 0 0; font-size: 16px; color: #dbe8f3; max-width: 760px; }
-  .side { width: ${PANEL_W}px; border-left: 1px solid #22384c; background: #02050a; display: flex; flex-direction: column; }
-  .side-head { height: 34px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-bottom: 1px solid #22384c; font-size: 12px; color: #c9d8e6; background: #101b27; }
-  .side-head img { width: 16px; height: 16px; }
-  .side-head span { flex: 1; }
-  .frame-box { flex: 1; position: relative; overflow: hidden; }
-  .frame-box iframe { position: absolute; left: 0; top: 0; border: 0; width: ${PANEL_W / PANEL_SCALE}px; height: ${(SITE_H - 34) / PANEL_SCALE}px; transform: scale(${PANEL_SCALE}); transform-origin: 0 0; }
+  .side { position: absolute; top: 0; right: ${PANEL_GAP}px; width: ${PANEL_W}px; height: ${PANEL_H}px; border-radius: 12px; overflow: hidden; background: #202124; display: flex; flex-direction: column; }
+  .side-head { height: ${PANEL_HEAD}px; flex: none; display: flex; align-items: center; gap: 8px; padding: 0 6px 0 14px; font-size: 14px; color: #e3e3e3; }
+  .side-head img { width: 18px; height: 18px; }
+  .side-head .name { flex: 1; font-weight: 600; }
+  .side-head .ib { width: 30px; height: 30px; }
+  .frame-box { flex: 1; position: relative; overflow: hidden; background: #02050a; }
+  .frame-box iframe { position: absolute; left: 0; top: 0; border: 0; width: ${PANEL_W / PANEL_SCALE}px; height: ${(PANEL_H - PANEL_HEAD) / PANEL_SCALE}px; transform: scale(${PANEL_SCALE}); transform-origin: 0 0; }
   </style></head><body>
   <div class="win">
-    <div class="bar">
-      <div class="tabs"><div class="lights"><i></i><i></i><i></i></div><div class="tab"><img src="/icons/icon-32.png" alt="">Perigee</div></div>
-      <div class="addr"><div class="url">perigee.info</div><div class="ext"><img src="/icons/icon-32.png" alt=""></div></div>
+    <div class="tabs">
+      <div class="tab"><img src="/icons/icon-32.png" alt=""><span>Perigee</span>${svg(ICONS.close, 14)}</div>
+      <div class="new-tab">${svg(ICONS.plus)}</div>
+      <div class="spacer"></div>
+      <div class="ctl">${svg(ICONS.minimize)}</div><div class="ctl">${svg(ICONS.maximize, 14)}</div><div class="ctl">${svg(ICONS.close)}</div>
+    </div>
+    <div class="toolbar">
+      <div class="ib">${svg(ICONS.back, 18)}</div><div class="ib dim">${svg(ICONS.forward, 18)}</div><div class="ib">${svg(ICONS.reload, 18)}</div>
+      <div class="omni">${svg(ICONS.lock, 15)}<span class="url">perigee.info</span>${svg(ICONS.star, 17)}</div>
+      <div class="ib on"><img src="/icons/icon-32.png" alt=""></div>
+      <div class="ib">${svg(ICONS.puzzle, 18)}</div>
+      <div class="ib on">${SIDE_PANEL_ICON}</div>
+      <div class="avatar"></div>
+      <div class="ib">${svg(ICONS.more, 18)}</div>
     </div>
     <div class="content">
       <div class="site"><img src="${siteImg}" alt=""><div class="head"><h1>${esc(shot.headline[lang])}</h1><p>${esc(shot.sub[lang])}</p></div></div>
-      <div class="side"><div class="side-head"><img src="/icons/icon-32.png" alt=""><span>${esc(extName[lang])}</span>✕</div>
+      <div class="side"><div class="side-head"><img src="/icons/icon-32.png" alt=""><span class="name">${esc(extName[lang])}</span><div class="ib">${svg(ICONS.unpin, 17)}</div><div class="ib">${svg(ICONS.close, 17)}</div></div>
         <div class="frame-box"><iframe id="panel" src="${panelUrl(shot.slots, lang)}"></iframe></div></div>
     </div>
   </div></body></html>`;
@@ -349,7 +451,7 @@ async function tiles(browser: Browser, lang: 'en' | 'fr'): Promise<void> {
       .box img { width: ${title * 1.6}px; height: ${title * 1.6}px; display: block; margin-bottom: ${title * 0.3}px; }
       h1 { margin: 0; font-family: Rajdhani, sans-serif; font-weight: 700; font-size: ${title}px; line-height: 1.05; letter-spacing: 0.06em; text-transform: uppercase; color: #9fe6ff; text-shadow: 0 0 14px rgb(90 215 255 / 45%); }
       p { margin: ${title * 0.25}px 0 0; font-size: ${sub}px; line-height: 1.3; color: #dbe8f3; }
-      </style></head><body><div class="shade"></div><div class="box"><img src="/icons/icon-128.png" alt=""><h1>${esc(extName[lang])}</h1><p>${esc(line[lang])}</p></div></body></html>`,
+      </style></head><body><div class="shade"></div><div class="box"><img src="/icons/icon-128.png" alt=""><h1>${esc(fullName[lang])}</h1><p>${esc(line[lang])}</p></div></body></html>`,
     );
     await page.goto(`${STATIC}${path.slice(1)}`);
     await page.waitForTimeout(1500);

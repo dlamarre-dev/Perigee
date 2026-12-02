@@ -4,7 +4,7 @@ Chrome Web Store and Edge Add-ons. Name and summary come from `extension/public/
 
 ## Name (≤ 75)
 
-Perigee live tracker
+Perigee.info – space live tracker
 
 ## Summary (≤ 132)
 
@@ -16,7 +16,7 @@ Education
 
 ## Description
 
-Perigee live tracker puts the objects of space in your browser's side panel: pick up to three of them and watch them move, live, in 3D, next to whatever page you are reading.
+This extension from Perigee.info puts the objects of space in your browser's side panel: pick up to three of them and watch them move, live, in 3D, next to whatever page you are reading.
 
 TRACK ANY OBJECT
 • More than 16,000 objects: every active Earth satellite (the ISS, Tiangong, Hubble, Starlink…), the spacecraft orbiting the Moon and Mars, the probes crossing the solar system (Voyager 1 and 2, New Horizons, Parker Solar Probe, JWST…), the planets and their moons, comets, notable asteroids, landing sites.
@@ -25,19 +25,20 @@ TRACK ANY OBJECT
 LIVE READINGS
 • Earth satellites: altitude, speed, the country or sea below, sunlight or the Earth's shadow.
 • Orbiters of the Moon and Mars: altitude and speed around them.
-• Probes, planets and small bodies: distance from the Earth and the Sun, light travel time, speed.
+• Probes, planets and small bodies: distance from the Earth and the Sun (km and au), light travel time, speed.
+• Rovers and landing sites: their place on Mars, the Moon or another body, and the distance each rover has driven.
 • Values update every second, and the panel says when a position is extrapolated or a public trajectory has ended.
 
 A 3D VIEW THAT ADAPTS
-• By default, the Sun and the planets; each tracked object gets its own colour and label.
-• Global view: the smallest view holding your three objects.
+• By default, the Sun, the planets and the dwarf planets; each tracked object gets its own colour and label.
+• Recenter: the closest view holding your three objects.
 • Follow: jump to an object in its own view, the Earth, the Moon, Mars or the solar system, with its 3D model when NASA publishes one.
 • View in Perigee: open the full app on that object in a new tab.
 
 HONEST AND OPEN
 • Positions are computed in your browser from public data: CelesTrak orbital elements, NASA/JPL Horizons ephemerides, astronomy-engine. Each reading comes with its data's age and state.
 • For education and curiosity, not for navigation or conjunction assessment.
-• English and French.
+• English and French, following your browser's language.
 • Free and open source (MIT): https://github.com/dlamarre-dev/Perigee
 
 PRIVACY

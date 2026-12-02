@@ -5,11 +5,12 @@
  * (quickly, with a soft edge), and, heading into the view, the light ahead streaks away from the direction of
  * motion, longer the faster.
  *
- * One full-screen pass in the opaque list (renderOrder 4.5): it redraws a copy of the frame drawn so far (sky,
- * stars, bodies, the Sun, models), streaked by four off-screen passes, and comes before the markers, satellites
- * (renderOrder 5), the transparent pass (orbits, rings, glare) and the HTML labels, which stay untouched. The Sun
- * is never dimmed: its mesh, while drawn, is spared (`warpSpare`), and the glare and the halo ignore the bubble
- * (dimming them looked wrong); only the stars and bodies behind the motion darken.
+ * One full-screen pass in the opaque list (renderOrder −0.5): it redraws a copy of the frame drawn so far, the
+ * starry background only (the sky map, −2, and the stars, −1), streaked by four off-screen passes. Everything
+ * else comes after it and stays untouched: the bodies, the Sun and the models (0; dimming the planets behind the
+ * motion looked wrong, 2026-12-02), the markers and satellites (5), the transparent pass (orbits, rings, glare)
+ * and the HTML labels. The Sun's mesh is still spared (`warpSpare`), so the sky right behind it does not darken
+ * around its disc while it fades in.
  *
  * The speed is the camera's own motion, not the followed object's: following a planet at ×100 000 does not warp.
  */
@@ -239,9 +240,9 @@ export class WarpBubble {
     this.mesh = new Mesh(geometry, material(compositeFragmentShader, {}));
     this.mesh.name = 'warp-bubble';
     this.mesh.frustumCulled = false;
-    // Opaque pass: after the sky, the stars, the bodies, the Sun and the window's dimming (4), before the markers
-    // and satellites (5) and the transparent pass.
-    this.mesh.renderOrder = 4.5;
+    // Opaque pass: after the sky map (−2) and the stars (−1), before the bodies, the Sun and the models (0), the
+    // window's dimming (4), the markers and satellites (5) and the transparent pass: only the background warps.
+    this.mesh.renderOrder = -0.5;
     this.mesh.onBeforeRender = (renderer, _scene, camera) => this.prepare(renderer, camera);
     this.streakMaterial = material(streakFragmentShader, { uStep: { value: 0 }, uLambda: { value: 1 } });
     const quad = new Mesh(geometry, this.streakMaterial);

@@ -2,6 +2,9 @@
  * Builds the browser extension (extension/: side panel and service worker) into extension/dist, ready to load
  * unpacked or to zip for the stores (`npm run ext:build`). Everything is bundled: Manifest V3 runs no remote code
  * (the 3D view is a page of perigee.info in an iframe, not code of the extension).
+ *
+ * `PERIGEE_EXT_SITE=http://localhost:4180/Perigee/` builds a development copy reading a local Perigee site instead
+ * (localhost only; tools/extension/zip.ts makes no store zip of it).
  */
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
@@ -13,7 +16,8 @@ export default defineConfig({
   root,
   base: './',
   publicDir: 'public',
-  plugins: [thirdPartyLicenses('The Perigee live tracker extension')],
+  plugins: [thirdPartyLicenses('The Perigee.info – space live tracker extension')],
+  define: { __PERIGEE_EXT_SITE__: JSON.stringify(process.env['PERIGEE_EXT_SITE'] ?? '') },
   resolve: {
     // satellite.js's WebAssembly builds: unused by the engine, and forbidden in extension pages (src/noWasm.ts).
     alias: [

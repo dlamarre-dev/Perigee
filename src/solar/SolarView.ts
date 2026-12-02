@@ -436,8 +436,8 @@ class SolarView implements View {
   /** Dwarf planet candidates drawn (URL `candidates=1`; off by default). */
   private showCandidates: boolean;
   /**
-   * The Sun and the planets only (URL `bare=1`, embed mode: the browser extension's default view): no spacecraft,
-   * dwarf planet or moon unless selected. Tracked objects (src/render/TrackedLayer.ts) are drawn by the shell.
+   * The Sun, the planets and the IAU dwarf planets only (URL `bare=1`, embed mode: the browser extension's default
+   * view): no spacecraft, candidate dwarf planet or moon unless selected. Tracked objects (src/render/TrackedLayer.ts) are drawn by the shell.
    */
   private readonly bare: boolean;
   /** Landing and impact sites of the bodies that have some (Venus, Titan), by body id. */
@@ -1761,7 +1761,8 @@ class SolarView implements View {
   /** Dwarf planet candidates are drawn while their box is ticked, or the selected one; everything else always. */
   private missionDrawn(m: Mission): boolean {
     const sel = this.selection;
-    if (this.bare) return sel?.kind === 'mission' && sel.mission.id === m.id;
+    // Bare: the IAU dwarf planets only (no spacecraft, no candidates), or the selected one.
+    if (this.bare) return m.dwarfStatus === 'iau' || (sel?.kind === 'mission' && sel.mission.id === m.id);
     return (
       m.dwarfStatus !== 'candidate' ||
       this.showCandidates ||
@@ -2069,7 +2070,9 @@ class SolarView implements View {
     for (const p of this.planets) {
       const selected = sel?.kind === 'planet' && sel.planet.id === p.info.id;
       const hiddenP =
-        this.behindBody(p.scene, p.info.id) || (selected && this.bodyHidesLabel(p.scene, p.info.radiusKm));
+        this.behindBody(p.scene, p.info.id) ||
+        (!selected && this.host.isTracked(p.info.id)) ||
+        (selected && this.bodyHidesLabel(p.scene, p.info.radiusKm));
       this.labels.place(
         `p:${p.info.id}`,
         hiddenP ? undefined : sub(p.scene, o),
@@ -2089,6 +2092,7 @@ class SolarView implements View {
       const selected = sel?.kind === 'mission' && sel.mission.id === t.mission.id;
       const hiddenM =
         this.behindBody(t.scene, t.mission.id) ||
+        (!selected && this.host.isTracked(t.mission.id)) ||
         (selected &&
           (t.natural ? this.bodyHidesLabel(t.scene, t.mission.radiusKm ?? 0) : this.modelHidesLabel()));
       this.labels.place(
@@ -2109,6 +2113,7 @@ class SolarView implements View {
         m.shown &&
         m.scene &&
         !this.behindBody(m.scene, m.moon.id) &&
+        (selected || !this.host.isTracked(`moon:${m.moon.id}`)) &&
         !(selected && this.bodyHidesLabel(m.scene, m.moon.radiusKm))
           ? m.scene
           : undefined;
@@ -2128,7 +2133,10 @@ class SolarView implements View {
       const key = smallBodyKey(c);
       const selected = selectionKey(sel) === key;
       const scene =
-        c.scene && !this.behindBody(c.scene, key) && !(selected && this.modelHidesLabel())
+        c.scene &&
+        !this.behindBody(c.scene, key) &&
+        (selected || !this.host.isTracked(key)) &&
+        !(selected && this.modelHidesLabel())
           ? c.scene
           : undefined;
       this.labels.place(

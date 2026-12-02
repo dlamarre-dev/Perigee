@@ -374,7 +374,7 @@ export const fr: Messages = {
   'sat.unavailable': 'Les données satellites sont indisponibles pour le moment.',
 
   'filters.title': 'Filtres',
-  'filters.search': 'Recherche : nom, NORAD ou COSPAR',
+  'filters.search': 'Nom, NORAD ou COSPAR',
   'filters.clear': 'Effacer',
   'filters.science': 'Sciences spatiales et de la Terre',
   'filters.operators': 'Opérateur',
@@ -695,6 +695,8 @@ export const fr: Messages = {
   'landing.card.speed': 'Vitesse',
   'landing.card.over': 'En dessous',
   'landing.card.position': 'Position',
+  'landing.card.positionOn': 'Position sur {body}',
+  'landing.card.sol': 'Sol {sol}',
   'landing.card.light': 'Éclairage',
   'landing.card.distanceEarth': 'Distance à la Terre',
   'landing.card.distanceSun': 'Distance au Soleil',
