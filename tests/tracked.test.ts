@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseTrack, serializeTrack, TRACK_COLORS } from '../src/app/tracked';
+import { parseTrack, serializeTrack, shortLabel, TRACK_COLORS } from '../src/app/tracked';
 import { fitPoints } from '../src/camera/orbitMath';
 import { sampleStepMs } from '../src/render/TrackedLayer';
 import { length, sub, type Vec3 } from '../src/astro/vec3';
@@ -65,5 +65,17 @@ describe('fitPoints', () => {
       distanceKm: 500,
     });
     expect(fitPoints([], identity, fov, 1, 0.15, 500)).toBeUndefined();
+  });
+});
+
+describe('tracked labels', () => {
+  it('shortens long names to their head or acronym', () => {
+    expect(shortLabel('Lunar Reconnaissance Orbiter (LRO)')).toBe('LRO');
+    expect(shortLabel('Station spatiale internationale (ISS)')).toBe('ISS');
+    expect(shortLabel('Curiosity (position récente)')).toBe('Curiosity');
+    expect(shortLabel('Hayabusa2 (HAYABUSA2#)')).toBe('Hayabusa2');
+    expect(shortLabel('Danuri (KPLO)')).toBe('Danuri (KPLO)');
+    expect(shortLabel('Voyager 1')).toBe('Voyager 1');
+    expect(shortLabel('Parker Solar Probe and something long')).toBe('Parker Solar Probe and something long');
   });
 });

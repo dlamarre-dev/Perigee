@@ -15,11 +15,13 @@ import type { SatelliteStats } from '../earth/stats';
 import {
   ManifestSchema,
   OmmListSchema,
+  RoverPositionsSchema,
   SatcatListSchema,
   ShardIndexSchema,
   type DatasetEntry,
   type Manifest,
   type Omm,
+  type RoverPositions,
   type SatcatRecord,
   type ShardIndex,
 } from '../data/schemas';
@@ -123,6 +125,8 @@ export class PublishedData {
   private readonly shardIndexes = new Map<string, Promise<ShardIndex>>();
   private statsValue: { hash: string; data: Promise<SatelliteStats> } | undefined;
   private namesValue: { key: string; text: Promise<{ raw: string; upper: string }> } | undefined;
+  private roversValue: { hash: string; data: Promise<RoverPositions> } | undefined;
+  private readonly traverseLengths = new Map<string, Promise<number | undefined>>();
 
   constructor(options: DataOptions = {}) {
     const base = options.baseUrl ?? 'https://perigee.info/';
@@ -383,6 +387,37 @@ export class PublishedData {
       this.namesValue = { key, text };
     }
     return this.namesValue.text;
+  }
+
+  /** The Mars rovers' latest published positions (NASA MMGIS feeds), by landing-site id; undefined if unpublished. */
+  async roverPositions(): Promise<RoverPositions | undefined> {
+    const entry = (await this.manifest()).datasets['mars.rovers'];
+    if (!entry) return undefined;
+    if (this.roversValue?.hash !== entry.sha256) {
+      const data = this.bytes(this.entryFile(entry)).then(async (buf) =>
+        RoverPositionsSchema.parse(await gunzipJson(new Uint8Array(buf))),
+      );
+      data.catch(() => (this.roversValue = undefined));
+      this.roversValue = { hash: entry.sha256, data };
+    }
+    return this.roversValue.data;
+  }
+
+  /**
+   * Length of a finished rover's mapped path (metres): a landing site's `traverse` file, served at the site root
+   * (`traverses/<mission>.json`, built offline from the PDS Analyst's Notebook; not in the manifest). Read once.
+   */
+  async traverseLengthM(path: string): Promise<number | undefined> {
+    let length = this.traverseLengths.get(path);
+    if (!length) {
+      length = this.download(`${this.baseUrl}${path}`).then((buf) => {
+        const v = (JSON.parse(new TextDecoder().decode(buf)) as { lengthM?: unknown }).lengthM;
+        return typeof v === 'number' && Number.isFinite(v) && v >= 0 ? v : undefined;
+      });
+      length.catch(() => this.traverseLengths.delete(path));
+      this.traverseLengths.set(path, length);
+    }
+    return length;
   }
 
   /** Counts of the active catalogue written by the pipeline (src/earth/stats.ts), or undefined if unpublished. */

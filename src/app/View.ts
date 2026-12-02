@@ -62,6 +62,11 @@ export interface ViewHost {
   readonly e2e: boolean;
   readonly follow: FollowApi;
   /**
+   * The object (engine id) is tracked (embed `trk=`): the shell draws its coloured label, so the view leaves out
+   * its own (except for its selection, whose tracked label gives way).
+   */
+  isTracked(engineId: string): boolean;
+  /**
    * Flies the camera (without following) to a viewpoint that shows a scene-frame point in front of the central
    * body, north up. `tiltRad` lifts the viewpoint above the radial direction (so the object does not sit on top
    * of the body). The camera never moves closer than it is, only further out when needed to show the object.

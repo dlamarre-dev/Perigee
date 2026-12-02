@@ -1,6 +1,6 @@
 {
   "extName": {
-    "message": "Perigee live tracker",
+    "message": "Perigee.info – space live tracker",
     "description": "Extension name in the store and the browser."
   },
   "extDescription": {
@@ -8,7 +8,7 @@
     "description": "Store summary, 132 characters at most."
   },
   "actionTitle": {
-    "message": "Open Perigee live tracker",
+    "message": "Open Perigee.info – space live tracker",
     "description": "Tooltip of the toolbar button."
   }
 }

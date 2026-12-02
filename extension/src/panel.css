@@ -1,4 +1,15 @@
 /* Perigee live tracker: the side panel, in the site's HUD look (src/styles/tokens.css). */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* On the root only: on the body it would make the body a scroll box clipping the suggestion lists. */
+html {
+  overflow-x: hidden;
+}
+
 html,
 body {
   margin: 0;
@@ -7,7 +18,14 @@ body {
   color: var(--text);
 }
 
-.panel {
+/* Chrome gives extension pages its own body font ('Segoe UI', Tahoma at 75 %): back to the site's. */
+body {
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.tracker {
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -64,12 +82,6 @@ body {
   width: 100%;
   height: 100%;
   border: 0;
-}
-
-.view-actions {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: -4px;
 }
 
 .btn {
@@ -174,26 +186,57 @@ body {
 
 .kind {
   color: var(--text-muted);
+  font-family: var(--font-display);
   font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
 .icon-btn {
+  display: grid;
   flex: none;
-  width: 24px;
-  height: 24px;
+  place-items: center;
+  width: 26px;
+  height: 26px;
   padding: 0;
-  border: 1px solid transparent;
-  background: none;
+  border: 1px solid var(--line);
+  clip-path: polygon(
+    var(--cut-btn) 0,
+    100% 0,
+    100% calc(100% - var(--cut-btn)),
+    calc(100% - var(--cut-btn)) 100%,
+    0 100%,
+    0 var(--cut-btn)
+  );
+  background: rgb(90 215 255 / 5%);
   color: var(--text-muted);
-  font-size: 13px;
   cursor: pointer;
+}
+
+.icon-btn svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.5;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
 }
 
 .icon-btn:hover,
 .icon-btn:focus-visible {
-  border-color: var(--line-strong);
-  color: var(--text);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
   outline: none;
+}
+
+.icon-btn.remove:hover,
+.icon-btn.remove:focus-visible {
+  border-color: var(--danger);
+  background: rgb(255 122 107 / 12%);
+  color: var(--danger);
 }
 
 .combo {
@@ -231,6 +274,12 @@ body {
   list-style: none;
 }
 
+.suggestions.up {
+  top: auto;
+  bottom: 100%;
+  margin: 0 0 2px;
+}
+
 .suggestions li {
   display: flex;
   flex-direction: column;
@@ -254,13 +303,17 @@ body {
 
 .sug-meta {
   color: var(--text-muted);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .badge {
   margin: 6px 0 0;
   color: var(--paused);
+  font-family: var(--font-display);
   font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .readings {
@@ -272,24 +325,43 @@ body {
 
 .reading dt {
   color: var(--text-muted);
+  font-family: var(--font-display);
   font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
+/* Live values as on the guide pages' cards (src/landing/landing.css): the display font, digits in boxes. */
 .reading dd {
   margin: 0;
-  font-variant-numeric: tabular-nums;
-  font-weight: 600;
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.reading .d {
+  display: inline-block;
+  width: 0.5em;
+  text-align: center;
 }
 
 .reading dd.sub {
   color: var(--text-muted);
-  font-size: 11px;
-  font-weight: 400;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.reading dd.sub .d {
+  width: 0.56em;
 }
 
 .reading.loading dd {
   color: var(--text-muted);
-  font-weight: 400;
+  font-size: 13px;
+  font-weight: 600;
 }
 
 .slot-actions {

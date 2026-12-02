@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
   "name": "__MSG_extName__",
-  "short_name": "Perigee",
+  "short_name": "Perigee.info",
   "description": "__MSG_extDescription__",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "default_locale": "en",
   "homepage_url": "https://perigee.info/",
   "minimum_chrome_version": "116",

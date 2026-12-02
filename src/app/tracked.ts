@@ -48,3 +48,16 @@ export function serializeTrack(list: readonly TrackedObject[]): string | undefin
   if (!list.length) return undefined;
   return list.map((o) => `${o.id}!${o.color.slice(1)}`).join(',');
 }
+
+/**
+ * A tracked object's label, short enough to sit beside its marker in a narrow embedded view: a long name ending in
+ * parentheses keeps its head when short ("Curiosity (recent position)" → "Curiosity"), else the acronym in them
+ * ("Lunar Reconnaissance Orbiter (LRO)" → "LRO"); other names stay whole.
+ */
+export function shortLabel(name: string): string {
+  if (name.length <= 18) return name;
+  const m = /^(.*?)\s*\(([^()]{2,40})\)\s*$/.exec(name);
+  if (!m?.[1] || !m[2]) return name;
+  if (m[1].length <= 14) return m[1];
+  return m[2].length <= 12 && /^[\p{Lu}\d][\p{Lu}\d .#/-]*$/u.test(m[2]) ? m[2] : name;
+}

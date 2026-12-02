@@ -74,6 +74,10 @@ end.writeUInt16LE(list.length, 8);
 end.writeUInt16LE(list.length, 10);
 end.writeUInt32LE(centralSize, 12);
 end.writeUInt32LE(offset, 16);
+if (process.env['PERIGEE_EXT_SITE']) {
+  console.log(`Development build (reads ${process.env['PERIGEE_EXT_SITE']}): no store zip.`);
+  process.exit(0);
+}
 const out = join(root, `perigee-live-tracker-${pkg.version}.zip`);
 const zip = Buffer.concat([...locals, ...centrals, end]);
 writeFileSync(out, zip);

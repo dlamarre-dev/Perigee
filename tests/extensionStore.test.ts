@@ -1,10 +1,10 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { normalizeState } from '../extension/src/store';
+import { browserLang, normalizeState } from '../extension/src/store';
 
 describe('extension panel state', () => {
   it('keeps three valid slots and English by default', () => {
-    expect(normalizeState(undefined)).toEqual({ slots: [null, null, null], lang: 'en' });
+    expect(normalizeState(undefined)).toEqual({ slots: [null, null, null] });
     expect(
       normalizeState({
         slots: [
@@ -16,7 +16,12 @@ describe('extension panel state', () => {
         lang: 'fr',
       }),
     ).toEqual({ slots: [{ id: '25544', kind: 'satellite', name: 'ISS' }, null, null], lang: 'fr' });
-    expect(normalizeState({ lang: 'de' }).lang).toBe('en');
+    expect(normalizeState({ lang: 'de' }).lang).toBeUndefined();
+    expect(browserLang('fr-CA')).toBe('fr');
+    expect(browserLang('FR')).toBe('fr');
+    expect(browserLang('en-US')).toBe('en');
+    expect(browserLang('de-DE')).toBe('en');
+    expect(browserLang(undefined)).toBe('en');
   });
 
   it('manifest and package carry the same version, and only the side panel and storage permissions', () => {

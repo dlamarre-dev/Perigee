@@ -188,11 +188,12 @@ const SET_PARAMS_SCHEMA = {
     bare: {
       type: 'boolean',
       description:
-        'The solar view shows the Sun and the planets only; the Earth view leaves out the launch sites.',
+        'The solar view shows the Sun, the planets and the IAU dwarf planets only; the Earth view leaves out the launch sites.',
     },
     fit: {
       enum: ['tracked'],
-      description: 'Frame the tracked objects together (after the other parameters).',
+      description:
+        'Frame the tracked objects together (after the other parameters): in their common view, else the solar view, with no selection; in `view` when given.',
     },
   },
 };
@@ -302,7 +303,7 @@ function interfaceDoc(site: string, header: object): object {
         bare: {
           values: ['1'],
           description:
-            'The solar view with the Sun and the planets only; the Earth view without the launch sites.',
+            'The solar view with the Sun, the planets and the IAU dwarf planets only; the Earth view without the launch sites.',
         },
         embed: { values: ['1'], description: 'Embed mode: the 3D view alone, with a link to the full app.' },
         ui: {

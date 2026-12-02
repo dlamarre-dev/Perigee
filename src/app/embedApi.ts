@@ -9,7 +9,8 @@
  * Methods: `get` (state; `{ details: true }` adds the selected object's facts and position with provenance),
  * `set` (any of view, sel, time, rate, frame, lang, follow, observer: the visitor's place marked on the Earth, never
  * put in the URL; track: up to 3 `{ id, color? }` drawn in every view with their colour and label; bare: the solar
- * view with the Sun and planets only; fit: "tracked" frames the tracked objects), `snapshot` (PNG data URL of the
+ * view with the Sun, planets and IAU dwarf planets only; fit: "tracked" frames the tracked objects, in their common
+ * view unless `view` is given), `snapshot` (PNG data URL of the
  * 3D view, `kind: 'shown' | 'objects'`), `ping`. Events, posted to the parent: `ready`, `view`, `selection`,
  * `time`, `following` (following started or stopped).
  */
@@ -32,7 +33,7 @@ export interface EmbedState {
   readonly following: boolean;
   /** Tracked objects, with their colours. */
   readonly track: readonly TrackedObject[];
-  /** The solar view shows the Sun and the planets only; the Earth view, no launch sites. */
+  /** The solar view shows the Sun, the planets and the IAU dwarf planets only; the Earth view, no launch sites. */
   readonly bare: boolean;
   /** Link to the same view in the full app. */
   readonly url: string;
@@ -58,7 +59,7 @@ export interface SetParams {
   readonly observer?: ObserverPlace | null;
   /** Tracked objects (up to 3); an empty list removes them. */
   readonly track?: readonly TrackedObject[];
-  /** Sun and planets only in the solar view; no launch sites in the Earth view. */
+  /** Sun, planets and IAU dwarf planets only in the solar view; no launch sites in the Earth view. */
   readonly bare?: boolean;
   /** Frame the tracked objects (after the other parameters apply). */
   readonly fit?: 'tracked';

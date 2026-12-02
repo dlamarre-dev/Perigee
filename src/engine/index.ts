@@ -160,6 +160,17 @@ export interface SeriesAnswer {
   readonly disclaimer: string;
 }
 
+/** A rover (landing site of type `rover-last-known`): its latest published place and the distance driven, if known. */
+export interface RoverAnswer {
+  readonly body: string;
+  /** Latest feed position (Curiosity, Perseverance); else the catalogue's last known place stands. */
+  readonly latDeg?: number;
+  readonly lonDeg?: number;
+  readonly sol?: number;
+  /** Odometry from the feed, else the length of the path mapped (Spirit, Opportunity). */
+  readonly distanceM?: number;
+}
+
 export interface ViewLinkOptions {
   readonly date?: Date;
   readonly lang?: Lang;
@@ -1349,6 +1360,23 @@ export class Engine {
   describeView(link: string, lang: Lang = 'en', timeZone?: string): Promise<Record<string, unknown>> {
     if (timeZone) new Intl.DateTimeFormat('en', { timeZone }); // throws on an unknown zone
     return describeView(this, link, lang, timeZone).then((r) => ({ ...r, disclaimer: DISCLAIMER }));
+  }
+
+  /** A rover's latest place and distance driven; undefined for anything that is not a rover. */
+  async rover(id: string): Promise<RoverAnswer | undefined> {
+    const ref = resolve(id);
+    if (ref.kind !== 'site' || ref.site.type !== 'rover-last-known') return undefined;
+    const live = ref.site.feed
+      ? (await this.data.roverPositions().catch(() => undefined))?.[ref.site.id]
+      : undefined;
+    let distanceM = live?.distanceTotalM;
+    if (distanceM === undefined && ref.site.traverse)
+      distanceM = await this.data.traverseLengthM(ref.site.traverse.path).catch(() => undefined);
+    return {
+      body: ref.body,
+      ...(live ? { latDeg: live.latDeg, lonDeg: live.lonDeg, sol: live.sol } : {}),
+      ...(distanceM !== undefined ? { distanceM } : {}),
+    };
   }
 
   /** The app view showing an object and its `sel` value there (throws on an unknown id). */

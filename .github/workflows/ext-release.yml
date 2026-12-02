@@ -1,4 +1,4 @@
-# Builds the browser extension (extension/, "Perigee live tracker") when a tag ext-v<version> is pushed, and attaches
+# Builds the browser extension (extension/, "Perigee.info – space live tracker") when a tag ext-v<version> is pushed, and attaches
 # perigee-live-tracker-<version>.zip to a GitHub release. Uploading it to the Chrome Web Store and Edge Add-ons stays
 # a manual step (docs/extension-publishing.md): the run summary links the two dashboards.
 name: Extension release
@@ -42,7 +42,7 @@ jobs:
           if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
             gh release upload "$GITHUB_REF_NAME" "$zip" --clobber
           else
-            gh release create "$GITHUB_REF_NAME" "$zip" --title "Perigee live tracker $version" \
+            gh release create "$GITHUB_REF_NAME" "$zip" --title "Perigee.info – space live tracker $version" \
               --notes "Browser extension package for the Chrome Web Store and Edge Add-ons (docs/extension-publishing.md)."
           fi
           {

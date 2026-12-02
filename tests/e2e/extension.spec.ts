@@ -59,7 +59,8 @@ test('the extension panel searches, tracks live and follows', async ({ baseURL }
     // Follow: the embedded view switches to the Earth view and follows the ISS.
     await slot.locator('.follow').click();
     await expect(slot.locator('.follow')).toHaveText('Following', { timeout: 60_000 });
-    await page.locator('.btn.global').click();
+    // The view's Recenter: every tracked object again, nothing followed.
+    await page.frameLocator('iframe.view-frame').locator('.embed-recenter').click();
     await expect(slot.locator('.follow')).toHaveText('Follow', { timeout: 30_000 });
 
     // French, remembered after a reload.

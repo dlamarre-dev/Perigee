@@ -11,11 +11,14 @@ export interface SlotObject {
   readonly kind: string;
   /** Name in the language it was picked in (shown until the engine names it again). */
   readonly name: string;
+  /** A rover (a site of type `rover-last-known`): named so rather than "landing site". */
+  readonly rover?: true;
 }
 
 export interface PanelState {
   readonly slots: readonly (SlotObject | null)[];
-  readonly lang: Lang;
+  /** The language the visitor picked; none: the browser's (`browserLang`). */
+  readonly lang?: Lang;
 }
 
 export const SLOT_COUNT = 3;
@@ -29,16 +32,23 @@ const isSlot = (v: unknown): v is SlotObject =>
   typeof (v as SlotObject).kind === 'string' &&
   typeof (v as SlotObject).name === 'string';
 
-/** A stored value made safe: three slots, a known language (English by default). */
+/** The browser's language when it is French, else English. */
+export function browserLang(language: string | undefined): Lang {
+  return language?.toLowerCase().startsWith('fr') ? 'fr' : 'en';
+}
+
+/** A stored value made safe: three slots, and a known language only if one was picked. */
 export function normalizeState(raw: unknown): PanelState {
   const r = (typeof raw === 'object' && raw !== null ? raw : {}) as Record<string, unknown>;
   const slots = Array.isArray(r['slots']) ? r['slots'] : [];
   return {
     slots: Array.from({ length: SLOT_COUNT }, (_, i) => {
       const s: unknown = slots[i];
-      return isSlot(s) ? { id: s.id, kind: s.kind, name: s.name.slice(0, 200) } : null;
+      return isSlot(s)
+        ? { id: s.id, kind: s.kind, name: s.name.slice(0, 200), ...(s.rover === true ? { rover: true } : {}) }
+        : null;
     }),
-    lang: r['lang'] === 'fr' ? 'fr' : 'en',
+    ...(r['lang'] === 'fr' || r['lang'] === 'en' ? { lang: r['lang'] } : {}),
   };
 }
 

@@ -360,7 +360,7 @@ export const en = {
   'sat.unavailable': 'Satellite data is unavailable right now.',
 
   'filters.title': 'Filters',
-  'filters.search': 'Search: name, NORAD or COSPAR',
+  'filters.search': 'Name, NORAD or COSPAR',
   'filters.clear': 'Clear',
   'filters.science': 'Space & Earth science',
   'filters.operators': 'Operator',
@@ -673,6 +673,8 @@ export const en = {
   'landing.card.speed': 'Speed',
   'landing.card.over': 'Below it',
   'landing.card.position': 'Position',
+  'landing.card.positionOn': 'Position on {body}',
+  'landing.card.sol': 'Sol {sol}',
   'landing.card.light': 'Sunlight',
   'landing.card.distanceEarth': 'Distance from the Earth',
   'landing.card.distanceSun': 'Distance from the Sun',

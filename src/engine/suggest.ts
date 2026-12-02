@@ -9,6 +9,8 @@ import { catalogs, sitesByBody, type FoundObject } from './objects';
 export interface Suggestion extends FoundObject {
   /** Identifier shown beside the name: NORAD number, COSPAR id, JPL Horizons id, designation. */
   readonly detail?: string;
+  /** A site that is a rover (its last known or latest published place). */
+  readonly rover?: true;
 }
 
 interface Entry {
@@ -68,7 +70,17 @@ function catalogEntries(): Entry[] {
       entry({ id: String(s.norad), kind: 'satellite', name: s.name, detail: `NORAD ${s.norad}` }, [s.norad]),
     ),
     ...sitesByBody().flatMap(([, sites]) =>
-      sites.map((s) => entry({ id: `site:${s.id}`, kind: 'site', name: s.name }, [])),
+      sites.map((s) =>
+        entry(
+          {
+            id: `site:${s.id}`,
+            kind: 'site',
+            name: s.name,
+            ...(s.type === 'rover-last-known' ? { rover: true as const } : {}),
+          },
+          [],
+        ),
+      ),
     ),
     ...catalogs.launchSites.map((s) => entry({ id: `launch:${s.id}`, kind: 'launch', name: s.name }, [])),
     ...catalogs.stars.map((s) =>

@@ -1,6 +1,6 @@
 {
   "name": "perigee-live-tracker",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "description": "Browser extension (Chrome, Edge): Perigee's 3D view and three live object trackers in the side panel.",
   "license": "MIT",
