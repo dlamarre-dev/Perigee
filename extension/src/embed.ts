@@ -64,9 +64,12 @@ export class EmbedClient {
       if (msg.data) for (const l of this.listeners) l(msg.event, msg.data);
       return;
     }
-    if (typeof msg.id === 'number') {
-      this.pending.get(msg.id)?.({ ok: msg.ok === true, ...(msg.error ? { error: msg.error } : {}) });
+    // Only ids this client sent have a callback: anything else from the frame is ignored.
+    if (typeof msg.id === 'number' && Number.isSafeInteger(msg.id)) {
+      const settle = this.pending.get(msg.id);
+      if (typeof settle !== 'function') return;
       this.pending.delete(msg.id);
+      settle({ ok: msg.ok === true, ...(typeof msg.error === 'string' ? { error: msg.error } : {}) });
     }
   }
 }
