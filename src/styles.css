@@ -2139,6 +2139,18 @@ h2[tabindex='-1']:focus {
   opacity: 1;
 }
 
+/* Tracked objects (embed `trk=`, src/render/TrackedLayer.ts): each in its own colour, above the other labels. */
+.label-tracked {
+  z-index: 3;
+  border-left-color: var(--label-color, var(--accent));
+  color: var(--label-color, var(--text));
+}
+
+.label-leader.label-tracked {
+  background: var(--label-color, var(--accent));
+  opacity: 0.9;
+}
+
 /* Side panels: the frame stays put, the body scrolls (vertically only). */
 .side-panel {
   display: flex;

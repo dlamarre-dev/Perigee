@@ -186,6 +186,9 @@ class EarthView implements View {
   /** NASA 3D model of the selected satellite, drawn once it covers a few pixels. */
   private readonly sceneModel: SceneModel;
   private frameAngleRad = 0;
+  private readonly bare: boolean;
+  /** scene ← EQD (the inertial frame of SGP4, of date) ← EQJ, for tracked objects placed by the engine. */
+  private sceneFromEqjQ: Quat = QUAT_IDENTITY;
   private disposed = false;
   /** Frame the selection once its position is known (next update). */
   private pendingFrame = false;
@@ -276,7 +279,9 @@ class EarthView implements View {
     this.observer = new ObserverLayer(host.i18n.t('earth.observer'));
     this.earth.mesh.add(this.observer.group);
     host.mount(this.observer.labels.element);
-    this.launch.visible = host.initialParams.get('ls') !== '0';
+    // `bare=1` (embed, the browser extension): the satellites without the launch sites' labels.
+    this.bare = host.initialParams.get('bare') === '1';
+    this.launch.visible = host.initialParams.get('ls') !== '0' && !this.bare;
     this.siteDetail = new DetailPanel(host.i18n, {
       onClose: () => this.selectSite(undefined),
       onToggleFollow: () => (host.follow.active ? host.follow.stop() : this.followSite()),
@@ -312,6 +317,15 @@ class EarthView implements View {
     return earthOrientation(date);
   }
 
+  trackedScenePosition(id: string): Vec3 | undefined {
+    if (id === 'moon:moon') return this.moon.sceneKm;
+    return id.startsWith('launch:') ? this.launch.scenePosition(id.slice(7)) : undefined;
+  }
+
+  sceneFromEqj(eqjKm: Vec3): Vec3 {
+    return quatRotate(this.sceneFromEqjQ, eqjKm);
+  }
+
   update(f: ViewFrame): void {
     const date = new Date(f.nowMs);
     const gmst = gmstRad(date);
@@ -321,6 +335,7 @@ class EarthView implements View {
     this.earth.setSunDirection(this.sunScene);
     this.moon.update(date, f.sceneFromInertial, this.sunScene);
     this.frameAngleRad = f.frame === 'fixed' ? -gmst : 0;
+    this.sceneFromEqjQ = quatMultiply(f.sceneFromInertial, eqdFromEqj(date));
     this.sats?.update(f.nowMs, f.rate, f.clockEpoch, this.frameAngleRad);
     this.followElementSet(f.nowMs);
     if (this.pendingFrame && this.sats) {
@@ -495,7 +510,7 @@ class EarthView implements View {
     writeEarthUrl({ filters: this.filters, selected: this.selectedNorad }, p);
     if (this.selectedSite) p.set('sel', `site:${this.selectedSite.id}`);
     if (this.moonSelected) p.set('sel', 'moon');
-    if (!this.launch.visible) p.set('ls', '0');
+    if (!this.launch.visible && !this.bare) p.set('ls', '0');
     if (!this.satellitesShown) p.set('sats', '0');
     if (this.earthMoon) p.set('earthmoon', '1');
     if (this.homeDistanceParamKm !== undefined) p.set('dist', String(this.homeDistanceParamKm));

@@ -167,6 +167,33 @@ const SET_PARAMS_SCHEMA = {
       description:
         'The visitor’s place, marked on the Earth in the Earth view (never written to the URL); null removes it.',
     },
+    track: {
+      type: 'array',
+      maxItems: 3,
+      items: {
+        type: 'object',
+        additionalProperties: false,
+        required: ['id'],
+        properties: {
+          id: {
+            type: 'string',
+            description: 'Engine id (NORAD number, mission id, planet, moon:<id>, comet:<id>…).',
+          },
+          color: { type: 'string', pattern: '^#[0-9a-fA-F]{6}$' },
+        },
+      },
+      description:
+        'Objects drawn in every view with their own colour and label (default colours amber, magenta, green); an empty array removes them.',
+    },
+    bare: {
+      type: 'boolean',
+      description:
+        'The solar view shows the Sun and the planets only; the Earth view leaves out the launch sites.',
+    },
+    fit: {
+      enum: ['tracked'],
+      description: 'Frame the tracked objects together (after the other parameters).',
+    },
   },
 };
 
@@ -267,6 +294,16 @@ function interfaceDoc(site: string, header: object): object {
           description:
             'With map=1: another star compared on the map (its own dashed line and distance to the Sun).',
         },
+        trk: {
+          values: ['<id>[!rrggbb],…'],
+          description:
+            'Up to 3 tracked objects of any kind, drawn in every view with their own colour (hex, optional) and label.',
+        },
+        bare: {
+          values: ['1'],
+          description:
+            'The solar view with the Sun and the planets only; the Earth view without the launch sites.',
+        },
         embed: { values: ['1'], description: 'Embed mode: the 3D view alone, with a link to the full app.' },
         ui: {
           values: ['panel', 'time', 'panel,time'],
@@ -300,7 +337,7 @@ function interfaceDoc(site: string, header: object): object {
             details: 'boolean (optional): add the selected object facts and position with provenance',
           },
           result:
-            'state: view, sel, time (ISO UTC), live, rate, frame, lang, following, url (same view in the full app); details: { id, facts, position }',
+            'state: view, sel, time (ISO UTC), live, rate, frame, lang, following, track, bare, url (same view in the full app); details: { id, facts, position }',
         },
         set: { params: SET_PARAMS_SCHEMA, result: 'the new state' },
         snapshot: {
@@ -315,6 +352,7 @@ function interfaceDoc(site: string, header: object): object {
         view: 'the view changed',
         selection: 'the selection changed',
         time: 'the time, rate or real-time mode changed',
+        following: 'following started or stopped',
       },
     },
     provenance: {

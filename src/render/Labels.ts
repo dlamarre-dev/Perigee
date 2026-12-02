@@ -19,10 +19,12 @@ export interface LabelItem {
   readonly className?: string;
   /** Leader length (CSS px): the label stands off its anchor diagonally, with a line pointing at it. */
   readonly leaderPx?: number;
+  /** Colour of the label and its leader (CSS `--label-color`), for labels coloured per object (tracked ones). */
+  readonly color?: string;
 }
 
 /** Priorities used by the views. */
-export const LabelPriority = { Star: 5, Site: 10, Orbiting: 50, Selected: 100 } as const;
+export const LabelPriority = { Star: 5, Site: 10, Orbiting: 50, Selected: 100, Tracked: 120 } as const;
 
 /** True if the segment camera → point crosses a sphere centred at the scene origin. */
 export function occludedBySphere(cameraKm: Vec3, pointKm: Vec3, radiusKm: number): boolean {
@@ -255,6 +257,8 @@ export class LabelLayer {
         el.textContent = item.text;
         this.sizes.delete(item.id);
       }
+      if (item.color) el.style.setProperty('--label-color', item.color);
+      else el.style.removeProperty('--label-color');
       const leader = this.leaders.get(item.id);
       if (item.leaderPx === undefined) {
         leader?.el.remove();
@@ -268,6 +272,8 @@ export class LabelLayer {
       } else {
         leader.el.className = `label-leader ${item.className ?? ''}`;
       }
+      const line = this.leaders.get(item.id)?.el;
+      if (line && item.color) line.style.setProperty('--label-color', item.color);
     }
   }
 
