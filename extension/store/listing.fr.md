@@ -69,4 +69,4 @@ Ne recueille aucune donnée d’utilisateur.
 
 ## Images
 
-`images/fr/` : `screenshot-1-iss.jpg` … `screenshot-5-mars.jpg` (1280 × 800), `promo-440x280.jpg`, `marquee-1400x560.jpg` ; icône `../public/icons/icon-128.png`.
+`images/fr/` : `screenshot-1-iss` … `screenshot-5-mars` (1280 × 800), `promo-440x280`, `marquee-1400x560`, en `.png` et en `.jpg` ; icône `../public/icons/icon-128.png`.

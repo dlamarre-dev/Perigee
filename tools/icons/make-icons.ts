@@ -40,6 +40,12 @@ for (const size of [192, 512]) {
     .png()
     .toFile(join(out, `maskable-${size}.png`));
 }
+for (const size of [128, 300]) {
+  await sharp(Buffer.from(svg(false)))
+    .resize(size, size)
+    .png()
+    .toFile(join(out, `icon-${size}.png`));
+}
 await sharp(Buffer.from(svg(false)))
   .resize(180, 180)
   .png()

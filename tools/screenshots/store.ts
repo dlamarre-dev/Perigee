@@ -1,6 +1,6 @@
 /**
  * Store images of the browser extension (extension/store/images/<lang>/): five 1280 × 800 screenshots, a 440 × 280
- * promo tile and a 1400 × 560 marquee, in English and French. Each screenshot is a neutral browser window: on the
+ * promo tile and a 1400 × 560 marquee, in English and French, each as PNG and JPEG. Each screenshot is a neutral browser window: on the
  * left a view of the site (captured first, as the README pictures), on the right the extension's real side panel
  * (extension/dist served over HTTP, pointed at the dev server), with a headline.
  *
@@ -10,9 +10,10 @@
  *   npx tsx tools/screenshots/store.ts [extension/store/images] [en,fr] [shot,shot…]
  */
 import { createServer } from 'node:http';
-import { mkdirSync, readdirSync, readFileSync, existsSync } from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync, existsSync, writeFileSync } from 'node:fs';
 import { extname, join, normalize } from 'node:path';
 import { chromium, type Browser, type Page } from '@playwright/test';
+import sharp from 'sharp';
 import { createEngine } from '../../src/engine';
 
 const out = process.argv[2] ?? 'extension/store/images';
@@ -422,10 +423,19 @@ async function compose(browser: Browser, lang: 'en' | 'fr', shot: Shot, index: n
   await shot.panel?.(frame);
   await page.waitForTimeout(shot.panelWait ?? 12000);
   await page.mouse.move(2, 2);
-  const file = join(out, lang, `screenshot-${index + 1}-${shot.name}.jpg`);
-  await page.screenshot({ path: file, type: 'jpeg', quality: 92 });
-  console.log('shot', file);
+  await save(page, join(out, lang, `screenshot-${index + 1}-${shot.name}`));
   await ctx.close();
+}
+
+/**
+ * Writes one capture twice, from the same lossless pixels: `<base>.png` (stores that want PNG, e.g. Edge Add-ons'
+ * logo and screenshots) and `<base>.jpg` (quality 92, the Chrome Web Store uploads).
+ */
+async function save(page: Page, base: string): Promise<void> {
+  const png = await page.screenshot({ type: 'png' });
+  writeFileSync(`${base}.png`, png);
+  await sharp(png).jpeg({ quality: 92 }).toFile(`${base}.jpg`);
+  console.log('saved', `${base}.png`, `${base}.jpg`);
 }
 
 /** Promo tile (440 × 280) and marquee (1400 × 560): the icon, the name and a line over a site picture. */
@@ -455,9 +465,7 @@ async function tiles(browser: Browser, lang: 'en' | 'fr'): Promise<void> {
     );
     await page.goto(`${STATIC}${path.slice(1)}`);
     await page.waitForTimeout(1500);
-    const file = join(out, lang, `${name}.jpg`);
-    await page.screenshot({ path: file, type: 'jpeg', quality: 92 });
-    console.log('tile', file);
+    await save(page, join(out, lang, name));
     await ctx.close();
   }
 }
