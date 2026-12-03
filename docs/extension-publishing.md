@@ -63,7 +63,8 @@ then reload `extension/dist` in `chrome://extensions`. Run `npm run ext:build` a
    - Category: Education. Language: English (add French).
    - Graphic assets: icon 128 × 128 (`extension/public/icons/icon-128.png`), screenshots 1280 × 800
      (`extension/store/images/<lang>/screenshot-*.jpg`, up to 5 per language), small promo tile 440 × 280
-     (`promo-440x280.jpg`), marquee 1400 × 560 (`marquee-1400x560.jpg`, optional).
+     (`promo-440x280.jpg`), marquee 1400 × 560 (`marquee-1400x560.jpg`, optional). Every store image also exists
+     as `.png` (same capture, lossless), for stores that ask for PNG; `tools/screenshots/store.ts` writes both.
    - Official URL / homepage: https://perigee.info/ ; support URL: https://github.com/dlamarre-dev/Perigee/issues
 4. **Privacy practices**:
    - Single purpose: _Show Perigee's live 3D view of objects in space and track up to three of them in the side

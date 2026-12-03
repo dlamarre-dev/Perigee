@@ -69,4 +69,4 @@ Collects no user data.
 
 ## Images
 
-`images/en/`: `screenshot-1-iss.jpg` … `screenshot-5-mars.jpg` (1280 × 800), `promo-440x280.jpg`, `marquee-1400x560.jpg`; icon `../public/icons/icon-128.png`.
+`images/en/`: `screenshot-1-iss` … `screenshot-5-mars` (1280 × 800), `promo-440x280`, `marquee-1400x560`, each as `.png` and `.jpg`; icon `../public/icons/icon-128.png`.
