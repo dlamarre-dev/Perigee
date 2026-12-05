@@ -37,12 +37,17 @@
         "fr": "La station spatiale chinoise permet à des équipages de vivre et de travailler en orbite pendant des mois, pour mener des expériences en apesanteur en sciences de la vie, en physique, sur les matériaux et en astronomie, et pour tester les technologies et étudier les effets sur la santé des longs séjours dans l'espace. C'est aussi une étape vers les missions habitées chinoises vers la Lune."
       },
       "notes": {
-        "en": "Tiangong (“heavenly palace”) is called CSS (TIANHE) in the satellite catalogue, after its core module Tianhe, launched on 29 April 2021. The laboratory modules Wentian and Mengtian joined it in July and October 2022. Crews of three, flown on Shenzhou spacecraft, take turns about every six months.",
-        "fr": "Tiangong (« palais céleste ») s'appelle CSS (TIANHE) dans le catalogue des satellites, d'après son module central Tianhe, lancé le 29 avril 2021. Les modules laboratoires Wentian et Mengtian l'ont rejoint en juillet et en octobre 2022. Des équipages de trois, transportés par des vaisseaux Shenzhou, se relaient environ tous les six mois."
+        "en": "Tiangong (“heavenly palace”) is called CSS (TIANHE) in the satellite catalogue, after its core module Tianhe, launched on 29 April 2021. The laboratory modules Wentian and Mengtian joined it in July and October 2022. Crews of three, flown on Shenzhou spacecraft, take turns about every six months: the Shenzhou-24 crew (Tang Hongbo, Wu Yi, and Zhu Yangzhu, continuing from Shenzhou-23 into an extended stay) entered the station 2026-11-25, with Pakistani astronaut Muhammad Zeeshan Ali as the station's first-ever foreign visitor; the Shenzhou-23 and Shenzhou-24 crews completed their in-orbit handover 2026-11-28.",
+        "fr": "Tiangong (« palais céleste ») s'appelle CSS (TIANHE) dans le catalogue des satellites, d'après son module central Tianhe, lancé le 29 avril 2021. Les modules laboratoires Wentian et Mengtian l'ont rejoint en juillet et en octobre 2022. Des équipages de trois, transportés par des vaisseaux Shenzhou, se relaient environ tous les six mois : l'équipage de Shenzhou-24 (Tang Hongbo, Wu Yi et Zhu Yangzhu, ce dernier prolongeant son séjour depuis Shenzhou-23) est entré dans la station le 2026-11-25, avec l'astronaute pakistanais Muhammad Zeeshan Ali comme premier visiteur étranger de la station ; les équipages de Shenzhou-23 et de Shenzhou-24 ont terminé leur passation en orbite le 2026-11-28."
       },
       "website": { "url": "https://en.cmse.gov.cn/" },
-      "verified": "2026-10-19",
-      "sources": ["https://en.cmse.gov.cn/", "https://en.wikipedia.org/wiki/Tiangong_space_station"]
+      "verified": "2026-12-05",
+      "sources": [
+        "https://en.cmse.gov.cn/",
+        "https://en.wikipedia.org/wiki/Tiangong_space_station",
+        "https://en.people.cn/n3/2026/1129/c90000-20524151.html",
+        "https://www.chinadailyhk.com/article/643383"
+      ]
     },
     {
       "id": "hubble",
@@ -169,8 +174,8 @@
         "fr": "XMM-Newton a été conçu pour recueillir le plus possible de rayons X provenant de sources faibles et lointaines, afin de comprendre l'Univers chaud et énergétique. Il sonde le cœur des galaxies et les abords des trous noirs, suit les étoiles à toutes les étapes de leur vie, capte des événements soudains comme les sursauts gamma et étudie le comportement de la matière dans des conditions extrêmes."
       },
       "notes": {
-        "en": "ESA's X-ray Multi-Mirror Mission, with three X-ray telescopes and an optical/UV monitor, on a 48-hour elliptical orbit. Still observing more than 25 years after launch.",
-        "fr": "Mission X-ray Multi-Mirror de l'ESA, dotée de trois télescopes à rayons X et d'un moniteur optique et UV, sur une orbite elliptique de 48 heures. Toujours en service plus de 25 ans après son lancement."
+        "en": "ESA's X-ray Multi-Mirror Mission, with three X-ray telescopes and an optical/UV monitor, on a 48-hour elliptical orbit. Still observing more than 25 years after launch; ESA's Science Programme Committee extended its operations through December 2026, with an indicative extension to the end of 2029 pending its next triennial review. Its 26th Announcement of Opportunity for observing proposals opened 2026-08-19.",
+        "fr": "Mission X-ray Multi-Mirror de l'ESA, dotée de trois télescopes à rayons X et d'un moniteur optique et UV, sur une orbite elliptique de 48 heures. Toujours en service plus de 25 ans après son lancement ; le Comité du programme scientifique de l'ESA a prolongé ses opérations jusqu'en décembre 2026, avec une prolongation indicative jusqu'à la fin de 2029 en attente de son prochain examen triennal. Son 26e appel à propositions d'observation a ouvert le 2026-08-19."
       },
       "website": {
         "url": "https://www.esa.int/missions/about-us/directorates/science/xmm-newton/xmm-newton"
@@ -178,8 +183,12 @@
       "model3d": {
         "url": "https://scifleet.esa.int/model/xmm_newton/"
       },
-      "verified": "2026-10-03",
-      "sources": ["https://www.esa.int/missions/about-us/directorates/science/xmm-newton/xmm-newton"]
+      "verified": "2026-12-05",
+      "sources": [
+        "https://www.esa.int/missions/about-us/directorates/science/xmm-newton/xmm-newton",
+        "https://sci.esa.int/web/director-desk/-/extended-life-for-esa-s-science-missions",
+        "https://www.cosmos.esa.int/web/xmm-newton/ao26-timeline"
+      ]
     },
     {
       "id": "terra",
@@ -226,12 +235,15 @@
         "fr": "TIMED a été la première mission à étudier en détail la mésosphère et la basse thermosphère, une couche trop haute pour les ballons et trop basse pour la plupart des satellites, où l'énergie du Soleil pénètre d'abord dans l'environnement terrestre. Elle vise à mesurer comment cette énergie y circule et comment elle varie au fil du cycle solaire, car cette couche influe sur le freinage des satellites, les communications radio et la compréhension de l'évolution du climat."
       },
       "notes": {
-        "en": "Thermosphere Ionosphere Mesosphere Energetics and Dynamics. Still listed as an active NASA mission after more than 20 years.",
-        "fr": "Thermosphere Ionosphere Mesosphere Energetics and Dynamics. Toujours une mission active de la NASA après plus de 20 ans."
+        "en": "Thermosphere Ionosphere Mesosphere Energetics and Dynamics. Still listed as an active NASA mission after more than 20 years. The White House's FY2026 budget request had proposed ending TIMED, but Congress rejected the proposed science-mission terminations in the FY2026 appropriations package, signed 2026-02-03.",
+        "fr": "Thermosphere Ionosphere Mesosphere Energetics and Dynamics. Toujours une mission active de la NASA après plus de 20 ans. Le projet de budget 2026 de la Maison-Blanche proposait de mettre fin à TIMED, mais le Congrès a rejeté les suppressions de missions scientifiques proposées dans la loi de crédits 2026, signée le 2026-02-03."
       },
       "website": { "url": "https://science.nasa.gov/mission/timed/" },
-      "verified": "2026-10-03",
-      "sources": ["https://science.nasa.gov/mission/timed/"]
+      "verified": "2026-12-05",
+      "sources": [
+        "https://science.nasa.gov/mission/timed/",
+        "https://thebridge.agu.org/2026/02/05/science-funding-for-fy26-secured/"
+      ]
     },
     {
       "id": "coriolis",
@@ -548,10 +560,11 @@
       "website": {
         "url": "https://www.ntu.edu.sg/sarc/research-capabilities/satellites/x-sat-micro-satellite"
       },
-      "verified": "2026-10-03",
+      "verified": "2026-12-05",
       "sources": [
         "https://www.eoportal.org/satellite-missions/xsat",
-        "https://spacenews.com/singapores-first-locally-made-satellite-launched-into-space/"
+        "https://spacenews.com/singapores-first-locally-made-satellite-launched-into-space/",
+        "https://www.ntu.edu.sg/sarc/research-capabilities/satellites/x-sat-micro-satellite"
       ]
     },
     {
