@@ -69,13 +69,13 @@
         "fr": "L’orbiteur de Chandrayaan-2 étudie la Lune depuis une orbite polaire basse grâce à huit instruments scientifiques. Il cartographie les minéraux et les éléments chimiques de la surface, recherche des molécules d’eau et de la glace dans les régions polaires et analyse la très ténue atmosphère lunaire. Ces données aident à comprendre comment la Lune s’est formée et a évolué."
       },
       "notes": {
-        "en": "Planned 7-year life reached around mid-2026; no end-of-mission announcement found as of 2026-10-24. ISRO's own page still describes the orbiter performing its scheduled science experiments.",
-        "fr": "Durée de vie prévue de 7 ans atteinte vers la mi-2026 ; aucune annonce de fin de mission au 2026-10-24. La page de l'ISRO décrit toujours l'orbiteur en train de mener ses expériences scientifiques prévues."
+        "en": "Planned 7-year life reached around mid-2026; no end-of-mission announcement found as of 2026-12-05. ISRO's own \"Update on Chandrayaan-2\" page still describes the orbiter as healthy, with all payloads powered, performing its scheduled science experiments.",
+        "fr": "Durée de vie prévue de 7 ans atteinte vers la mi-2026 ; aucune annonce de fin de mission au 2026-12-05. La page « Update on Chandrayaan-2 » de l'ISRO décrit toujours l'orbiteur comme étant en bon état, toutes les charges utiles alimentées, en train de mener ses expériences scientifiques prévues."
       },
       "website": {
         "url": "https://www.isro.gov.in/Chandrayaan_2.html"
       },
-      "verified": "2026-10-24",
+      "verified": "2026-12-05",
       "sources": [
         "https://www.isro.gov.in/Chandrayaan_2.html",
         "https://www.isro.gov.in/Update_on_Chandrayaan_2.html",
@@ -113,16 +113,17 @@
         "fr": "Danuri est la première mission lunaire de la Corée du Sud, conçue pour mettre au point et tester les technologies nécessaires à l’exploration de la Lune. Ses caméras et instruments cartographient la surface pour aider à choisir de futurs sites d’atterrissage, étudient le champ magnétique et la géologie lunaires et recherchent des ressources comme la glace d’eau. La caméra ShadowCam de la NASA photographie les cratères polaires plongés dans l’ombre permanente."
       },
       "notes": {
-        "en": "Extended through 2027; controlled impact planned in early 2028.",
-        "fr": "Prolongée jusqu’en 2027 ; impact contrôlé prévu début 2028."
+        "en": "Extended through 2027 (decision 2025-02-10), with the orbit being lowered from about 100 km to 60 km; controlled impact planned in early 2028. No further extension or status change found as of 2026-12-05.",
+        "fr": "Prolongée jusqu'en 2027 (décision du 2025-02-10), avec un abaissement de l'orbite d'environ 100 km à 60 km ; impact contrôlé prévu début 2028. Aucune nouvelle prolongation ni changement de statut constaté au 2026-12-05."
       },
       "website": {
         "url": "https://www.kari.re.kr/eng/contents/193"
       },
-      "verified": "2026-10-24",
+      "verified": "2026-12-05",
       "sources": [
         "https://www.koreaherald.com/article/10416318",
         "https://en.wikipedia.org/wiki/Danuri",
+        "https://mobile.newsis.com/view/NISX20250210_0003059502",
         "https://ssd.jpl.nasa.gov/api/horizons_lookup.api?sstr=KPLO&group=sct"
       ]
     },
@@ -155,10 +156,14 @@
         "en": "ARTEMIS P1 is one of two THEMIS probes that were moved from Earth orbit to the Moon to give them a second mission. With its twin P2, it measures the solar wind, the Earth’s magnetic tail and the “wake” the Moon leaves in the solar wind from two points at once. P1 was also the first spacecraft to fly around the Earth–Moon L1 and L2 points.",
         "fr": "ARTEMIS P1 est l’une des deux sondes THEMIS déplacées de l’orbite terrestre vers la Lune pour une seconde mission. Avec sa jumelle P2, elle mesure simultanément en deux points le vent solaire, la queue magnétique de la Terre et le « sillage » que la Lune laisse dans le vent solaire. P1 a aussi été le premier engin à se placer en orbite autour des points L1 et L2 du système Terre–Lune."
       },
+      "notes": {
+        "en": "Still operating: a UCLA/IGPP science result using ARTEMIS data was published in Science Advances in March 2026, implying the pair was still returning data at that time. No status change or decommissioning announcement found as of 2026-12-05.",
+        "fr": "Toujours en service : un résultat scientifique de l'UCLA/IGPP utilisant les données d'ARTEMIS a été publié dans Science Advances en mars 2026, ce qui indique que le duo transmettait encore des données à cette date. Aucun changement de statut ni annonce de fin de mission constaté au 2026-12-05."
+      },
       "website": {
         "url": "https://artemis.igpp.ucla.edu/"
       },
-      "verified": "2026-10-24",
+      "verified": "2026-12-05",
       "sources": [
         "https://artemis.igpp.ucla.edu/",
         "https://science.nasa.gov/mission/themis-artemis",
@@ -194,10 +199,14 @@
         "en": "ARTEMIS P2 is the second of two THEMIS probes sent to orbit the Moon. Flying with P1, it allows two-point measurements of the solar wind, the Earth’s magnetic tail and the Moon’s wake, revealing how particles are accelerated and how magnetic fields reconnect. The pair also studies the Moon itself: its tenuous exosphere, surface charging and the interior through magnetic induction.",
         "fr": "ARTEMIS P2 est la seconde des deux sondes THEMIS envoyées en orbite autour de la Lune. Volant avec P1, elle permet des mesures en deux points du vent solaire, de la queue magnétique terrestre et du sillage lunaire, pour comprendre comment les particules sont accélérées et comment les champs magnétiques se reconnectent. Le duo étudie aussi la Lune elle-même : son exosphère ténue, la charge électrique de sa surface et son intérieur, par induction magnétique."
       },
+      "notes": {
+        "en": "Still operating: a UCLA/IGPP science result using ARTEMIS data was published in Science Advances in March 2026, implying the pair was still returning data at that time. No status change or decommissioning announcement found as of 2026-12-05.",
+        "fr": "Toujours en service : un résultat scientifique de l'UCLA/IGPP utilisant les données d'ARTEMIS a été publié dans Science Advances en mars 2026, ce qui indique que le duo transmettait encore des données à cette date. Aucun changement de statut ni annonce de fin de mission constaté au 2026-12-05."
+      },
       "website": {
         "url": "https://artemis.igpp.ucla.edu/"
       },
-      "verified": "2026-10-24",
+      "verified": "2026-12-05",
       "sources": [
         "https://artemis.igpp.ucla.edu/",
         "https://science.nasa.gov/mission/themis-artemis",
@@ -234,13 +243,13 @@
         "fr": "CAPSTONE est un CubeSat de la taille d’un four à micro-ondes conçu pour tester l’orbite de halo quasi rectiligne prévue pour la station lunaire Gateway de la NASA : comment s’y insérer et s’y maintenir avec peu de carburant. Il démontre aussi un système de navigation où les engins se localisent en échangeant des signaux entre eux (ici avec LRO) plutôt qu’en dépendant uniquement du suivi depuis la Terre."
       },
       "notes": {
-        "en": "NASA’s mission ended June 2026 (declared complete 2026-07-06); Advanced Space continues flying the spacecraft commercially, station-keeping in the NRHO roughly weekly as of mid-2026. The public Horizons ephemeris stops on 2026-08-14 and has not resumed, likely because orbit-determination data is no longer submitted to JPL now that NASA's DSN-tracked mission has ended; shown as extrapolated/hidden per CLAUDE.md §5.2 beyond the public window. CelesTrak's SATCAT still lists it as tracked (no decay date) as of 2026-11-14. Advanced Space announced a CAPSTONE 02 follow-on mission (two new spacecraft built with Terran Orbital, planned for a 2027 launch, to demonstrate rendezvous and proximity operations in cislunar space), implying CAPSTONE itself keeps flying in the meantime.",
-        "fr": "La mission de la NASA s’est terminée en juin 2026 (déclarée achevée le 2026-07-06) ; Advanced Space continue d’exploiter l’engin commercialement, avec un maintien d’orbite hebdomadaire dans la NRHO à la mi-2026. L’éphéméride publique Horizons s’arrête le 2026-08-14 et n’a pas repris, probablement parce que les données d’orbitographie ne sont plus soumises au JPL maintenant que la mission suivie par le DSN de la NASA est terminée ; affichée comme extrapolée/masquée selon le §5.2 du CLAUDE.md au-delà de la fenêtre publique. Le SATCAT de CelesTrak le liste toujours comme suivi (aucune date de rentrée) en date du 2026-11-14. Advanced Space a annoncé une mission de suite, CAPSTONE 02 (deux nouveaux engins construits avec Terran Orbital, lancement prévu en 2027, pour démontrer des opérations de rendez-vous et de proximité en espace cislunaire), ce qui laisse entendre que CAPSTONE continue de voler entretemps."
+        "en": "NASA’s mission ended June 2026 (declared complete 2026-07-06); Advanced Space continues flying the spacecraft commercially, station-keeping in the NRHO roughly weekly as of mid-2026. The public Horizons ephemeris stops on 2026-08-14 and has not resumed, likely because orbit-determination data is no longer submitted to JPL now that NASA's DSN-tracked mission has ended; shown as extrapolated/hidden per CLAUDE.md §5.2 beyond the public window. CelesTrak's SATCAT still lists it as tracked (no decay date) as of 2026-12-05. Advanced Space announced a CAPSTONE 02 follow-on mission (two new spacecraft built with Terran Orbital, planned for a 2027 launch, to demonstrate rendezvous and proximity operations in cislunar space), implying CAPSTONE itself keeps flying in the meantime.",
+        "fr": "La mission de la NASA s’est terminée en juin 2026 (déclarée achevée le 2026-07-06) ; Advanced Space continue d’exploiter l’engin commercialement, avec un maintien d’orbite hebdomadaire dans la NRHO à la mi-2026. L’éphéméride publique Horizons s’arrête le 2026-08-14 et n’a pas repris, probablement parce que les données d’orbitographie ne sont plus soumises au JPL maintenant que la mission suivie par le DSN de la NASA est terminée ; affichée comme extrapolée/masquée selon le §5.2 du CLAUDE.md au-delà de la fenêtre publique. Le SATCAT de CelesTrak le liste toujours comme suivi (aucune date de rentrée) en date du 2026-12-05. Advanced Space a annoncé une mission de suite, CAPSTONE 02 (deux nouveaux engins construits avec Terran Orbital, lancement prévu en 2027, pour démontrer des opérations de rendez-vous et de proximité en espace cislunaire), ce qui laisse entendre que CAPSTONE continue de voler entretemps."
       },
       "website": {
         "url": "https://www.nasa.gov/smallspacecraft/capstone/"
       },
-      "verified": "2026-11-28",
+      "verified": "2026-12-05",
       "sources": [
         "https://www.nasa.gov/technology/space-comms/nasas-capstone-completes-extended-mission-testing-lunar-technologies/",
         "https://advancedspace.com/advanced-spaces-resilient-capstone-mission-for-nasa-is-operating-at-the-moon-for-445-days-continues-to-transform-exploration-with-cutting-edge-technology/",
@@ -430,11 +439,17 @@
         "en": "DRO-A is an experimental satellite of the Chinese Academy of Sciences sent to a distant retrograde orbit, a very stable orbit around the Moon. With DRO-B and the DRO-L satellite in Earth orbit, it forms a three-satellite test network that tests precise navigation and radio links between spacecraft across Earth–Moon distances.",
         "fr": "DRO-A est un satellite expérimental de l’Académie chinoise des sciences placé sur une orbite rétrograde distante, une orbite très stable autour de la Lune. Avec DRO-B et le satellite DRO-L en orbite terrestre, il forme un réseau d’essai de trois satellites qui teste la navigation de précision et les liaisons radio entre engins à l’échelle des distances Terre–Lune."
       },
-      "verified": "2026-10-24",
+      "notes": {
+        "en": "In March 2026, DRO-A, DRO-B and the low-Earth-orbit satellite DRO-L established inter-satellite K-band links and demonstrated autonomous navigation, matching two days of ground tracking accuracy from three hours of inter-satellite data. In August 2026, DRO-A also completed China's first two-way high-speed laser communication link between Earth and the Moon, over more than 400,000 km, after more than a year of in-orbit testing (1.25 Mbps uplink, 100 Mbps downlink).",
+        "fr": "En mars 2026, DRO-A, DRO-B et le satellite DRO-L en orbite terrestre basse ont établi des liaisons intersatellites en bande K et démontré une navigation autonome, égalant en trois heures de données intersatellites la précision de deux jours de suivi au sol. En août 2026, DRO-A a aussi réalisé la première liaison laser bidirectionnelle à haut débit entre la Terre et la Lune de la Chine, sur plus de 400 000 km, après plus d'un an d'essais en orbite (1,25 Mbit/s en liaison montante, 100 Mbit/s en liaison descendante)."
+      },
+      "verified": "2026-12-05",
       "sources": [
         "https://space.skyrocket.de/doc_sdat/dro-a.htm",
         "https://www.chinadaily.com.cn/a/202504/16/WS67ff8351a3104d9fd381fbbb.html",
-        "https://english.cas.cn/newsroom/cas-in-media/202603/t20260326_1153818.shtml"
+        "https://english.cas.cn/newsroom/cas-in-media/202603/t20260326_1153818.shtml",
+        "https://english.cas.cn/newsroom/cas-in-media/202608/t20260831_1189511.shtml",
+        "https://en.people.cn/n3/2026/0909/c90000-20497722.html"
       ]
     },
     {
@@ -459,7 +474,11 @@
         "en": "DRO-B is the twin of DRO-A, launched together to test spacecraft operations in the space between the Earth and the Moon. With DRO-A and DRO-L, it forms a three-satellite network that tests high-precision relative navigation and microwave links between spacecraft.",
         "fr": "DRO-B est le jumeau de DRO-A, lancé avec lui pour tester l’exploitation d’engins dans l’espace entre la Terre et la Lune. Avec DRO-A et DRO-L, il forme un réseau de trois satellites qui teste la navigation relative de haute précision et les liaisons micro-ondes entre engins."
       },
-      "verified": "2026-10-24",
+      "notes": {
+        "en": "In March 2026, DRO-B took part with DRO-A and the low-Earth-orbit satellite DRO-L in establishing inter-satellite K-band links and demonstrating autonomous navigation, matching two days of ground tracking accuracy from three hours of inter-satellite data.",
+        "fr": "En mars 2026, DRO-B a participé avec DRO-A et le satellite DRO-L en orbite terrestre basse à l'établissement de liaisons intersatellites en bande K et à la démonstration d'une navigation autonome, égalant en trois heures de données intersatellites la précision de deux jours de suivi au sol."
+      },
+      "verified": "2026-12-05",
       "sources": [
         "https://space.skyrocket.de/doc_sdat/dro-a.htm",
         "https://english.cas.cn/newsroom/cas-in-media/202603/t20260326_1153818.shtml"
@@ -488,10 +507,10 @@
         "fr": "ICUBE-Q était le premier satellite lunaire du Pakistan, construit par l’Institute of Space Technology avec la SUPARCO et l’université Jiao Tong de Shanghai, et emporté vers la Lune par la mission chinoise Chang’e-6. Il devait prouver qu’un petit satellite pouvait être largué en orbite lunaire et y fonctionner, photographier la surface de la Lune avec deux caméras et recueillir des données sur le champ magnétique."
       },
       "notes": {
-        "en": "Contact lost around July 2024; a published study predicted lunar impact by about April 2025.",
-        "fr": "Contact perdu vers juillet 2024 ; une étude publiée prévoyait un impact lunaire vers avril 2025."
+        "en": "Contact lost around July 2024; a published study predicted lunar impact by about April 2025. No source found confirming or denying that impact as of 2026-12-05.",
+        "fr": "Contact perdu vers juillet 2024 ; une étude publiée prévoyait un impact lunaire vers avril 2025. Aucune source trouvée confirmant ou infirmant cet impact au 2026-12-05."
       },
-      "verified": "2026-10-24",
+      "verified": "2026-12-05",
       "sources": [
         "https://en.wikipedia.org/wiki/ICUBE-Q",
         "https://journal.hep.com.cn/jdse/EN/10.15982/j.issn.2096-9287.2025.20240054"
@@ -514,13 +533,14 @@
         "fr": "Chang'e-7 est une mission robotique chinoise vers le pôle Sud de la Lune, composée d'un orbiteur, d'un atterrisseur, d'un rover et d'une petite sonde sauteuse. Elle doit surtout rechercher de la glace d'eau et d'autres substances volatiles dans les cratères plongés dans une ombre permanente, et étudier la composition du sol, l'environnement et le relief de la région. Ces résultats aideront à préparer une future station de recherche lunaire."
       },
       "notes": {
-        "en": "Not launched: the August 2026 window was lost to Typhoon Narra; launch postponed to 2027, with no official new date confirmed as of 2026-10-24.",
-        "fr": "Pas lancée : la fenêtre d’août 2026 a été perdue à cause du typhon Narra ; lancement reporté à 2027, sans nouvelle date officielle confirmée au 2026-10-24."
+        "en": "Not launched: the August 2026 window was lost to Typhoon Narra; launch postponed to 2027, with no official new date confirmed as of 2026-12-05.",
+        "fr": "Pas lancée : la fenêtre d'août 2026 a été perdue à cause du typhon Narra ; lancement reporté à 2027, sans nouvelle date officielle confirmée au 2026-12-05."
       },
-      "verified": "2026-10-24",
+      "verified": "2026-12-05",
       "sources": [
         "https://en.wikipedia.org/wiki/Chang'e_7",
-        "https://www.scientificamerican.com/article/china-delays-ambitious-change-7-moon-mission-until-2027/"
+        "https://www.scientificamerican.com/article/china-delays-ambitious-change-7-moon-mission-until-2027/",
+        "https://www.space.com/space-exploration/launches-spacecraft/bad-weather-delays-launch-of-chinas-historic-change-7-mission-to-moons-south-pole/amp/"
       ]
     },
     {
@@ -962,7 +982,7 @@
       "website": {
         "url": "https://www.mmx.jaxa.jp/en/"
       },
-      "verified": "2026-11-28",
+      "verified": "2026-12-05",
       "sources": [
         "https://global.jaxa.jp/press/2026/08/20260820-1_e.html",
         "https://global.jaxa.jp/press/2026/10/20261021-1_e.html",
@@ -2126,13 +2146,13 @@
       "centralBody": "sun",
       "status": "cruise",
       "phase": {
-        "en": "Mercury arrival phase (transfer module jettisoned)",
-        "fr": "Phase d'arrivée à Mercure (module de transfert largué)"
+        "en": "In Mercury orbit (insertion complete)",
+        "fr": "En orbite de Mercure (insertion terminée)"
       },
       "nextEvent": {
-        "en": "Mercury orbit insertion",
-        "fr": "Insertion en orbite de Mercure",
-        "date": "2026-11-21"
+        "en": "MPO/Mio separation",
+        "fr": "Séparation de MPO et Mio",
+        "date": "2026-12-09"
       },
       "ephemeris": "horizons",
       "horizonsId": "-121",
@@ -2147,8 +2167,8 @@
         "fr": "BepiColombo envoie deux orbiteurs autour de Mercure, la plus petite planète et la plus proche du Soleil, encore la moins explorée des planètes intérieures. Le MPO européen cartographie sa surface, sa composition et son intérieur, tandis que le Mio japonais étudie son champ magnétique et son environnement. Les scientifiques veulent comprendre pourquoi Mercure a un champ magnétique, comment de la glace subsiste dans ses cratères polaires et ce que sont ses mystérieux « creux », pour éclairer l'histoire du Système solaire."
       },
       "notes": {
-        "en": "Mercury Transfer Module separated 2026-09-03, all systems nominal. MPO (ESA) and Mio (JAXA) separate 2026-12-09/10; science phase from April 2027. Arrival had been delayed from 2025 by a 2024 thruster power anomaly.",
-        "fr": "Module de transfert séparé le 2026-09-03, systèmes nominaux. Séparation de MPO (ESA) et Mio (JAXA) les 2026-12-09/10 ; phase scientifique à partir d'avril 2027. Arrivée retardée de 2025 par une anomalie d'alimentation des propulseurs en 2024."
+        "en": "Mercury Transfer Module separated 2026-09-03, all systems nominal. Mercury orbit insertion began 2026-11-21, 18:24 UTC, the first planetary orbit insertion ever done by \"weak stability capture\" rather than a single large burn. A software issue in attitude guidance and thruster control cut the insertion burn short and briefly put the spacecraft in safe mode; contact was re-established, and ESA says the resulting orbit (about 75 hours instead of the planned 58) does not affect the schedule below. MPO (ESA) and Mio (JAXA) separate 2026-12-09/10; science phase from April 2027. Arrival had been delayed from 2025 by a 2024 thruster power anomaly.",
+        "fr": "Module de transfert séparé le 2026-09-03, systèmes nominaux. L'insertion en orbite de Mercure a débuté le 2026-11-21 à 18 h 24 UTC, la première insertion orbitale planétaire réalisée par « capture de stabilité faible » plutôt que par une seule grande manœuvre. Un problème logiciel de guidage d'attitude et de contrôle des propulseurs a écourté la manœuvre d'insertion et placé brièvement la sonde en mode sans échec ; le contact a été rétabli et l'ESA indique que l'orbite résultante (environ 75 heures au lieu des 58 prévues) n'affecte pas le calendrier ci-dessous. Séparation de MPO (ESA) et Mio (JAXA) les 2026-12-09/10 ; phase scientifique à partir d'avril 2027. Arrivée retardée de 2025 par une anomalie d'alimentation des propulseurs en 2024."
       },
       "website": {
         "url": "https://www.esa.int/missions/about-us/directorates/science/bepicolombo"
@@ -2156,7 +2176,7 @@
       "model3d": {
         "url": "https://scifleet.esa.int/model/bepi_mcs/"
       },
-      "verified": "2026-10-24",
+      "verified": "2026-12-05",
       "sources": [
         "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo/Latest_updates_BepiColombo_s_arrival_at_Mercury",
         "https://www.esa.int/Enabling_Support/Operations/BepiColombo_begins_Mercury_arrival_with_MTM_separation_success",
@@ -2549,15 +2569,16 @@
         "fr": "Aditya-L1 est le premier observatoire spatial indien consacré au Soleil, qu'il observe sans interruption depuis le point L1, à 1,5 million de km de la Terre en direction du Soleil. Il étudie les couches supérieures du Soleil, la chromosphère et la couronne : ce qui les chauffe, ce qui déclenche les éruptions solaires et les éjections de masse coronale, et comment se forme le vent solaire. Il analyse aussi les particules qui atteignent L1, pour mieux comprendre la météo spatiale."
       },
       "notes": {
-        "en": "Halo orbit insertion 2024-01-06. Operating: ISRO science release dated 2026-08-28; first guest-observer (AO) cycle April-June 2026. No end date published.",
-        "fr": "Insertion en orbite de halo le 2024-01-06. En service : communiqué scientifique de l'ISRO daté du 2026-08-28 ; premier cycle d'appel à propositions avril-juin 2026. Aucune date de fin publiée."
+        "en": "Halo orbit insertion 2024-01-06. Operating: ISRO science release dated 2026-08-28. Its Announcement-of-Opportunity guest-observer program has run four cycles so far: 1st (observations April-June 2026), 2nd (announced 2026-04-02, observations July-September 2026), 3rd (announced 2026-07-16, observations October-December 2026) and 4th (announced 2026-10-16, proposal deadline 2026-11-20); only the VELC and SUIT instruments have been offered in these calls. No end date published.",
+        "fr": "Insertion en orbite de halo le 2024-01-06. En service : communiqué scientifique de l'ISRO daté du 2026-08-28. Son programme d'appel à propositions pour observateurs invités en est à son quatrième cycle : 1er (observations avril-juin 2026), 2e (annoncé le 2026-04-02, observations juillet-septembre 2026), 3e (annoncé le 2026-07-16, observations octobre-décembre 2026) et 4e (annoncé le 2026-10-16, date limite de proposition le 2026-11-20) ; seuls les instruments VELC et SUIT ont été offerts dans ces appels. Aucune date de fin publiée."
       },
       "website": {
         "url": "https://www.isro.gov.in/Aditya_L1.html"
       },
-      "verified": "2026-10-24",
+      "verified": "2026-12-05",
       "sources": [
         "https://www.isro.gov.in/Aditya_L1_Catches_the_Suns_Early_Warning_Signs.html",
+        "https://www.isro.gov.in/media_isro/pdf/AdityaL1_fourth_Cycle_AO_FINAL_English_16102026.pdf",
         "https://ssd.jpl.nasa.gov/api/horizons_lookup.api?sstr=Aditya-L1"
       ]
     },
@@ -2598,7 +2619,7 @@
       "model3d": {
         "url": "https://scifleet.esa.int/model/soho/"
       },
-      "verified": "2026-11-28",
+      "verified": "2026-12-05",
       "sources": [
         "https://www.esa.int/Science_Exploration/Space_Science/ESA_science_missions_get_green_light_for_new_discoveries",
         "https://www.esa.int/Science_Exploration/Space_Science/SOHO/SOHO_overview",
@@ -2712,9 +2733,9 @@
         "fr": "Croisière vers le point L2 Soleil-Terre après le lancement"
       },
       "nextEvent": {
-        "en": "Arrival at L2 and start of commissioning",
-        "fr": "Arrivée en L2 et début de la mise en service",
-        "date": "2026-11"
+        "en": "Arrival at L2 and final orbit insertion",
+        "fr": "Arrivée en L2 et insertion en orbite finale",
+        "date": "2026-12"
       },
       "ephemeris": "none",
       "norad": 100532,
@@ -2724,18 +2745,18 @@
         "fr": "Roman est un télescope spatial infrarouge dont le champ de vision est plus de 100 fois plus large que celui de Hubble. Il observera la lumière d'environ un milliard de galaxies pour étudier l'énergie noire, recensera les planètes de la Voie lactée et testera un coronographe qui masque la lumière des étoiles pour photographier des planètes et les disques de poussière où elles se forment."
       },
       "notes": {
-        "en": "Launched 2026-08-30 on a Falcon Heavy; three-month, ~1.6 million km cruise to an orbit around Sun-Earth L2. The Wide Field Instrument (300-megapixel infrared camera) was activated during commissioning; the Coronagraph Instrument took its first light on 2026-09-22 and its guidance system was checked on 2026-09-30. Science operations expected to begin in early 2027. No Horizons match found yet (deep-space-candidate audit); add horizonsId once one appears.",
-        "fr": "Lancé le 2026-08-30 sur une Falcon Heavy ; croisière de trois mois (~1,6 million de km) vers une orbite autour du point L2 Soleil-Terre. L'instrument à grand champ (caméra infrarouge de 300 mégapixels) a été activé pendant la mise en service ; le coronographe a pris sa première lumière le 2026-09-22 et son système de guidage a été vérifié le 2026-09-30. Opérations scientifiques prévues au début de 2027. Aucune correspondance Horizons trouvée pour l'instant (audit deep-space-candidate) ; ajouter horizonsId dès qu'elle apparaîtra."
+        "en": "Launched 2026-08-30 on a Falcon Heavy. As of 2026-12-05, still finishing its cruise to Sun-Earth L2: NASA's own schedule put final orbit insertion at about 100 days after launch (around 2026-12-08), and no source yet confirms that burn has occurred. Commissioning is proceeding on its own track regardless: NASA declared the observatory \"fully functional\" entering its science commissioning phase on 2026-10-22, and on 2026-11-13 reported its instruments internally aligned to a tiny fraction of a hair's breadth; next comes exercising the coronagraph's 3,000+ deformable-mirror actuators. Science operations are still expected in early 2027. No Horizons match confirmed yet (deep-space-candidate audit); add horizonsId once one appears and is verified.",
+        "fr": "Lancé le 2026-08-30 sur une Falcon Heavy. Au 2026-12-05, la croisière vers le point L2 Soleil-Terre n'est pas encore terminée : le calendrier de la NASA prévoyait l'insertion en orbite finale environ 100 jours après le lancement (vers le 2026-12-08), et aucune source ne confirme encore que cette manœuvre a eu lieu. La mise en service se poursuit de son côté : la NASA a déclaré l'observatoire « pleinement fonctionnel » à l'entrée de sa phase de mise en service scientifique le 2026-10-22, et a signalé le 2026-11-13 que ses instruments étaient alignés à une infime fraction de l'épaisseur d'un cheveu ; la suite consiste à faire fonctionner les plus de 3 000 actionneurs du miroir déformable du coronographe. Les opérations scientifiques sont toujours prévues au début de 2027. Aucune correspondance Horizons confirmée pour l'instant (audit deep-space-candidate) ; ajouter horizonsId dès qu'une correspondance apparaît et est vérifiée."
       },
       "website": {
         "url": "https://science.nasa.gov/mission/roman-space-telescope/"
       },
-      "verified": "2026-10-03",
+      "verified": "2026-12-05",
       "sources": [
         "https://science.nasa.gov/mission/roman-space-telescope/roman-launch/",
         "https://www.nasa.gov/news-release/nasas-dark-universe-seeking-nancy-grace-roman-space-telescope-launches/",
-        "https://science.nasa.gov/blogs/roman/2026/09/30/nasa-checks-roman-guidance-system-takes-first-coronagraph-observation/",
-        "https://science.nasa.gov/blogs/roman/2026/09/15/nasa-activates-romans-primary-instrument-checks-out-coronagraph/"
+        "https://science.nasa.gov/blogs/roman/2026/10/22/nasas-roman-space-telescope-enters-final-commissioning-phase/",
+        "https://science.nasa.gov/blogs/roman/2026/11/13/instruments-on-nasas-roman-space-telescope-get-in-sync-for-science/"
       ]
     },
     {
@@ -2772,7 +2793,7 @@
       "website": {
         "url": "https://science.nasa.gov/mission/imap/"
       },
-      "verified": "2026-11-28",
+      "verified": "2026-12-05",
       "sources": [
         "https://science.nasa.gov/blogs/imap/2026/01/12/nasas-imap-mission-reaches-its-destination/",
         "https://science.nasa.gov/blogs/imap/2026/08/07/nasas-imap-mission-releases-new-data-from-7-science-instruments/",
