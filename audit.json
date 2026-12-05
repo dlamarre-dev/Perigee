@@ -1,0 +1,293 @@
+{
+  "generatedAt": "2026-12-04T21:51:28.230Z",
+  "items": [
+    {
+      "kind": "ephemeris-ended-active",
+      "key": "capstone",
+      "summary": "CAPSTONE: public Horizons ephemeris ended 2026-08-14 but status is \"active\" — check whether the mission ended or the ephemeris is just late",
+      "details": {
+        "horizonsId": "-1176",
+        "coverageEnd": "2026-08-14T11:58:00.000Z"
+      }
+    },
+    {
+      "kind": "ephemeris-ended-active",
+      "key": "swc-1",
+      "summary": "SWC-1 (Shams): public Horizons ephemeris ended 2026-04-07 but status is \"active\" — check whether the mission ended or the ephemeris is just late",
+      "details": {
+        "horizonsId": "-168540",
+        "coverageEnd": "2026-04-07T14:31:00.000Z"
+      }
+    },
+    {
+      "kind": "ephemeris-ending",
+      "key": "mmx",
+      "summary": "Martian Moons eXploration (MMX): public Horizons ephemeris ends 2026-12-21 (within 30 days)",
+      "details": {
+        "horizonsId": "-239",
+        "coverageEnd": "2026-12-21T00:01:00.000Z"
+      }
+    },
+    {
+      "kind": "ephemeris-ending",
+      "key": "soho",
+      "summary": "SOHO: public Horizons ephemeris ends 2026-12-14 (within 30 days)",
+      "details": {
+        "horizonsId": "-21",
+        "coverageEnd": "2026-12-14T23:51:00.000Z"
+      }
+    },
+    {
+      "kind": "ephemeris-ending",
+      "key": "imap",
+      "summary": "IMAP: public Horizons ephemeris ends 2026-12-14 (within 30 days)",
+      "details": {
+        "horizonsId": "-43",
+        "coverageEnd": "2026-12-14T00:01:00.000Z"
+      }
+    },
+    {
+      "kind": "stale-verification",
+      "key": "earth-science:timed",
+      "summary": "TIMED (NORAD 26998, active): last verified 2026-10-03 (62 days ago)",
+      "details": {
+        "verified": "2026-10-03"
+      }
+    },
+    {
+      "kind": "stale-verification",
+      "key": "earth-science:x-sat",
+      "summary": "X-SAT (NORAD 37389, unknown): last verified 2026-10-03 (62 days ago)",
+      "details": {
+        "verified": "2026-10-03"
+      }
+    },
+    {
+      "kind": "stale-verification",
+      "key": "earth-science:xmm-newton",
+      "summary": "XMM-Newton (NORAD 25989, active): last verified 2026-10-03 (62 days ago)",
+      "details": {
+        "verified": "2026-10-03"
+      }
+    },
+    {
+      "kind": "stale-verification",
+      "key": "mission:roman",
+      "summary": "Nancy Grace Roman Space Telescope (sun, cruise): last verified 2026-10-03 (62 days ago)",
+      "details": {
+        "verified": "2026-10-03"
+      }
+    },
+    {
+      "kind": "stale-verification",
+      "key": "earth-science:tiangong",
+      "summary": "Tiangong space station (CSS) (NORAD 48274, active): last verified 2026-10-19 (46 days ago)",
+      "details": {
+        "verified": "2026-10-19"
+      }
+    },
+    {
+      "kind": "stale-verification",
+      "key": "mission:aditya-l1",
+      "summary": "Aditya-L1 (sun, active): last verified 2026-10-24 (41 days ago)",
+      "details": {
+        "verified": "2026-10-24",
+        "horizonsFetchedAt": "2026-12-04T06:51:28.076Z",
+        "horizonsCoverageEnd": "2027-02-20T01:01:00.000Z"
+      }
+    },
+    {
+      "kind": "stale-verification",
+      "key": "mission:artemis-p1",
+      "summary": "ARTEMIS P1 (THEMIS-B) (moon, active): last verified 2026-10-24 (41 days ago)",
+      "details": {
+        "verified": "2026-10-24",
+        "horizonsFetchedAt": "2026-12-04T06:51:28.076Z"
+      }
+    },
+    {
+      "kind": "stale-verification",
+      "key": "mission:artemis-p2",
+      "summary": "ARTEMIS P2 (THEMIS-C) (moon, active): last verified 2026-10-24 (41 days ago)",
+      "details": {
+        "verified": "2026-10-24",
+        "horizonsFetchedAt": "2026-12-04T06:51:28.076Z"
+      }
+    },
+    {
+      "kind": "stale-verification",
+      "key": "mission:bepicolombo",
+      "summary": "BepiColombo (sun, cruise): last verified 2026-10-24 (41 days ago)",
+      "details": {
+        "verified": "2026-10-24",
+        "horizonsFetchedAt": "2026-12-04T06:51:28.076Z",
+        "horizonsCoverageEnd": "2027-04-11T00:01:00.000Z"
+      }
+    },
+    {
+      "kind": "stale-verification",
+      "key": "mission:chandrayaan-2",
+      "summary": "Chandrayaan-2 Orbiter (moon, active): last verified 2026-10-24 (41 days ago)",
+      "details": {
+        "verified": "2026-10-24",
+        "horizonsFetchedAt": "2026-12-04T06:51:28.076Z"
+      }
+    },
+    {
+      "kind": "stale-verification",
+      "key": "mission:change-7",
+      "summary": "Chang'e-7 (moon, planned): last verified 2026-10-24 (41 days ago)",
+      "details": {
+        "verified": "2026-10-24"
+      }
+    },
+    {
+      "kind": "stale-verification",
+      "key": "mission:danuri",
+      "summary": "Danuri (KPLO) (moon, active): last verified 2026-10-24 (41 days ago)",
+      "details": {
+        "verified": "2026-10-24",
+        "horizonsFetchedAt": "2026-12-04T06:51:28.076Z"
+      }
+    },
+    {
+      "kind": "stale-verification",
+      "key": "mission:dro-a",
+      "summary": "DRO-A (moon, active): last verified 2026-10-24 (41 days ago)",
+      "details": {
+        "verified": "2026-10-24"
+      }
+    },
+    {
+      "kind": "stale-verification",
+      "key": "mission:dro-b",
+      "summary": "DRO-B (moon, active): last verified 2026-10-24 (41 days ago)",
+      "details": {
+        "verified": "2026-10-24"
+      }
+    },
+    {
+      "kind": "stale-verification",
+      "key": "mission:icube-q",
+      "summary": "ICUBE-Q (moon, inactive): last verified 2026-10-24 (41 days ago)",
+      "details": {
+        "verified": "2026-10-24"
+      }
+    },
+    {
+      "kind": "stale-verification",
+      "key": "missions:deferred",
+      "summary": "41 more entries are due and deferred to next week (at most 15 per audit)",
+      "details": {
+        "deferred": [
+          "mission:queqiao-1",
+          "mission:queqiao-2",
+          "mission:tiandu-1",
+          "mission:tiandu-2",
+          "mission:2026-ed138",
+          "mission:ceres",
+          "mission:eris",
+          "mission:gonggong",
+          "mission:haumea",
+          "mission:makemake",
+          "mission:orcus",
+          "mission:quaoar",
+          "mission:sedna",
+          "mission:carruthers",
+          "mission:comet-interceptor",
+          "mission:deimos",
+          "mission:destiny-plus",
+          "mission:escapade-blue",
+          "mission:escapade-gold",
+          "mission:euclid",
+          "mission:europa-clipper",
+          "mission:exomars-tgo",
+          "mission:hayabusa2",
+          "mission:hera",
+          "mission:juice",
+          "mission:juno",
+          "mission:lro",
+          "mission:jwst",
+          "mission:lucy",
+          "mission:mars-express",
+          "mission:mars-odyssey",
+          "mission:mro",
+          "mission:neo-surveyor",
+          "mission:new-horizons",
+          "mission:osiris-apex",
+          "mission:parker-solar-probe",
+          "mission:phobos",
+          "mission:psyche",
+          "mission:solar-1",
+          "mission:solar-orbiter",
+          "mission:stereo-a"
+        ]
+      }
+    },
+    {
+      "kind": "comet-candidate",
+      "key": "C/2026 P3",
+      "summary": "C/2026 P3 (SWAN): perihelion 2026-09-03, q 0.33 au, M1 14.3: add to catalog/comets.json if it is a good target (bright, or newsworthy)",
+      "details": {
+        "designation": "C/2026 P3",
+        "horizonsId": "DES=C/2026 P3;CAP;NOFRAG",
+        "qAu": 0.325,
+        "e": 0.9981,
+        "tpTdbJd": 2461287.19,
+        "m1": 14.3
+      }
+    },
+    {
+      "kind": "comet-candidate",
+      "key": "P/2018 VN2",
+      "summary": "P/2018 VN2 (Leonard): perihelion 2026-08-15, q 2.12 au, M1 9.6: add to catalog/comets.json if it is a good target (bright, or newsworthy)",
+      "details": {
+        "designation": "P/2018 VN2",
+        "horizonsId": "DES=P/2018 VN2;CAP;NOFRAG",
+        "qAu": 2.118,
+        "e": 0.4784,
+        "tpTdbJd": 2461267.91,
+        "m1": 9.6
+      }
+    },
+    {
+      "kind": "comet-candidate",
+      "key": "P/2026 N2",
+      "summary": "P/2026 N2: perihelion 2026-09-26, q 2.42 au, M1 9.2: add to catalog/comets.json if it is a good target (bright, or newsworthy)",
+      "details": {
+        "designation": "P/2026 N2",
+        "horizonsId": "DES=P/2026 N2;CAP;NOFRAG",
+        "qAu": 2.421,
+        "e": 0.2122,
+        "tpTdbJd": 2461309.72,
+        "m1": 9.2
+      }
+    },
+    {
+      "kind": "comet-candidate",
+      "key": "C/2026 AZ17",
+      "summary": "C/2026 AZ17 (Bok): perihelion 2026-11-23, q 2.47 au, M1 9.5: add to catalog/comets.json if it is a good target (bright, or newsworthy)",
+      "details": {
+        "designation": "C/2026 AZ17",
+        "horizonsId": "DES=C/2026 AZ17;CAP;NOFRAG",
+        "qAu": 2.473,
+        "e": 0.9619,
+        "tpTdbJd": 2461367.72,
+        "m1": 9.5
+      }
+    },
+    {
+      "kind": "comet-candidate",
+      "key": "C/2026 W1",
+      "summary": "C/2026 W1 (Sun-Gao): perihelion 2026-12-08, q 0.67 au, M1 16.7: add to catalog/comets.json if it is a good target (bright, or newsworthy)",
+      "details": {
+        "designation": "C/2026 W1",
+        "horizonsId": "DES=C/2026 W1;CAP;NOFRAG",
+        "qAu": 0.673,
+        "e": 1.008,
+        "tpTdbJd": 2461382.93,
+        "m1": 16.7
+      }
+    }
+  ]
+}
