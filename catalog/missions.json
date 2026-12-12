@@ -243,19 +243,20 @@
         "fr": "CAPSTONE est un CubeSat de la taille d’un four à micro-ondes conçu pour tester l’orbite de halo quasi rectiligne prévue pour la station lunaire Gateway de la NASA : comment s’y insérer et s’y maintenir avec peu de carburant. Il démontre aussi un système de navigation où les engins se localisent en échangeant des signaux entre eux (ici avec LRO) plutôt qu’en dépendant uniquement du suivi depuis la Terre."
       },
       "notes": {
-        "en": "NASA’s mission ended June 2026 (declared complete 2026-07-06); Advanced Space continues flying the spacecraft commercially, station-keeping in the NRHO roughly weekly as of mid-2026. The public Horizons ephemeris stops on 2026-08-14 and has not resumed, likely because orbit-determination data is no longer submitted to JPL now that NASA's DSN-tracked mission has ended; shown as extrapolated/hidden per CLAUDE.md §5.2 beyond the public window. CelesTrak's SATCAT still lists it as tracked (no decay date) as of 2026-12-05. Advanced Space announced a CAPSTONE 02 follow-on mission (two new spacecraft built with Terran Orbital, planned for a 2027 launch, to demonstrate rendezvous and proximity operations in cislunar space), implying CAPSTONE itself keeps flying in the meantime.",
-        "fr": "La mission de la NASA s’est terminée en juin 2026 (déclarée achevée le 2026-07-06) ; Advanced Space continue d’exploiter l’engin commercialement, avec un maintien d’orbite hebdomadaire dans la NRHO à la mi-2026. L’éphéméride publique Horizons s’arrête le 2026-08-14 et n’a pas repris, probablement parce que les données d’orbitographie ne sont plus soumises au JPL maintenant que la mission suivie par le DSN de la NASA est terminée ; affichée comme extrapolée/masquée selon le §5.2 du CLAUDE.md au-delà de la fenêtre publique. Le SATCAT de CelesTrak le liste toujours comme suivi (aucune date de rentrée) en date du 2026-12-05. Advanced Space a annoncé une mission de suite, CAPSTONE 02 (deux nouveaux engins construits avec Terran Orbital, lancement prévu en 2027, pour démontrer des opérations de rendez-vous et de proximité en espace cislunaire), ce qui laisse entendre que CAPSTONE continue de voler entretemps."
+        "en": "NASA’s mission ended June 2026 (declared complete 2026-07-06); Advanced Space continues flying the spacecraft commercially, station-keeping in the NRHO roughly weekly as of mid-2026. The public Horizons ephemeris stops on 2026-08-14 and has not resumed, likely because orbit-determination data is no longer submitted to JPL now that NASA's DSN-tracked mission has ended; shown as extrapolated/hidden per CLAUDE.md §5.2 beyond the public window. CelesTrak's SATCAT still lists it as tracked (no decay date) as of 2026-12-12. Advanced Space announced a CAPSTONE 02 follow-on mission (two new spacecraft built with Terran Orbital, planned for a 2027 launch, to demonstrate rendezvous and proximity operations in cislunar space; its Critical Design Review was completed 2026-08-25), implying CAPSTONE itself keeps flying in the meantime.",
+        "fr": "La mission de la NASA s’est terminée en juin 2026 (déclarée achevée le 2026-07-06) ; Advanced Space continue d’exploiter l’engin commercialement, avec un maintien d’orbite hebdomadaire dans la NRHO à la mi-2026. L’éphéméride publique Horizons s’arrête le 2026-08-14 et n’a pas repris, probablement parce que les données d’orbitographie ne sont plus soumises au JPL maintenant que la mission suivie par le DSN de la NASA est terminée ; affichée comme extrapolée/masquée selon le §5.2 du CLAUDE.md au-delà de la fenêtre publique. Le SATCAT de CelesTrak le liste toujours comme suivi (aucune date de rentrée) en date du 2026-12-12. Advanced Space a annoncé une mission de suite, CAPSTONE 02 (deux nouveaux engins construits avec Terran Orbital, lancement prévu en 2027, pour démontrer des opérations de rendez-vous et de proximité en espace cislunaire ; revue de conception critique achevée le 2026-08-25), ce qui laisse entendre que CAPSTONE continue de voler entretemps."
       },
       "website": {
         "url": "https://www.nasa.gov/smallspacecraft/capstone/"
       },
-      "verified": "2026-12-05",
+      "verified": "2026-12-12",
       "sources": [
         "https://www.nasa.gov/technology/space-comms/nasas-capstone-completes-extended-mission-testing-lunar-technologies/",
         "https://advancedspace.com/advanced-spaces-resilient-capstone-mission-for-nasa-is-operating-at-the-moon-for-445-days-continues-to-transform-exploration-with-cutting-edge-technology/",
         "https://advancedspace.com/advanced-space-is-heading-back-to-the-moon-for-nasa-with-new-mission-capstone-02/",
         "https://ssd.jpl.nasa.gov/api/horizons_lookup.api?sstr=CAPSTONE&group=sct",
-        "https://celestrak.org/satcat/records.php?CATNR=52914&FORMAT=JSON"
+        "https://celestrak.org/satcat/records.php?CATNR=52914&FORMAT=JSON",
+        "https://sdl.usu.edu/media-events/news/2026/2026-08-24-capstone-joint-statement"
       ]
     },
     {
@@ -326,10 +327,11 @@
         "en": "No public ephemeris (not in JPL Horizons); orbit figures come from independent tracking only.",
         "fr": "Aucune éphéméride publique (absent de JPL Horizons) ; les paramètres d’orbite proviennent seulement de suivis indépendants."
       },
-      "verified": "2026-10-24",
+      "verified": "2026-12-12",
       "sources": [
         "https://www.cnsa.gov.cn/english/n6465652/n6465653/c10489434/content.html",
-        "https://en.wikipedia.org/wiki/Queqiao-2"
+        "https://en.wikipedia.org/wiki/Queqiao-2",
+        "https://www.space.com/space-exploration/launches-spacecraft/bad-weather-delays-launch-of-chinas-historic-change-7-mission-to-moons-south-pole/amp/"
       ]
     },
     {
@@ -354,8 +356,17 @@
         "en": "Tiandu-2 is a small experimental satellite launched with Queqiao-2 to test technologies for a future Chinese navigation and communication constellation around the Moon. Flying in formation with Tiandu-1, it carries a communication payload and navigation devices to test links between the two craft and with Earth.",
         "fr": "Tiandu-2 est un petit satellite expérimental lancé avec Queqiao-2 pour tester les technologies d’une future constellation chinoise de navigation et de communication autour de la Lune. Volant en formation avec Tiandu-1, il emporte une charge de communication et des équipements de navigation pour tester les liaisons entre les deux engins et avec la Terre."
       },
-      "verified": "2026-10-24",
-      "sources": ["https://space.skyrocket.de/doc_sdat/tiandu-1.htm", "https://en.wikipedia.org/wiki/Tiandu"]
+      "notes": {
+        "en": "No 2026 update from CNSA or the Deep Space Exploration Laboratory on its status or orbit since the 2024-2025 reports. Independent tracking aggregators disagree (one lists it operational with no end date, another shows it decayed with no decay date given): kept as “unknown” here.",
+        "fr": "Aucune mise à jour 2026 de la CNSA ou du Laboratoire d'exploration de l'espace lointain sur son état ou son orbite depuis les rapports de 2024-2025. Les agrégateurs de suivi indépendants se contredisent (l'un le dit opérationnel sans date de fin, l'autre le montre rentré sans indiquer de date) : son statut reste donc « inconnu » ici."
+      },
+      "verified": "2026-12-12",
+      "sources": [
+        "https://space.skyrocket.de/doc_sdat/tiandu-1.htm",
+        "https://en.wikipedia.org/wiki/Tiandu",
+        "https://keeptrack.space/satellite/59279",
+        "https://in-the-sky.org/spacecraft.php?id=59279"
+      ]
     },
     {
       "id": "tiandu-1",
@@ -379,10 +390,11 @@
         "en": "Tiandu-1 is an experimental satellite from China’s Deep Space Exploration Laboratory, a pathfinder for a future navigation and communication constellation around the Moon. It tests high-speed radio links, an in-space data router and laser ranging from Earth using a reflector on board, together with its smaller companion Tiandu-2.",
         "fr": "Tiandu-1 est un satellite expérimental du Laboratoire chinois d’exploration de l’espace lointain, précurseur d’une future constellation de navigation et de communication autour de la Lune. Avec son petit compagnon Tiandu-2, il teste des liaisons radio à haut débit, un routeur de données spatial et la télémétrie laser depuis la Terre grâce à un réflecteur embarqué."
       },
-      "verified": "2026-10-24",
+      "verified": "2026-12-12",
       "sources": [
         "https://news.cgtn.com/news/2025-05-28/China-s-Tiandu-1-satellite-enters-historic-Earth-moon-resonant-orbit-1DKj9SqRaSc/p.html",
-        "https://en.wikipedia.org/wiki/Tiandu"
+        "https://en.wikipedia.org/wiki/Tiandu",
+        "https://www.scmp.com/news/china/science/article/3312860/did-chinas-tiandu-1-satellite-beat-us-competitors-critical-earth-moon-orbit"
       ]
     },
     {
@@ -411,10 +423,11 @@
         "en": "Well past its 5-year design life (launched 2018); no end-of-mission announcement found as of 2026-10-24, and Queqiao-2 (2024) now carries most of the relay traffic.",
         "fr": "Bien au-delà de sa durée de vie prévue de 5 ans (lancé en 2018) ; aucune annonce de fin de mission au 2026-10-24, et Queqiao-2 (2024) assure désormais l'essentiel du relais."
       },
-      "verified": "2026-10-24",
+      "verified": "2026-12-12",
       "sources": [
         "https://en.wikipedia.org/wiki/Queqiao_relay_satellite",
-        "https://www.futura-sciences.com/sciences/actualites/exploration-queqiao-2-pas-avant-exploration-lunaire-chinoise-112261/"
+        "https://www.futura-sciences.com/sciences/actualites/exploration-queqiao-2-pas-avant-exploration-lunaire-chinoise-112261/",
+        "https://jatan.space/moon-monday-issue-291/"
       ]
     },
     {
@@ -2787,18 +2800,19 @@
         "fr": "IMAP cartographie l'héliosphère, l'immense bulle que le vent solaire gonfle autour du système solaire, et sa frontière avec l'espace interstellaire, en captant des atomes neutres venus de cette limite. Il étudie aussi comment le Soleil accélère les particules et mesure la poussière interstellaire. Depuis le point L1 Soleil-Terre, il transmet en temps réel des données sur le vent solaire qui améliorent les prévisions de météo spatiale."
       },
       "notes": {
-        "en": "Entered final L1 orbit 2026-01-10; science mission began 2026-02-01. Maps the heliosphere boundary. All 10 instruments collecting data; as of August 2026, science data from 7 of them has been released. Launched with Carruthers and SWFO-L1.",
-        "fr": "Orbite finale en L1 atteinte le 2026-01-10 ; mission scientifique depuis le 2026-02-01. Cartographie la frontière de l'héliosphère. Les 10 instruments collectent des données ; en août 2026, les données scientifiques de 7 d'entre eux ont été publiées. Lancé avec Carruthers et SWFO-L1."
+        "en": "Entered final L1 orbit 2026-01-10; science mission began 2026-02-01. Maps the heliosphere boundary. All 10 instruments collecting data; as of August 2026, science data from 7 of them has been released. Launched with Carruthers and SWFO-L1. At the AGU 2026 Annual Meeting (2026-12-07/08), the mission team announced new heliosphere-boundary findings: a previously unseen “filament” structure, a new tail-region structure, and an IBEX “ribbon” narrower than expected; all 10 instruments remain fully commissioned and operating well.",
+        "fr": "Orbite finale en L1 atteinte le 2026-01-10 ; mission scientifique depuis le 2026-02-01. Cartographie la frontière de l'héliosphère. Les 10 instruments collectent des données ; en août 2026, les données scientifiques de 7 d'entre eux ont été publiées. Lancé avec Carruthers et SWFO-L1. Lors du congrès annuel 2026 de l'AGU (2026-12-07/08), l'équipe de la mission a annoncé de nouvelles découvertes sur la frontière de l'héliosphère : une structure en « filament » jusqu'alors inconnue, une nouvelle structure dans la région de la queue, et un « ruban » d'IBEX plus étroit que prévu ; les 10 instruments restent pleinement qualifiés et fonctionnent bien."
       },
       "website": {
         "url": "https://science.nasa.gov/mission/imap/"
       },
-      "verified": "2026-12-05",
+      "verified": "2026-12-12",
       "sources": [
         "https://science.nasa.gov/blogs/imap/2026/01/12/nasas-imap-mission-reaches-its-destination/",
         "https://science.nasa.gov/blogs/imap/2026/08/07/nasas-imap-mission-releases-new-data-from-7-science-instruments/",
         "https://science.nasa.gov/mission/imap/",
-        "https://ssd.jpl.nasa.gov/api/horizons_lookup.api?sstr=IMAP"
+        "https://ssd.jpl.nasa.gov/api/horizons_lookup.api?sstr=IMAP",
+        "https://science.nasa.gov/science-research/heliophysics/nasas-imap-reveals-new-structures-at-solar-systems-edge/"
       ]
     },
     {
@@ -2835,10 +2849,11 @@
       "website": {
         "url": "https://science.nasa.gov/mission/carruthers-geocorona-observatory/"
       },
-      "verified": "2026-10-31",
+      "verified": "2026-12-12",
       "sources": [
         "https://science.nasa.gov/blogs/carruthers-geocorona-observatory/2026/03/02/nasas-carruthers-geocorona-observatory-begins-primary-science-mission/",
-        "https://ssd.jpl.nasa.gov/api/horizons_lookup.api?sstr=Carruthers"
+        "https://ssd.jpl.nasa.gov/api/horizons_lookup.api?sstr=Carruthers",
+        "https://science.nasa.gov/mission/carruthers-geocorona-observatory/"
       ]
     },
     {
@@ -3066,9 +3081,10 @@
       "model3d": {
         "url": "https://scifleet.esa.int/model/comet_interceptor/"
       },
-      "verified": "2026-10-31",
+      "verified": "2026-12-12",
       "sources": [
-        "https://www.esa.int/missions/about-us/directorates/science/comet-interceptor/comet-interceptor"
+        "https://www.esa.int/missions/about-us/directorates/science/comet-interceptor/comet-interceptor",
+        "https://www.cosmos.esa.int/web/comet-interceptor/mission-status-plan-with-table"
       ]
     },
     {
@@ -3099,7 +3115,7 @@
       },
       "lowOrbit": false,
       "color": "#8f8b86",
-      "verified": "2026-10-28",
+      "verified": "2026-12-12",
       "sources": [
         "https://science.nasa.gov/dwarf-planets/ceres/",
         "https://doi.org/10.1038/nature18955",
@@ -3149,7 +3165,7 @@
         "en": "Elongated ellipsoid measured during the 21 January 2017 stellar occultation; spins in 3.9 hours about the pole of its ring. The direction of its long axis at a given moment is illustrative (rotation phase not published).",
         "fr": "Ellipsoïde allongé mesuré lors de l’occultation stellaire du 21 janvier 2017 ; tourne en 3,9 heures autour du pôle de son anneau. L’orientation de son grand axe à un instant donné est indicative (phase de rotation non publiée)."
       },
-      "verified": "2026-10-28",
+      "verified": "2026-12-12",
       "sources": [
         "https://science.nasa.gov/dwarf-planets/haumea/",
         "https://doi.org/10.1038/nature24051",
@@ -3190,7 +3206,7 @@
       },
       "lowOrbit": false,
       "color": "#c69a7a",
-      "verified": "2026-10-28",
+      "verified": "2026-12-12",
       "sources": [
         "https://science.nasa.gov/dwarf-planets/makemake/",
         "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=Makemake"
@@ -3229,7 +3245,7 @@
       },
       "lowOrbit": false,
       "color": "#e8e6e3",
-      "verified": "2026-10-28",
+      "verified": "2026-12-12",
       "sources": [
         "https://science.nasa.gov/dwarf-planets/eris/",
         "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=Eris"
@@ -3272,7 +3288,7 @@
         "en": "One of the largest bodies beyond Neptune, about 1,230 km across (measured from its heat glow). Its reddish surface holds water ice and methane, and it turns slowly, in 22 hours. Named in 2020 after a Chinese water god; its moon Xiangliu was found in Hubble images.",
         "fr": "L’un des plus gros corps au-delà de Neptune, environ 1 230 km de diamètre (mesuré par sa chaleur). Sa surface rougeâtre contient de la glace d’eau et du méthane, et il tourne lentement, en 22 heures. Nommé en 2020 d’après un dieu chinois de l’eau ; sa lune Xiangliu a été repérée sur des images de Hubble."
       },
-      "verified": "2026-10-28",
+      "verified": "2026-12-12",
       "sources": [
         "https://en.wikipedia.org/wiki/225088_Gonggong",
         "https://en.wikipedia.org/wiki/List_of_possible_dwarf_planets",
@@ -3316,7 +3332,7 @@
         "en": "About 1,100 km across, sized precisely when it passed in front of stars (occultations). Those occultations also revealed two thin rings far from the body, much farther out than rings were thought to survive. Its moon is Weywot.",
         "fr": "Environ 1 100 km de diamètre, mesuré précisément quand il est passé devant des étoiles (occultations). Ces occultations ont aussi révélé deux anneaux fins, très loin du corps, bien plus loin qu’on ne le croyait possible pour des anneaux. Sa lune s’appelle Weywot."
       },
-      "verified": "2026-10-28",
+      "verified": "2026-12-12",
       "sources": [
         "https://en.wikipedia.org/wiki/50000_Quaoar",
         "https://en.wikipedia.org/wiki/List_of_possible_dwarf_planets",
@@ -3360,7 +3376,7 @@
         "en": "About 910 km across (measured from its heat glow). Orcus is a kind of “anti-Pluto”: same orbit size and period, but always on the opposite side of its orbit. Its large moon Vanth is about half its size.",
         "fr": "Environ 910 km de diamètre (mesuré par sa chaleur). Orcus est une sorte d’« anti-Pluton » : même taille d’orbite et même période, mais toujours du côté opposé de son orbite. Sa grosse lune Vanth fait environ la moitié de sa taille."
       },
-      "verified": "2026-10-28",
+      "verified": "2026-12-12",
       "sources": [
         "https://en.wikipedia.org/wiki/90482_Orcus",
         "https://en.wikipedia.org/wiki/List_of_possible_dwarf_planets",
@@ -3399,7 +3415,7 @@
         "en": "One of the reddest objects in the solar system, roughly 900 km across. Its enormous orbit never comes closer than 76 AU, so Neptune cannot have pushed it there: a passing star or an unseen planet may have. It is nearing its closest point to the Sun (2076).",
         "fr": "L’un des objets les plus rouges du système solaire, environ 900 km de diamètre. Son orbite immense ne s’approche jamais à moins de 76 AU : Neptune n’a donc pas pu l’y envoyer, peut-être une étoile de passage ou une planète encore inconnue. Il approche de son point le plus proche du Soleil (2076)."
       },
-      "verified": "2026-10-28",
+      "verified": "2026-12-12",
       "sources": [
         "https://en.wikipedia.org/wiki/90377_Sedna",
         "https://en.wikipedia.org/wiki/List_of_possible_dwarf_planets",
@@ -3435,14 +3451,15 @@
       "lowOrbit": false,
       "color": "#9c9894",
       "notes": {
-        "en": "The first dwarf planet candidate found by the Vera C. Rubin Observatory, announced on 27 October 2026. Seen 30 times in 2026 and traced back to 2016 in older images, it is about 46 AU from the Sun. Its size, between 600 and 1,500 km, is estimated from its brightness alone: further observations must measure it before it can be called a dwarf planet. Drawn here at 1,000 km.",
-        "fr": "Première candidate planète naine trouvée par l’observatoire Vera C. Rubin, annoncée le 27 octobre 2026. Observée 30 fois en 2026 et retrouvée jusqu’en 2016 sur des images plus anciennes, elle est à environ 46 AU du Soleil. Sa taille, entre 600 et 1 500 km, est estimée d’après son éclat seulement : il faudra la mesurer avant de pouvoir parler de planète naine. Dessinée ici à 1 000 km."
+        "en": "The first dwarf planet candidate found by the Vera C. Rubin Observatory, announced on 27 October 2026. Seen 30 times in 2026 and traced back to 2016 in older images, it is about 46 AU from the Sun. Its size, between 600 and 1,500 km, is estimated from its brightness alone: further observations must measure it before it can be called a dwarf planet. Drawn here at 1,000 km. Precovery images (DECam, down to 1937) have since extended its observation arc to 88.5 years, improving JPL's orbit solution (condition code 2, down from 3) without yet giving it a permanent MPC number, measuring its size, or finding a moon.",
+        "fr": "Première candidate planète naine trouvée par l’observatoire Vera C. Rubin, annoncée le 27 octobre 2026. Observée 30 fois en 2026 et retrouvée jusqu’en 2016 sur des images plus anciennes, elle est à environ 46 AU du Soleil. Sa taille, entre 600 et 1 500 km, est estimée d’après son éclat seulement : il faudra la mesurer avant de pouvoir parler de planète naine. Dessinée ici à 1 000 km. Des images antérieures (DECam, jusqu’en 1937) ont depuis allongé son arc d’observation à 88,5 ans, améliorant la solution orbitale du JPL (code de condition 2, contre 3 auparavant), sans toutefois lui donner de numéro permanent du MPC, en mesurer la taille ni lui trouver de lune."
       },
-      "verified": "2026-10-28",
+      "verified": "2026-12-12",
       "sources": [
         "https://www.washington.edu/news/2026/10/27/rubin-observatory-new-dwarf-planet-candidate/",
         "https://www6.slac.stanford.edu/news/2026-10-27-nsf-doe-vera-c-rubin-observatory-reveals-its-first-dwarf-planet-candidate-our-solar",
-        "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=2026%20ED138"
+        "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=2026%20ED138",
+        "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=2026+ED138"
       ]
     }
   ]
