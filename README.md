@@ -221,6 +221,28 @@ Linux, Option on a Mac, or the touch gestures on a phone or a tablet.
   </tr>
 </table>
 
+### Virtual and mixed reality
+
+On a headset with WebXR (Meta Quest and others, in the headset's browser), the top bar shows _Enter VR_ (and
+_Mixed reality_ where passthrough is offered) and the welcome window offers it first. The other browsers see no
+change. In the headset:
+
+- **Scale**: the body floats in front of you like a model on a table; zoom in to dive down to life size around
+  a followed spacecraft or rover. Surfaces never come closer than a metre.
+- **Menus** float in the room and stay where they appeared: a dock (views, time, speeds, recenter, frame,
+  language, music, graphics), the view's lists on the left and the selected object's details on the right, with
+  its photo and its 3D model or body turning beside it. _A_ or _X_ hides and shows them, _B_ or _Y_ brings them
+  in front of you.
+- **Controllers or hands**: point and press the trigger (or pinch) to select, twice to follow; the sticks turn
+  and zoom, scroll the panel pointed at; the grip grabs the model, both grips zoom and turn it.
+- **Graphics**: the dock's _Graphics_ page changes the quality (the page reloads: enter the headset again) and
+  switches the effects; the Sun keeps its round glow, without the screen's lens flare.
+- **Mixed reality** (Quest 3): the sky gives way to your room.
+
+To try it during development: `npm run dev`, connect the headset by USB, `adb reverse tcp:5173 tcp:5173`, then open
+`http://localhost:5173/Perigee/` in the headset's browser (localhost counts as secure), or use Meta's Immersive
+Web Emulator extension in Chrome.
+
 ### Sharing a view
 
 The address bar always describes what you see, so a link reproduces it:

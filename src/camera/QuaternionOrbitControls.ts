@@ -62,6 +62,8 @@ const ROLL_RAD_PER_PX = 0.005;
 const MIN_INERTIA_RAD_PER_S = 1e-3;
 /** Smooth zoom: time constant of the ease towards the requested distance (wheel, keys). */
 const ZOOM_SMOOTH_S = 0.12;
+/** Thumbstick zoom: short easing, the stick is already continuous. */
+const XR_ZOOM_SMOOTH_S = 0.05;
 /** Pinch follows the fingers more closely. */
 const PINCH_SMOOTH_S = 0.05;
 /** Touch screens: a finger moves farther than a mouse for the same intent. */
@@ -417,6 +419,24 @@ export class QuaternionOrbitControls {
     this.fly = undefined;
     this.zoomTargetKm = this.clampFor(distanceKm);
     this.zoomSmoothS = PINCH_SMOOTH_S;
+  }
+
+  /**
+   * WebXR input (src/xr/): turns around the pivot like a drag of (dxRad, dyRad) on the screen, slowed near the
+   * surface, and rolls about the view axis. A glide in progress stops; following goes on.
+   */
+  turnXr(dxRad: number, dyRad: number, rollRad = 0): void {
+    if (dxRad === 0 && dyRad === 0 && rollRad === 0) return;
+    this.fly = undefined;
+    this.angularVelocity = [0, 0, 0];
+    let s = rotateByVector(this.stateValue, arcballRotationVector(dxRad, dyRad, this.surfaceSlowdown()));
+    if (rollRad !== 0) s = roll(s, rollRad);
+    this.stateValue = this.bounded(s, this.stateValue);
+  }
+
+  /** WebXR input: zoom by exp(kDelta), logarithmic in the height above the ground like the wheel. */
+  zoomXr(kDelta: number): void {
+    if (kDelta !== 0) this.zoomBy(kDelta, XR_ZOOM_SMOOTH_S);
   }
 
   /** Requests a zoom by exp(kDelta), eased over a few frames from the current request. */

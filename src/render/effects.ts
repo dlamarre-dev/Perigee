@@ -91,9 +91,21 @@ export function effectPrefs(): EffectPrefs {
   return (prefs ??= readPrefs());
 }
 
-/** Whether the effect is drawn: the quality tier allows it and the visitor left it on. */
+/**
+ * Effects held off for now whatever the preferences (a WebXR session: full-screen passes that read the canvas or
+ * `gl_FragCoord` have no meaning in a stereo frame). Not remembered.
+ */
+let suppressed: ReadonlySet<EffectName> = new Set();
+
+/** Whether the effect is drawn: the quality tier allows it, the visitor left it on and nothing holds it off. */
 export function effectEnabled(name: EffectName): boolean {
-  return effectAvailable(name) && effectPrefs()[name];
+  return effectAvailable(name) && effectPrefs()[name] && !suppressed.has(name);
+}
+
+/** Holds the effects listed off (an empty list releases them); preferences are kept. */
+export function suppressEffects(names: readonly EffectName[]): void {
+  suppressed = new Set(names);
+  applyEffects();
 }
 
 /** Shared strength uniform of an effect (1 drawn, 0 not): put the same object in every material that draws it. */
@@ -115,6 +127,10 @@ export function setEffectEnabled(name: EffectName, on: boolean): void {
   } catch {
     // Not remembered: the choice still applies to this page.
   }
+  applyEffects();
+}
+
+function applyEffects(): void {
   for (const n of EFFECT_NAMES) {
     const u = uniforms.get(n);
     if (u) u.value = effectEnabled(n) ? 1 : 0;

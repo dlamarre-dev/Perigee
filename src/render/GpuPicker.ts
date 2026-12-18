@@ -11,6 +11,7 @@ import {
   type Scene,
   type WebGLRenderer,
 } from 'three';
+import { renderOffscreen } from './offscreen';
 import { pickRadiusPx } from './pointer';
 import { applyViewInset } from './viewInset';
 import { PICK_LAYER, decodePickId } from './SatellitePoints';
@@ -48,7 +49,7 @@ export class GpuPicker {
       this.renderer.setRenderTarget(this.target);
       this.renderer.setClearColor(0x000000, 0);
       this.renderer.clear();
-      this.renderer.render(scene, camera);
+      renderOffscreen(this.renderer, scene, camera);
       this.renderer.readRenderTargetPixels(this.target, 0, 0, REGION_PX, REGION_PX, this.pixels);
     } finally {
       camera.layers.set(0);

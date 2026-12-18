@@ -84,9 +84,10 @@ export interface SkyOptions {
 export class SkyMesh {
   readonly mesh: Mesh<BufferGeometry, ShaderMaterial>;
   private readonly requestDetailFn: () => void;
+  private readyValue = false;
+  private hiddenValue = false;
 
   constructor(options: SkyOptions) {
-    let ready = false;
     const material = new ShaderMaterial({
       uniforms: {
         map: { value: null as Texture | null },
@@ -111,9 +112,9 @@ export class SkyMesh {
         tex.needsUpdate = true;
         const map = material.uniforms['map'];
         if (map) map.value = tex;
-        this.mesh.visible = true;
-        if (!ready) {
-          ready = true;
+        this.mesh.visible = !this.hiddenValue;
+        if (!this.readyValue) {
+          this.readyValue = true;
           options.onReady?.();
         }
       },
@@ -126,6 +127,17 @@ export class SkyMesh {
     this.mesh.renderOrder = -2;
     this.mesh.visible = false;
     this.requestDetailFn = texture.requestDetail;
+  }
+
+  /** The star map has loaded (the procedural starfield is no longer needed). */
+  get ready(): boolean {
+    return this.readyValue;
+  }
+
+  /** Hidden whatever loads (a headset's passthrough shows the room instead). */
+  setHidden(hidden: boolean): void {
+    this.hiddenValue = hidden;
+    this.mesh.visible = !hidden && this.readyValue;
   }
 
   /** Loads the 8k level (UASTC, ~25 MB): worth it only on large, high-resolution screens. */

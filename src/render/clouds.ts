@@ -33,6 +33,7 @@ import {
 import { cloudSeed, cloudSeedParams } from './cloudSeed';
 import { effectUniform } from './effects';
 import { layerCycle } from './simTime';
+import { renderOffscreen } from './offscreen';
 
 /** Altitude of the cloud layer (km): about the top of deep convection; never below the camera's floor. */
 export const CLOUD_ALTITUDE_KM = 12;
@@ -219,7 +220,7 @@ export class CloudBaker {
     (u['noiseOffset'] as { value: Vector3 }).value.set(...noiseOffset);
     const previousTarget = this.renderer.getRenderTarget();
     this.renderer.setRenderTarget(target);
-    this.renderer.render(this.scene, this.camera);
+    renderOffscreen(this.renderer, this.scene, this.camera);
     this.renderer.setRenderTarget(previousTarget);
   }
 

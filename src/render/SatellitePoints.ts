@@ -15,7 +15,11 @@ import type { Interpolation } from '../earth/SampleTimeline';
 
 const glslFloat = (x: number): string => (Number.isInteger(x) ? x.toFixed(1) : String(x));
 
-export const PICK_LAYER = 1;
+/**
+ * Layer of the GPU picking pass only. Not 1 or 2: three.js renders a WebXR session's left and right eyes with those
+ * layers enabled, so the picking meshes (black occluder spheres) would be drawn over the bodies in a headset.
+ */
+export const PICK_LAYER = 3;
 
 /** Per-object display state. */
 export const SatState = { Hidden: 0, Normal: 1, Stale: 2 } as const;

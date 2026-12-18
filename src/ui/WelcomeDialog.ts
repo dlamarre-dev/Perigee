@@ -43,6 +43,9 @@ export class WelcomeDialog {
   private readonly question = h('p', { class: 'muted' });
   private readonly tutorial = h('button', { type: 'button', class: 'btn primary welcome-tutorial' });
   private readonly explore = h('button', { type: 'button', class: 'btn welcome-explore' });
+  /** A headset's browser: virtual reality first (src/xr/). Shown by `offerXr`. */
+  private readonly xr = h('button', { type: 'button', class: 'btn primary welcome-xr', hidden: true });
+  private onXr: (() => void) | undefined;
   /** The language, in case the browser's was not the visitor's (each name in its own language). */
   private readonly langGroup = h('div', { class: 'segmented', role: 'group' });
   private readonly langButtons = LANGS.map((lang) =>
@@ -72,12 +75,19 @@ export class WelcomeDialog {
       markSeen();
       this.element.close();
     });
+    // The session starts within the click (browsers require a user gesture), before the window closes.
+    this.xr.addEventListener('click', () => {
+      this.choice = 'explore';
+      markSeen();
+      this.onXr?.();
+      this.element.close();
+    });
     this.element = h('dialog', { class: 'panel about welcome', 'aria-labelledby': 'welcome-title' }, [
       this.title,
       h('div', { class: 'welcome-lang' }, [this.langGroup]),
       this.text,
       this.question,
-      h('div', { class: 'dialog-actions welcome-actions' }, [this.explore, this.tutorial]),
+      h('div', { class: 'dialog-actions welcome-actions' }, [this.explore, this.tutorial, this.xr]),
     ]);
     scrollingDialog(this.element);
     this.element.addEventListener('click', (e) => {
@@ -98,7 +108,13 @@ export class WelcomeDialog {
   open(): void {
     this.choice = 'explore';
     this.element.showModal();
-    this.tutorial.focus({ preventScroll: true });
+    (this.xr.hidden ? this.tutorial : this.xr).focus({ preventScroll: true });
+  }
+
+  /** On a headset: offers virtual reality as the first choice. */
+  offerXr(onXr: () => void): void {
+    this.onXr = onXr;
+    this.xr.hidden = false;
   }
 
   private render(): void {
@@ -108,6 +124,7 @@ export class WelcomeDialog {
     setText(this.question, t('welcome.question'));
     setText(this.tutorial, t('welcome.tutorial'));
     setText(this.explore, t('welcome.explore'));
+    setText(this.xr, t('welcome.xr'));
     // No visible label (the names speak for themselves); assistive technologies still hear what the group is.
     this.langGroup.setAttribute('aria-label', t('welcome.language'));
     for (const button of this.langButtons)
