@@ -222,6 +222,7 @@ export const fr: Messages = {
   'about.privacyPolicy': 'Politique de confidentialité',
   'about.guides':
     'Guides : réponses en direct aux questions courantes (où est l’ISS, la phase de la Lune, Voyager 1…) ↗',
+  'about.extension': 'Extension de navigateur, suivi en direct dans le panneau latéral :',
   'about.reports':
     'Les signalements envoyés avec le bouton « Signaler » parviennent au mainteneur par courriel via Web3Forms, avec votre adresse seulement si vous la donnez.',
 
@@ -920,6 +921,7 @@ export const fr: Messages = {
   'landing.footer.version': 'Version {version}',
   'landing.footer.by': 'Réalisé par {author}',
   'landing.footer.code': 'Code source (MIT)',
+  'landing.footer.extension': 'Extension de navigateur :',
   'landing.footer.counter': 'Les pages vues sont comptées sans témoin par GoatCounter.',
   'landing.unit.km': '{n} km',
   'landing.unit.millionKm': '{n} millions de km',

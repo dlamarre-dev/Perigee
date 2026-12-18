@@ -52,6 +52,12 @@ Perigee's tools for AI assistants: `perigee_find` (ids by name), `perigee_object
 - Hosted (Streamable HTTP, no account): https://perigee-mcp.perigeeinfo.workers.dev/mcp
 - Local (stdio, Node.js 20+): `npx -y perigee-mcp` ([npm](https://www.npmjs.com/package/perigee-mcp))
 
+## Browser extension
+
+"Perigee.info – space live tracker" (Chrome and Edge) shows the live 3D view in the browser's side panel and tracks up to three objects of any kind (satellite, probe, planet, moon, comet, landing site), with their live readings; English and French. It needs no host permission and collects nothing.
+
+- [Chrome Web Store](https://chromewebstore.google.com/detail/perigeeinfo-%E2%80%93-space-live/bejnfncplllildcnbihjkkbpddocmlgg) · [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/perigeeinfo-%E2%80%93-space-live/cciphmoflioghekmbcemhoajbgmoijle)
+
 ## Machine-readable documents
 
 - [Interface](https://perigee.info/api/interface.json): ids, URL parameters, the embed API (JSON Schema of `set`), data states, models and their typical accuracy, freshness and attribution.
