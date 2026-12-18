@@ -11,6 +11,7 @@
   <a href="https://github.com/dlamarre-dev/Perigee/stargazers"><img src="https://img.shields.io/github/stars/dlamarre-dev/Perigee?style=flat&logo=github&label=stars" alt="GitHub stars" height="20"></a>
   <a href="https://github.com/dlamarre-dev/Perigee/forks"><img src="https://img.shields.io/github/forks/dlamarre-dev/Perigee?style=flat&logo=github&label=forks" alt="GitHub forks" height="20"></a>
   <a href="https://github.com/dlamarre-dev/Perigee"><img src="https://img.shields.io/github/repo-size/dlamarre-dev/Perigee?style=flat&label=repo%20size&color=blue" alt="Repository size" height="20"></a>
+  <a href="https://chromewebstore.google.com/detail/perigeeinfo-%E2%80%93-space-live/bejnfncplllildcnbihjkkbpddocmlgg"><img src="https://img.shields.io/chrome-web-store/v/bejnfncplllildcnbihjkkbpddocmlgg?style=flat&amp;label=Chrome%20Web%20Store" alt="Perigee.info – space live tracker on the Chrome Web Store" height="20"></a>
   <a href="https://www.npmjs.com/package/perigee-mcp"><img src="https://img.shields.io/npm/v/perigee-mcp?style=flat&label=npm%20perigee-mcp" alt="npm version" height="20"></a>
   <a href="https://registry.modelcontextprotocol.io/v0/servers/io.github.dlamarre-dev%2Fperigee/versions/latest"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fregistry.modelcontextprotocol.io%2Fv0%2Fservers%2Fio.github.dlamarre-dev%252Fperigee%2Fversions%2Flatest&amp;query=%24.server.version&amp;label=MCP%20Registry&amp;prefix=v&amp;color=blue&amp;style=flat" alt="MCP Registry" height="20"></a>
   <a href="https://glama.ai/mcp/servers/dlamarre-dev/Perigee"><img src="https://glama.ai/mcp/servers/dlamarre-dev/Perigee/badges/score.svg" alt="Perigee MCP server – quality and maintenance score on Glama" height="20"></a>
@@ -30,6 +31,8 @@ spacecraft travelling through the solar system. Every position is computed in yo
 working offline once visited.
 
 **→ [Open Perigee](https://perigee.info/)**
+
+**→ Browser extension: [Chrome](https://chromewebstore.google.com/detail/perigeeinfo-%E2%80%93-space-live/bejnfncplllildcnbihjkkbpddocmlgg) · [Edge](https://microsoftedge.microsoft.com/addons/detail/perigeeinfo-%E2%80%93-space-live/cciphmoflioghekmbcemhoajbgmoijle)**
 
 ![The Earth view: some 16,600 active satellites around the Earth, with the filter panel and the time bar](docs/images/hero.jpg)
 
@@ -263,6 +266,25 @@ The address bar always describes what you see, so a link reproduces it:
 | `comets=1`, `asteroids=1`                      | Draw and list the comets, or the notable asteroids (solar-system view)                                                                                                                                             |
 | `hide=<id>,<id>`, `show=<id>,<id>`             | Active missions not drawn, and inactive ones drawn (hidden by default), in the Moon, Mars and solar-system views                                                                                                   |
 | `quality=high\|medium\|low`                    | Rendering quality (absent: chosen for the device)                                                                                                                                                                  |
+
+## Browser extension
+
+**Perigee.info – space live tracker** ([Chrome Web Store](https://chromewebstore.google.com/detail/perigeeinfo-%E2%80%93-space-live/bejnfncplllildcnbihjkkbpddocmlgg), [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/perigeeinfo-%E2%80%93-space-live/cciphmoflioghekmbcemhoajbgmoijle); French:
+_Perigee.info – suivi de l'espace en direct_) keeps Perigee in the browser's side panel, beside any page:
+
+![The Perigee.info side panel in Chrome beside the site: the ISS and Tiangong tracked live with their altitude, speed, the place below them and sunlight, over a small 3D view of the Earth](extension/store/images/en/screenshot-1-iss.jpg)
+
+- **Three slots**, each tracking any object: a satellite, a spacecraft, a planet, a moon, a comet, a landing
+  site… Search suggests from the first letter, by name, NORAD number, COSPAR ID or JPL Horizons ID.
+- **Live readings** every second: altitude, speed, the place below and sunlight for an Earth satellite; distances
+  from the Sun and the Earth and light time for a probe; and so on for each kind of object.
+- **A 3D view** with the tracked objects in their colours: _Follow_ shows one in its own view (Earth, Moon, Mars
+  or solar system), _Recenter_ frames them together, _View in Perigee_ opens the full site on it.
+- English or French; permissions limited to the side panel and the browser's storage (the three objects and the
+  language). It collects nothing: see the [privacy policy](https://perigee.info/privacy.html#extension).
+
+Source in [`extension/`](extension/); every version's package is attached to its
+[`ext-v*` release](https://github.com/dlamarre-dev/Perigee/releases/tag/ext-v1.0.0).
 
 ## For AI assistants
 

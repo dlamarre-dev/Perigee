@@ -4,6 +4,13 @@ The extension (`extension/`) shows Perigee's 3D view and three live object track
 and Edge. The same package goes to the Chrome Web Store and to Edge Add-ons; the listing texts and images are in
 `extension/store/`.
 
+Published listings:
+
+- Chrome Web Store: https://chromewebstore.google.com/detail/perigeeinfo-%E2%80%93-space-live/bejnfncplllildcnbihjkkbpddocmlgg
+  (item id `bejnfncplllildcnbihjkkbpddocmlgg`)
+- Edge Add-ons: https://microsoftedge.microsoft.com/addons/detail/perigeeinfo-%E2%80%93-space-live/cciphmoflioghekmbcemhoajbgmoijle
+  (product id `cciphmoflioghekmbcemhoajbgmoijle`)
+
 ## What it is
 
 - **Manifest V3** (`extension/public/manifest.json`), Chrome/Edge 116+ (side panel API).
