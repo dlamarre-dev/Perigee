@@ -20,6 +20,8 @@ export interface ToolbarCallbacks {
   readonly onTogglePanel: () => void;
   /** Soundtrack player (menu entry on phones, where its floating button is hidden). */
   readonly onSoundtrack: () => void;
+  /** Starts a headset session (src/xr/): virtual reality or passthrough. */
+  readonly onEnterXr: (mode: 'vr' | 'ar') => void;
 }
 
 export const VIEW_LABELS: Record<ViewId, MessageKey> = {
@@ -95,6 +97,9 @@ export class Toolbar {
     this.photoText,
   ]);
   private readonly soundtrack = h('button', { type: 'button', class: 'btn mobile-only' });
+  /** Headset sessions, shown only where the browser offers them (src/xr/support.ts). */
+  private readonly xrVr = h('button', { type: 'button', class: 'btn xr-button', hidden: true });
+  private readonly xrAr = h('button', { type: 'button', class: 'btn xr-button', hidden: true });
   private readonly menuButton = h('button', {
     type: 'button',
     class: 'btn menu-toggle',
@@ -161,7 +166,11 @@ export class Toolbar {
     this.guides.addEventListener('click', callbacks.onGuides);
 
     this.soundtrack.addEventListener('click', callbacks.onSoundtrack);
+    this.xrVr.addEventListener('click', () => callbacks.onEnterXr('vr'));
+    this.xrAr.addEventListener('click', () => callbacks.onEnterXr('ar'));
     this.menu.append(
+      this.xrVr,
+      this.xrAr,
       this.panel,
       this.recenter,
       h('div', { class: 'toolbar-group' }, [this.frameLabel, this.frameGroup]),
@@ -224,6 +233,13 @@ export class Toolbar {
     this.menuButton.setAttribute('aria-expanded', String(open));
   }
 
+  /** Shows the headset buttons the browser supports. */
+  setXrModes(modes: { readonly vr: boolean; readonly ar: boolean }): void {
+    this.xrVr.hidden = !modes.vr;
+    this.xrAr.hidden = !modes.ar;
+    this.refit?.();
+  }
+
   setFrame(frame: FrameMode): void {
     this.frame = frame;
     this.renderState();
@@ -273,6 +289,10 @@ export class Toolbar {
     this.menuButton.setAttribute('aria-label', t('toolbar.menu'));
     this.soundtrack.textContent = `♪ ${t('music.show')}`;
     if (this.panelLabel) this.panel.textContent = t(this.panelLabel);
+    this.xrVr.textContent = t('toolbar.xr.vr');
+    this.xrVr.title = t('toolbar.xr.vr.hint');
+    this.xrAr.textContent = t('toolbar.xr.ar');
+    this.xrAr.title = t('toolbar.xr.ar.hint');
     this.recenter.textContent = t('toolbar.recenter');
     this.recenter.title = t('toolbar.recenter.hint');
     this.frameLabel.textContent = t('toolbar.frame');

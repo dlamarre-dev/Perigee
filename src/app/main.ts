@@ -73,6 +73,8 @@ import type { Engine } from '../engine';
 import { EmbedApi, engineIdOf, type EmbedState, type ObserverPlace, type SetParams } from './embedApi';
 import { parseTrack, serializeTrack } from './tracked';
 import { TrackedLayer } from '../render/TrackedLayer';
+import { detectXrModes, markXrResume, takeXrResume, type XrMode } from '../xr/support';
+import type { XrSession, XrShell } from '../xr/XrSession';
 
 const UI_REFRESH_S = 0.25;
 /** A pointer that moved less than this between down and up is a click, not a drag. */
@@ -627,6 +629,7 @@ function main(): void {
     onViewChange: (id) => void switchView(id),
     // `music` is created below; the menu can only be used once the page is running.
     onSoundtrack: () => music.toggleOpen(),
+    onEnterXr: (mode) => void enterXr(mode),
     onRecenter: () => {
       follow.stop();
       controls.reset();
@@ -671,6 +674,82 @@ function main(): void {
   barObserver.observe(toolbar.element);
   barObserver.observe(timeControl.element);
   const music = new MusicPanel(i18n);
+
+  // Headsets (WebXR, src/xr/): buttons where the browser offers a session, the welcome window's first choice on
+  // a headset. The session's code loads as soon as a headset is detected, so starting one stays within the click's
+  // user activation.
+  let xrSession: XrSession | undefined;
+  let xrModule: Promise<typeof import('../xr/XrSession')> | undefined;
+  const xrShell: XrShell = {
+    renderer,
+    controls,
+    clock,
+    i18n,
+    app,
+    view: () => view,
+    viewId: () => viewId,
+    switchView: (id) => void switchView(id),
+    frame: () => frame,
+    changeFrame: (mode) => changeFrame(mode),
+    setLang: (lang) => {
+      explicitLang = lang;
+      i18n.setLang(lang);
+      syncUrl();
+    },
+    recenter: () => {
+      follow.stop();
+      controls.reset();
+    },
+    timeChanged: () => {
+      timeControl.update();
+      syncUrl();
+    },
+    maxRate: () => view?.maxRate ?? MAX_ABS_RATE,
+    setBackdrop: (visible) => {
+      sky.setHidden(!visible);
+      // The procedural starfield stands in until the star map has loaded.
+      stars.visible = visible && !sky.ready;
+    },
+    ended: () => {
+      xrSession = undefined;
+    },
+    music: {
+      playing: () => music.playing,
+      setPlaying: (on) => music.setPlaying(on),
+    },
+    quality: {
+      choice: () => qualityState.choice,
+      tier: () => qualityState.settings.tier,
+      detected: () => qualityState.detected.tier,
+      // Applied from startup: the page reloads (which ends the session); the welcome window then offers the
+      // headset first again.
+      set: (choice) => {
+        storeChoice(choice);
+        markXrResume();
+        reloadKeepingView();
+      },
+    },
+  };
+  async function enterXr(mode: XrMode): Promise<void> {
+    if (xrSession) return;
+    try {
+      xrModule ??= import('../xr/XrSession');
+      xrSession = await (await xrModule).startXrSession(xrShell, mode);
+    } catch (err) {
+      console.error(err);
+      showToast(i18n.t('xr.unavailable'));
+    }
+  }
+  if (!embed) {
+    void detectXrModes().then((modes) => {
+      toolbar.setXrModes(modes);
+      if (!modes.vr && !modes.ar) return;
+      xrModule ??= import('../xr/XrSession');
+      welcome.offerXr(() => void enterXr(modes.vr ? 'vr' : 'ar'));
+      // Reloaded from the headset (a quality change): back to the choice of entering it.
+      if (takeXrResume()) welcome.open();
+    });
+  }
   // The altimeter reads (and sets) the height above the surface: the camera distance minus that radius. A camera
   // left aimed elsewhere than the central body (a follow stopped, a test framing) reads a plain distance.
   // Around the centre, the height above the ground the camera skims (the drawn terrain, which may lie below
@@ -1207,6 +1286,7 @@ ${
         )
           controls.setLimits(wanted);
       }
+      xrSession?.input(dtS);
       controls.update(dtS);
       // The R key resets the controls directly; restore the view limits when following ends that way.
       if (wasFollowing && !controls.following) endFollow();
@@ -1220,8 +1300,21 @@ ${
         const keep = panned ? keepOutsideByTranslation : keepOutside;
         controls.constrain(keep(controls.state, obstacles, CAMERA_CLEARANCE_KM));
       }
-      controls.applyTo(renderer.camera);
-      const originKm: Vec3 = controls.cameraPositionKm;
+      // In a headset the head is the floating origin, the tracking space placed from the orbit camera.
+      let originKm: Vec3;
+      if (xrSession) {
+        const camKm = controls.cameraPositionKm;
+        const gapKm = Math.min(
+          obstacles.length
+            ? Math.min(...obstacles.map((o) => heightAboveKm(camKm, o)))
+            : length(camKm) - v.bodyRadiusKm,
+          v.nearestSurfaceKm?.(camKm) ?? Infinity,
+        );
+        originKm = xrSession.place(dtS, gapKm);
+      } else {
+        controls.applyTo(renderer.camera);
+        originKm = controls.cameraPositionKm;
+      }
       v.placeOrigin(originKm);
       tracked.place(
         originKm,
@@ -1232,6 +1325,8 @@ ${
         currentSel ? engineIdOf(viewId, currentSel) : undefined,
       );
       guardian.update(originKm, controls.limits.boundsHalfKm);
+      // Not in a headset: the walls of the view's cube would stand around the visitor.
+      guardian.group.visible = xrSession === undefined;
       const jumped = v !== warpView || frame !== warpFrame || controls.cuts !== warpCuts;
       warpView = v;
       warpFrame = frame;
@@ -1269,11 +1364,13 @@ ${
       updateBottomInset();
       timeControl.update();
       v?.uiTick(nowMs);
+      xrSession?.uiTick();
       if (resumeFollowUntilMs > 0) {
         if (follow.active || Date.now() > resumeFollowUntilMs) resumeFollowUntilMs = 0;
         else v?.toggleFollow();
       }
     }
+    xrSession?.frameUi();
   });
 }
 

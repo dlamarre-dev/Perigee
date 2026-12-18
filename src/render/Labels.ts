@@ -23,6 +23,28 @@ export interface LabelItem {
   readonly color?: string;
 }
 
+/**
+ * A headset session (src/xr/) draws the labels itself: DOM labels are not seen in a headset. Each label shown by a
+ * layout is handed over with its anchor (relative to the camera, km), its offset from the anchor and its size (CSS
+ * px), and the label element (text, class and colour).
+ */
+export interface XrLabelSink {
+  add(
+    key: string,
+    el: HTMLElement,
+    renderKm: Vec3,
+    offsetPx: { x: number; y: number },
+    sizePx: { w: number; h: number },
+  ): void;
+}
+
+let xrSink: XrLabelSink | undefined;
+let layerCount = 0;
+
+export function setXrLabelSink(sink: XrLabelSink | undefined): void {
+  xrSink = sink;
+}
+
 /** Priorities used by the views. */
 export const LabelPriority = { Star: 5, Site: 10, Orbiting: 50, Selected: 100, Tracked: 120 } as const;
 
@@ -128,6 +150,8 @@ interface Candidate {
   readonly y: number;
   readonly priority: number;
   readonly order: number;
+  /** The anchor relative to the camera (km), for a headset's labels. */
+  readonly renderKm: Vec3;
 }
 
 /** Frames a hidden label must stay unobstructed before it reappears. */
@@ -220,6 +244,8 @@ export class LabelLayer {
   private candidates: Candidate[] = [];
   private obstacles: (Rect & { priority: number })[] = [];
   private readonly v = new Vector3();
+  /** Distinguishes the labels of several layers for a headset. */
+  private readonly uid = ++layerCount;
   /** Besides the central body, spheres hiding the labels behind them (scene frame), set by the view each frame. */
   occluders: readonly OccluderSphere[] = [];
 
@@ -348,7 +374,7 @@ export class LabelLayer {
       heightCss,
       `label:${id}`,
     );
-    if (p) this.candidates.push({ id, x: p.x, y: p.y, priority, order: this.candidates.length });
+    if (p) this.candidates.push({ id, x: p.x, y: p.y, priority, order: this.candidates.length, renderKm });
   }
 
   /** Resolves collisions and writes positions. Call once per frame after all `place` calls. */
@@ -393,6 +419,15 @@ export class LabelLayer {
       el.style.transform = `translate(${rect.x.toFixed(1)}px, ${rect.y.toFixed(1)}px)`;
       this.shownRects.set(id, rect);
       const anchor = anchors.get(id);
+      if (xrSink && anchor) {
+        xrSink.add(
+          `${this.uid}:${id}`,
+          el,
+          anchor.renderKm,
+          { x: rect.x + rect.w / 2 - anchor.x, y: rect.y + rect.h / 2 - anchor.y },
+          { w: rect.w, h: rect.h },
+        );
+      }
       if (leader && anchor) {
         const seg = leaderSegment(anchor.x, anchor.y, rect);
         leader.dataset['shown'] = 'true';

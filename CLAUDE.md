@@ -497,6 +497,35 @@ the "up" vector and causes gimbal lock at the poles).
   (object labels painted from their computed style, no panels or bars) and objects only (every point, line and
   sprite hidden except the starfield and the Sun's halo, `keepInPhoto`). Title (file name and PNG iTXt `Title`):
   brand, followed object (else the view's body), displayed date and time in the display zone. A toast confirms (3 s).
+- WebXR (added 2026-12-04, `src/xr/`, loaded on demand): when `navigator.xr` offers `immersive-vr` (or
+  `immersive-ar`, passthrough: sky and stars hidden, clear alpha 0) the top bar shows "Enter VR"/"Mixed reality"
+  (`src/xr/support.ts`; never in embeds) and the welcome window puts it first. The camera is a child of
+  `Renderer.rig`, scaled in km per metre so the pivot floats 1.2 m in front of the visitor
+  (`rigKmPerM = distance / 1.2`, down to life size 0.001; `src/xr/rig.ts`): zooming dives from a tabletop model
+  to real scale; the nearest surface never comes within 1 m of the head (`SURFACE_MIN_M`: closer, the eyes see
+  double and the globe would sit in front of the menus), the pivot receding instead. No fixed foveated rendering
+  (its low-resolution tiles dimmed the one-pixel points and lines). Three's XR camera update assumes a unit-scale parent, so `Renderer.updateXrCamera` builds the
+  union projection itself (metres for culling, km for the user camera, whose view matrix drops the rig's scale);
+  near/far in metres. `SatellitePoints.PICK_LAYER` is 3 because layers 1 and 2 are the eyes'. Off-screen passes
+  (picking, cloud baking) go through `renderOffscreen`. The glare and light adaptation are placed for each
+  eye (`SunGlare` reads its camera's scale: the eyes see in metres; in a headset only its round core and bloom,
+  `uScreen`: the spikes, streaks and lens flare turned with the head like a disc and tired the eyes); the window and the warp are suspended
+  (`suppressEffects`: they copy the frame, impossible from the headset's multisampled framebuffer, and the warp
+  would read the scaled head motion as a speed). No guardian grid in a session. The views' labels are handed to sprites (`XrLabels`, via
+  `LabelLayer.setXrLabelSink`); the UI is canvas panels (`src/xr/ui/XrPanel.ts`): a dock (views, time, rates,
+  recenter, frame, language, hide, exit; repainted only when its content changes, the clock in its own small strip:
+  whole-dock uploads made the Quest 2 miss frames; "♪ Music" plays or pauses the soundtrack through the SoundCloud
+  widget's postMessage protocol, turning it on opens the music panel as its button does; "Graphics ▸" shows the
+  quality tier, whose change reloads the page and reopens the welcome window with the headset first, and the
+  effects a session can draw, switched live) and mirrors of the page's side and info panels (`domMirror.ts`,
+  the preview's photo or star illustration included, nested entries such as a planet's moons indented, the info
+  panel's Follow and Close pinned under its title; actions go back to the page's controls), world-locked
+  (placed in front of the head at the start, when shown again and on "Face me"). The info panel's 3D preview (a
+  model or a body, `buildBodyPreview` shared with `ModelPreview`) floats beside it (`src/xr/XrHologram.ts`) in
+  `Renderer.overlay`, a scene drawn after the main one over a cleared depth buffer, with its own lights. Controllers and hands are drawn procedurally (no
+  `XRControllerModelFactory`: it loads profiles from a CDN). Trigger or pinch selects along the ray (twice:
+  follow), sticks turn and zoom, grip turns, both grips zoom/roll, A/X hide the menus, B/Y face here. No new
+  request or storage. Test on a Quest with `npm run dev` + `adb reverse tcp:5173 tcp:5173` (localhost is secure).
 - Favorites (star button between the languages and the settings, "Favorites" in the phone menu,
   `src/ui/FavoritesDialog.ts`, About's frame): four fixed examples in real time (ISS followed, Apollo 17's site followed from 20 km, MRO
   followed, Voyager 1 followed), then "Add the current view" (fifth row: the URL plus `follow=1` while following), then

@@ -25,6 +25,7 @@ import {
   ACESFilmicToneMapping,
   Vector2,
   WebGLRenderer,
+  type Object3D,
   type Texture,
 } from 'three';
 import type { ImageEntry, ModelEntry } from '../data/schemas';
@@ -82,7 +83,7 @@ function subjectKey(subject: PreviewSubject): string {
 }
 
 /** Light direction of the previews (world frame, from the upper right front). */
-const PREVIEW_SUN: readonly [number, number, number] = [
+export const PREVIEW_SUN: readonly [number, number, number] = [
   3 / Math.sqrt(29),
   2 / Math.sqrt(29),
   4 / Math.sqrt(29),
@@ -93,7 +94,7 @@ function hexRgb(hex: string): [number, number, number] {
   return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
 }
 
-const SPIN_RAD_PER_S = 0.35;
+export const SPIN_RAD_PER_S = 0.35;
 
 /** Phone layout (bottom sheets, portrait or landscape; as in styles.css): the preview does not turn under a drag. */
 const NO_DRAG_QUERY = '(max-width: 640px), (max-height: 500px)';
@@ -167,6 +168,14 @@ function getShared(): Shared | undefined {
   }
 }
 
+/** The preview behind each figure, for the headset's info panel (src/xr/XrHologram.ts). */
+const previewsByElement = new WeakMap<Element, ModelPreview>();
+
+/** What the preview of this figure shows (undefined while hidden). */
+export function previewSubjectOf(figure: Element): PreviewSubject | undefined {
+  return previewsByElement.get(figure)?.shown;
+}
+
 export class ModelPreview {
   readonly element: HTMLElement;
   private readonly canvasBox = h('div', { class: 'model-canvas' });
@@ -215,6 +224,7 @@ export class ModelPreview {
       this.mapSwitch,
       this.caption,
     ]);
+    previewsByElement.set(this.element, this);
     // A body with two maps (src/render/mapVariants.ts): the button switches both the preview and the 3D view.
     for (const [button, alt] of [
       [this.mapMain, false],
@@ -250,6 +260,11 @@ export class ModelPreview {
     } else {
       this.onScreen = true;
     }
+  }
+
+  /** The subject shown, undefined while hidden. */
+  get shown(): PreviewSubject | undefined {
+    return this.element.hidden ? undefined : this.subject;
   }
 
   /** Shows a subject (or hides the preview); cheap when the subject is unchanged (live panel refreshes). */
@@ -463,81 +478,14 @@ export class ModelPreview {
       s.camera.far = d * 10;
       s.camera.updateProjectionMatrix();
     };
-    const maxTextureSize = 2048;
-    const anisotropy = s.renderer.capabilities.getMaxAnisotropy();
-    const mesh = new BodyMesh({
-      name: b.id,
-      radiusKm: b.radiusKm,
-      radiiKm: b.radiiKm,
-      dayMap: placeholderTexture(hexRgb(b.color)),
-      nightMap: placeholderTexture([0, 0, 0]),
-      ambient: 0.04,
-      gasFlow: b.gasFlow,
-      ...(b.map === 'day' && {
-        nightStrength: 1.4,
-        atmosphereColor: [0.25, 0.45, 1.0] as const,
-        atmosphereStrength: 0.6,
-      }),
+    const built = buildBodyPreview(this.baseUrl, b, {
+      anisotropy: s.renderer.capabilities.getMaxAnisotropy(),
+      current: () => s.shownId === id,
+      onRadius: frame,
     });
-    // The preview renderer tone-maps for the PBR models; the body shaders are already in display range.
-    mesh.mesh.material.toneMapped = false;
-    mesh.setSunDirection([...PREVIEW_SUN]);
-    const texture = (name: string, rgb: [number, number, number], apply: (t: Texture) => void): void => {
-      progressiveTexture({
-        baseUrl: this.baseUrl,
-        body: b.id,
-        name,
-        maxTextureSize,
-        anisotropy,
-        placeholderRgb: rgb,
-        onUpdate: (tex) => {
-          if (s.shownId === id) apply(tex);
-          else tex.dispose();
-        },
-      });
-    };
-    texture(b.map ?? 'color', hexRgb(b.color), (t) => mesh.setDayMap(t));
-    const variant = MAP_VARIANTS[b.id];
-    if (variant) {
-      mesh.setAltVariant(
-        () => altShown(b.id),
-        () => texture(variant.alt, hexRgb(b.color), (t) => mesh.setAltMap(t)),
-      );
-    }
-    if (b.map === 'day') texture('night', [0, 0, 0], (t) => mesh.setNightMap(t));
-    if (b.shapeGrid) {
-      void loadShape(this.baseUrl, b.id).then((grid) => {
-        if (!grid || s.shownId !== id) return;
-        const shaped = bodySphere(b.radiusKm);
-        applyShape(shaped, grid);
-        mesh.setGeometry(shaped);
-        // Frame the shape, which reaches beyond the mean radius.
-        shaped.computeBoundingSphere();
-        frame(shaped.boundingSphere?.radius ?? b.radiusKm);
-      });
-    }
-    let rings: RingMesh | undefined;
-    if (b.rings) {
-      rings = new RingMesh({
-        url: assetUrl(this.baseUrl, `textures/${b.id}/rings.png`),
-        innerKm: b.rings.innerKm,
-        outerKm: b.rings.outerKm,
-        tauScale: b.rings.tauScale,
-        planetRadiusKm: b.radiiKm?.[0] ?? b.radiusKm,
-      });
-      rings.mesh.material.toneMapped = false;
-      rings.setLighting([...PREVIEW_SUN], [0, 0, 0]);
-      mesh.mesh.add(rings.mesh);
-    }
-    const holder = new Group();
-    holder.rotation.x = -Math.PI / 2;
-    holder.add(mesh.mesh);
-    s.pivot.add(holder);
-    frame(b.rings ? b.rings.outerKm : mesh.boundingRadiusKm);
-    s.release = () => {
-      mesh.dispose();
-      rings?.dispose();
-    };
+    s.pivot.add(built.object);
+    frame(built.radiusKm);
+    s.release = built.release;
   }
 
   private start(): void {
@@ -577,4 +525,101 @@ export class ModelPreview {
     s.pivot.rotation.set(this.pitch, this.yaw, 0, 'XYZ');
     r.render(s.scene, s.camera);
   }
+}
+
+/** A body built for a preview: pole up, lit from the preview's Sun; km. */
+export interface BuiltBody {
+  readonly object: Object3D;
+  /** Radius to frame (rings included). */
+  readonly radiusKm: number;
+  readonly release: () => void;
+}
+
+/**
+ * The body as in the 3D view (map, night lights, map variant, flattening, shape grid, rings), pole up (its frame is
+ * Z-up), lit from the preview's Sun, for the info panel's preview and the headset's hologram. `current` says
+ * whether the caller still shows it (late textures are dropped otherwise); `onRadius` reports a shape grid's
+ * reach once loaded.
+ */
+export function buildBodyPreview(
+  baseUrl: string,
+  b: BodyPreview,
+  options: { anisotropy: number; current: () => boolean; onRadius?: (radiusKm: number) => void },
+): BuiltBody {
+  const maxTextureSize = 2048;
+  const mesh = new BodyMesh({
+    name: b.id,
+    radiusKm: b.radiusKm,
+    radiiKm: b.radiiKm,
+    dayMap: placeholderTexture(hexRgb(b.color)),
+    nightMap: placeholderTexture([0, 0, 0]),
+    ambient: 0.04,
+    gasFlow: b.gasFlow,
+    ...(b.map === 'day' && {
+      nightStrength: 1.4,
+      atmosphereColor: [0.25, 0.45, 1.0] as const,
+      atmosphereStrength: 0.6,
+    }),
+  });
+  // The preview renderer tone-maps for the PBR models; the body shaders are already in display range.
+  mesh.mesh.material.toneMapped = false;
+  mesh.setSunDirection([...PREVIEW_SUN]);
+  const texture = (name: string, rgb: [number, number, number], apply: (t: Texture) => void): void => {
+    progressiveTexture({
+      baseUrl,
+      body: b.id,
+      name,
+      maxTextureSize,
+      anisotropy: options.anisotropy,
+      placeholderRgb: rgb,
+      onUpdate: (tex) => {
+        if (options.current()) apply(tex);
+        else tex.dispose();
+      },
+    });
+  };
+  texture(b.map ?? 'color', hexRgb(b.color), (t) => mesh.setDayMap(t));
+  const variant = MAP_VARIANTS[b.id];
+  if (variant) {
+    mesh.setAltVariant(
+      () => altShown(b.id),
+      () => texture(variant.alt, hexRgb(b.color), (t) => mesh.setAltMap(t)),
+    );
+  }
+  if (b.map === 'day') texture('night', [0, 0, 0], (t) => mesh.setNightMap(t));
+  if (b.shapeGrid) {
+    void loadShape(baseUrl, b.id).then((grid) => {
+      if (!grid || !options.current()) return;
+      const shaped = bodySphere(b.radiusKm);
+      applyShape(shaped, grid);
+      mesh.setGeometry(shaped);
+      // Frame the shape, which reaches beyond the mean radius.
+      shaped.computeBoundingSphere();
+      options.onRadius?.(shaped.boundingSphere?.radius ?? b.radiusKm);
+    });
+  }
+  let rings: RingMesh | undefined;
+  if (b.rings) {
+    rings = new RingMesh({
+      url: assetUrl(baseUrl, `textures/${b.id}/rings.png`),
+      innerKm: b.rings.innerKm,
+      outerKm: b.rings.outerKm,
+      tauScale: b.rings.tauScale,
+      planetRadiusKm: b.radiiKm?.[0] ?? b.radiusKm,
+    });
+    rings.mesh.material.toneMapped = false;
+    rings.setLighting([...PREVIEW_SUN], [0, 0, 0]);
+    mesh.mesh.add(rings.mesh);
+  }
+  const holder = new Group();
+  holder.rotation.x = -Math.PI / 2;
+  holder.add(mesh.mesh);
+  return {
+    object: holder,
+    radiusKm: b.rings ? b.rings.outerKm : mesh.boundingRadiusKm,
+    release: () => {
+      mesh.dispose();
+      rings?.dispose();
+    },
+  };
 }

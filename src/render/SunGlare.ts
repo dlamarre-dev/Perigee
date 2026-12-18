@@ -65,6 +65,9 @@ const fragmentShader = /* glsl */ `
   uniform float uVis;
   uniform float uMesh;
   uniform float uDim;
+  // 1 on a screen; 0 in a headset, where only the round core and bloom stay: the spikes, streaks and lens flare
+  // are camera artefacts pinned to the view, which turn with the head like a disc, and tired the eyes.
+  uniform float uScreen;
 
   // Soft disc (round or hexagonal, like a six-blade aperture), slightly brighter towards its rim.
   float ghost(vec2 p, vec2 c, float radius, float hex) {
@@ -99,9 +102,10 @@ const fragmentShader = /* glsl */ `
       * (0.5 + 0.5 * sin(a * 17.0 - uTime * 0.03));
     glare += vec3(1.0, 0.95, 0.85)
       * (0.9 * spikes * exp(-e / (0.22 * u)) + 0.12 * streaks * exp(-e / (0.1 * u)))
-      * smoothstep(0.0, 0.01 * u, e + 0.002 * u);
+      * smoothstep(0.0, 0.01 * u, e + 0.002 * u) * uScreen;
     // Horizontal anamorphic streak, cyan-tinted.
-    glare += vec3(0.45, 0.75, 1.0) * 0.45 * exp(-abs(d.y) / (0.0028 * u)) * exp(-abs(d.x) / (0.45 * u));
+    glare += vec3(0.45, 0.75, 1.0) * 0.45 * exp(-abs(d.y) / (0.0028 * u)) * exp(-abs(d.x) / (0.45 * u))
+      * uScreen;
     // Veiling glare over the whole view.
     glare += vec3(1.0, 0.9, 0.75) * 0.07 * exp(-r / (0.9 * u));
 
@@ -123,7 +127,8 @@ const fragmentShader = /* glsl */ `
 
     // The lens flare follows the glare's power and fades out as the Sun's mesh fades in (near the Sun).
     // The window dims the glare too (it is drawn after the window's pass, like the markers and lines).
-    vec3 color = ((glare * dazzle + ghosts * seen * (1.0 - uMesh)) * outside + disc) * (1.0 - 0.85 * uDim);
+    vec3 color = ((glare * dazzle + ghosts * seen * (1.0 - uMesh) * uScreen) * outside + disc)
+      * (1.0 - 0.85 * uDim);
     gl_FragColor = vec4(color, 1.0);
   }
 `;
@@ -295,6 +300,7 @@ export class SunGlare {
           uEdge: { value: 0 },
           uTime: { value: 0 },
           uMesh: { value: 1 },
+          uScreen: { value: 1 },
           uStrength: effectUniform('sunGlare'),
         },
         vertexShader,
@@ -329,6 +335,8 @@ export class SunGlare {
     // depth-tested markers (5) and the whole transparent pass (the Sun, lines, rings, glare): only the
     // background and the other objects are dimmed, the markers, lines and labels stay readable.
     this.dim.renderOrder = 4;
+    // Drawn before the glare: the Sun placed for its own camera and viewport (each eye in a headset).
+    this.dim.onBeforeRender = (renderer, _scene, camera) => void this.place(renderer, camera);
     this.glass = new Mesh(
       geometry,
       new ShaderMaterial({
@@ -429,6 +437,7 @@ export class SunGlare {
   private prepare(renderer: WebGLRenderer, camera: Camera): void {
     updateLightAdaptation(this.visible);
     const u = this.mesh.material.uniforms;
+    (u['uScreen'] as { value: number }).value = renderer.xr.isPresenting ? 0 : 1;
     const vis = u['uVis'] as { value: number };
     vis.value = 0;
     const on = (u['uStrength'] as { value: number }).value > 0;
@@ -467,7 +476,8 @@ export class SunGlare {
     this.sun.mesh.getWorldPosition(this.world);
     const v = this.view.copy(this.world).applyMatrix4(camera.matrixWorldInverse);
     if (v.z >= 0) return undefined;
-    const distanceKm = v.length();
+    // A headset's eyes see in metres of the tracking space, scaled in km per metre by the rig (1 on a screen).
+    const distanceKm = v.length() * camera.matrixWorld.getMaxScaleOnAxis();
     if (distanceKm <= this.radiusKm) return undefined;
     v.applyMatrix4(camera.projectionMatrix);
     const x = vp.x + (v.x * 0.5 + 0.5) * vp.z;

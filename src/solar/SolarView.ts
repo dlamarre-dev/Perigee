@@ -2041,7 +2041,10 @@ class SolarView implements View {
     const dir = quatRotate(this.sceneQ, s.dirEqj);
     const far = add(this.originKm, scale(dir, STAR_TEST_DISTANCE_KM));
     if (this.behindBody(far, '', `*:${s.star.id}`)) return undefined;
-    return scale(dir, this.host.renderer.camera.near * 4);
+    // In a headset the camera's planes are in metres of the tracking space, and a point near the eyes would show
+    // the label double: there the star stands far out, beyond the planets, as the sky does.
+    const r = this.host.renderer;
+    return scale(dir, r.presenting ? r.clipKm.farKm * 0.5 : r.camera.near * 4);
   }
 
   private projectStar(s: StarObject): { x: number; y: number } | undefined {

@@ -14,6 +14,8 @@ const PLAYER_URL =
   '&color=%235ad7ff&auto_play=true&hide_related=false&show_comments=true&show_user=true' +
   '&show_reposts=false&show_teaser=true&visual=true';
 const STORAGE_KEY = 'perigee.music.open';
+/** The widget's origin: commands are posted to it, its events come from it (its documented postMessage protocol). */
+const WIDGET_ORIGIN = 'https://w.soundcloud.com';
 
 function readOpen(): boolean {
   try {
@@ -45,6 +47,9 @@ export class MusicPanel {
   private readonly credit = h('p', { class: 'music-credit small muted' });
   private readonly note = h('p', { class: 'small muted' });
   private open = false;
+  private iframe: HTMLIFrameElement | undefined;
+  /** Whether the soundtrack plays (the player starts by itself; its play and pause events keep this current). */
+  private playingValue = false;
 
   constructor(private readonly i18n: I18n) {
     this.credit.append(
@@ -65,7 +70,46 @@ export class MusicPanel {
     this.toggle.addEventListener('click', () => this.setOpen(!this.open));
     i18n.onChange(() => this.render());
     this.render();
+    window.addEventListener('message', (e) => this.onWidgetMessage(e));
     if (readOpen()) this.setOpen(true);
+  }
+
+  get playing(): boolean {
+    return this.playingValue;
+  }
+
+  /**
+   * Starts or pauses the soundtrack (the headset's dock): starting opens the panel, which loads the player as
+   * its button does (nothing is loaded from SoundCloud before).
+   */
+  setPlaying(on: boolean): void {
+    if (on && !this.iframe) {
+      this.setOpen(true);
+      return;
+    }
+    this.command(on ? 'play' : 'pause');
+    this.playingValue = on;
+  }
+
+  private command(method: string, value?: string): void {
+    this.iframe?.contentWindow?.postMessage(JSON.stringify({ method, value }), WIDGET_ORIGIN);
+  }
+
+  private onWidgetMessage(e: MessageEvent): void {
+    if (e.origin !== WIDGET_ORIGIN || !this.iframe || e.source !== this.iframe.contentWindow) return;
+    let data: unknown;
+    try {
+      data = typeof e.data === 'string' ? JSON.parse(e.data) : e.data;
+    } catch {
+      return;
+    }
+    const method = (data as { method?: unknown } | null)?.method;
+    if (method === 'ready') {
+      // Started with auto_play; its events say when it plays or stops.
+      this.playingValue = true;
+      for (const event of ['play', 'pause', 'finish']) this.command('addEventListener', event);
+    } else if (method === 'play') this.playingValue = true;
+    else if (method === 'pause' || method === 'finish') this.playingValue = false;
   }
 
   toggleOpen(): void {
@@ -87,6 +131,8 @@ export class MusicPanel {
         title: this.i18n.t('music.frameTitle'),
       });
       this.frameHost.append(iframe);
+      this.iframe = iframe;
+      this.playingValue = true;
     }
     this.body.hidden = !open;
     this.element.classList.toggle('is-open', open);
