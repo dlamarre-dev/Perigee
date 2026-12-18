@@ -178,6 +178,12 @@ export const DATA_CREDITS: readonly Credit[] = [
 
 export const AUTHOR = 'David Fugère-Lamarre';
 export const REPOSITORY = 'https://github.com/dlamarre-dev/Perigee';
+/** Store listings of the browser extension "Perigee.info – space live tracker" (`extension/`). */
+export const EXTENSION_STORES = {
+  chrome:
+    'https://chromewebstore.google.com/detail/perigeeinfo-%E2%80%93-space-live/bejnfncplllildcnbihjkkbpddocmlgg',
+  edge: 'https://microsoftedge.microsoft.com/addons/detail/perigeeinfo-%E2%80%93-space-live/cciphmoflioghekmbcemhoajbgmoijle',
+} as const;
 export const GOATCOUNTER = 'https://www.goatcounter.com';
 export const ALTERNATIVETO =
   'https://alternativeto.net/software/perigee/about/?utm_source=badge&utm_medium=referral';

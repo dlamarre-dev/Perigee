@@ -212,6 +212,7 @@ export const en = {
   'about.privacyPolicy': 'Privacy policy',
   'about.guides':
     'Guides: live answers to common questions (where is the ISS, the Moon’s phase, Voyager 1…) ↗',
+  'about.extension': 'Browser extension, live tracking in the side panel:',
   'about.reports':
     'Reports sent with the "Report" button reach the maintainer by e-mail through Web3Forms, with your e-mail address only if you give it.',
 
@@ -897,6 +898,7 @@ export const en = {
   'landing.footer.version': 'Version {version}',
   'landing.footer.by': 'Made by {author}',
   'landing.footer.code': 'Source code (MIT)',
+  'landing.footer.extension': 'Browser extension:',
   'landing.footer.counter': 'Page views are counted without cookies by GoatCounter.',
   'landing.unit.km': '{n} km',
   'landing.unit.millionKm': '{n} million km',

@@ -5,6 +5,7 @@ import {
   ALTERNATIVETO,
   AUTHOR,
   DATA_CREDITS,
+  EXTENSION_STORES,
   GOATCOUNTER,
   PRODUCT_HUNT,
   PRIVACY_PAGES,
@@ -48,6 +49,7 @@ export class About {
   private readonly reports = h('p', { class: 'small' });
   private readonly privacyLink = h('a', { target: '_blank', rel: 'noopener' });
   private readonly guidesLink = h('a');
+  private readonly extensionLabel = h('span');
   private readonly close = h('button', { type: 'button', class: 'btn', autofocus: true });
 
   constructor(
@@ -68,6 +70,13 @@ export class About {
       this.versionLine,
       this.dataLine,
       h('p', {}, [this.guidesLink]),
+      h('p', {}, [
+        this.extensionLabel,
+        ' ',
+        h('a', { href: EXTENSION_STORES.chrome, target: '_blank', rel: 'noopener' }, ['Chrome']),
+        ' · ',
+        h('a', { href: EXTENSION_STORES.edge, target: '_blank', rel: 'noopener' }, ['Edge']),
+      ]),
       this.disclaimer,
       this.sourcesTitle,
       this.dataCredits,
@@ -184,6 +193,7 @@ export class About {
     this.reports.textContent = t('about.reports');
     this.privacyLink.textContent = t('about.privacyPolicy');
     this.guidesLink.textContent = t('about.guides');
+    this.extensionLabel.textContent = t('about.extension');
     this.guidesLink.href = `${this.baseUrl}${this.i18n.lang}/`;
     this.privacyLink.href = `${this.baseUrl}${PRIVACY_PAGES[this.i18n.lang]}`;
     this.close.textContent = t('about.close');

@@ -9,6 +9,7 @@ import {
   DATA_CREDITS,
   PRIVACY_PAGES,
   REPOSITORY,
+  EXTENSION_STORES,
   SOFTWARE_CREDITS,
   type Credit,
 } from '../data/credits';
@@ -331,6 +332,7 @@ function footer(i18n: I18n, ctx: RenderContext): string {
     <p>${esc(i18n.format('landing.footer.by', { author: AUTHOR }))} · <a href="${REPOSITORY}" target="_blank" rel="noopener">${esc(i18n.t('landing.footer.code'))}</a> · ${esc(i18n.format('landing.footer.version', { version: ctx.version }))}</p>
     <p class="lp-disclaimer">${esc(i18n.t('about.disclaimer'))}</p>
     <p><a href="${ctx.base}${PRIVACY_PAGES[lang]}">${esc(i18n.t('landing.footer.privacy'))}</a> · ${esc(i18n.t('landing.footer.counter'))}</p>
+    <p>${esc(i18n.t('landing.footer.extension'))} <a href="${EXTENSION_STORES.chrome}" target="_blank" rel="noopener">Chrome</a> · <a href="${EXTENSION_STORES.edge}" target="_blank" rel="noopener">Edge</a></p>
     <p><a href="${ctx.base}${CREDITS_PATHS[lang]}">${esc(i18n.t('landing.footer.sources'))}</a></p>
   </section>
 </footer>`;
