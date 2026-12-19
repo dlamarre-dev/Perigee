@@ -1,0 +1,474 @@
+{
+  "generatedAt": "2026-12-18T21:51:31.221Z",
+  "items": [
+    {
+      "kind": "celestrak-supgp",
+      "key": "starlink-g15-21",
+      "summary": "New CelesTrak supplemental GP set \"starlink-g15-21\": add it to operators.json supplemental or ignoredSupplemental",
+      "details": {
+        "url": "https://celestrak.org/NORAD/elements/supplemental/sup-gp.php?FILE=starlink-g15-21&FORMAT=JSON"
+      }
+    },
+    {
+      "kind": "celestrak-supgp",
+      "key": "starlink-g15-21b1",
+      "summary": "New CelesTrak supplemental GP set \"starlink-g15-21b1\": add it to operators.json supplemental or ignoredSupplemental",
+      "details": {
+        "url": "https://celestrak.org/NORAD/elements/supplemental/sup-gp.php?FILE=starlink-g15-21b1&FORMAT=JSON"
+      }
+    },
+    {
+      "kind": "celestrak-supgp",
+      "key": "starlink-g15-21b10",
+      "summary": "New CelesTrak supplemental GP set \"starlink-g15-21b10\": add it to operators.json supplemental or ignoredSupplemental",
+      "details": {
+        "url": "https://celestrak.org/NORAD/elements/supplemental/sup-gp.php?FILE=starlink-g15-21b10&FORMAT=JSON"
+      }
+    },
+    {
+      "kind": "celestrak-supgp",
+      "key": "starlink-g15-21b2",
+      "summary": "New CelesTrak supplemental GP set \"starlink-g15-21b2\": add it to operators.json supplemental or ignoredSupplemental",
+      "details": {
+        "url": "https://celestrak.org/NORAD/elements/supplemental/sup-gp.php?FILE=starlink-g15-21b2&FORMAT=JSON"
+      }
+    },
+    {
+      "kind": "celestrak-supgp",
+      "key": "starlink-g15-21b3",
+      "summary": "New CelesTrak supplemental GP set \"starlink-g15-21b3\": add it to operators.json supplemental or ignoredSupplemental",
+      "details": {
+        "url": "https://celestrak.org/NORAD/elements/supplemental/sup-gp.php?FILE=starlink-g15-21b3&FORMAT=JSON"
+      }
+    },
+    {
+      "kind": "celestrak-supgp",
+      "key": "starlink-g15-21b4",
+      "summary": "New CelesTrak supplemental GP set \"starlink-g15-21b4\": add it to operators.json supplemental or ignoredSupplemental",
+      "details": {
+        "url": "https://celestrak.org/NORAD/elements/supplemental/sup-gp.php?FILE=starlink-g15-21b4&FORMAT=JSON"
+      }
+    },
+    {
+      "kind": "celestrak-supgp",
+      "key": "starlink-g15-21b5",
+      "summary": "New CelesTrak supplemental GP set \"starlink-g15-21b5\": add it to operators.json supplemental or ignoredSupplemental",
+      "details": {
+        "url": "https://celestrak.org/NORAD/elements/supplemental/sup-gp.php?FILE=starlink-g15-21b5&FORMAT=JSON"
+      }
+    },
+    {
+      "kind": "celestrak-supgp",
+      "key": "starlink-g15-21b6",
+      "summary": "New CelesTrak supplemental GP set \"starlink-g15-21b6\": add it to operators.json supplemental or ignoredSupplemental",
+      "details": {
+        "url": "https://celestrak.org/NORAD/elements/supplemental/sup-gp.php?FILE=starlink-g15-21b6&FORMAT=JSON"
+      }
+    },
+    {
+      "kind": "celestrak-supgp",
+      "key": "starlink-g15-21b7",
+      "summary": "New CelesTrak supplemental GP set \"starlink-g15-21b7\": add it to operators.json supplemental or ignoredSupplemental",
+      "details": {
+        "url": "https://celestrak.org/NORAD/elements/supplemental/sup-gp.php?FILE=starlink-g15-21b7&FORMAT=JSON"
+      }
+    },
+    {
+      "kind": "celestrak-supgp",
+      "key": "starlink-g15-21b8",
+      "summary": "New CelesTrak supplemental GP set \"starlink-g15-21b8\": add it to operators.json supplemental or ignoredSupplemental",
+      "details": {
+        "url": "https://celestrak.org/NORAD/elements/supplemental/sup-gp.php?FILE=starlink-g15-21b8&FORMAT=JSON"
+      }
+    },
+    {
+      "kind": "celestrak-supgp",
+      "key": "starlink-g15-21b9",
+      "summary": "New CelesTrak supplemental GP set \"starlink-g15-21b9\": add it to operators.json supplemental or ignoredSupplemental",
+      "details": {
+        "url": "https://celestrak.org/NORAD/elements/supplemental/sup-gp.php?FILE=starlink-g15-21b9&FORMAT=JSON"
+      }
+    },
+    {
+      "kind": "celestrak-supgp",
+      "key": "starlink-g31-3",
+      "summary": "New CelesTrak supplemental GP set \"starlink-g31-3\": add it to operators.json supplemental or ignoredSupplemental",
+      "details": {
+        "url": "https://celestrak.org/NORAD/elements/supplemental/sup-gp.php?FILE=starlink-g31-3&FORMAT=JSON"
+      }
+    },
+    {
+      "kind": "celestrak-supgp",
+      "key": "starlink-g31-3b1",
+      "summary": "New CelesTrak supplemental GP set \"starlink-g31-3b1\": add it to operators.json supplemental or ignoredSupplemental",
+      "details": {
+        "url": "https://celestrak.org/NORAD/elements/supplemental/sup-gp.php?FILE=starlink-g31-3b1&FORMAT=JSON"
+      }
+    },
+    {
+      "kind": "celestrak-supgp",
+      "key": "starlink-g31-3b10",
+      "summary": "New CelesTrak supplemental GP set \"starlink-g31-3b10\": add it to operators.json supplemental or ignoredSupplemental",
+      "details": {
+        "url": "https://celestrak.org/NORAD/elements/supplemental/sup-gp.php?FILE=starlink-g31-3b10&FORMAT=JSON"
+      }
+    },
+    {
+      "kind": "celestrak-supgp",
+      "key": "starlink-g31-3b2",
+      "summary": "New CelesTrak supplemental GP set \"starlink-g31-3b2\": add it to operators.json supplemental or ignoredSupplemental",
+      "details": {
+        "url": "https://celestrak.org/NORAD/elements/supplemental/sup-gp.php?FILE=starlink-g31-3b2&FORMAT=JSON"
+      }
+    },
+    {
+      "kind": "celestrak-supgp",
+      "key": "starlink-g31-3b3",
+      "summary": "New CelesTrak supplemental GP set \"starlink-g31-3b3\": add it to operators.json supplemental or ignoredSupplemental",
+      "details": {
+        "url": "https://celestrak.org/NORAD/elements/supplemental/sup-gp.php?FILE=starlink-g31-3b3&FORMAT=JSON"
+      }
+    },
+    {
+      "kind": "celestrak-supgp",
+      "key": "starlink-g31-3b4",
+      "summary": "New CelesTrak supplemental GP set \"starlink-g31-3b4\": add it to operators.json supplemental or ignoredSupplemental",
+      "details": {
+        "url": "https://celestrak.org/NORAD/elements/supplemental/sup-gp.php?FILE=starlink-g31-3b4&FORMAT=JSON"
+      }
+    },
+    {
+      "kind": "celestrak-supgp",
+      "key": "starlink-g31-3b5",
+      "summary": "New CelesTrak supplemental GP set \"starlink-g31-3b5\": add it to operators.json supplemental or ignoredSupplemental",
+      "details": {
+        "url": "https://celestrak.org/NORAD/elements/supplemental/sup-gp.php?FILE=starlink-g31-3b5&FORMAT=JSON"
+      }
+    },
+    {
+      "kind": "celestrak-supgp",
+      "key": "starlink-g31-3b6",
+      "summary": "New CelesTrak supplemental GP set \"starlink-g31-3b6\": add it to operators.json supplemental or ignoredSupplemental",
+      "details": {
+        "url": "https://celestrak.org/NORAD/elements/supplemental/sup-gp.php?FILE=starlink-g31-3b6&FORMAT=JSON"
+      }
+    },
+    {
+      "kind": "celestrak-supgp",
+      "key": "starlink-g31-3b7",
+      "summary": "New CelesTrak supplemental GP set \"starlink-g31-3b7\": add it to operators.json supplemental or ignoredSupplemental",
+      "details": {
+        "url": "https://celestrak.org/NORAD/elements/supplemental/sup-gp.php?FILE=starlink-g31-3b7&FORMAT=JSON"
+      }
+    },
+    {
+      "kind": "celestrak-supgp",
+      "key": "starlink-g31-3b8",
+      "summary": "New CelesTrak supplemental GP set \"starlink-g31-3b8\": add it to operators.json supplemental or ignoredSupplemental",
+      "details": {
+        "url": "https://celestrak.org/NORAD/elements/supplemental/sup-gp.php?FILE=starlink-g31-3b8&FORMAT=JSON"
+      }
+    },
+    {
+      "kind": "celestrak-supgp",
+      "key": "starlink-g31-3b9",
+      "summary": "New CelesTrak supplemental GP set \"starlink-g31-3b9\": add it to operators.json supplemental or ignoredSupplemental",
+      "details": {
+        "url": "https://celestrak.org/NORAD/elements/supplemental/sup-gp.php?FILE=starlink-g31-3b9&FORMAT=JSON"
+      }
+    },
+    {
+      "kind": "ephemeris-ended-active",
+      "key": "capstone",
+      "summary": "CAPSTONE: public Horizons ephemeris ended 2026-08-14 but status is \"active\" — check whether the mission ended or the ephemeris is just late",
+      "details": {
+        "horizonsId": "-1176",
+        "coverageEnd": "2026-08-14T11:58:00.000Z"
+      }
+    },
+    {
+      "kind": "ephemeris-ended-active",
+      "key": "swc-1",
+      "summary": "SWC-1 (Shams): public Horizons ephemeris ended 2026-04-07 but status is \"active\" — check whether the mission ended or the ephemeris is just late",
+      "details": {
+        "horizonsId": "-168540",
+        "coverageEnd": "2026-04-07T14:31:00.000Z"
+      }
+    },
+    {
+      "kind": "ephemeris-ending",
+      "key": "mmx",
+      "summary": "Martian Moons eXploration (MMX): public Horizons ephemeris ends 2027-01-16 (within 30 days)",
+      "details": {
+        "horizonsId": "-239",
+        "coverageEnd": "2027-01-16T00:01:00.000Z"
+      }
+    },
+    {
+      "kind": "ephemeris-ending",
+      "key": "hera",
+      "summary": "Hera: public Horizons ephemeris ends 2027-01-13 (within 30 days)",
+      "details": {
+        "horizonsId": "-91",
+        "coverageEnd": "2027-01-13T00:01:00.000Z"
+      }
+    },
+    {
+      "kind": "ephemeris-ending",
+      "key": "imap",
+      "summary": "IMAP: public Horizons ephemeris ends 2027-01-04 (within 30 days)",
+      "details": {
+        "horizonsId": "-43",
+        "coverageEnd": "2027-01-04T00:01:00.000Z"
+      }
+    },
+    {
+      "kind": "stale-verification",
+      "key": "mission:deimos",
+      "summary": "Deimos (mars, active): last verified 2026-10-31 (48 days ago)",
+      "details": {
+        "verified": "2026-10-31",
+        "horizonsFetchedAt": "2026-12-18T06:51:27.429Z"
+      }
+    },
+    {
+      "kind": "stale-verification",
+      "key": "mission:destiny-plus",
+      "summary": "DESTINY+ (sun, planned): last verified 2026-10-31 (48 days ago)",
+      "details": {
+        "verified": "2026-10-31"
+      }
+    },
+    {
+      "kind": "stale-verification",
+      "key": "mission:escapade-blue",
+      "summary": "ESCAPADE Blue (mars, cruise): last verified 2026-10-31 (48 days ago)",
+      "details": {
+        "verified": "2026-10-31"
+      }
+    },
+    {
+      "kind": "stale-verification",
+      "key": "mission:escapade-gold",
+      "summary": "ESCAPADE Gold (mars, cruise): last verified 2026-10-31 (48 days ago)",
+      "details": {
+        "verified": "2026-10-31"
+      }
+    },
+    {
+      "kind": "stale-verification",
+      "key": "mission:euclid",
+      "summary": "Euclid (sun, active): last verified 2026-10-31 (48 days ago)",
+      "details": {
+        "verified": "2026-10-31",
+        "horizonsFetchedAt": "2026-12-18T06:51:27.429Z"
+      }
+    },
+    {
+      "kind": "stale-verification",
+      "key": "mission:europa-clipper",
+      "summary": "Europa Clipper (sun, cruise): last verified 2026-10-31 (48 days ago)",
+      "details": {
+        "verified": "2026-10-31",
+        "horizonsFetchedAt": "2026-12-18T06:51:27.429Z"
+      }
+    },
+    {
+      "kind": "stale-verification",
+      "key": "mission:exomars-tgo",
+      "summary": "ExoMars Trace Gas Orbiter (mars, active): last verified 2026-10-31 (48 days ago)",
+      "details": {
+        "verified": "2026-10-31",
+        "horizonsFetchedAt": "2026-12-18T06:51:27.429Z"
+      }
+    },
+    {
+      "kind": "stale-verification",
+      "key": "mission:hayabusa2",
+      "summary": "Hayabusa2 (Hayabusa2#) (sun, cruise): last verified 2026-10-31 (48 days ago)",
+      "details": {
+        "verified": "2026-10-31",
+        "horizonsFetchedAt": "2026-12-18T06:51:27.429Z",
+        "horizonsCoverageEnd": "2027-03-05T00:00:00.000Z"
+      }
+    },
+    {
+      "kind": "stale-verification",
+      "key": "mission:hera",
+      "summary": "Hera (sun, cruise): last verified 2026-10-31 (48 days ago)",
+      "details": {
+        "verified": "2026-10-31",
+        "horizonsFetchedAt": "2026-12-18T06:51:27.429Z",
+        "horizonsCoverageEnd": "2027-01-13T00:01:00.000Z"
+      }
+    },
+    {
+      "kind": "stale-verification",
+      "key": "mission:juice",
+      "summary": "JUICE (sun, cruise): last verified 2026-10-31 (48 days ago)",
+      "details": {
+        "verified": "2026-10-31",
+        "horizonsFetchedAt": "2026-12-18T06:51:27.429Z"
+      }
+    },
+    {
+      "kind": "stale-verification",
+      "key": "mission:juno",
+      "summary": "Juno (sun, active): last verified 2026-10-31 (48 days ago)",
+      "details": {
+        "verified": "2026-10-31",
+        "horizonsFetchedAt": "2026-12-18T06:51:27.429Z"
+      }
+    },
+    {
+      "kind": "stale-verification",
+      "key": "mission:lro",
+      "summary": "Lunar Reconnaissance Orbiter (LRO) (moon, active): last verified 2026-10-31 (48 days ago)",
+      "details": {
+        "verified": "2026-10-31",
+        "horizonsFetchedAt": "2026-12-18T06:51:27.429Z"
+      }
+    },
+    {
+      "kind": "stale-verification",
+      "key": "mission:jwst",
+      "summary": "James Webb Space Telescope (sun, active): last verified 2026-11-07 (41 days ago)",
+      "details": {
+        "verified": "2026-11-07",
+        "horizonsFetchedAt": "2026-12-18T06:51:27.429Z"
+      }
+    },
+    {
+      "kind": "stale-verification",
+      "key": "mission:lucy",
+      "summary": "Lucy (sun, cruise): last verified 2026-11-07 (41 days ago)",
+      "details": {
+        "verified": "2026-11-07",
+        "horizonsFetchedAt": "2026-12-18T06:51:27.429Z"
+      }
+    },
+    {
+      "kind": "stale-verification",
+      "key": "mission:mars-express",
+      "summary": "Mars Express (mars, active): last verified 2026-11-07 (41 days ago)",
+      "details": {
+        "verified": "2026-11-07",
+        "horizonsFetchedAt": "2026-12-18T06:51:27.429Z"
+      }
+    },
+    {
+      "kind": "stale-verification",
+      "key": "missions:deferred",
+      "summary": "40 more entries are due and deferred to next week (at most 15 per audit)",
+      "details": {
+        "deferred": [
+          "mission:mars-odyssey",
+          "mission:mro",
+          "mission:neo-surveyor",
+          "mission:new-horizons",
+          "mission:osiris-apex",
+          "mission:parker-solar-probe",
+          "mission:phobos",
+          "mission:psyche",
+          "mission:solar-1",
+          "mission:solar-orbiter",
+          "mission:stereo-a",
+          "earth-science:astrosat",
+          "earth-science:brite-austria",
+          "earth-science:brite-heweliusz",
+          "earth-science:brite-toronto",
+          "earth-science:chandra",
+          "earth-science:coriolis",
+          "earth-science:cryosat-2",
+          "earth-science:cses-1",
+          "earth-science:dampe",
+          "earth-science:fermi",
+          "earth-science:flying-laptop",
+          "mission:tianwen-2",
+          "mission:voyager-1",
+          "mission:voyager-2",
+          "earth-science:cassiope",
+          "earth-science:gcom-w",
+          "earth-science:hinode",
+          "earth-science:hubble",
+          "earth-science:insight-hxmt",
+          "earth-science:iris",
+          "earth-science:iss",
+          "earth-science:ixpe",
+          "earth-science:mms-1",
+          "earth-science:mms-2",
+          "earth-science:mms-3",
+          "earth-science:mms-4",
+          "earth-science:neossat",
+          "earth-science:nustar",
+          "earth-science:oco-2"
+        ]
+      }
+    },
+    {
+      "kind": "comet-candidate",
+      "key": "C/2026 P3",
+      "summary": "C/2026 P3 (SWAN): perihelion 2026-09-03, q 0.33 au, M1 14.3: add to catalog/comets.json if it is a good target (bright, or newsworthy)",
+      "details": {
+        "designation": "C/2026 P3",
+        "horizonsId": "DES=C/2026 P3;CAP;NOFRAG",
+        "qAu": 0.325,
+        "e": 0.9981,
+        "tpTdbJd": 2461287.19,
+        "m1": 14.3
+      }
+    },
+    {
+      "kind": "comet-candidate",
+      "key": "P/2026 N2",
+      "summary": "P/2026 N2: perihelion 2026-09-26, q 2.42 au, M1 9.2: add to catalog/comets.json if it is a good target (bright, or newsworthy)",
+      "details": {
+        "designation": "P/2026 N2",
+        "horizonsId": "DES=P/2026 N2;CAP;NOFRAG",
+        "qAu": 2.421,
+        "e": 0.2122,
+        "tpTdbJd": 2461309.72,
+        "m1": 9.2
+      }
+    },
+    {
+      "kind": "comet-candidate",
+      "key": "C/2026 AZ17",
+      "summary": "C/2026 AZ17 (Bok): perihelion 2026-11-23, q 2.47 au, M1 9.4: add to catalog/comets.json if it is a good target (bright, or newsworthy)",
+      "details": {
+        "designation": "C/2026 AZ17",
+        "horizonsId": "DES=C/2026 AZ17;CAP;NOFRAG",
+        "qAu": 2.473,
+        "e": 0.9619,
+        "tpTdbJd": 2461367.72,
+        "m1": 9.4
+      }
+    },
+    {
+      "kind": "comet-candidate",
+      "key": "C/2026 X2",
+      "summary": "C/2026 X2 (Liao-Gao): perihelion 2027-01-15, q 0.67 au, M1 15.5: add to catalog/comets.json if it is a good target (bright, or newsworthy)",
+      "details": {
+        "designation": "C/2026 X2",
+        "horizonsId": "DES=C/2026 X2;CAP;NOFRAG",
+        "qAu": 0.674,
+        "e": 0.9995,
+        "tpTdbJd": 2461421.06,
+        "m1": 15.5
+      }
+    },
+    {
+      "kind": "comet-candidate",
+      "key": "C/2026 W1",
+      "summary": "C/2026 W1 (Sun-Gao): perihelion 2026-12-08, q 0.67 au, M1 16.7: add to catalog/comets.json if it is a good target (bright, or newsworthy)",
+      "details": {
+        "designation": "C/2026 W1",
+        "horizonsId": "DES=C/2026 W1;CAP;NOFRAG",
+        "qAu": 0.673,
+        "e": 1.008,
+        "tpTdbJd": 2461382.93,
+        "m1": 16.7
+      }
+    }
+  ]
+}
