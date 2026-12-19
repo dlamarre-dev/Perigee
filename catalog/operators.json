@@ -427,6 +427,94 @@
     {
       "file": "starlink-g31-2",
       "reason": "Temporary per-launch post-deployment set (Starship Flight 15 / Starlink Group 31-2, launched 2026-11-13 from Starbase); satellites move into the main \"starlink\" supplemental set within weeks"
+    },
+    {
+      "file": "starlink-g15-21",
+      "reason": "Temporary per-launch pre-launch set for a Starlink mission not yet flown (planned 2026-12-20); superseded by a post-deployment set once it launches"
+    },
+    {
+      "file": "starlink-g15-21b1",
+      "reason": "Per-satellite backup pre-launch set within the Starlink G15-21 mission (planned 2026-12-20); superseded by a post-deployment set once it launches"
+    },
+    {
+      "file": "starlink-g15-21b2",
+      "reason": "Per-satellite backup pre-launch set within the Starlink G15-21 mission (planned 2026-12-20); superseded by a post-deployment set once it launches"
+    },
+    {
+      "file": "starlink-g15-21b3",
+      "reason": "Per-satellite backup pre-launch set within the Starlink G15-21 mission (planned 2026-12-20); superseded by a post-deployment set once it launches"
+    },
+    {
+      "file": "starlink-g15-21b4",
+      "reason": "Per-satellite backup pre-launch set within the Starlink G15-21 mission (planned 2026-12-20); superseded by a post-deployment set once it launches"
+    },
+    {
+      "file": "starlink-g15-21b5",
+      "reason": "Per-satellite backup pre-launch set within the Starlink G15-21 mission (planned 2026-12-20); superseded by a post-deployment set once it launches"
+    },
+    {
+      "file": "starlink-g15-21b6",
+      "reason": "Per-satellite backup pre-launch set within the Starlink G15-21 mission (planned 2026-12-20); superseded by a post-deployment set once it launches"
+    },
+    {
+      "file": "starlink-g15-21b7",
+      "reason": "Per-satellite backup pre-launch set within the Starlink G15-21 mission (planned 2026-12-20); superseded by a post-deployment set once it launches"
+    },
+    {
+      "file": "starlink-g15-21b8",
+      "reason": "Per-satellite backup pre-launch set within the Starlink G15-21 mission (planned 2026-12-20); superseded by a post-deployment set once it launches"
+    },
+    {
+      "file": "starlink-g15-21b9",
+      "reason": "Per-satellite backup pre-launch set within the Starlink G15-21 mission (planned 2026-12-20); superseded by a post-deployment set once it launches"
+    },
+    {
+      "file": "starlink-g15-21b10",
+      "reason": "Per-satellite backup pre-launch set within the Starlink G15-21 mission (planned 2026-12-20); superseded by a post-deployment set once it launches"
+    },
+    {
+      "file": "starlink-g31-3",
+      "reason": "Temporary per-launch pre-launch set for a Starlink mission not yet flown (planned 2026-12-20, Starship); superseded by a post-deployment set once it launches"
+    },
+    {
+      "file": "starlink-g31-3b1",
+      "reason": "Per-satellite backup pre-launch set within the Starlink G31-3 mission (planned 2026-12-20, Starship); superseded by a post-deployment set once it launches"
+    },
+    {
+      "file": "starlink-g31-3b2",
+      "reason": "Per-satellite backup pre-launch set within the Starlink G31-3 mission (planned 2026-12-20, Starship); superseded by a post-deployment set once it launches"
+    },
+    {
+      "file": "starlink-g31-3b3",
+      "reason": "Per-satellite backup pre-launch set within the Starlink G31-3 mission (planned 2026-12-20, Starship); superseded by a post-deployment set once it launches"
+    },
+    {
+      "file": "starlink-g31-3b4",
+      "reason": "Per-satellite backup pre-launch set within the Starlink G31-3 mission (planned 2026-12-20, Starship); superseded by a post-deployment set once it launches"
+    },
+    {
+      "file": "starlink-g31-3b5",
+      "reason": "Per-satellite backup pre-launch set within the Starlink G31-3 mission (planned 2026-12-20, Starship); superseded by a post-deployment set once it launches"
+    },
+    {
+      "file": "starlink-g31-3b6",
+      "reason": "Per-satellite backup pre-launch set within the Starlink G31-3 mission (planned 2026-12-20, Starship); superseded by a post-deployment set once it launches"
+    },
+    {
+      "file": "starlink-g31-3b7",
+      "reason": "Per-satellite backup pre-launch set within the Starlink G31-3 mission (planned 2026-12-20, Starship); superseded by a post-deployment set once it launches"
+    },
+    {
+      "file": "starlink-g31-3b8",
+      "reason": "Per-satellite backup pre-launch set within the Starlink G31-3 mission (planned 2026-12-20, Starship); superseded by a post-deployment set once it launches"
+    },
+    {
+      "file": "starlink-g31-3b9",
+      "reason": "Per-satellite backup pre-launch set within the Starlink G31-3 mission (planned 2026-12-20, Starship); superseded by a post-deployment set once it launches"
+    },
+    {
+      "file": "starlink-g31-3b10",
+      "reason": "Per-satellite backup pre-launch set within the Starlink G31-3 mission (planned 2026-12-20, Starship); superseded by a post-deployment set once it launches"
     }
   ],
   "nameRules": [
