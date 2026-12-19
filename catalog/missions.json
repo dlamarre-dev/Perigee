@@ -33,7 +33,7 @@
       "website": {
         "url": "https://science.nasa.gov/mission/lro/"
       },
-      "verified": "2026-10-31",
+      "verified": "2026-12-19",
       "sources": [
         "https://science.nasa.gov/mission/lro/",
         "https://ssd.jpl.nasa.gov/api/horizons_lookup.api?sstr=LRO&group=sct"
@@ -249,7 +249,7 @@
       "website": {
         "url": "https://www.nasa.gov/smallspacecraft/capstone/"
       },
-      "verified": "2026-12-12",
+      "verified": "2026-12-19",
       "sources": [
         "https://www.nasa.gov/technology/space-comms/nasas-capstone-completes-extended-mission-testing-lunar-technologies/",
         "https://advancedspace.com/advanced-spaces-resilient-capstone-mission-for-nasa-is-operating-at-the-moon-for-445-days-continues-to-transform-exploration-with-cutting-edge-technology/",
@@ -630,8 +630,8 @@
         "fr": "Mars Express, première mission de l'ESA vers une autre planète, étudie Mars de son sous-sol jusqu'à sa haute atmosphère, ainsi que ses deux lunes, Phobos et Deimos. Sa caméra livre des vues en relief des paysages, son radar sonde le sous-sol et ses spectromètres analysent l'air et les minéraux. Elle cherche notamment à retracer l'histoire de l'eau et à savoir si la jeune planète a pu abriter la vie."
       },
       "notes": {
-        "en": "In Mars orbit since 2003-12-25. ESA's Science Programme Committee endorsed a further extension in June 2026 (previously confirmed to 2026-12-31); a July 2026 conference abstract describes a proposed 2027–2029 extension with instruments in good technical condition. ESA image releases continue through October 2026.",
-        "fr": "En orbite martienne depuis le 2003-12-25. Le comité du programme scientifique de l'ESA a approuvé une nouvelle prolongation en juin 2026 (auparavant confirmée jusqu'au 2026-12-31) ; un résumé de conférence de juillet 2026 décrit une prolongation proposée pour 2027–2029, avec des instruments en bon état technique. Publications d'images par l'ESA jusqu'en octobre 2026."
+        "en": "In Mars orbit since 2003-12-25. ESA confirmed funding only through 2026-12-31 in its June 2026 extension round; a 2027–2029 extension (modelled on Rosetta's end-of-mission archiving) was proposed in a July 2026 conference abstract but had not been formally confirmed by the Science Programme Committee as of 2026-12-19. ESA continues to publish new imagery and science, including a flyover video of Aram Chaos (2026-12-16), a feature on the volcanic peak Tharsis Tholus (2026-11-18) and a study using Mars Express data and a weather model to explain the unusually elongated cloud at the volcano Arsia Mons (2026-10-07).",
+        "fr": "En orbite martienne depuis le 2003-12-25. L'ESA n'a confirmé le financement que jusqu'au 2026-12-31 lors de son cycle d'extension de juin 2026 ; une extension 2027–2029 (sur le modèle de l'archivage de fin de mission de Rosetta) a été proposée dans un résumé de conférence de juillet 2026, mais n'avait pas été formellement confirmée par le comité du programme scientifique au 2026-12-19. L'ESA continue de publier de nouvelles images et études, dont une vidéo de survol d'Aram Chaos (2026-12-16), un reportage sur le volcan Tharsis Tholus (2026-11-18) et une étude utilisant les données de Mars Express et un modèle météorologique pour expliquer le nuage anormalement allongé du volcan Arsia Mons (2026-10-07)."
       },
       "website": {
         "url": "https://www.esa.int/missions/about-us/directorates/science/mars-express"
@@ -639,7 +639,7 @@
       "model3d": {
         "url": "https://scifleet.esa.int/model/mars_express/"
       },
-      "verified": "2026-11-07",
+      "verified": "2026-12-19",
       "sources": [
         "https://www.esa.int/missions/about-us/directorates/science/mars-express",
         "https://www.esa.int/Science_Exploration/Space_Science/ESA_science_missions_get_green_light_for_new_discoveries",
@@ -731,7 +731,7 @@
       "model3d": {
         "url": "https://scifleet.esa.int/model/trace_gas_orbiter/"
       },
-      "verified": "2026-10-31",
+      "verified": "2026-12-19",
       "sources": [
         "https://www.esa.int/Enabling_Support/Operations/ExoMars_TGO_operations",
         "https://ssd.jpl.nasa.gov/api/horizons_lookup.api?sstr=TGO"
@@ -904,8 +904,8 @@
       "centralBody": "mars",
       "status": "cruise",
       "orbit": {
-        "en": "Currently on an Earth-proximity loiter trajectory near Sun–Earth L2; Earth flyby and trans-Mars injection planned November 2026, Mars arrival September 2027; science orbit ~170 × 8,400 km, 65° inclination (from mid-2028)",
-        "fr": "Actuellement en trajectoire d'attente près du point de Lagrange Soleil–Terre L2 ; survol de la Terre et injection vers Mars prévus en novembre 2026, arrivée à Mars en septembre 2027 ; orbite scientifique ~170 × 8 400 km, inclinaison 65° (à partir de mi-2028)"
+        "en": "Completed its Earth flyby and trans-Mars injection (TMI) burn on 2026-11-07; now in heliocentric cruise to Mars; Mars orbit insertion planned 2027-09-07; science orbit ~170 × 8,400 km, 65° inclination (from mid-2028)",
+        "fr": "A terminé son survol de la Terre et sa manœuvre d'injection vers Mars (TMI) le 2026-11-07 ; en croisière héliocentrique vers Mars ; insertion en orbite martienne prévue le 2027-09-07 ; orbite scientifique ~170 × 8 400 km, inclinaison 65° (à partir de mi-2028)"
       },
       "ephemeris": "none",
       "norad": 66451,
@@ -915,17 +915,18 @@
         "fr": "ESCAPADE Blue est l'une des deux petites sondes identiques, avec sa jumelle Gold, qui tourneront ensemble autour de Mars pour étudier l'action du vent solaire sur le champ magnétique morcelé de la planète. En mesurant en deux points à la fois, elles verront comment cet environnement spatial change d'une minute à l'autre et comment il arrache l'atmosphère. De quoi comprendre comment Mars, autrefois plus chaude et humide, est devenue froide."
       },
       "notes": {
-        "en": "Twin smallsats launched on the second New Glenn flight (NG-2). Not yet en route to Mars: TMI burns near Earth planned 2026-11-07 and 2026-11-09. A low-thrust TCM on one spacecraft in Dec 2025 was completed in Jan 2026.",
-        "fr": "Deux petits satellites lancés par le 2e vol de New Glenn (NG-2). Pas encore en route vers Mars : injections prévues les 7 et 9 novembre 2026. Une manœuvre à poussée insuffisante sur l'un des engins en déc. 2025 a été complétée en janv. 2026."
+        "en": "Twin smallsats launched on the second New Glenn flight (NG-2). Both completed Earth-flyby trans-Mars injection burns in November 2026 (2026-11-07 and 2026-11-09, roughly 9-minute burns at about 1,000 mi and 650 mi altitude) and are now in heliocentric cruise; NASA's own materials describe them only as the “first” and “second” spacecraft rather than by name (secondary sources associate the first burn with Blue). Mars orbit insertion is planned for 2027-09-07 and 2027-09-09, about two days apart. A low-thrust TCM on one spacecraft in Dec 2025 was completed in Jan 2026.",
+        "fr": "Deux petits satellites lancés par le 2e vol de New Glenn (NG-2). Les deux ont achevé leurs manœuvres d'injection vers Mars par survol terrestre en novembre 2026 (les 7 et 9 novembre 2026, combustions d'environ 9 minutes à environ 1 000 et 650 milles d'altitude) et sont désormais en croisière héliocentrique ; la NASA ne les désigne que comme la « première » et la « seconde » sonde, sans les nommer (des sources secondaires associent la première manœuvre à Blue). L'insertion en orbite martienne est prévue les 2027-09-07 et 2027-09-09, à environ deux jours d'intervalle. Une manœuvre à poussée insuffisante sur l'un des engins en déc. 2025 a été complétée en janv. 2026."
       },
       "website": {
         "url": "https://science.nasa.gov/mission/escapade/"
       },
-      "verified": "2026-10-31",
+      "verified": "2026-12-19",
       "sources": [
         "https://science.nasa.gov/mission/escapade/",
         "https://science.nasa.gov/blogs/escapade/",
-        "https://en.wikipedia.org/wiki/ESCAPADE"
+        "https://en.wikipedia.org/wiki/ESCAPADE",
+        "https://science.nasa.gov/science-research/heliophysics/nasas-escapade-completes-powered-earth-flybys-now-en-route-to-mars/"
       ]
     },
     {
@@ -940,8 +941,8 @@
       "centralBody": "mars",
       "status": "cruise",
       "orbit": {
-        "en": "Same as Blue: loiter near Sun–Earth L2, TMI November 2026, Mars arrival September 2027; science orbit ~170 × 8,400 km, 65° inclination",
-        "fr": "Identique à Blue : attente près de L2 Soleil–Terre, injection vers Mars en novembre 2026, arrivée en septembre 2027 ; orbite scientifique ~170 × 8 400 km, inclinaison 65°"
+        "en": "Completed its Earth flyby and trans-Mars injection (TMI) burn on 2026-11-09; now in heliocentric cruise to Mars; Mars orbit insertion planned 2027-09-09; science orbit ~170 × 8,400 km, 65° inclination",
+        "fr": "A terminé son survol de la Terre et sa manœuvre d'injection vers Mars (TMI) le 2026-11-09 ; en croisière héliocentrique vers Mars ; insertion en orbite martienne prévue le 2027-09-09 ; orbite scientifique ~170 × 8 400 km, inclinaison 65°"
       },
       "ephemeris": "none",
       "norad": 66452,
@@ -951,14 +952,18 @@
         "fr": "ESCAPADE Gold est l'une des deux petites sondes identiques, avec sa jumelle Blue, qui tourneront ensemble autour de Mars pour étudier l'action du vent solaire sur le champ magnétique morcelé de la planète. En mesurant en deux points à la fois, elles verront comment cet environnement spatial change d'une minute à l'autre et comment il arrache l'atmosphère. De quoi comprendre comment Mars, autrefois plus chaude et humide, est devenue froide."
       },
       "notes": {
-        "en": "Twin of Blue. In science campaign B their apoapses diverge (Blue ~7,000 km, Gold ~10,000 km).",
-        "fr": "Jumeau de Blue. En campagne scientifique B, apoapsides différentes (Blue ~7 000 km, Gold ~10 000 km)."
+        "en": "Twin of Blue: see Blue's entry for the shared trans-Mars injection (November 2026) and Mars-arrival timeline (September 2027). In science campaign B their apoapses diverge (Blue ~7,000 km, Gold ~10,000 km).",
+        "fr": "Jumeau de Blue : voir sa fiche pour l'injection vers Mars commune (novembre 2026) et le calendrier d'arrivée à Mars (septembre 2027). En campagne scientifique B, apoapsides différentes (Blue ~7 000 km, Gold ~10 000 km)."
       },
       "website": {
         "url": "https://science.nasa.gov/mission/escapade/"
       },
-      "verified": "2026-10-31",
-      "sources": ["https://science.nasa.gov/mission/escapade/", "https://en.wikipedia.org/wiki/ESCAPADE"]
+      "verified": "2026-12-19",
+      "sources": [
+        "https://science.nasa.gov/mission/escapade/",
+        "https://en.wikipedia.org/wiki/ESCAPADE",
+        "https://science.nasa.gov/science-research/heliophysics/nasas-escapade-completes-powered-earth-flybys-now-en-route-to-mars/"
+      ]
     },
     {
       "id": "mmx",
@@ -1880,7 +1885,7 @@
       },
       "lowOrbit": false,
       "color": "#b8ab9c",
-      "verified": "2026-10-31",
+      "verified": "2026-12-19",
       "sources": [
         "https://ssd.jpl.nasa.gov/sats/phys_par/",
         "https://ssd.jpl.nasa.gov/api/horizons_lookup.api?sstr=Deimos"
@@ -2044,18 +2049,19 @@
         "fr": "Juno étudie Jupiter pour comprendre comment la plus grande planète s'est formée et a évolué, car elle a conservé une grande partie de la matière des débuts du Système solaire. Depuis une orbite polaire, elle mesure sa gravité et son champ magnétique pour sonder son intérieur et son noyau, et étudie l'eau et l'ammoniac de son atmosphère, ses cyclones polaires et ses aurores. Sa mission étendue observe aussi Ganymède, Europe, Io et les anneaux ténus."
       },
       "notes": {
-        "en": "Still operating in 2026: imaged the inner moon Thebe on 2026-05-01. Mission status was uncertain in late 2025 (FY2026 budget request zeroed it; first extension ended 2025-09-30). Wikipedia states a 3-year second extended mission began October 2025 (to ~September 2028) and that no deorbit is planned; NASA's mission page still shows the old 'through September 2025' text. No deliberate plunge into Jupiter is announced.",
-        "fr": "Toujours en service en 2026 : image de la lune interne Thébé le 2026-05-01. Statut incertain fin 2025 (financement supprimé dans la demande budgétaire FY2026 ; première extension terminée le 2025-09-30). Wikipédia indique une deuxième mission étendue de 3 ans depuis octobre 2025 (jusqu'à ~septembre 2028) sans désorbitation prévue ; la page NASA affiche encore « jusqu'en septembre 2025 ». Aucune plongée volontaire dans Jupiter n'est annoncée."
+        "en": "Still operating in 2026: imaged the inner moon Thebe on 2026-05-01. Mission status was uncertain in late 2025 (FY2026 budget request zeroed it; first extension ended 2025-09-30). Wikipedia states a 3-year second extended mission began October 2025 (to ~September 2028) and that no deorbit is planned; NASA's mission page still shows the old 'through September 2025' text. No deliberate plunge into Jupiter is announced. A 2026 EPSC conference abstract lists perijove PJ90 on 2026-12-16, with further perijoves planned through PJ98 (2027-09-03), confirming operations continue well past NASA's still unrevised public ‘through September 2025’ text.",
+        "fr": "Toujours en service en 2026 : image de la lune interne Thébé le 2026-05-01. Statut incertain fin 2025 (financement supprimé dans la demande budgétaire FY2026 ; première extension terminée le 2025-09-30). Wikipédia indique une deuxième mission étendue de 3 ans depuis octobre 2025 (jusqu'à ~septembre 2028) sans désorbitation prévue ; la page NASA affiche encore « jusqu'en septembre 2025 ». Aucune plongée volontaire dans Jupiter n'est annoncée. Un résumé de conférence EPSC 2026 mentionne le périjove PJ90 le 2026-12-16, avec d'autres périjoves prévus jusqu'à PJ98 (2027-09-03), confirmant que la mission se poursuit bien au-delà du texte « jusqu'en septembre 2025 » encore affiché par la NASA."
       },
       "website": {
         "url": "https://science.nasa.gov/mission/juno/"
       },
-      "verified": "2026-10-31",
+      "verified": "2026-12-19",
       "sources": [
         "https://science.nasa.gov/photojournal/nasas-juno-misson-captures-jupiter-moon-thebe/",
         "https://science.nasa.gov/mission/juno/",
         "https://en.wikipedia.org/wiki/Juno_(spacecraft)",
-        "https://ssd.jpl.nasa.gov/api/horizons_lookup.api?sstr=Juno"
+        "https://ssd.jpl.nasa.gov/api/horizons_lookup.api?sstr=Juno",
+        "https://meetingorganizer.copernicus.org/EPSC2026/EPSC2026-852.html"
       ]
     },
     {
@@ -2238,7 +2244,7 @@
       "model3d": {
         "url": "https://scifleet.esa.int/model/juice/"
       },
-      "verified": "2026-10-31",
+      "verified": "2026-12-19",
       "sources": [
         "https://www.esa.int/Science_Exploration/Space_Science/Juice/Juice_to_fly_past_Earth_for_third_gravity_assist",
         "https://ssd.jpl.nasa.gov/api/horizons_lookup.api?sstr=JUICE"
@@ -2256,13 +2262,8 @@
       "centralBody": "sun",
       "status": "cruise",
       "phase": {
-        "en": "Cruise to Jupiter, arrival April 2030",
-        "fr": "Croisière vers Jupiter, arrivée en avril 2030"
-      },
-      "nextEvent": {
-        "en": "Earth gravity assist",
-        "fr": "Assistance gravitationnelle de la Terre",
-        "date": "2026-12-03"
+        "en": "Cruise to Jupiter; completed Earth gravity assist 2026-12-03; arrival April 2030",
+        "fr": "Croisière vers Jupiter ; assistance gravitationnelle de la Terre réalisée le 2026-12-03 ; arrivée en avril 2030"
       },
       "ephemeris": "horizons",
       "horizonsId": "-159",
@@ -2277,13 +2278,13 @@
         "fr": "Europa Clipper doit déterminer si Europe, une lune de Jupiter, réunit des conditions favorables à la vie. Sous sa carapace de glace se trouve un océan salé qui pourrait contenir plus de deux fois plus d'eau que tous les océans terrestres. Au fil de 49 survols rapprochés, ses neuf instruments et une expérience de gravité étudieront la glace, l'océan, la composition et la géologie de cette lune."
       },
       "notes": {
-        "en": "Mars flyby 2025-03-01. The Earth flyby (~3,200 km) also allows the only post-launch absolute magnetometer calibration. 49 Europa flybys planned.",
-        "fr": "Survol de Mars le 2025-03-01. Le survol de la Terre (~3 200 km) permet aussi la seule calibration absolue du magnétomètre après le lancement. 49 survols d'Europe prévus."
+        "en": "Mars flyby 2025-03-01. Performed its Earth gravity-assist flyby on 2026-12-03 as planned, bending its trajectory toward Jupiter while saving propellant; the spacecraft imaged Earth (including a crescent view and an infrared image) during the flyby, and ground observatories imaged the spacecraft in turn. This was also the only post-launch absolute magnetometer calibration. All nine science instruments and the gravity experiment are expected to operate together on every Europa flyby once the spacecraft reaches Jupiter in April 2030; 49 Europa flybys are planned.",
+        "fr": "Survol de Mars le 2025-03-01. A réalisé son survol d'assistance gravitationnelle de la Terre le 2026-12-03 comme prévu, infléchissant sa trajectoire vers Jupiter tout en économisant du propergol ; la sonde a photographié la Terre (dont une vue en croissant et une image infrarouge) pendant le survol, et des observatoires au sol ont photographié la sonde en retour. Ce survol a aussi permis la seule calibration absolue du magnétomètre après le lancement. Les neuf instruments scientifiques et l'expérience de gravité devraient fonctionner ensemble à chaque survol d'Europe une fois la sonde arrivée à Jupiter en avril 2030 ; 49 survols d'Europe sont prévus."
       },
       "website": {
         "url": "https://science.nasa.gov/mission/europa-clipper/"
       },
-      "verified": "2026-10-31",
+      "verified": "2026-12-19",
       "sources": [
         "https://science.nasa.gov/mission/europa-clipper/",
         "https://ssd.jpl.nasa.gov/api/horizons_lookup.api?sstr=Europa%20Clipper"
@@ -2369,7 +2370,7 @@
       "website": {
         "url": "https://science.nasa.gov/mission/lucy/"
       },
-      "verified": "2026-11-07",
+      "verified": "2026-12-19",
       "sources": [
         "https://science.nasa.gov/blogs/lucy/2026/10/28/nasas-lucy-reaches-trojan-asteroid-region-5-years-after-launch/",
         "https://science.nasa.gov/blogs/lucy/2026/08/06/nasas-lucy-begins-camera-tests-ahead-of-2027-trojan-flybys/",
@@ -2433,15 +2434,15 @@
       "country": "eu",
       "launchDate": "2024-10-07",
       "centralBody": "sun",
-      "status": "cruise",
+      "status": "active",
       "phase": {
-        "en": "Final approach to Didymos-Dimorphos",
-        "fr": "Approche finale de Didymos-Dimorphos"
+        "en": "At Didymos-Dimorphos, early characterisation phase",
+        "fr": "À Didymos-Dimorphos, phase de caractérisation précoce"
       },
       "nextEvent": {
-        "en": "Arrival at the Didymos binary asteroid",
-        "fr": "Arrivée à l'astéroïde double Didymos",
-        "date": "2026-11"
+        "en": "Detailed characterisation phase (~20 km) and deployment of the CubeSats Milani and Juventas",
+        "fr": "Phase de caractérisation détaillée (~20 km) et largage des CubeSats Milani et Juventas",
+        "date": "2026-12"
       },
       "ephemeris": "horizons",
       "horizonsId": "-91",
@@ -2456,19 +2457,21 @@
         "fr": "Hera est la mission européenne de défense planétaire. Elle étudie l'astéroïde double Didymos et sa petite lune Dimorphos, que la sonde DART de la NASA a percutée volontairement pour modifier son orbite, afin de mesurer en détail les effets de l'impact. L'expérience de DART devient ainsi une technique bien comprise et reproductible pour dévier un astéroïde dangereux. Hera est aussi la première sonde à visiter un astéroïde double et teste la navigation autonome près des astéroïdes."
       },
       "notes": {
-        "en": "ESA targets arrival in November 2026, a month earlier than planned (an older ESA ops page mentions an 'impulsive rendezvous' in October 2026). Second deep-space manoeuvre March 2026 (367 m/s). Six-month survey of DART's impact aftermath; releases CubeSats Milani and Juventas.",
-        "fr": "L'ESA vise une arrivée en novembre 2026, un mois plus tôt que prévu (une page ESA plus ancienne mentionne un « rendez-vous impulsif » en octobre 2026). Deuxième manœuvre en espace lointain en mars 2026 (367 m/s). Étude de six mois des suites de l'impact de DART ; largage des CubeSats Milani et Juventas."
+        "en": "Arrived at the Didymos-Dimorphos binary asteroid system in November 2026, about a month earlier than planned. Since then it has flown safety-first “rectangular” orbits roughly 25–30 km from the pair (gravity there is tens of thousands of times weaker than Earth's), and has returned its first images, which clearly show DART's 2022 impact crater on Dimorphos; the six-month survey of the impact's aftermath is now underway. ESA plans to move the spacecraft to about 20 km for a more detailed characterisation phase and to deploy the CubeSats Milani and Juventas in the coming months; neither had been released as of late November 2026. Second deep-space manoeuvre March 2026 (367 m/s).",
+        "fr": "Arrivée dans le système binaire Didymos-Dimorphos en novembre 2026, environ un mois plus tôt que prévu. Depuis, la sonde a suivi des orbites « rectangulaires » prudentes à environ 25 à 30 km de la paire d'astéroïdes (la gravité y est des dizaines de milliers de fois plus faible que sur Terre), et a renvoyé ses premières images, qui montrent clairement le cratère d'impact de DART (2022) sur Dimorphos ; l'étude de six mois des suites de l'impact est en cours. L'ESA prévoit de rapprocher la sonde à environ 20 km pour une phase de caractérisation plus détaillée et de larguer les CubeSats Milani et Juventas dans les mois à venir ; aucun des deux n'avait été libéré fin novembre 2026. Deuxième manœuvre en espace lointain en mars 2026 (367 m/s)."
       },
       "website": {
         "url": "https://www.esa.int/missions/about-us/directorates/operations/space-safety/hera"
       },
-      "verified": "2026-10-31",
+      "verified": "2026-12-19",
       "sources": [
         "https://www.esa.int/Space_Safety/Hera/ESA_s_Hera_targets_early_arrival_at_Didymos_asteroids",
         "https://www.esa.int/Enabling_Support/Operations/Hera_operations",
         "https://www.esa.int/Space_Safety/Hera/Hera_on_course_for_asteroid_rendezvous",
         "https://en.wikipedia.org/wiki/Hera_(space_mission)",
-        "https://ssd.jpl.nasa.gov/api/horizons_lookup.api?sstr=Hera"
+        "https://ssd.jpl.nasa.gov/api/horizons_lookup.api?sstr=Hera",
+        "https://www.esa.int/articles/hera-spacecraft-in-rectangular-orbit-around-target-asteroids",
+        "https://www.dlr.de/en/latest/news/2026/asteroid-defence-hera-spacecraft-reaches-its-destination"
       ]
     },
     {
@@ -2541,13 +2544,13 @@
         "fr": "Hayabusa2 a exploré l'astéroïde carboné Ryugu et en a rapporté des échantillons sur Terre, pour comprendre la formation du Système solaire et l'origine de l'eau terrestre et des molécules organiques liées à la vie. Sa mission étendue, Hayabusa2#, utilise le carburant restant pour survoler l'astéroïde Torifune, une répétition de défense planétaire, puis rejoindre 1998 KY26, un minuscule astéroïde d'environ 11 m qui tourne sur lui-même en 5 minutes environ."
       },
       "notes": {
-        "en": "Flew past asteroid Torifune (2001 CC21) on 2026-07-05 at ~400 m, the closest flyby of any Solar System body; first laser ranging during an asteroid flyby. Earth swing-bys 2027 and 2028.",
-        "fr": "Survol de l'astéroïde Torifune (2001 CC21) le 2026-07-05 à ~400 m, le survol le plus rapproché d'un corps du Système solaire ; première télémétrie laser lors d'un survol d'astéroïde. Assistances gravitationnelles de la Terre en 2027 et 2028."
+        "en": "Flew past asteroid Torifune (2001 CC21) on 2026-07-05 at ~400 m, the closest flyby of any Solar System body; first laser ranging during an asteroid flyby. Earth swing-bys 2027 and 2028. About half of its xenon ion-engine propellant remained as of mid-2026 for the roughly 11-year extended mission (JAXA).",
+        "fr": "Survol de l'astéroïde Torifune (2001 CC21) le 2026-07-05 à ~400 m, le survol le plus rapproché d'un corps du Système solaire ; première télémétrie laser lors d'un survol d'astéroïde. Assistances gravitationnelles de la Terre en 2027 et 2028. Environ la moitié de son ergol au xénon pour les moteurs ioniques restait disponible mi-2026 pour cette mission étendue d'environ 11 ans (JAXA)."
       },
       "website": {
         "url": "https://www.hayabusa2.jaxa.jp/en/"
       },
-      "verified": "2026-10-31",
+      "verified": "2026-12-19",
       "sources": [
         "https://global.jaxa.jp/press/2026/07/20260730-1_e.html",
         "https://www.isas.jaxa.jp/en/missions/spacecraft/current/hayabusa2.html",
@@ -2668,17 +2671,18 @@
         "fr": "Webb est le plus grand télescope spatial infrarouge jamais construit, conçu pour remonter jusqu'aux premières étoiles et galaxies apparues après le Big Bang. Il étudie la naissance des galaxies, des étoiles et des systèmes planétaires, et analyse l'atmosphère de planètes tournant autour d'autres étoiles, y compris des mondes peut-être propices à la vie. Il prolonge les découvertes de Hubble."
       },
       "notes": {
-        "en": "Arrived at L2 2022-01-24; science since July 2022. Cycle 5 began July 2026 (STScI). ESA extended its Webb participation in June 2026.",
-        "fr": "Arrivé en L2 le 2022-01-24 ; science depuis juillet 2022. Cycle 5 commencé en juillet 2026 (STScI). L'ESA a prolongé sa participation à Webb en juin 2026."
+        "en": "Arrived at L2 2022-01-24; science since July 2022. Cycle 5 began July 2026 (STScI). ESA extended its Webb participation in June 2026. STScI reported in December 2026 that Cycle 5 observations are wrapping up, with Cycle 6 planning to be discussed at the 249th American Astronomical Society meeting (2027-01-10 to 2027-01-14).",
+        "fr": "Arrivé en L2 le 2022-01-24 ; science depuis juillet 2022. Cycle 5 commencé en juillet 2026 (STScI). L'ESA a prolongé sa participation à Webb en juin 2026. Le STScI a indiqué en décembre 2026 que les observations du cycle 5 touchent à leur fin, la planification du cycle 6 devant être discutée lors du 249e congrès de l'American Astronomical Society (du 2027-01-10 au 2027-01-14)."
       },
       "website": {
         "url": "https://science.nasa.gov/mission/webb/"
       },
-      "verified": "2026-11-07",
+      "verified": "2026-12-19",
       "sources": [
         "https://science.nasa.gov/mission/webb/",
         "https://www.esa.int/Science_Exploration/Space_Science/ESA_science_missions_get_green_light_for_new_discoveries",
-        "https://ssd.jpl.nasa.gov/api/horizons_lookup.api?sstr=JWST"
+        "https://ssd.jpl.nasa.gov/api/horizons_lookup.api?sstr=JWST",
+        "https://www.stsci.edu/jwst"
       ]
     },
     {
@@ -2697,9 +2701,9 @@
         "fr": "Relevé grand champ au point L2 Soleil-Terre"
       },
       "nextEvent": {
-        "en": "Data Release 1 - Foundation (~1,900 deg²)",
-        "fr": "Publication DR1-Foundation (~1 900 deg²)",
-        "date": "2026-11"
+        "en": "Complete Data Release 1 (galaxy clustering and weak lensing)",
+        "fr": "Publication complète du DR1 (regroupement de galaxies et lentille gravitationnelle faible)",
+        "date": "2027-06"
       },
       "ephemeris": "horizons",
       "horizonsId": "-680",
@@ -2714,8 +2718,8 @@
         "fr": "Euclid enquête sur l'énergie noire et la matière noire, les composantes mystérieuses qui forment l'essentiel de l'Univers. Il cartographie des milliards de galaxies sur plus d'un tiers du ciel, en remontant environ 10 milliards d'années dans le passé, pour suivre la croissance des grandes structures et l'évolution de l'expansion de l'Univers. Il teste ainsi le comportement de la gravité aux plus grandes échelles."
       },
       "notes": {
-        "en": "Quick release Q2 (Galactic Bulge) on 2026-06-24; complete DR1 mid-2027. Still in its prime science phase (not part of the June 2026 extension round).",
-        "fr": "Publication rapide Q2 (bulbe galactique) le 2026-06-24 ; DR1 complète mi-2027. Toujours en phase scientifique nominale (hors du cycle d'extension de juin 2026)."
+        "en": "ESA released the first stage of Data Release 1 (DR1-Foundation) on 2026-11-12: raw data, calibrated images, catalogues and spectra for about 1,900 deg² of sky, covering more than 900 million galaxies from roughly 13 months of observations, including about 15,000 strong-gravitational-lens candidates. Higher-level science products for galaxy clustering and weak lensing are expected in the complete DR1, still targeted for mid-2027. Still in its prime science phase (not part of the June 2026 extension round).",
+        "fr": "L'ESA a publié le premier volet de la Data Release 1 (DR1-Foundation) le 2026-11-12 : données brutes, images calibrées, catalogues et spectres sur environ 1 900 deg² du ciel, couvrant plus de 900 millions de galaxies à partir d'environ 13 mois d'observations, dont environ 15 000 candidats de lentille gravitationnelle forte. Les produits scientifiques plus élaborés (regroupement de galaxies, lentille faible) sont attendus dans le DR1 complet, toujours visé pour mi-2027. Toujours en phase scientifique nominale (hors du cycle d'extension de juin 2026)."
       },
       "website": {
         "url": "https://www.esa.int/missions/about-us/directorates/science/euclid"
@@ -2723,9 +2727,10 @@
       "model3d": {
         "url": "https://scifleet.esa.int/model/euclid/"
       },
-      "verified": "2026-10-31",
+      "verified": "2026-12-19",
       "sources": [
         "https://www.cosmos.esa.int/web/euclid/dr1-timeline",
+        "https://www.cosmos.esa.int/web/euclid/data-release-dr1",
         "https://www.esa.int/Science_Exploration/Space_Science/ESA_science_missions_get_green_light_for_new_discoveries",
         "https://ssd.jpl.nasa.gov/api/horizons_lookup.api?sstr=Euclid"
       ]
@@ -3037,14 +3042,17 @@
         "fr": "DESTINY+ est une mission technologique et scientifique de la JAXA. Elle doit démontrer la propulsion électrique et des techniques de survol à grande vitesse capables de rendre l'exploration lointaine moins coûteuse et plus fréquente, puis survoler l'astéroïde Phaéton, à l'origine des étoiles filantes des Géminides, pour le photographier. Son analyseur de poussières, fourni par l'Allemagne, étudiera la poussière interplanétaire qui apporte carbone et matière organique sur Terre."
       },
       "notes": {
-        "en": "Moved from Epsilon S (2025) to H3 (FY2028) after the 2023 Epsilon S motor test failure. Phaethon flyby FY2030; Apophis observation 2029 also planned.",
-        "fr": "Passée d'Epsilon S (2025) à H3 (exercice 2028) après l'échec d'essai moteur d'Epsilon S en 2023. Survol de Phaéton en exercice 2030 ; observation d'Apophis en 2029 aussi prévue."
+        "en": "Moved from Epsilon S (2025) to H3 (FY2028) after the 2023 Epsilon S motor test failure. Phaethon flyby FY2030; Apophis observation 2029 also planned. DLR formally handed over the flight-model Dust Analyzer (DDA) instrument to JAXA on 2026-05-28, ahead of the planned FY2028 launch.",
+        "fr": "Passée d'Epsilon S (2025) à H3 (exercice 2028) après l'échec d'essai moteur d'Epsilon S en 2023. Survol de Phaéton en exercice 2030 ; observation d'Apophis en 2029 aussi prévue. Le DLR a officiellement remis le modèle de vol de l'instrument Dust Analyzer (DDA) à la JAXA le 2026-05-28, en vue du lancement prévu à l'exercice 2028."
       },
       "website": {
         "url": "https://destiny.isas.jaxa.jp/"
       },
-      "verified": "2026-10-31",
-      "sources": ["https://destiny.isas.jaxa.jp/2024-10-15-15-26"]
+      "verified": "2026-12-19",
+      "sources": [
+        "https://destiny.isas.jaxa.jp/2024-10-15-15-26",
+        "https://www.dlr.de/en/latest/news/2026/destiny-dust-analyzer-understanding-the-formation-of-the-solar-system-through-cosmic-dust"
+      ]
     },
     {
       "id": "comet-interceptor",
