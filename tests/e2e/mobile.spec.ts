@@ -51,7 +51,7 @@ test('speed select drives the clock', async ({ page }) => {
   await expect(page).toHaveURL(/rate=10000(?!0)/);
 });
 
-test('panels are bottom sheets above the time bar, one at a time', async ({ page }) => {
+test('panels are bottom sheets above the time bar, one expanded at a time', async ({ page }) => {
   await page.goto(`./?lang=en&view=solar&${FROZEN}`);
   await page.getByRole('button', { name: 'Menu' }).click();
   await page.getByRole('button', { name: 'Missions' }).click();
@@ -66,12 +66,39 @@ test('panels are bottom sheets above the time bar, one at a time', async ({ page
   await list.locator('button[data-planet="jupiter"]').click();
   const info = page.locator('aside.info:visible');
   await expect(info.locator('.panel-title')).toHaveText('Jupiter');
-  await expect(list).toBeHidden();
+  // The mission list stays, collapsed under the details stacked above it.
+  await expect(list).toBeVisible();
+  await expect(list).toHaveClass(/collapsed/);
+  await expect(info).not.toHaveClass(/collapsed/);
+  const stacked = async (): Promise<boolean> => {
+    const [a, b] = [await info.boundingBox(), await list.boundingBox()];
+    return !!a && !!b && a.y + a.height <= b.y;
+  };
+  await expect.poll(stacked).toBe(true);
 
-  // The grab bar collapses the sheet to its first lines.
-  const before = (await info.boundingBox())?.height ?? 0;
+  // Collapsed, a sheet's content does not act: a tap on its first lines expands it, and the other one collapses.
+  await list.locator('.panel-body').tap({ position: { x: 20, y: 40 } });
+  await expect(list).not.toHaveClass(/collapsed/);
+  await expect(info).toHaveClass(/collapsed/);
+  await expect(info.locator('.panel-title')).toHaveText('Jupiter');
+  await expect.poll(stacked).toBe(true);
+
+  // Another object picked from the list expands its details again.
+  await list.locator('button[data-planet="saturn"]').click();
+  await expect(info.locator('.panel-title')).toHaveText('Saturn');
+  await expect(info).not.toHaveClass(/collapsed/);
+  await expect(list).toHaveClass(/collapsed/);
+
+  // The grab bars switch them too.
+  await list.locator('.sheet-grab').click();
+  await expect(info).toHaveClass(/collapsed/);
   await info.locator('.sheet-grab').click();
-  await expect.poll(async () => (await info.boundingBox())?.height ?? 0).toBeLessThan(before);
+  await expect(info).not.toHaveClass(/collapsed/);
+  await expect(list).toHaveClass(/collapsed/);
+
+  // Closing the details gives the room back to the list.
+  await info.getByRole('button', { name: 'Close' }).click();
+  await expect(list).not.toHaveClass(/collapsed/);
 });
 
 test('a tapped button does not stay highlighted, and the bars are not selectable text', async ({ page }) => {

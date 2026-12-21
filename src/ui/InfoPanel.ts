@@ -9,6 +9,7 @@ import {
   h,
   panelToggle,
   scrollPanelToTop,
+  releaseSheets,
   setPanelCollapsed,
   setText,
   sidePanel,
@@ -88,13 +89,15 @@ export class InfoPanel {
   }
 
   show(object: SatObject | undefined, focus = false): void {
-    // A newly selected object opens the sheet fully (phones).
-    if (object !== this.object) {
-      setPanelCollapsed(this.element, false);
-      scrollPanelToTop(this.element);
-    }
+    const changed = object !== this.object;
     this.object = object;
     this.element.hidden = !object;
+    // A newly selected object opens the sheet fully (phones).
+    if (changed) {
+      if (object) setPanelCollapsed(this.element, false);
+      scrollPanelToTop(this.element);
+    }
+    if (!object) releaseSheets(this.element);
     this.render();
     if (object && focus) this.title.focus();
   }

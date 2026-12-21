@@ -2592,11 +2592,17 @@ body.music-open .altimeter {
     );
   }
 
+  /* The bar takes 8 px of the layout, as before, but its button reaches 32 px further down over the body's top
+     padding and the middle of its first line: a 40 px target for a thumb, clear of the header's Close button on the
+     right. */
   .sheet-grab {
     display: block;
     position: relative;
-    width: 100%;
-    height: 24px;
+    z-index: 1;
+    flex: none;
+    width: 60%;
+    height: 40px;
+    margin: 0 auto -32px;
     padding: 0;
     border: 0;
     background: none;
@@ -2627,8 +2633,23 @@ body.music-open .altimeter {
     overflow: hidden;
   }
 
-  /* One sheet at a time: a selection's details (or the open player) replace the list. */
-  body:has(.info:not([hidden])) .filters,
+  /* The selection's sheet stacks above the mission (or filter) sheet when the menu shows it; only one of them is
+     expanded at a time (src/ui/dom.ts). The shell publishes the lower sheet's height (--lower-sheet-h). */
+  body:has(.side-panel.filters:not([hidden])) .side-panel.info {
+    bottom: calc(var(--timebar-space, 104px) + 2 * var(--gutter) + var(--lower-sheet-h, 0px));
+  }
+
+  body:has(.side-panel.filters:not([hidden])) .side-panel.info:not(.collapsed) {
+    max-height: min(
+      45dvh,
+      calc(
+        100dvh - var(--toolbar-bottom, 70px) - var(--timebar-space, 104px) - 3 * var(--gutter) -
+          var(--lower-sheet-h, 0px)
+      )
+    );
+  }
+
+  /* The open player replaces the sheets. */
   body.music-open .side-panel {
     display: none;
   }

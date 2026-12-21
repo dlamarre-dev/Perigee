@@ -23,7 +23,27 @@ export function h<K extends keyof HTMLElementTagNameMap>(
 export function sidePanel(attrs: Attrs, children: readonly Child[]): HTMLElement {
   // Grab bar, shown on phones only (CSS): collapses the bottom sheet to its first lines and back.
   const grab = panelToggle('sheet-grab');
-  return h('aside', attrs, [grab, h('div', { class: 'panel-body' }, children)]);
+  const body = h('div', { class: 'panel-body' }, children);
+  const panel = h('aside', attrs, [grab, body]);
+  // A collapsed sheet only shows its first lines: a tap on them (a link, an image, a list entry) expands the sheet
+  // instead of acting, except on the header's buttons (close). Its content works once the sheet is open.
+  body.addEventListener(
+    'click',
+    (e) => {
+      if (!panel.classList.contains('collapsed') || !isPhoneSheets()) return;
+      if ((e.target as Element).closest('.panel-actions')) return;
+      e.preventDefault();
+      e.stopPropagation();
+      setPanelCollapsed(panel, false);
+    },
+    { capture: true },
+  );
+  return panel;
+}
+
+/** Phone portrait layout, where side panels are bottom sheets (as in styles.css and src/app/main.ts). */
+function isPhoneSheets(): boolean {
+  return window.matchMedia('(max-width: 640px)').matches;
 }
 
 /** Brings a side panel's scrolling body back to its top (another object shown). */
@@ -52,8 +72,32 @@ export function panelToggle(className: string): HTMLButtonElement {
   return button;
 }
 
-/** Collapses or expands `panel`, keeping its toggles' state in step. */
+/**
+ * Collapses or expands `panel`, keeping its toggles' state in step. On phones, where the mission (or filter) sheet
+ * and the selection's sheet are stacked, only one is expanded at a time: expanding a shown sheet collapses the
+ * other, which expands again when this one goes away (`releaseSheets`).
+ */
 export function setPanelCollapsed(panel: HTMLElement, collapsed: boolean): void {
+  applyCollapsed(panel, collapsed);
+  if (collapsed || panel.hidden || !isPhoneSheets()) return;
+  delete panel.dataset['sheetYielded'];
+  for (const other of document.querySelectorAll<HTMLElement>('.side-panel')) {
+    if (other === panel || other.hidden || other.classList.contains('collapsed')) continue;
+    applyCollapsed(other, true);
+    other.dataset['sheetYielded'] = '';
+  }
+}
+
+/** `panel` was hidden: the sheets it collapsed on phones expand again. */
+export function releaseSheets(panel: HTMLElement): void {
+  for (const other of document.querySelectorAll<HTMLElement>('.side-panel[data-sheet-yielded]')) {
+    if (other === panel) continue;
+    delete other.dataset['sheetYielded'];
+    if (!other.hidden) applyCollapsed(other, false);
+  }
+}
+
+function applyCollapsed(panel: HTMLElement, collapsed: boolean): void {
   panel.classList.toggle('collapsed', collapsed);
   for (const b of panel.querySelectorAll('[data-panel-toggle]'))
     b.setAttribute('aria-expanded', String(!collapsed));

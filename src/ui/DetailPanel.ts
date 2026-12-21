@@ -5,6 +5,7 @@ import {
   markCurrent,
   panelToggle,
   scrollPanelToTop,
+  releaseSheets,
   setPanelCollapsed,
   setText,
   sidePanel,
@@ -200,6 +201,7 @@ export class DetailPanel {
 
   hide(): void {
     this.element.hidden = true;
+    releaseSheets(this.element);
     this.preview.show(undefined);
   }
 
@@ -210,9 +212,11 @@ export class DetailPanel {
   show(content: DetailContent, focus = false, subject?: string): void {
     const wasHidden = this.element.hidden;
     this.element.hidden = false;
-    // Opening (not the periodic refresh) shows the whole sheet on phones.
-    if (wasHidden) setPanelCollapsed(this.element, false);
-    if (subject !== this.subject) {
+    // Opening or another subject (not the periodic refresh) shows the whole sheet on phones: an object picked from
+    // the list below a collapsed sheet must not stay collapsed.
+    const newSubject = subject !== this.subject;
+    if (wasHidden || newSubject) setPanelCollapsed(this.element, false);
+    if (newSubject) {
       this.subject = subject;
       scrollPanelToTop(this.element);
     }

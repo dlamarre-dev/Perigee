@@ -543,7 +543,7 @@ the "up" vector and causes gimbal lock at the poles).
   (moved into a modal dialog while one is open), then lets the visitor look around while following each object:
   the ISS through the filters, LRO, Curiosity (followed from 5 km), Saturn, Voyager 1, Sirius and its star map, Apollo 17 from the
   favorites, the settings. Steps are selectors and URL/DOM done-signals (`steps.ts`); what hides a target (the ☰
-  menu, a closed panel, a phone's detail sheet, a closed section) is lit first.
+  menu, a closed panel, a phone's collapsed sheet, a closed section) is lit first.
 - Machine interface (for AI teaching assistants): `src/engine/` is a headless engine (no DOM or WebGL) over the
   published data and the same `src/astro` models: `find`, `describe`, `state`, `distance`, `series`, `define`,
   `viewUrl`, `about`; every answer carries its provenance (`src/engine/provenance.ts`: model, sources, fetch time,
@@ -778,7 +778,9 @@ the "up" vector and causes gimbal lock at the poles).
   drift is real-time slow (~12 m/s for clouds).
 - Phone layout (`styles.css`, ≤ 640 px wide; landscape ≤ 500 px tall): top bar with a "☰" menu and view tabs,
   compact time bar docked at the bottom (speed `<select>`, date popover), panels as collapsible bottom sheets
-  above it, one at a time. The shell publishes `--timebar-h` and moves the camera's projection centre above an
+  above it: the mission (or filter) sheet, when the menu shows it, stays under the selection's sheet, one of them
+  expanded at a time (`setPanelCollapsed`/`releaseSheets` in `src/ui/dom.ts`, `--lower-sheet-h` from the shell); a
+  collapsed sheet's content does not act, a tap expands it; the grab bar's 40 px target overlaps the body's top. The shell publishes `--timebar-h` and moves the camera's projection centre above an
   open sheet (`src/render/viewInset.ts`, used by the main pass and GPU picking). Touch screens get larger pick
   radii (`src/render/pointer.ts`). A Playwright "mobile" project runs `tests/e2e/mobile.spec.ts`.
 

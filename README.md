@@ -12,17 +12,6 @@
   <a href="https://github.com/dlamarre-dev/Perigee/forks"><img src="https://img.shields.io/github/forks/dlamarre-dev/Perigee?style=flat&logo=github&label=forks" alt="GitHub forks" height="20"></a>
   <a href="https://github.com/dlamarre-dev/Perigee"><img src="https://img.shields.io/github/repo-size/dlamarre-dev/Perigee?style=flat&label=repo%20size&color=blue" alt="Repository size" height="20"></a>
   <a href="https://chromewebstore.google.com/detail/perigeeinfo-%E2%80%93-space-live/bejnfncplllildcnbihjkkbpddocmlgg"><img src="https://img.shields.io/chrome-web-store/v/bejnfncplllildcnbihjkkbpddocmlgg?style=flat&amp;label=Chrome%20Web%20Store" alt="Perigee.info – space live tracker on the Chrome Web Store" height="20"></a>
-  <a href="https://www.npmjs.com/package/perigee-mcp"><img src="https://img.shields.io/npm/v/perigee-mcp?style=flat&label=npm%20perigee-mcp" alt="npm version" height="20"></a>
-  <a href="https://registry.modelcontextprotocol.io/v0/servers/io.github.dlamarre-dev%2Fperigee/versions/latest"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fregistry.modelcontextprotocol.io%2Fv0%2Fservers%2Fio.github.dlamarre-dev%252Fperigee%2Fversions%2Flatest&amp;query=%24.server.version&amp;label=MCP%20Registry&amp;prefix=v&amp;color=blue&amp;style=flat" alt="MCP Registry" height="20"></a>
-  <a href="https://glama.ai/mcp/servers/dlamarre-dev/Perigee"><img src="https://glama.ai/mcp/servers/dlamarre-dev/Perigee/badges/score.svg" alt="Perigee MCP server – quality and maintenance score on Glama" height="20"></a>
-  <a href="https://glama.ai/mcp/connectors/io.github.dlamarre-dev/perigee"><img src="https://glama.ai/mcp/connectors/io.github.dlamarre-dev/perigee/badges/score.svg" alt="Perigee MCP connector – tool definition quality and endpoint health on Glama" height="20"></a>
-  <a href="https://tdqs.dev/reports/diyngmvihd"><img src="https://tdqs.dev/reports/diyngmvihd/badge.svg" alt="TDQS: tool definition quality score" height="20"></a>
-  <a href="https://socket.dev/npm/package/perigee-mcp"><img src="https://badge.socket.dev/npm/package/perigee-mcp" alt="Socket Badge" height="20"></a>
-  <a href="https://mcptry.com/servers/io.github.dlamarre-dev/perigee"><img src="https://mcptry.com/badge/io.github.dlamarre-dev/perigee" alt="mcptry" height="20"></a>
-  <a href="https://mcprush.com/to/perigee-mcp?ref=badge"><img height="20" src="https://mcprush.com/badge/perigee-mcp/score.svg" alt="Perigee MCP on mcprush" /></a>
-  <a href="https://wellknown.network/agents/perigee-mcp"><img src="https://wellknown.network/agents/perigee-mcp/badge.svg" alt="Wellknown: live" height="20"></a>
-  <a href="https://mcpservers.org/servers/dlamarre-dev/perigee"><img src="https://mcpservers.org/badge.svg" alt="Listed on mcpservers.org" height="20"></a>
-  <a href="https://www.tensorblock.co/mcp/servers/github-dlamarre-dev-perigee-9b5a6979"><img src="https://mcp-index.tensorblock.co/v1/servers/github-dlamarre-dev-perigee-9b5a6979/badge.svg" alt="Indexed on TensorBlock MCP Index" height="20"></a>
 </p>
 
 **Perigee** shows, in real time, the artificial objects orbiting the Earth, the Moon and Mars, and the
@@ -323,6 +312,20 @@ an issue. See [CONTRIBUTING.md](CONTRIBUTING.md) for
 the development setup (`npm install`, `npm run data:pull`, `npm run dev`) and the project rules.
 
 ## External links
+
+<p>
+  <a href="https://www.npmjs.com/package/perigee-mcp"><img src="https://img.shields.io/npm/v/perigee-mcp?style=flat&label=npm%20perigee-mcp" alt="npm version" height="20"></a>
+  <a href="https://registry.modelcontextprotocol.io/v0/servers/io.github.dlamarre-dev%2Fperigee/versions/latest"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fregistry.modelcontextprotocol.io%2Fv0%2Fservers%2Fio.github.dlamarre-dev%252Fperigee%2Fversions%2Flatest&amp;query=%24.server.version&amp;label=MCP%20Registry&amp;prefix=v&amp;color=blue&amp;style=flat" alt="MCP Registry" height="20"></a>
+  <a href="https://glama.ai/mcp/servers/dlamarre-dev/Perigee"><img src="https://glama.ai/mcp/servers/dlamarre-dev/Perigee/badges/score.svg" alt="Perigee MCP server – quality and maintenance score on Glama" height="20"></a>
+  <a href="https://glama.ai/mcp/connectors/io.github.dlamarre-dev/perigee"><img src="https://glama.ai/mcp/connectors/io.github.dlamarre-dev/perigee/badges/score.svg" alt="Perigee MCP connector – tool definition quality and endpoint health on Glama" height="20"></a>
+  <a href="https://tdqs.dev/reports/diyngmvihd"><img src="https://tdqs.dev/reports/diyngmvihd/badge.svg" alt="TDQS: tool definition quality score" height="20"></a>
+  <a href="https://socket.dev/npm/package/perigee-mcp"><img src="https://badge.socket.dev/npm/package/perigee-mcp" alt="Socket Badge" height="20"></a>
+  <a href="https://mcptry.com/servers/io.github.dlamarre-dev/perigee"><img src="https://mcptry.com/badge/io.github.dlamarre-dev/perigee" alt="mcptry" height="20"></a>
+  <a href="https://mcprush.com/to/perigee-mcp?ref=badge"><img height="20" src="https://mcprush.com/badge/perigee-mcp/score.svg" alt="Perigee MCP on mcprush" /></a>
+  <a href="https://wellknown.network/agents/perigee-mcp"><img src="https://wellknown.network/agents/perigee-mcp/badge.svg" alt="Wellknown: live" height="20"></a>
+  <a href="https://mcpservers.org/servers/dlamarre-dev/perigee"><img src="https://mcpservers.org/badge.svg" alt="Listed on mcpservers.org" height="20"></a>
+  <a href="https://www.tensorblock.co/mcp/servers/github-dlamarre-dev-perigee-9b5a6979"><img src="https://mcp-index.tensorblock.co/v1/servers/github-dlamarre-dev-perigee-9b5a6979/badge.svg" alt="Indexed on TensorBlock MCP Index" height="20"></a>
+</p>
 
 <a href="https://alternativeto.net/software/perigee/about/?utm_source=badge&utm_medium=referral"><img src="https://alternativeto.net/static/badges/badge-compact-dark.svg" alt="Perigee | AlternativeTo" width="171" height="58"></a>
 <a href="https://www.producthunt.com/products/perigee-2/launches/perigee-2?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-perigee-2" target="_blank" rel="noopener noreferrer"><img alt="Perigee - Real-time web viewer of artificial objects in space | Product Hunt" width="250" height="54" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1276332&amp;theme=dark&amp;t=1794151430555"></a>

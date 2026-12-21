@@ -96,7 +96,6 @@ export const fr: Messages = {
   'tutorial.loading': 'Chargement…',
   'tutorial.openMenu': 'Ouvrez le menu.',
   'tutorial.openPanel': 'Ouvrez le panneau.',
-  'tutorial.closeInfo': 'Fermez ce panneau pour revenir à la liste.',
   'tutorial.expand': 'Agrandissez le panneau.',
   'tutorial.openSection': 'Ouvrez cette section.',
   'tutorial.time.x10':
