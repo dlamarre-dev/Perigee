@@ -92,7 +92,6 @@ export const en = {
   'tutorial.loading': 'Loading…',
   'tutorial.openMenu': 'Open the menu.',
   'tutorial.openPanel': 'Open the panel.',
-  'tutorial.closeInfo': 'Close this panel to get back to the list.',
   'tutorial.expand': 'Expand the panel.',
   'tutorial.openSection': 'Open this section.',
   'tutorial.time.x10': 'Time runs live here. Speed it up: choose ×10 and watch the satellites move.',

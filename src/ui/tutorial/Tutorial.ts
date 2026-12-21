@@ -6,7 +6,7 @@
  * The layer is a manual popover, so it sits in the top layer; when a modal dialog opens (favorites, settings, the
  * star map) the layer moves into it and is shown again, staying above it and outside its inert zone. Targets are
  * found by selector every frame (panels rebuild their rows), and what stands between the visitor and a target (the
- * ☰ menu, a closed side panel, a phone's detail sheet covering the list, a closed section) becomes the lit control
+ * ☰ menu, a closed side panel, a phone's collapsed sheet, a closed section) becomes the lit control
  * first. Nothing is stored; the steps live in ./steps.ts.
  */
 import type { I18n, MessageKey } from '../../i18n';
@@ -259,19 +259,12 @@ export class Tutorial {
     const details = from?.closest('details:not([open])');
     const summary = details?.querySelector(':scope > summary');
     if (summary) return this.reach(summary, 'tutorial.openSection');
+    // A closed panel opens from the top bar. (On phones the list stays under the detail sheet, collapsed: it is
+    // expanded above, like any collapsed sheet.)
     const panel = el.closest<HTMLElement>('.side-panel');
-    if (panel) {
-      if (panel.hidden) {
-        const toggle = query('button[aria-controls="side-panel"]');
-        if (toggle) return this.reach(toggle, 'tutorial.openPanel');
-      } else {
-        // Phones show one sheet at a time: the detail sheet hides the list below it.
-        const info = [...document.querySelectorAll<HTMLElement>('.side-panel.info')].find(
-          (p) => p !== panel && !p.hidden && visible(p),
-        );
-        const close = info?.querySelector('.panel-actions .btn:not(.panel-minimize)');
-        if (close && visible(close)) return { el: close, caption: 'tutorial.closeInfo' };
-      }
+    if (panel?.hidden) {
+      const toggle = query('button[aria-controls="side-panel"]');
+      if (toggle) return this.reach(toggle, 'tutorial.openPanel');
     }
     if (el.closest('#toolbar-menu')) {
       const menu = query('.menu-toggle');

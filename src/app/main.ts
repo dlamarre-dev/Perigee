@@ -49,7 +49,7 @@ import { TimeControl } from '../ui/TimeControl';
 import { loadZoneSetting } from '../i18n/timeZone';
 import { Altimeter } from '../ui/Altimeter';
 import { Toolbar, VIEW_LABELS } from '../ui/Toolbar';
-import { h, setSheetGrabLabel } from '../ui/dom';
+import { h, releaseSheets, setPanelCollapsed, setSheetGrabLabel } from '../ui/dom';
 import { copyCanvas, downloadPng, drawLabels, hideOverlays } from '../render/photo';
 import { MAX_ABS_RATE, parseUrlState, serializeUrlState, type FrameMode, type ViewId } from './urlState';
 import {
@@ -614,6 +614,12 @@ function main(): void {
       renderer.setBottomInset(0);
       return;
     }
+    // The selection's sheet stacks above the mission (or filter) sheet (styles.css): the lower one's height.
+    const lower = app.querySelector<HTMLElement>('.side-panel.filters');
+    setCssPx(
+      '--lower-sheet-h',
+      lower && !lower.hidden && lower.offsetParent !== null ? lower.offsetHeight : 0,
+    );
     const canvasRect = renderer.canvas.getBoundingClientRect();
     let top = canvasRect.bottom;
     for (const el of app.querySelectorAll<HTMLElement>('.side-panel, .music.is-open')) {
@@ -647,7 +653,16 @@ function main(): void {
     onFavorites: () => favorites.open(),
     onGuides: () => guides.open(),
     onTogglePanel: () => {
-      if (panelToggle) toolbar.setPanelOpen(panelToggle());
+      if (!panelToggle) return;
+      const open = panelToggle();
+      toolbar.setPanelOpen(open);
+      // Phones: the panel asked for from the menu is the one expanded (the selection's sheet collapses under it);
+      // closed, it gives the room back.
+      const panel = app.querySelector<HTMLElement>('.side-panel.filters');
+      if (panel && phone.matches) {
+        if (open) setPanelCollapsed(panel, false);
+        else releaseSheets(panel);
+      }
     },
   });
   function changeFrame(mode: FrameMode): void {
@@ -673,6 +688,11 @@ function main(): void {
   const barObserver = new ResizeObserver(() => updateBottomInset());
   barObserver.observe(toolbar.element);
   barObserver.observe(timeControl.element);
+  // Phones: a sheet shown, hidden, collapsed or expanded moves the one stacked above it before the next paint.
+  new MutationObserver((records) => {
+    if (phone.matches && records.some((r) => (r.target as Element).classList.contains('side-panel')))
+      updateBottomInset();
+  }).observe(app, { subtree: true, attributes: true, attributeFilter: ['class', 'hidden'] });
   const music = new MusicPanel(i18n);
 
   // Headsets (WebXR, src/xr/): buttons where the browser offers a session, the welcome window's first choice on
