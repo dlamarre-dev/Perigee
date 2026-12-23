@@ -1,6 +1,6 @@
 {
   "name": "perigee",
-  "version": "2.0.1",
+  "version": "2.1.0",
   "private": true,
   "description": "Real-time, in-browser viewer of artificial objects orbiting the Earth, the Moon, Mars and the solar system.",
   "license": "MIT",
