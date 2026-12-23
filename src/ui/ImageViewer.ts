@@ -1,6 +1,7 @@
 import type { ImageEntry } from '../data/schemas';
 import type { I18n } from '../i18n';
 import { imageUrl, LICENCES } from '../render/images';
+import { openDialog } from './dialogs';
 import { h, scrollingDialog } from './dom';
 
 /** "Illustration (artist's impression) · image: ESA, CC BY-SA 3.0 IGO", credit and licence linked. */
@@ -64,7 +65,7 @@ class ImageViewerDialog {
       if (this.current?.entry === entry && this.element.open) this.image.src = large;
     };
     preload.src = large;
-    if (!this.element.open) this.element.showModal();
+    openDialog(this.element);
     this.title.focus({ preventScroll: true });
   }
 

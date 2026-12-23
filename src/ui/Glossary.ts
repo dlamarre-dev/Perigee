@@ -1,5 +1,6 @@
 import type { I18n, Lang } from '../i18n';
 import { GLOSSARY, LABEL_TERMS, type GlossaryTerm } from '../i18n/glossary';
+import { openDialog } from './dialogs';
 import { h, scrollingDialog, type LabelDefinition } from './dom';
 
 const termsByLabel = new Map<Lang, Map<string, GlossaryTerm>>();
@@ -47,7 +48,7 @@ class GlossaryDialog {
   open(term: GlossaryTerm, label: string): void {
     this.current = { term, label };
     this.render();
-    if (!this.element.open) this.element.showModal();
+    openDialog(this.element);
     this.title.focus({ preventScroll: true });
   }
 

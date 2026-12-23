@@ -23,6 +23,7 @@ import {
   LinearFilter,
   Mesh,
   NoBlending,
+  OneFactor,
   ShaderMaterial,
   SrcColorFactor,
   Vector2,
@@ -36,7 +37,7 @@ import {
 import type { SunMesh } from './SunMesh';
 import type { Vec3 } from '../astro/vec3';
 import { effectUniform } from './effects';
-import { updateLightAdaptation } from './lightAdaptation';
+import { PASSTHROUGH_UNIFORM, updateLightAdaptation } from './lightAdaptation';
 import { glarePower, sunDiscSamples, sunDiscVisible, type SunOccluderSphere } from './sunVisibility';
 
 /** Distance from the Sun's centre within which its mesh is drawn and the window dims (km), and the one beyond
@@ -68,6 +69,8 @@ const fragmentShader = /* glsl */ `
   // 1 on a screen; 0 in a headset, where only the round core and bloom stay: the spikes, streaks and lens flare
   // are camera artefacts pinned to the view, which turn with the head like a disc, and tired the eyes.
   uniform float uScreen;
+  // 1 in mixed reality: the room behind is not veiled (src/render/lightAdaptation.ts).
+  uniform float uPassthrough;
 
   // Soft disc (round or hexagonal, like a six-blade aperture), slightly brighter towards its rim.
   float ghost(vec2 p, vec2 c, float radius, float hex) {
@@ -107,7 +110,7 @@ const fragmentShader = /* glsl */ `
     glare += vec3(0.45, 0.75, 1.0) * 0.45 * exp(-abs(d.y) / (0.0028 * u)) * exp(-abs(d.x) / (0.45 * u))
       * uScreen;
     // Veiling glare over the whole view.
-    glare += vec3(1.0, 0.9, 0.75) * 0.07 * exp(-r / (0.9 * u));
+    glare += vec3(1.0, 0.9, 0.75) * 0.07 * exp(-r / (0.9 * u)) * (1.0 - uPassthrough);
 
     // Aperture ghosts along the line from the Sun through the centre of the view (stacked on the Sun when it is
     // looked at straight on), and a thin chromatic ring.
@@ -301,11 +304,18 @@ export class SunGlare {
           uTime: { value: 0 },
           uMesh: { value: 1 },
           uScreen: { value: 1 },
+          uPassthrough: PASSTHROUGH_UNIFORM,
           uStrength: effectUniform('sunGlare'),
         },
         vertexShader,
         fragmentShader,
-        blending: AdditiveBlending,
+        // Adds light only: with AdditiveBlending this full-screen pass also made the frame opaque, which blacked out
+        // the room in mixed reality whenever the Sun was in sight.
+        blending: CustomBlending,
+        blendSrc: OneFactor,
+        blendDst: OneFactor,
+        blendSrcAlpha: ZeroFactor,
+        blendDstAlpha: OneFactor,
         transparent: true,
         depthTest: false,
         depthWrite: false,

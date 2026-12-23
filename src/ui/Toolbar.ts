@@ -57,18 +57,18 @@ export class Toolbar {
   private readonly viewButtons: Record<ViewId, HTMLButtonElement>;
   private readonly panel = h('button', {
     type: 'button',
-    class: 'btn',
+    class: 'btn panel-button',
     'aria-controls': 'side-panel',
     'aria-expanded': 'false',
   });
-  private readonly recenter = h('button', { type: 'button', class: 'btn' });
+  private readonly recenter = h('button', { type: 'button', class: 'btn recenter-button' });
   private readonly frameLabel = h('span', { class: 'group-label' });
   private readonly frameGroup = h('div', { class: 'segmented', role: 'group' });
   private readonly frameButtons: Record<FrameMode, HTMLButtonElement> = {
     fixed: h('button', { type: 'button', class: 'btn', 'data-frame': 'fixed' }),
     inertial: h('button', { type: 'button', class: 'btn', 'data-frame': 'inertial' }),
   };
-  private readonly langGroup = h('div', { class: 'segmented', role: 'group' });
+  private readonly langGroup = h('div', { class: 'segmented lang-group', role: 'group' });
   private readonly langButtons: HTMLButtonElement[];
   /** Settings (quality, effects, controls): a gear icon on large screens, "Settings" in the phone menu. */
   private readonly settingsText = h('span', { class: 'settings-text' });
@@ -100,12 +100,19 @@ export class Toolbar {
   /** Headset sessions, shown only where the browser offers them (src/xr/support.ts). */
   private readonly xrVr = h('button', { type: 'button', class: 'btn xr-button', hidden: true });
   private readonly xrAr = h('button', { type: 'button', class: 'btn xr-button', hidden: true });
-  private readonly menuButton = h('button', {
-    type: 'button',
-    class: 'btn menu-toggle',
-    'aria-expanded': 'false',
-    'aria-controls': 'toolbar-menu',
-  });
+  /** Mixed reality running on a phone: its button leaves it. */
+  private arActive = false;
+  /** Three lines, drawn: the "☰" character sits off-centre in most fonts. */
+  private readonly menuButton = h(
+    'button',
+    {
+      type: 'button',
+      class: 'btn menu-toggle',
+      'aria-expanded': 'false',
+      'aria-controls': 'toolbar-menu',
+    },
+    [h('span', { class: 'menu-icon', 'aria-hidden': 'true' })],
+  );
   private readonly menu = h('div', { class: 'toolbar-menu', id: 'toolbar-menu' });
   /**
    * Long and short label spans of the view tabs, About and Report, created once: re-creating them on every
@@ -173,7 +180,7 @@ export class Toolbar {
       this.xrAr,
       this.panel,
       this.recenter,
-      h('div', { class: 'toolbar-group' }, [this.frameLabel, this.frameGroup]),
+      h('div', { class: 'toolbar-group frame-group' }, [this.frameLabel, this.frameGroup]),
       this.langGroup,
       this.guides,
       this.favorites,
@@ -240,6 +247,12 @@ export class Toolbar {
     this.refit?.();
   }
 
+  /** Mixed reality running on a phone, or over (the page stays usable during it). */
+  setArActive(active: boolean): void {
+    this.arActive = active;
+    this.renderLabels();
+  }
+
   setFrame(frame: FrameMode): void {
     this.frame = frame;
     this.renderState();
@@ -285,14 +298,13 @@ export class Toolbar {
       b.setAttribute('aria-label', t(VIEW_LABELS[id]));
       this.setLabels(b, t(VIEW_LABELS[id]), t(SHORT_VIEW_LABELS[id]));
     }
-    this.menuButton.textContent = '☰';
     this.menuButton.setAttribute('aria-label', t('toolbar.menu'));
     this.soundtrack.textContent = `♪ ${t('music.show')}`;
     if (this.panelLabel) this.panel.textContent = t(this.panelLabel);
     this.xrVr.textContent = t('toolbar.xr.vr');
     this.xrVr.title = t('toolbar.xr.vr.hint');
-    this.xrAr.textContent = t('toolbar.xr.ar');
-    this.xrAr.title = t('toolbar.xr.ar.hint');
+    this.xrAr.textContent = t(this.arActive ? 'toolbar.xr.ar.exit' : 'toolbar.xr.ar');
+    this.xrAr.title = t(this.arActive ? 'toolbar.xr.ar.exit' : 'toolbar.xr.ar.hint');
     this.recenter.textContent = t('toolbar.recenter');
     this.recenter.title = t('toolbar.recenter.hint');
     this.frameLabel.textContent = t('toolbar.frame');

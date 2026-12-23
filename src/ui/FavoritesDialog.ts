@@ -19,6 +19,7 @@ import {
 } from '../app/favorites';
 import type { ViewId } from '../app/urlState';
 import type { I18n, Lang, MessageKey } from '../i18n';
+import { openDialog } from './dialogs';
 import { h, scrollingDialog, setText } from './dom';
 import { VIEW_LABELS } from './Toolbar';
 
@@ -109,7 +110,7 @@ export class FavoritesDialog {
   open(): void {
     setText(this.status, '');
     this.render();
-    this.element.showModal();
+    openDialog(this.element);
     this.title.focus({ preventScroll: true });
     const body = this.element.querySelector('.dialog-body');
     if (body) body.scrollTop = 0;
@@ -197,7 +198,7 @@ export class FavoritesDialog {
     setText(this.confirmTitle, title);
     setText(this.confirmText, text);
     setText(this.confirmDelete, confirmLabel);
-    this.confirm.showModal();
+    openDialog(this.confirm);
     this.confirmCancel.focus();
   }
 

@@ -29,6 +29,16 @@ export const STAR_GAIN_UNIFORM = { value: 1 };
 /** White veil of a camera adapted to the dark that meets the Sun again (0–1). */
 export const DAZZLE_UNIFORM = { value: 0 };
 
+/**
+ * 1 in mixed reality, where the visitor's room is the background: no dazzle veil nor full-view glare, which made the
+ * room flash each time the Sun came out from behind an object. The starlight on the dark sides stays.
+ */
+export const PASSTHROUGH_UNIFORM = { value: 0 };
+
+export function setPassthrough(on: boolean): void {
+  PASSTHROUGH_UNIFORM.value = on ? 1 : 0;
+}
+
 /** The level the camera tends to for this share of the Sun's disc in sight (1: dark). */
 export function adaptationTarget(sunVisible: number): number {
   const t = Math.min(1, Math.max(0, sunVisible / DARK_BELOW));
@@ -47,9 +57,14 @@ export function adaptationOutputs(
   level: number,
   sunVisible: number,
   strength: number,
+  passthrough = 0,
 ): { starlight: number; starGain: number; dazzle: number } {
   const e = level * level * (3 - 2 * level) * strength;
-  return { starlight: e, starGain: 1 + STAR_GAIN * e, dazzle: DAZZLE * e * Math.min(1, sunVisible) };
+  return {
+    starlight: e,
+    starGain: 1 + STAR_GAIN * e,
+    dazzle: DAZZLE * e * Math.min(1, sunVisible) * (1 - passthrough),
+  };
 }
 
 const veils: Mesh[] = [];
@@ -65,7 +80,7 @@ export function updateLightAdaptation(sunVisible: number, nowMs = performance.no
   // The page opens adapted to what it shows, without a transition.
   level = first ? adaptationTarget(sunVisible) : stepAdaptation(level, sunVisible, dtS);
   first = false;
-  const out = adaptationOutputs(level, sunVisible, strength.value);
+  const out = adaptationOutputs(level, sunVisible, strength.value, PASSTHROUGH_UNIFORM.value);
   STARLIGHT_UNIFORM.value = out.starlight;
   STAR_GAIN_UNIFORM.value = out.starGain;
   DAZZLE_UNIFORM.value = out.dazzle;

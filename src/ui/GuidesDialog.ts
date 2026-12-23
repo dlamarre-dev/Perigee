@@ -6,6 +6,7 @@
 import { THEMES, themePath } from '../landing/themes';
 import type { I18n } from '../i18n';
 import { assetUrl } from '../render/assetUrl';
+import { openDialog } from './dialogs';
 import { h, scrollingDialog, setText } from './dom';
 
 export class GuidesDialog {
@@ -37,7 +38,7 @@ export class GuidesDialog {
   }
 
   open(): void {
-    this.element.showModal();
+    openDialog(this.element);
     this.title.focus({ preventScroll: true });
     const body = this.element.querySelector('.dialog-body');
     if (body) body.scrollTop = 0;

@@ -76,6 +76,40 @@ export function trackingDirectionToScene(pose: RigPose, dir: Vec3): Vec3 {
   return quatRotate(pose.orientation, dir);
 }
 
+/** Steepest look, up or down, taken into account when a phone places the model (rad). */
+const HANDHELD_MAX_PITCH_RAD = (60 * Math.PI) / 180;
+
+/**
+ * Anchor of a phone or tablet: the pivot is placed MODEL_DISTANCE_M along the way it looks, wherever that is (a phone
+ * is mostly held tilted down, and its field of view is narrow), so the anchor stands level with that point.
+ */
+export function handheldAnchor(positionM: Vec3, q: Quat): XrAnchor {
+  const f = quatRotate(q, [0, 0, -1]);
+  // Looking almost straight down or up, the heading is that of the top edge (or its opposite).
+  const up = quatRotate(q, [0, 1, 0]);
+  const s = f[1] < 0 ? 1 : -1;
+  const yawRad = Math.abs(f[1]) > 0.9 ? Math.atan2(-s * up[0], -s * up[2]) : yawOf(q);
+  const pitchRad = Math.max(
+    -HANDHELD_MAX_PITCH_RAD,
+    Math.min(HANDHELD_MAX_PITCH_RAD, Math.asin(Math.max(-1, Math.min(1, f[1])))),
+  );
+  const backM = MODEL_DISTANCE_M * (1 - Math.cos(pitchRad));
+  return {
+    // The heading looks along (−sin yaw, 0, −cos yaw).
+    positionM: [
+      positionM[0] + Math.sin(yawRad) * backM,
+      positionM[1] + MODEL_DISTANCE_M * Math.sin(pitchRad),
+      positionM[2] + Math.cos(yawRad) * backM,
+    ],
+    yawRad,
+  };
+}
+
+/** The device's orientation in the orbit camera's frame: gestures made on its screen are turned by it. */
+export function gestureFrame(anchor: XrAnchor, device: Quat): Quat {
+  return quatMultiply(quatFromAxisAngle([0, 1, 0], -anchor.yawRad), device);
+}
+
 /** Heading of a tracking-space orientation about the vertical (rad, 0 looking along −z). */
 export function yawOf(q: Quat): number {
   const f = quatRotate(q, [0, 0, -1]);

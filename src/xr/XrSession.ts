@@ -58,7 +58,8 @@ import {
   type RigPose,
   type XrAnchor,
 } from './rig';
-import { SESSION_TYPES, type XrMode } from './support';
+import { HandheldSession } from './HandheldSession';
+import { HELD_EFFECTS, isHandheldSession, likelyHandheld, SESSION_TYPES, type XrMode } from './support';
 import { XrLabels } from './XrLabels';
 import { XrHologram } from './XrHologram';
 import { previewSubjectOf } from '../ui/ModelPreview';
@@ -99,13 +100,6 @@ export interface XrShell {
   };
 }
 
-/**
- * Effects held off in a session: their passes copy the frame drawn so far (impossible from a headset's
- * multisampled framebuffer, and costly), and the warp would read the head's motion, scaled to km, as a speed.
- * The glare and light adaptation are placed for each eye and stay.
- */
-const HELD_EFFECTS = ['glass', 'warp'] as const;
-
 /** Stick speeds: turn (rad/s at full tilt), zoom (e-folds per second). */
 const STICK_TURN_RAD_S = 1.6;
 const STICK_ZOOM_PER_S = 2.2;
@@ -133,19 +127,28 @@ interface Hand {
   held: boolean[];
 }
 
-export async function startXrSession(shell: XrShell, mode: XrMode): Promise<XrSession> {
+/** Starts a session: a headset's, or on a phone in mixed reality the page over the camera (HandheldSession). */
+export async function startXrSession(shell: XrShell, mode: XrMode): Promise<XrSession | HandheldSession> {
   const xr = navigator.xr;
   if (!xr) throw new Error('WebXR unavailable');
+  const overlay = mode === 'ar' && likelyHandheld(navigator.userAgent);
   const session = await xr.requestSession(SESSION_TYPES[mode], {
     requiredFeatures: ['local-floor'],
-    optionalFeatures: ['hand-tracking'],
+    optionalFeatures: [overlay ? 'dom-overlay' : 'hand-tracking'],
+    ...(overlay ? { domOverlay: { root: shell.app } } : {}),
   });
+  if (overlay && isHandheldSession(session)) {
+    const handheld = new HandheldSession(shell, session);
+    await handheld.begin();
+    return handheld;
+  }
   const s = new XrSession(shell, mode, session);
   await s.begin();
   return s;
 }
 
 export class XrSession {
+  readonly handheld = false;
   private readonly hands: Hand[] = [];
   private readonly uiRoot = new Group();
   private readonly dock: XrPanel;
