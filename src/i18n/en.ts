@@ -12,6 +12,8 @@ export const en = {
   'toolbar.xr.vr.hint': 'Explore Perigee in virtual reality with your headset',
   'toolbar.xr.ar': 'Mixed reality',
   'toolbar.xr.ar.hint': 'Place the model in your room (passthrough)',
+  'toolbar.xr.ar.exit': 'Exit mixed reality',
+  'xr.handheld.hint': 'Walk around the model. Menu: recenter it or exit.',
   'welcome.xr': 'Explore in VR',
   'xr.unavailable': 'The headset session could not start.',
   'xr.live': 'Live',

@@ -525,7 +525,14 @@ the "up" vector and causes gimbal lock at the poles).
   `Renderer.overlay`, a scene drawn after the main one over a cleared depth buffer, with its own lights. Controllers and hands are drawn procedurally (no
   `XRControllerModelFactory`: it loads profiles from a CDN). Trigger or pinch selects along the ray (twice:
   follow), sticks turn and zoom, grip turns, both grips zoom/roll, A/X hide the menus, B/Y face here. No new
-  request or storage. Test on a Quest with `npm run dev` + `adb reverse tcp:5173 tcp:5173` (localhost is secure).
+  request or storage. Mixed reality on a phone or tablet (`src/xr/HandheldSession.ts`, `likelyHandheld` by user agent
+  and a session whose `domOverlayState` is `screen`; headsets never get the overlay requested) keeps the page's own
+  interface over the camera image: `#app` is the WebXR DOM overlay, the canvas stays transparent to take the fingers
+  (drags turned by the device's place around the model, `controls.setGestureFrame`), taps pick with the device's
+  projection (`setProjectionOverride`), labels are sprites, the model is anchored where the phone looks (Recenter
+  brings it back). The browser draws nothing outside `#app` there, top layer included: windows open through
+  `openDialog` (`src/ui/dialogs.ts`), never `showModal` directly. Photo, VR and the tour are left out of it.
+  Test on a Quest with `npm run dev` + `adb reverse tcp:5173 tcp:5173` (localhost is secure).
 - Favorites (star button between the languages and the settings, "Favorites" in the phone menu,
   `src/ui/FavoritesDialog.ts`, About's frame): four fixed examples in real time (ISS followed, Apollo 17's site followed from 20 km, MRO
   followed, Voyager 1 followed), then "Add the current view" (fifth row: the URL plus `follow=1` while following), then
@@ -754,7 +761,9 @@ the "up" vector and causes gimbal lock at the poles).
     otherwise, turning back from wherever it stands. Adapted to the dark, the body and terrain shaders add
     starlight (12 % of the day colour on the dark side, `starlight` uniform), 3D models some ambient light, and
     the sky's stars are 25 % brighter; back in the Sun a white veil at half strength (`DAZZLE`, `createDazzleVeil`, its own full-screen
-    additive pass drawn last, added by the shell) fades with the level: dazzled, then readjusted.
+    additive pass drawn last, added by the shell) fades with the level: dazzled, then readjusted. In mixed reality (phone
+    or headset, `setPassthrough`) neither that veil nor the glare's full-view one is drawn: the room flashed; and no
+    full-screen pass may write alpha there (`AdditiveBlending` does: the room went black), hence the glare's blending.
   - *Spacecraft window* (all views, `refract` and `glass` passes of `SunGlare`, drawn last): a frameless,
     slightly curved pane. Near the view's edges the frame (copied with `copyFramebufferToTexture`, canvas only,
     not the picking pass) is magnified a little with a faint colour fringe (HTML labels are not); then a faint
@@ -776,7 +785,8 @@ the "up" vector and causes gimbal lock at the poles).
   next drawing is a new seed (tab seed + cycle number), so a date shows the same clouds in every view and a layer
   is never blended with a shifted copy of itself (the earlier looping flow map looked stencilled). At ×1 the
   drift is real-time slow (~12 m/s for clouds).
-- Phone layout (`styles.css`, ≤ 640 px wide; landscape ≤ 500 px tall): top bar with a "☰" menu and view tabs,
+- Phone layout (`styles.css`, ≤ 640 px wide; landscape ≤ 500 px tall): top bar with a "☰" menu (a compact grid, three
+  buttons a row) and view tabs,
   compact time bar docked at the bottom (speed `<select>`, date popover), panels as collapsible bottom sheets
   above it: the mission (or filter) sheet, when the menu shows it, stays under the selection's sheet, one of them
   expanded at a time (`setPanelCollapsed`/`releaseSheets` in `src/ui/dom.ts`, `--lower-sheet-h` from the shell); a

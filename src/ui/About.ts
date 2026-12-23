@@ -13,6 +13,7 @@ import {
   SOFTWARE_CREDITS,
   type Credit,
 } from '../data/credits';
+import { openDialog } from './dialogs';
 import { h, scrollingDialog } from './dom';
 
 /** Fills `list` with `credits` in `lang` (re-run on a language change). */
@@ -121,7 +122,7 @@ export class About {
   }
 
   open(): void {
-    this.element.showModal();
+    openDialog(this.element);
     // showModal focuses the first focusable element, which can scroll a tall dialog's body away from its top:
     // start at the title instead, scrolled to the top.
     this.title.focus({ preventScroll: true });

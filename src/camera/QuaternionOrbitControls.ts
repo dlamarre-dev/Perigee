@@ -10,6 +10,7 @@
  * the camera never leaves the cube `limits.boundsHalfKm` (src/render/GuardianGrid.ts shows its faces).
  */
 import type { Camera } from 'three';
+import { quatRotate } from '../astro/quat';
 import { scale, type Vec3 } from '../astro/vec3';
 import {
   arcballRotationVector,
@@ -264,7 +265,7 @@ export class QuaternionOrbitControls {
     this.follow = undefined;
     this.fly = undefined;
     this.angularVelocity = [0, 0, 0];
-    let s = panBy(this.stateValue, panCam);
+    let s = panBy(this.stateValue, this.fromScreen(panCam));
     const half = this.limitsValue.boundsHalfKm;
     if (half !== undefined) s = keepInCubeByTranslation(s, half);
     if (!isFiniteState(s)) return;
@@ -434,6 +435,28 @@ export class QuaternionOrbitControls {
     this.stateValue = this.bounded(s, this.stateValue);
   }
 
+  /**
+   * Mixed reality on a phone: the device looks at the scene from elsewhere than the orbit camera. Drags, twists and
+   * pans are turned by its orientation in the orbit camera's frame, so the model follows the fingers.
+   */
+  setGestureFrame(frame: Quat | undefined): void {
+    this.gestureFrame = frame;
+  }
+
+  private gestureFrame: Quat | undefined;
+
+  /** A vector of the screen's frame in the orbit camera's. */
+  private fromScreen(v: Vec3): Vec3 {
+    return this.gestureFrame ? quatRotate(this.gestureFrame, v) : v;
+  }
+
+  /** Rolls the view about the screen's axis. */
+  private rollScreen(angleRad: number): OrbitState {
+    return this.gestureFrame
+      ? rotateByVector(this.stateValue, this.fromScreen([0, 0, -angleRad]))
+      : roll(this.stateValue, angleRad);
+  }
+
   /** WebXR input: zoom by exp(kDelta), logarithmic in the height above the ground like the wheel. */
   zoomXr(kDelta: number): void {
     if (kDelta !== 0) this.zoomBy(kDelta, XR_ZOOM_SMOOTH_S);
@@ -524,14 +547,16 @@ export class QuaternionOrbitControls {
       this.panPx(dx, dy);
       return;
     }
-    const rv = arcballRotationVector(dx, dy, this.radPerPx() * (prev.touch ? TOUCH_ROTATE_GAIN : 1));
+    const rv = this.fromScreen(
+      arcballRotationVector(dx, dy, this.radPerPx() * (prev.touch ? TOUCH_ROTATE_GAIN : 1)),
+    );
     this.stateValue = this.bounded(rotateByVector(this.stateValue, rv), this.stateValue);
     // Low-pass the instantaneous angular velocity so a release after a pause does not fling.
     const a = 0.5;
     this.angularVelocity = [
       this.angularVelocity[0] * (1 - a) + (rv[0] / dtS) * a,
       this.angularVelocity[1] * (1 - a) + (rv[1] / dtS) * a,
-      0,
+      this.angularVelocity[2] * (1 - a) + (rv[2] / dtS) * a,
     ];
   }
 
@@ -553,7 +578,7 @@ export class QuaternionOrbitControls {
     const twist = Math.atan2(after.dy, after.dx) - Math.atan2(before.dy, before.dx);
     this.twistRad += Math.atan2(Math.sin(twist), Math.cos(twist));
     const rollRad = twistRollRad(this.twistRad, TOUCH_TWIST_DEAD_RAD, TOUCH_TWIST_GAIN);
-    this.stateValue = this.bounded(roll(this.stateValue, -(rollRad - this.twistRolledRad)), this.stateValue);
+    this.stateValue = this.bounded(this.rollScreen(-(rollRad - this.twistRolledRad)), this.stateValue);
     this.twistRolledRad = rollRad;
   }
 

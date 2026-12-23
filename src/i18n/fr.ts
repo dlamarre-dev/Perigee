@@ -14,6 +14,8 @@ export const fr: Messages = {
   'toolbar.xr.vr.hint': 'Explorer Périgée en réalité virtuelle avec votre casque',
   'toolbar.xr.ar': 'Réalité mixte',
   'toolbar.xr.ar.hint': 'Poser la maquette dans votre pièce (passthrough)',
+  'toolbar.xr.ar.exit': 'Quitter la réalité mixte',
+  'xr.handheld.hint': 'Marchez autour de la maquette. Menu : recentrer ou quitter.',
   'welcome.xr': 'Explorer en VR',
   'xr.unavailable': 'La session du casque n’a pas pu démarrer.',
   'xr.live': 'Direct',

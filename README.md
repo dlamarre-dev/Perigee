@@ -231,6 +231,10 @@ change. In the headset:
   switches the effects; the Sun keeps its round glow, without the screen's lens flare.
 - **Mixed reality** (Quest 3): the sky gives way to your room.
 
+On an Android phone with ARCore (Chrome), _Mixed reality_ in the ☰ menu shows the model in your room through the
+camera and keeps the usual interface: walk around the model, drag, pinch and tap as usual, _Recenter_ to bring it back
+in front of you, _Exit mixed reality_ in the same menu.
+
 To try it during development: `npm run dev`, connect the headset by USB, `adb reverse tcp:5173 tcp:5173`, then open
 `http://localhost:5173/Perigee/` in the headset's browser (localhost counts as secure), or use Meta's Immersive
 Web Emulator extension in Chrome.

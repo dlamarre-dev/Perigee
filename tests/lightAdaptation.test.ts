@@ -1,3 +1,4 @@
+import { CustomBlending, OneFactor, ZeroFactor } from 'three';
 import { describe, expect, it } from 'vitest';
 import {
   ADAPT_S,
@@ -7,6 +8,8 @@ import {
   adaptationTarget,
   stepAdaptation,
 } from '../src/render/lightAdaptation';
+import { SunGlare } from '../src/render/SunGlare';
+import type { SunMesh } from '../src/render/SunMesh';
 
 describe('light adaptation', () => {
   it('adapts to the dark when the Sun is hidden, to daylight when it shows', () => {
@@ -31,6 +34,17 @@ describe('light adaptation', () => {
     expect(level).toBeCloseTo(0.25, 6);
     level = stepAdaptation(level, 0, ADAPT_S / 4);
     expect(level).toBeCloseTo(0.5, 6);
+  });
+
+  it('keeps the starlight but never dazzles in mixed reality', () => {
+    expect(adaptationOutputs(1, 1, 1, 1)).toMatchObject({ starlight: 1, dazzle: 0 });
+  });
+
+  it('leaves the frame transparent under the glare, so the room stays in sight', () => {
+    const { material } = new SunGlare({} as SunMesh, 1).mesh;
+    expect(material.blending).toBe(CustomBlending);
+    expect([material.blendSrc, material.blendDst]).toEqual([OneFactor, OneFactor]);
+    expect([material.blendSrcAlpha, material.blendDstAlpha]).toEqual([ZeroFactor, OneFactor]);
   });
 
   it('brightens the stars by a quarter in the dark and dazzles only while the Sun shows', () => {

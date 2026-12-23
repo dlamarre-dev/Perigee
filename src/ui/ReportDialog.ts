@@ -8,6 +8,7 @@ import type { I18n, MessageKey } from '../i18n';
 import { effectsSummary } from '../render/effects';
 import { pixelRatio } from '../render/pixelRatio';
 import { qualityState } from '../render/quality';
+import { openDialog } from './dialogs';
 import { h, scrollingDialog } from './dom';
 
 export const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
@@ -146,7 +147,7 @@ export class ReportDialog {
   open(): void {
     this.status.textContent = '';
     this.renderContext();
-    this.element.showModal();
+    openDialog(this.element);
     this.message.focus();
   }
 

@@ -6,10 +6,19 @@
  * The inset lives in `camera.userData.bottomInsetPx`, so every renderer of the camera (main pass, GPU picking)
  * applies the same projection.
  */
-import type { PerspectiveCamera } from 'three';
+import { Matrix4, type PerspectiveCamera } from 'three';
 
 const BASE_FOV_KEY = 'baseFovDeg';
 const INSET_KEY = 'bottomInsetPx';
+const OVERRIDE_KEY = 'projectionOverride';
+
+/**
+ * While set, `applyViewInset` crops this projection instead of the screen's: a phone's camera in mixed reality
+ * (src/xr/HandheldSession.ts), whose field of view is not ours to choose.
+ */
+export function setProjectionOverride(camera: PerspectiveCamera, projection: Matrix4 | undefined): void {
+  camera.userData[OVERRIDE_KEY] = projection?.clone();
+}
 
 export function bottomInsetPx(camera: PerspectiveCamera): number {
   const v: unknown = camera.userData[INSET_KEY];
@@ -30,6 +39,20 @@ export function applyViewInset(
   heightCss: number,
   region?: { readonly x: number; readonly y: number; readonly width: number; readonly height: number },
 ): void {
+  const override: unknown = camera.userData[OVERRIDE_KEY];
+  if (override instanceof Matrix4) {
+    const r = region ?? { x: 0, y: 0, width: widthCss, height: heightCss };
+    const sx = widthCss / r.width;
+    const sy = heightCss / r.height;
+    // Normalised device coordinates of the region's centre, brought to the middle and enlarged to the edges.
+    const cx = (2 * (r.x + r.width / 2)) / widthCss - 1;
+    const cy = 1 - (2 * (r.y + r.height / 2)) / heightCss;
+    camera.projectionMatrix
+      .set(sx, 0, 0, -cx * sx, 0, sy, 0, -cy * sy, 0, 0, 1, 0, 0, 0, 0, 1)
+      .multiply(override);
+    camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
+    return;
+  }
   const baseFovDeg = (camera.userData[BASE_FOV_KEY] as number | undefined) ?? camera.fov;
   camera.userData[BASE_FOV_KEY] = baseFovDeg;
   const c = Math.min(bottomInsetPx(camera), heightCss * 0.8);

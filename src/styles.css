@@ -1876,9 +1876,19 @@ h2[tabindex='-1']:focus {
   display: inline-flex;
   grid-row: 1;
   grid-column: 3;
+  align-items: center;
   justify-content: center;
   min-width: 44px;
-  font-size: 18px;
+}
+
+.menu-icon {
+  width: 18px;
+  height: 14px;
+  background:
+    linear-gradient(currentcolor 0 0) 0 0 / 100% 2px,
+    linear-gradient(currentcolor 0 0) 0 50% / 100% 2px,
+    linear-gradient(currentcolor 0 0) 0 100% / 100% 2px;
+  background-repeat: no-repeat;
 }
 
 .toolbar[data-fit='menu-stacked'] {
@@ -2565,9 +2575,63 @@ body.music-open .altimeter {
 }
 
 @media (max-width: 640px) {
-  /* The menu opens as a column of full-width controls. */
+  /* The menu opens as a compact grid: headset modes, then three buttons a row (what acts on the view first), the
+     frame beside the languages. */
   .toolbar[data-fit^='menu'].menu-open .toolbar-menu {
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .toolbar-menu > * {
+    grid-column: span 2;
+    min-width: 0;
+  }
+
+  .toolbar-menu > .btn {
+    padding-inline: 4px;
+    letter-spacing: 0.06em;
+  }
+
+  .toolbar-menu > .xr-button {
+    order: -3;
+    grid-column: span 3;
+  }
+
+  /* One mode only: the whole row. */
+  .toolbar-menu > .xr-button[hidden] + .xr-button,
+  .toolbar-menu > .xr-button:has(+ .xr-button[hidden]),
+  body.xr-handheld .toolbar-menu > .xr-button {
+    grid-column: 1 / -1;
+  }
+
+  .toolbar-menu > .panel-button,
+  .toolbar-menu > .recenter-button {
+    order: -2;
+  }
+
+  .toolbar-menu > .photo-button {
+    order: -1;
+  }
+
+  /* No photo in mixed reality: two buttons share its row. */
+  body.xr-handheld .toolbar-menu > .panel-button,
+  body.xr-handheld .toolbar-menu > .recenter-button {
+    grid-column: span 3;
+  }
+
+  .toolbar-menu > .frame-group {
+    grid-column: span 4;
+  }
+
+  /* Named for assistive technologies by the group's label. */
+  .toolbar-menu .frame-group .group-label {
+    display: none;
+  }
+
+  .toolbar-menu .segmented .btn {
+    padding-inline: 4px;
+    letter-spacing: 0.06em;
   }
 
   /* Panels become bottom sheets above the time bar. */
@@ -2653,6 +2717,39 @@ body.music-open .altimeter {
   body.music-open .side-panel {
     display: none;
   }
+}
+
+/* Mixed reality on a phone (src/xr/HandheldSession.ts): the page over the camera image. The canvas stays, unseen, to
+   take the fingers; the labels are drawn in the room. */
+body.xr-handheld #app {
+  background: transparent;
+}
+
+body.xr-handheld .viewport canvas,
+body.xr-handheld .label-layer {
+  opacity: 0;
+}
+
+/* Left out: a photo (it would miss the room), virtual reality, the guided tour (it draws outside the overlay). */
+body.xr-handheld .photo-button,
+body.xr-handheld .xr-button:first-child,
+body.xr-handheld .settings-tutorial {
+  display: none;
+}
+
+/* Windows open in place (src/ui/dialogs.ts): above the panels, over a scrim that keeps the fingers off the page. */
+body.xr-handheld .about[open] {
+  z-index: 20;
+  inset: var(--gutter);
+  max-height: calc(100% - 2 * var(--gutter));
+}
+
+body.xr-handheld #app:has(> dialog[open])::before {
+  content: '';
+  position: absolute;
+  z-index: 19;
+  inset: 0;
+  background: rgb(0 4 10 / 70%);
 }
 
 /* Embed mode (?embed=1): the 3D view alone; `ui=panel` keeps the info panel, `ui=time` the time bar. */

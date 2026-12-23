@@ -13,6 +13,7 @@ import {
   type EffectName,
 } from '../render/effects';
 import { QUALITY_CHOICES, type QualityChoice, type QualityTier } from '../render/quality';
+import { openDialog } from './dialogs';
 import { h, scrollingDialog } from './dom';
 import { keyLabel, onKeyboardLayoutChange } from './keyboardLayout';
 
@@ -190,7 +191,7 @@ export class SettingsDialog {
     // A keyboard or a mouse may have been plugged in since the page loaded.
     this.platform = detectPlatform();
     this.renderControls();
-    this.element.showModal();
+    openDialog(this.element);
     this.title.focus({ preventScroll: true });
     const body = this.element.querySelector('.dialog-body');
     if (body) body.scrollTop = 0;

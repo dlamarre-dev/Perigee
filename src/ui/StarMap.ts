@@ -44,6 +44,7 @@ import type { OrbitState } from '../camera/orbitMath';
 import { StarsCatalogSchema, type Star } from '../data/schemas';
 import type { I18n, MessageKey } from '../i18n';
 import { blackbodyRgb, temperatureFromSpectralType } from '../render/starImage';
+import { openDialog } from './dialogs';
 import { h, scrollingDialog } from './dom';
 import { ViewGizmo, type GizmoAxis } from './viewGizmo';
 
@@ -324,7 +325,7 @@ class StarMapDialog {
     this.close.hidden = embedded;
     this.fullApp.hidden = !embedded;
     this.renderText();
-    if (!this.element.open) this.element.showModal();
+    openDialog(this.element);
     this.session = this.build(star);
     const pick = STARS.find((o) => o.id === options.pick && o.id !== star.id);
     if (this.session && pick) {

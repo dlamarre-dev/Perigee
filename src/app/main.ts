@@ -27,7 +27,7 @@ import {
 } from '../camera/orbitMath';
 import { GuardianGrid } from '../render/GuardianGrid';
 import { WarpBubble } from '../render/WarpBubble';
-import { createDazzleVeil } from '../render/lightAdaptation';
+import { createDazzleVeil, setPassthrough } from '../render/lightAdaptation';
 import { I18n, detectLang, type Lang, type MessageKey } from '../i18n';
 import { Renderer, WebGLUnavailableError } from '../render/Renderer';
 import { SkyMesh } from '../render/SkyMesh';
@@ -74,6 +74,7 @@ import { EmbedApi, engineIdOf, type EmbedState, type ObserverPlace, type SetPara
 import { parseTrack, serializeTrack } from './tracked';
 import { TrackedLayer } from '../render/TrackedLayer';
 import { detectXrModes, markXrResume, takeXrResume, type XrMode } from '../xr/support';
+import type { HandheldSession } from '../xr/HandheldSession';
 import type { XrSession, XrShell } from '../xr/XrSession';
 
 const UI_REFRESH_S = 0.25;
@@ -356,11 +357,11 @@ function main(): void {
   // Short confirmations (photo saved): shown for 3 s.
   const toast = h('p', { class: 'toast', role: 'status', hidden: true });
   let toastTimer = 0;
-  const showToast = (text: string): void => {
+  const showToast = (text: string, ms = 3000): void => {
     toast.textContent = text;
     toast.hidden = false;
     window.clearTimeout(toastTimer);
-    toastTimer = window.setTimeout(() => (toast.hidden = true), 3000);
+    toastTimer = window.setTimeout(() => (toast.hidden = true), ms);
   };
   const offline = h('p', { class: 'offline-badge', role: 'status', hidden: true });
   const renderOffline = (): void => {
@@ -639,6 +640,8 @@ function main(): void {
     onRecenter: () => {
       follow.stop();
       controls.reset();
+      // Mixed reality on a phone: the model comes back in front of it.
+      if (xrSession?.handheld) xrSession.faceHere();
     },
     onFrameChange: (mode) => changeFrame(mode),
     onLangChange: (lang) => {
@@ -698,7 +701,7 @@ function main(): void {
   // Headsets (WebXR, src/xr/): buttons where the browser offers a session, the welcome window's first choice on
   // a headset. The session's code loads as soon as a headset is detected, so starting one stays within the click's
   // user activation.
-  let xrSession: XrSession | undefined;
+  let xrSession: XrSession | HandheldSession | undefined;
   let xrModule: Promise<typeof import('../xr/XrSession')> | undefined;
   const xrShell: XrShell = {
     renderer,
@@ -726,12 +729,14 @@ function main(): void {
     },
     maxRate: () => view?.maxRate ?? MAX_ABS_RATE,
     setBackdrop: (visible) => {
+      setPassthrough(!visible);
       sky.setHidden(!visible);
       // The procedural starfield stands in until the star map has loaded.
       stars.visible = visible && !sky.ready;
     },
     ended: () => {
       xrSession = undefined;
+      toolbar.setArActive(false);
     },
     music: {
       playing: () => music.playing,
@@ -751,10 +756,18 @@ function main(): void {
     },
   };
   async function enterXr(mode: XrMode): Promise<void> {
-    if (xrSession) return;
+    if (xrSession) {
+      // On a phone the page stays usable: the same button leaves.
+      if (xrSession.handheld) xrSession.end();
+      return;
+    }
     try {
       xrModule ??= import('../xr/XrSession');
       xrSession = await (await xrModule).startXrSession(xrShell, mode);
+      if (xrSession.handheld) {
+        toolbar.setArActive(true);
+        showToast(i18n.t('xr.handheld.hint'), 7000);
+      }
     } catch (err) {
       console.error(err);
       showToast(i18n.t('xr.unavailable'));
@@ -969,10 +982,14 @@ function main(): void {
   const handleClick = (e: MouseEvent, double: boolean): void => {
     if (!view || !downAt) return;
     if (Math.hypot(e.clientX - downAt.x, e.clientY - downAt.y) > CLICK_TOLERANCE_PX) return;
+    const rect = renderer.canvas.getBoundingClientRect();
+    if (xrSession) {
+      if (xrSession.handheld) xrSession.click(e.clientX - rect.left, e.clientY - rect.top, double);
+      return;
+    }
     // Pick against the current camera state, not the last rendered frame (slow GPUs, fresh setState).
     controls.applyTo(renderer.camera);
     view.placeOrigin(controls.cameraPositionKm);
-    const rect = renderer.canvas.getBoundingClientRect();
     view.click(e.clientX - rect.left, e.clientY - rect.top, double);
   };
   // F: follow the selection / stop following (same guards as the camera keys; by position, like them).

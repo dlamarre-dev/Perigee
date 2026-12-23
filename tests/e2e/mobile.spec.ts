@@ -146,3 +146,159 @@ test('the guided tour: speed list, then the menu and the panel before the filter
   await page.locator('#f-science-25544').tap();
   await expect(page.locator('#f-science-25544')).toBeChecked();
 });
+
+test('the open menu is compact and its icon centred', async ({ page }) => {
+  await fakePhoneAr(page);
+  for (const lang of ['en', 'fr']) {
+    await page.goto(`./?lang=${lang}&view=solar`);
+    const button = page.locator('.menu-toggle');
+    await button.click();
+    await expect(page.locator('.xr-button').first()).toBeVisible();
+    const menu = await page.locator('.toolbar-menu').boundingBox();
+    if (!menu) throw new Error('no menu');
+    expect(menu.height).toBeLessThan(viewport(page).height * 0.32);
+    const offset = await button.evaluate((b) => {
+      const icon = b.querySelector('.menu-icon')?.getBoundingClientRect();
+      const r = b.getBoundingClientRect();
+      if (!icon) return 99;
+      return Math.max(
+        Math.abs(icon.x + icon.width / 2 - r.x - r.width / 2),
+        Math.abs(icon.y + icon.height / 2 - r.y - r.height / 2),
+      );
+    });
+    expect(offset).toBeLessThan(0.6);
+    // No label cut off.
+    const cut = await page
+      .locator('.toolbar-menu .btn:visible')
+      .evaluateAll((all) => all.filter((b) => b.scrollWidth > b.clientWidth + 1).map((b) => b.textContent));
+    expect(cut).toEqual([]);
+    await noHorizontalOverflow(page);
+  }
+});
+
+/** A phone's mixed reality without a phone: one view, looking level from 1.5 m up, drawn on the page's canvas. */
+async function fakePhoneAr(page: Page): Promise<void> {
+  await page.addInitScript(() => {
+    const y = 1.5;
+    const at = (h: number): Float32Array =>
+      new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, h, 0, 1]);
+    const transform = {
+      position: { x: 0, y, z: 0, w: 1 },
+      orientation: { x: 0, y: 0, z: 0, w: 1 },
+      matrix: at(y),
+      inverse: { matrix: at(-y) },
+    };
+    class FakeLayer {
+      framebuffer = null;
+      constructor(
+        _session: unknown,
+        private readonly gl: WebGL2RenderingContext,
+      ) {}
+      get framebufferWidth(): number {
+        return this.gl.drawingBufferWidth;
+      }
+      get framebufferHeight(): number {
+        return this.gl.drawingBufferHeight;
+      }
+      getViewport(): object {
+        return { x: 0, y: 0, width: this.framebufferWidth, height: this.framebufferHeight };
+      }
+    }
+    Object.assign(window, { XRWebGLLayer: FakeLayer, XRWebGLBinding: undefined });
+    WebGL2RenderingContext.prototype.makeXRCompatible = () => Promise.resolve();
+    class FakeSession extends EventTarget {
+      domOverlayState = { type: 'screen' };
+      environmentBlendMode = 'alpha-blend';
+      enabledFeatures = ['local-floor', 'dom-overlay'];
+      inputSources = [];
+      renderState: { baseLayer?: FakeLayer } = {};
+      updateRenderState(s: object): void {
+        Object.assign(this.renderState, s);
+      }
+      requestReferenceSpace(): Promise<EventTarget> {
+        return Promise.resolve(new EventTarget());
+      }
+      requestAnimationFrame(cb: (t: number, frame: unknown) => void): number {
+        return window.requestAnimationFrame((t) => {
+          const f = 1 / Math.tan(Math.PI / 6);
+          const aspect = window.innerWidth / window.innerHeight;
+          const projectionMatrix = new Float32Array([
+            f / aspect,
+            0,
+            0,
+            0,
+            0,
+            f,
+            0,
+            0,
+            0,
+            0,
+            -1,
+            -1,
+            0,
+            0,
+            -0.04,
+            0,
+          ]);
+          const views = [{ eye: 'none', projectionMatrix, transform }];
+          cb(t, { session: this, getViewerPose: () => ({ transform, views }) });
+        });
+      }
+      cancelAnimationFrame(id: number): void {
+        window.cancelAnimationFrame(id);
+      }
+      end(): Promise<void> {
+        this.dispatchEvent(Object.assign(new Event('end'), { session: this }));
+        return Promise.resolve();
+      }
+    }
+    Object.defineProperty(navigator, 'xr', {
+      configurable: true,
+      value: {
+        isSessionSupported: () => Promise.resolve(true),
+        requestSession: (_mode: string, init: { domOverlay?: { root?: Element } }) => {
+          document.documentElement.dataset['arRoot'] = init.domOverlay?.root?.id ?? '';
+          return Promise.resolve(new FakeSession());
+        },
+        addEventListener: () => undefined,
+        removeEventListener: () => undefined,
+      },
+    });
+  });
+}
+
+test('mixed reality on a phone keeps the page over the camera', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await fakePhoneAr(page);
+  await page.goto(`./?lang=en&view=solar&${FROZEN}`);
+  await page.locator('.menu-toggle').tap();
+  await page.getByRole('button', { name: 'Mixed reality' }).tap();
+  await expect(page.locator('body')).toHaveClass(/xr-handheld/);
+  await expect(page.locator('html')).toHaveAttribute('data-ar-root', 'app');
+  await expect(page.locator('.time-control')).toBeVisible();
+
+  // The Sun floats ahead of the phone, in the middle of the screen: a tap selects it, in the page's own panel.
+  const { width, height } = viewport(page);
+  await expect(async () => {
+    await page.touchscreen.tap(width / 2, height / 2);
+    await expect(page.locator('aside.info:visible .panel-title')).toHaveText('Sun', { timeout: 1000 });
+  }).toPass({ timeout: 20_000 });
+
+  // Windows open inside the overlay, not in the top layer (which the browser does not draw there).
+  await page.locator('.menu-toggle').tap();
+  await expect(page.locator('.photo-button')).toBeHidden();
+  await page.getByRole('button', { name: 'About' }).tap();
+  const about = page.locator('dialog.about[open]');
+  await expect(about).toBeVisible();
+  expect(await about.evaluate((d) => d.matches(':modal'))).toBe(false);
+  await about.getByRole('button', { name: 'Close' }).tap();
+  await expect(about).toHaveCount(0);
+
+  await page.locator('.menu-toggle').tap();
+  await page.getByRole('button', { name: 'Exit mixed reality' }).tap();
+  await expect(page.locator('body')).not.toHaveClass(/xr-handheld/);
+  await page.locator('.menu-toggle').tap();
+  await expect(page.getByRole('button', { name: 'Mixed reality' })).toBeVisible();
+  expect(errors).toEqual([]);
+});

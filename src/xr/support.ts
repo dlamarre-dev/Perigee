@@ -4,6 +4,8 @@
  * supplies `navigator.xr` itself.
  */
 
+import type { EffectName } from '../render/effects';
+
 export type XrMode = 'vr' | 'ar';
 
 export interface XrModes {
@@ -18,6 +20,28 @@ export const SESSION_TYPES: Readonly<Record<XrMode, XRSessionMode>> = {
   vr: 'immersive-vr',
   ar: 'immersive-ar',
 };
+
+/**
+ * Effects held off in a session: their passes copy the frame drawn so far (impossible from a session's
+ * framebuffer, and costly), and the warp would read the head's motion, scaled to km, as a speed.
+ * The glare and light adaptation are placed for each eye and stay.
+ */
+export const HELD_EFFECTS = ['glass', 'warp'] as const satisfies readonly EffectName[];
+
+/**
+ * A phone or tablet, by its user agent: its mixed reality is asked for with the page as an overlay
+ * (src/xr/HandheldSession.ts). Headsets run Android too and must not match: their request stays as it was.
+ */
+export function likelyHandheld(userAgent: string): boolean {
+  return (
+    /Android|iPhone|iPad/i.test(userAgent) && !/Quest|Oculus|Pico|Wolvic|Vive|\bVR\b|\bXR\b/i.test(userAgent)
+  );
+}
+
+/** Whether the session granted draws the page full screen over the camera image (a headset's would float). */
+export function isHandheldSession(session: Pick<XRSession, 'domOverlayState'>): boolean {
+  return session.domOverlayState?.type === 'screen';
+}
 
 export async function detectXrModes(xr: XRSystem | undefined = navigator.xr): Promise<XrModes> {
   if (!xr || !window.isSecureContext) return NONE;

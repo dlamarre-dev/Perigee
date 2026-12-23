@@ -4,6 +4,7 @@
  * (a choice, Escape, the backdrop), `perigee-welcome` is stored so it does not come back.
  */
 import { LANGS, type I18n, type Lang } from '../i18n';
+import { openDialog } from './dialogs';
 import { h, scrollingDialog, setText } from './dom';
 
 export const WELCOME_KEY = 'perigee-welcome';
@@ -107,7 +108,7 @@ export class WelcomeDialog {
 
   open(): void {
     this.choice = 'explore';
-    this.element.showModal();
+    openDialog(this.element);
     (this.xr.hidden ? this.tutorial : this.xr).focus({ preventScroll: true });
   }
 

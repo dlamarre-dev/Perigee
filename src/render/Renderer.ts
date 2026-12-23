@@ -155,6 +155,13 @@ export class Renderer {
     this.resize();
   }
 
+  /** Mixed reality on a phone: screen-sized points keep the size the page gives them, in the session's pixels. */
+  matchXrPixelRatio(): void {
+    const widthPx = this.renderer.xr.getCamera().cameras[0]?.viewport?.z ?? 0;
+    const widthCss = this.canvas.clientWidth;
+    if (widthPx > 0 && widthCss > 0) PIXEL_RATIO_UNIFORM.value = widthPx / widthCss;
+  }
+
   get pixelRatio(): number {
     return this.adaptive.pixelRatio;
   }

@@ -40,6 +40,8 @@ export class XrLabels implements XrLabelSink {
     private readonly cameraQuaternion: () => { x: number; y: number; z: number; w: number },
     /** The rig's scale: a sprite's size applies in view space, which is in metres of the tracking space. */
     private readonly kmPerM: () => number,
+    /** Angle per CSS pixel of a label (rad). */
+    private readonly radPerPx: () => number = () => RAD_PER_PX,
   ) {}
 
   add(
@@ -67,7 +69,7 @@ export class XrLabels implements XrLabelSink {
     this.right.set(1, 0, 0).applyQuaternion(q);
     this.up.set(0, 1, 0).applyQuaternion(q);
     const d = Math.hypot(renderKm[0], renderKm[1], renderKm[2]);
-    const k = RAD_PER_PX * d;
+    const k = this.radPerPx() * d;
     sprite.position
       .set(renderKm[0], renderKm[1], renderKm[2])
       .addScaledVector(this.right, offsetPx.x * k)
