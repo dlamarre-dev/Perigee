@@ -847,7 +847,9 @@ Weekly maintenance (hands-off):
 - `pipeline/catalog-guard.ts` (CI job on `maintenance/*` PRs): curated files only, schema-valid, no deleted
   entries (renames count as deletions), no unknown catalog files, no working note in a visitor text (§4.4), https sources and a new `verified` date on every
   changed entry (the file's date for entries without their own; new entries verified within 14 days), ≤ 40 changes. Branch protection on
-  `master` requires CI; pipeline failure and watchdog issues are assigned to the maintainer (e-mail).
+  `master` requires CI (its browser tests, 12 of 13 minutes, are skipped when only `*.md` files or the project's own
+  version numbers change, compared by content, and on `master` when the same git tree passed them in its PR:
+  `tools/ci/browserTests.ts`; any doubt runs them); pipeline failure and watchdog issues are assigned to the maintainer (e-mail).
 - Only the maintainer's own PRs are ever merged without review: `maintenance-merge.yml` (backup for auto-merge)
   merges a `maintenance/*` PR only if it comes from this repository (not a fork), is authored by the repository
   owner's account (the agent acts through it) and CI passed on its current head. GitHub auto-merge can only be
