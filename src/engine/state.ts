@@ -223,7 +223,7 @@ async function planetOrbiterState(
       sample.kind === 'interpolated'
         ? provenance(
             'horizons-interpolated',
-            `JPL Horizons state vectors relative to ${planet.name.en} (Horizons id ${entry.horizonsId}, centre ${entry.center}), cubic Hermite interpolation between samples ${entry.stepMin} min apart.`,
+            `JPL Horizons state vectors relative to ${planet.name.en} (Horizons id ${entry.horizonsId}, centre ${entry.center}), cubic Hermite interpolation between samples ${entry.stepMin} min apart (metres off on most of the orbit, up to about 2 km near its lowest point).`,
             'interpolated',
             [HORIZONS],
             window,
