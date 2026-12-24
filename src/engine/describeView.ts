@@ -83,6 +83,10 @@ const MODEL_TEXT: Partial<Record<Provenance['model'], Localized>> = {
     en: 'computed from an analytical lunar or satellite theory (astronomy-engine)',
     fr: 'calculée par une théorie analytique de la Lune ou des satellites (astronomy-engine)',
   },
+  'orbit-elements': {
+    en: 'modelled from the last orbit known (no public ephemeris): its place along the orbit is approximate',
+    fr: 'modélisée d’après la dernière orbite connue (aucune éphéméride publique) : sa place le long de l’orbite est approximative',
+  },
   'moon-mean-elements': {
     en: 'modelled from mean orbital elements (JPL)',
     fr: 'modélisée à partir d’éléments orbitaux moyens (JPL)',

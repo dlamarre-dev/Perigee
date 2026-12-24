@@ -10,7 +10,8 @@ import { EPHEM_ROW, EphemerisTable, type StateVector } from './hermite';
 import { osculatingElements, propagateKepler } from './kepler';
 import { trajectoryTimes } from './trajectory';
 
-export type TrackKind = 'interpolated' | 'extrapolated' | 'hidden' | 'none';
+/** `modelled`: from published orbital elements, without an ephemeris (src/astro/planetOrbit.ts). */
+export type TrackKind = 'interpolated' | 'extrapolated' | 'hidden' | 'none' | 'modelled';
 
 export interface TrackSample {
   readonly kind: TrackKind;

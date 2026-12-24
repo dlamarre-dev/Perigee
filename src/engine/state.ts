@@ -11,6 +11,7 @@ import { AU_KM, DEG_TO_RAD, J2000_JD, SECONDS_PER_DAY } from '../astro/constants
 import { latLonToUnit } from '../astro/frames';
 import type { StateVector } from '../astro/hermite';
 import { GM_KM3_S2 } from '../astro/kepler';
+import { inPlanetOrbit, orbiterSample, orbiterTrack } from '../astro/planetOrbit';
 import { moonState, tidalOrientationEqj } from '../astro/moons';
 import { heliocentricState, PLANETS } from '../astro/planets';
 import { quatRotate } from '../astro/quat';
@@ -177,6 +178,68 @@ export async function missionTrack(
   });
 }
 
+/**
+ * A spacecraft orbiting a planet without a view of its own (`planetOrbit`, Mercury), once in orbit: planet-relative
+ * Horizons vectors, or its published elements. Undefined before, or without its own data (heliocentric vectors then).
+ */
+async function planetOrbiterState(
+  m: Mission,
+  date: Date,
+  tdbJd: number,
+  data: PublishedData,
+): Promise<HelioState | undefined> {
+  const orbit = m.planetOrbit;
+  if (!inPlanetOrbit(orbit, date.getTime())) return undefined;
+  const planet = PLANETS.find((p) => p.id === orbit.planet);
+  const entry = orbit.elements ? undefined : (await data.manifest()).orbiters[m.id];
+  if (!planet || (!orbit.elements && !entry)) return undefined;
+  const track = entry ? orbiterTrack(await data.table(entry), planet.gmKm3S2) : undefined;
+  const sample = orbiterSample(orbit, track, tdbJd);
+  if (!sample) return undefined;
+  const state = sample.state && sum(heliocentricState(planet.body, date), sample.state);
+  if (!entry)
+    return {
+      state,
+      provenance: provenance(
+        'orbit-elements',
+        `No public ephemeris: two-body motion around ${planet.name.en} on the orbit where it was released (${orbit.since}).`,
+        'modelled',
+        [HORIZONS],
+        {
+          elementEpoch: orbit.since,
+          elementAgeDays: (date.getTime() - Date.parse(orbit.since)) / MS_PER_DAY,
+        },
+      ),
+    };
+  const window = {
+    dataFetchedAt: entry.fetchedAt,
+    validFrom: tdbJdToIso(entry.startTdbJd),
+    validTo: tdbJdToIso(entry.endTdbJd),
+    ...(sample.beyondS > 0 ? { hoursBeyondWindow: sample.beyondS / 3600 } : {}),
+  };
+  return {
+    state,
+    provenance:
+      sample.kind === 'interpolated'
+        ? provenance(
+            'horizons-interpolated',
+            `JPL Horizons state vectors relative to ${planet.name.en} (Horizons id ${entry.horizonsId}, centre ${entry.center}), cubic Hermite interpolation between samples ${entry.stepMin} min apart.`,
+            'interpolated',
+            [HORIZONS],
+            window,
+          )
+        : provenance(
+            'kepler-extrapolated',
+            sample.kind === 'extrapolated'
+              ? `Two-body extrapolation around ${planet.name.en} from the nearest JPL Horizons state, ${(sample.beyondS / 3600).toFixed(1)} h beyond the published data.`
+              : `Too far beyond the published ephemeris (${(sample.beyondS / SECONDS_PER_DAY).toFixed(0)} days): no position.`,
+            sample.kind === 'extrapolated' ? 'extrapolated' : 'hidden',
+            [HORIZONS],
+            window,
+          ),
+  };
+}
+
 export async function helioState(ref: ObjectRef, date: Date, data: PublishedData): Promise<HelioState> {
   const tdbJd = utcToTdbJd(date);
   switch (ref.kind) {
@@ -252,6 +315,8 @@ export async function helioState(ref: ObjectRef, date: Date, data: PublishedData
 
     case 'mission': {
       const m = ref.mission;
+      const orbiter = await planetOrbiterState(m, date, tdbJd, data);
+      if (orbiter) return orbiter;
       const entry = (await data.manifest()).ephemerides[m.id];
       if (!entry)
         return {
@@ -260,7 +325,9 @@ export async function helioState(ref: ObjectRef, date: Date, data: PublishedData
             'horizons-interpolated',
             m.ephemeris === 'horizons'
               ? 'JPL Horizons ephemeris not published right now.'
-              : 'No public ephemeris: the mission is listed but has no position.',
+              : m.planetOrbit
+                ? 'Not flying on its own yet at that date: attached to the spacecraft that carried it.'
+                : 'No public ephemeris: the mission is listed but has no position.',
             'none',
             m.sources.map((url) => ({ name: new URL(url).hostname, url })),
           ),

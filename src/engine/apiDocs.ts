@@ -65,10 +65,11 @@ function build(site: string, info: BuildInfo) {
     }));
     return pages.length ? { guides: pages } : {};
   };
+  // Notes to the maintainers stay in the catalogue files.
   const entry = (id: string, kind: string, fields: object): Record<string, unknown> => ({
     id,
     kind,
-    ...fields,
+    ...omit(fields as { internalNote?: string }, ['internalNote']),
     ...link(id),
     ...image(id),
     ...guides(id),

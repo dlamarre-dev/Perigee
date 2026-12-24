@@ -13,6 +13,7 @@ export type ModelId =
   | 'vsop87'
   | 'astronomy-engine-moon'
   | 'moon-horizons'
+  | 'orbit-elements'
   | 'moon-mean-elements'
   | 'site-coordinates'
   | 'star-catalogue'
@@ -101,6 +102,9 @@ export const ACCURACY: Readonly<Record<ModelId, { readonly typicalKm?: number; r
   'moon-horizons': {
     typicalKm: 1,
     note: 'Interpolation of JPL Horizons vectors of the moon relative to its planet (refreshed daily).',
+  },
+  'orbit-elements': {
+    note: 'Two-body motion on the last orbit known, without a public ephemeris: the shape and tilt of the orbit are reliable for months, the place along it drifts (minutes after weeks, more later).',
   },
   'moon-mean-elements': {
     note: 'JPL mean orbital elements with uniform precession, re-anchored on Horizons about once a year: within a few degrees along the orbit (at most about 7° after a year).',

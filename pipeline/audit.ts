@@ -32,6 +32,7 @@ export type AuditKind =
   | 'stale-verification'
   | 'moon-anchor'
   | 'moon-ephemeris-stale'
+  | 'orbiter-ephemeris-stale'
   | 'comet-ephemeris-stale'
   | 'asteroid-ephemeris-stale'
   | 'comet-candidate'
@@ -387,6 +388,25 @@ export function checkMoonEphemerides(manifest: Manifest, moons: readonly Moon[],
   ];
 }
 
+/** Spacecraft orbiting a planet of the solar view (`planetOrbit.sampling`) without recent planet-relative vectors. */
+export function checkOrbiterEphemerides(
+  manifest: Manifest,
+  missions: readonly Mission[],
+  now: Date,
+): AuditItem[] {
+  const stale = missions.filter((m) => {
+    if (!m.planetOrbit?.sampling) return false;
+    const info = manifest.orbiters[m.id];
+    return !info || (now.getTime() - Date.parse(info.fetchedAt)) / DAY_MS > MOON_EPHEMERIS_STALE_DAYS;
+  });
+  return stale.map((m) => ({
+    kind: 'orbiter-ephemeris-stale',
+    key: `orbiter:${m.id}`,
+    summary: `${m.name.en} has no vectors around ${m.planetOrbit?.planet ?? 'its planet'} from the last ${MOON_EPHEMERIS_STALE_DAYS} days: check the Horizons runs`,
+    details: { id: m.id, fetchedAt: manifest.orbiters[m.id]?.fetchedAt ?? null },
+  }));
+}
+
 /** Comets whose Horizons vectors are missing or older than MOON_EPHEMERIS_STALE_DAYS (same daily run as the moons). */
 export function checkCometEphemerides(manifest: Manifest, comets: readonly Comet[], now: Date): AuditItem[] {
   const stale = comets.filter((c) => {
@@ -630,6 +650,7 @@ const TITLES: Record<AuditKind, string> = {
   'celestrak-supgp': 'New CelesTrak supplemental GP sets',
   'supgp-stale': 'Supplemental GP sets not refreshed',
   'moon-ephemeris-stale': 'Moons without recent Horizons vectors',
+  'orbiter-ephemeris-stale': 'Planet orbiters without recent planet-relative vectors',
   'comet-ephemeris-stale': 'Comets without recent Horizons vectors',
   'asteroid-ephemeris-stale': 'Asteroids without recent Horizons vectors',
   'comet-candidate': 'Comets near perihelion not in catalog/comets.json',

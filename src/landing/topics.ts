@@ -971,18 +971,25 @@ export const TOPICS: readonly Topic[] = [
     slug: L('where-is-bepicolombo', 'ou-est-bepicolombo'),
     question: L('Where is BepiColombo now?', 'Où est BepiColombo ?'),
     lead: L(
-      'BepiColombo, a European and Japanese mission, carries two orbiters to Mercury, the planet closest to the Sun; its live position is computed below.',
-      'BepiColombo, une mission européenne et japonaise, emporte deux orbiteurs vers Mercure, la planète la plus proche du Soleil ; sa position en direct est calculée ci-dessous.',
+      'BepiColombo reached Mercury in November 2026 and split into two orbiters, Europe’s MPO and Japan’s Mio; the live position of MPO is computed below.',
+      'BepiColombo a atteint Mercure en novembre 2026 et s’est séparée en deux orbiteurs, le MPO européen et le Mio japonais ; la position en direct du MPO est calculée ci-dessous.',
     ),
     description: L(
-      'Live distance of the ESA–JAXA BepiColombo mission to Mercury from the Earth and the Sun.',
-      'Distance en direct de la mission BepiColombo (ESA–JAXA) vers Mercure, à la Terre et au Soleil.',
+      'BepiColombo is at Mercury: live altitude and speed of its European orbiter MPO, and how to follow its Japanese twin Mio.',
+      'BepiColombo est à Mercure : altitude et vitesse en direct de son orbiteur européen MPO, et comment suivre son compagnon japonais Mio.',
     ),
     intro: L(
-      'BepiColombo is a joint mission of the European and Japanese space agencies to Mercury, the smallest planet and the closest to the Sun. Launched on 20 October 2018, it is made of two orbiters stacked on a transfer module with ion engines. Getting to Mercury is surprisingly hard: a probe falling towards the Sun gathers speed and must brake to be captured, so BepiColombo used one flyby of the Earth, two of Venus and six of Mercury itself. Its arrival in orbit is planned for November 2026. The two orbiters will then separate to study Mercury’s surface, its iron core and its magnetic field.',
-      'BepiColombo est une mission commune des agences spatiales européenne et japonaise vers Mercure, la plus petite planète et la plus proche du Soleil. Lancée le 20 octobre 2018, elle se compose de deux orbiteurs empilés sur un module de transfert à moteurs ioniques. Aller à Mercure est étonnamment difficile : une sonde qui tombe vers le Soleil prend de la vitesse et doit freiner pour être capturée ; BepiColombo a donc utilisé un survol de la Terre, deux de Vénus et six de Mercure elle-même. Son arrivée en orbite est prévue en novembre 2026. Les deux orbiteurs se sépareront alors pour étudier la surface de Mercure, son noyau de fer et son champ magnétique.',
+      'BepiColombo is a joint mission of the European and Japanese space agencies to Mercury, the smallest planet and the closest to the Sun. Launched on 20 October 2018, it travelled for eight years as a stack of spacecraft pushed by ion engines. Getting to Mercury is surprisingly hard: a probe falling towards the Sun gathers speed and must brake to be captured, so BepiColombo used one flyby of the Earth, two of Venus and six of Mercury itself. It entered orbit on 21 November 2026, and on 9 December its two orbiters separated. MPO, the European one, is coming down to a low orbit to map the surface and probe the iron core; Mio, the Japanese one, keeps a more stretched orbit to study the magnetic field. Their science begins in April 2027. In the solar system view of Perigee, choose “BepiColombo MPO” or “BepiColombo Mio” in the list to follow each one around Mercury.',
+      'BepiColombo est une mission commune des agences spatiales européenne et japonaise vers Mercure, la plus petite planète et la plus proche du Soleil. Lancée le 20 octobre 2018, elle a voyagé huit ans sous la forme d’un empilement d’engins poussé par des moteurs ioniques. Aller à Mercure est étonnamment difficile : une sonde qui tombe vers le Soleil prend de la vitesse et doit freiner pour être capturée ; BepiColombo a donc utilisé un survol de la Terre, deux de Vénus et six de Mercure elle-même. Elle s’est placée en orbite le 21 novembre 2026, et ses deux orbiteurs se sont séparés le 9 décembre. Le MPO, européen, descend vers une orbite basse pour cartographier la surface et sonder le noyau de fer ; Mio, japonais, garde une orbite plus étirée pour étudier le champ magnétique. Leur travail scientifique commence en avril 2027. Dans la vue du système solaire de Périgée, choisissez « BepiColombo MPO » ou « BepiColombo Mio » dans la liste pour suivre chacun d’eux autour de Mercure.',
     ),
     faq: [
+      {
+        q: L('Where is Mio, the Japanese orbiter?', 'Où est Mio, l’orbiteur japonais ?'),
+        a: L(
+          'Around Mercury too, on an orbit between about 590 and 11,640 km above the ground, which it goes round in 9.3 hours. Its trajectory is not published: Perigee draws it on the orbit where it was released, so its place along that orbit is approximate.',
+          'Autour de Mercure aussi, sur une orbite située entre 590 et 11 640 km du sol environ, dont il fait le tour en 9,3 heures. Sa trajectoire n’est pas publiée : Périgée le dessine sur l’orbite où il a été libéré, et sa place le long de cette orbite est donc approximative.',
+        ),
+      },
       {
         q: L('Who was Bepi Colombo?', 'Qui était Bepi Colombo ?'),
         a: L(
@@ -1305,12 +1312,12 @@ export const TOPICS: readonly Topic[] = [
       'Des engins des États-Unis, de l’Europe, des Émirats arabes unis et de la Chine tournent autour de Mars ; la liste et leurs positions en direct sont ci-dessous.',
     ),
     description: L(
-      'The active spacecraft around Mars right now, Mars Odyssey, Mars Express, MRO, TGO, Hope and others, in a live 3D view.',
-      'Les sondes actives autour de Mars en ce moment, Mars Odyssey, Mars Express, MRO, TGO, Hope et d’autres, dans une vue 3D en direct.',
+      'The active spacecraft around Mars right now, Mars Express, MRO, TGO, Hope and others, in a live 3D view.',
+      'Les sondes actives autour de Mars en ce moment, Mars Express, MRO, TGO, Hope et d’autres, dans une vue 3D en direct.',
     ),
     intro: L(
-      'Mars has more working spacecraft around it than any planet except the Earth. NASA’s Mars Odyssey, in orbit since 2001, is the longest-serving; Europe’s Mars Express arrived in 2003 and NASA’s Mars Reconnaissance Orbiter in 2006, with a camera that can spot a rover from orbit. The ExoMars Trace Gas Orbiter sniffs the atmosphere for gases such as methane, the United Arab Emirates’ Hope watches the Martian weather from high up, and China’s Tianwen-1 orbiter supported its rover. Besides their own science, several of them relay the data of the rovers on the ground to the Earth. Their positions in the 3D view come from JPL Horizons.',
-      'Mars compte plus de sondes en service autour d’elle que toute autre planète, la Terre exceptée. Mars Odyssey (NASA), en orbite depuis 2001, est la doyenne ; Mars Express (Europe) est arrivée en 2003 et le Mars Reconnaissance Orbiter de la NASA en 2006, avec une caméra capable de repérer un rover depuis l’orbite. L’orbiteur ExoMars TGO analyse l’atmosphère à la recherche de gaz comme le méthane, la sonde émiratie Hope suit la météo martienne de haut, et l’orbiteur chinois de Tianwen-1 a soutenu son rover. En plus de leur propre science, plusieurs relaient vers la Terre les données des rovers au sol. Leurs positions dans la vue 3D viennent de JPL Horizons.',
+      'Mars has more working spacecraft around it than any planet except the Earth. Europe’s Mars Express, there since 2003, is the longest-serving since NASA’s Mars Odyssey ended its 25-year mission in December 2026; NASA’s Mars Reconnaissance Orbiter arrived in 2006, with a camera that can spot a rover from orbit. The ExoMars Trace Gas Orbiter sniffs the atmosphere for gases such as methane, the United Arab Emirates’ Hope watches the Martian weather from high up, and China’s Tianwen-1 orbiter supported its rover. Besides their own science, several of them relay the data of the rovers on the ground to the Earth. Their positions in the 3D view come from JPL Horizons.',
+      'Mars compte plus de sondes en service autour d’elle que toute autre planète, la Terre exceptée. Mars Express (Europe), sur place depuis 2003, est la doyenne depuis que Mars Odyssey (NASA) a terminé sa mission de 25 ans en décembre 2026 ; le Mars Reconnaissance Orbiter de la NASA est arrivé en 2006, avec une caméra capable de repérer un rover depuis l’orbite. L’orbiteur ExoMars TGO analyse l’atmosphère à la recherche de gaz comme le méthane, la sonde émiratie Hope suit la météo martienne de haut, et l’orbiteur chinois de Tianwen-1 a soutenu son rover. En plus de leur propre science, plusieurs relaient vers la Terre les données des rovers au sol. Leurs positions dans la vue 3D viennent de JPL Horizons.',
     ),
     faq: [
       {

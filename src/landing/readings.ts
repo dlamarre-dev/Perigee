@@ -1,7 +1,7 @@
 /**
  * Live readings of one object, by kind, without DOM (the browser extension's slots; the guide pages' cards in
  * ./live.ts follow the same choices): altitude, speed, sunlight and ground point for an Earth satellite; altitude
- * and speed around the Moon or Mars for their orbiters; distance from the Earth, light time, distance from the Sun
+ * and speed around the Moon, Mars or Mercury for their orbiters; distance from the Earth, light time, distance from the Sun
  * and speed around it for probes, planets and small bodies; distance from its planet for a moon. A spacecraft whose
  * public trajectory has ended gives its last published position, dated. A site gives its place on its body; a rover
  * its latest published place and the distance it has driven. Distances in km and au only (no "billion km").
@@ -53,6 +53,7 @@ export function liveFormats(i18n: I18n): LiveFormats {
 export function centreName(i18n: I18n, centre: string): string | undefined {
   if (centre === 'moon:moon') return i18n.lang === 'fr' ? 'la Lune' : 'the Moon';
   if (centre === 'mars') return 'Mars';
+  if (centre === 'mercury') return i18n.lang === 'fr' ? 'Mercure' : 'Mercury';
   return undefined;
 }
 

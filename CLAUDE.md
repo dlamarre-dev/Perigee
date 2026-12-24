@@ -163,6 +163,11 @@ No single API provides "active probes + landing sites". We maintain:
   (destroyed in the atmosphere), Magellan, Pioneer Venus Orbiter and Venus Express (no location) are left out; MESSENGER is NASA's
   prediction 24 h before impact (crater not imaged yet).
 - Every entry must cite at least one source (NASA, ESA, JAXA, CNSA, ISRO, KARI, LROC, Wikipedia as last resort).
+- **No working note in a text visitors read** (added 2026-12-24, after "Re-verify before each release" and others
+  reached the panels): reminders, unreadable pages, "no … found as of", comparisons of sources, field or file names go
+  in the entry's `internalNote` (free text, English, never shown nor published). `pipeline/visitorText.ts` detects
+  such wording in every `{ en, fr }` text; a unit test runs it on all catalogue files and `catalog-guard` on the
+  agent's PRs.
 - Every catalog text shown to visitors (names, notes, orbits, purposes…) is a `{ en, fr }` object, enforced by the
   zod schemas: a plain string fails validation, so updates cannot add English-only text.
 - `catalog/stars.json`: well-known stars named on the sky of the solar view (EN/FR name, Bayer designation,
@@ -431,8 +436,16 @@ No single API provides "active probes + landing sites". We maintain:
   them folded under their planet, unfolded while the planet or one of its moons is selected.
 
 ### 5.3 Missions without public ephemerides
-- `ephemeris: "kepler"`: published mean orbital elements (cited source) propagated as two-body.
-  Unknown orbital phase → show the **orbit** but the position as "modelled, phase unknown".
+- `ephemeris: "kepler"`: published orbital elements (cited source) propagated as two-body, in `planetOrbit.elements`:
+  drawn dimmed on a dashed orbit, the panel saying the position is modelled (Mio, below).
+- Spacecraft orbiting a planet without its own view (`planetOrbit`, Mercury only so far; added 2026-12-24;
+  `src/astro/planetOrbit.ts`): from `since` on, the solar view and the engine place them relative to the planet and
+  draw their osculating ellipse around it (hidden below 14 px like the moons'). BepiColombo's two orbiters are two
+  entries: `bepicolombo` is MPO (id kept for links; Horizons −121 since the separation), with planet-relative vectors
+  fetched by the daily `horizons` run (`planetOrbit.sampling`: centre `500@199`, 10 min, −30/+7 days;
+  `data/ephem/orbiters/<id>.bin`, manifest top-level `orbiters`; failures only warn, the heliocentric vectors being
+  the fallback; audit `orbiter-ephemeris-stale`); `mio` has no public ephemeris and keeps the elements of the orbit
+  where MPO released it (2026-12-09). Horizons will add Mio if ESA provides its trajectory.
 - `ephemeris: "none"`: listed in the panel, not shown in 3D.
 
 ### 5.4 Frames and time
@@ -832,7 +845,7 @@ Weekly maintenance (hands-off):
   `maintenance/<date>` PR with the change report and enables auto-merge, then comments on the pinned
   `maintenance-report` issue (mentioning the maintainer only when something needs a human).
 - `pipeline/catalog-guard.ts` (CI job on `maintenance/*` PRs): curated files only, schema-valid, no deleted
-  entries (renames count as deletions), no unknown catalog files, https sources and a new `verified` date on every
+  entries (renames count as deletions), no unknown catalog files, no working note in a visitor text (§4.4), https sources and a new `verified` date on every
   changed entry (the file's date for entries without their own; new entries verified within 14 days), ≤ 40 changes. Branch protection on
   `master` requires CI; pipeline failure and watchdog issues are assigned to the maintainer (e-mail).
 - Only the maintainer's own PRs are ever merged without review: `maintenance-merge.yml` (backup for auto-merge)
@@ -963,8 +976,8 @@ the audit flags:
   orbit (Earth–Moon resonant orbits, 2025).
   ICUBE-Q: presumed lost. **Chang'e-7 did not launch**: August 2026 window lost to Typhoon Narra, postponed to
   2027. Artemis II flew 1–10 April 2026 (ended).
-- Mars (verified 2026-12-19, details in `catalog/missions.json`): Mars Odyssey (−53, still active per NASA, very
-  low on propellant — re-check), Mars Express (−41, funding confirmed only through 2026-12-31 in ESA's June 2026
+- Mars (verified 2026-12-19, details in `catalog/missions.json`): Mars Odyssey (−53, **mission ended 2026-12-07**: a second reaction
+  wheel failed in November, the thrusters emptied the hydrazine; silent in orbit, Horizons predicts it to 2027-02-23), Mars Express (−41, funding confirmed only through 2026-12-31 in ESA's June 2026
   extension round; a 2027–2029 extension, proposed in a July 2026 conference abstract, had not been formally
   confirmed by the Science Programme Committee as of 2026-12-19), MRO (−74), ExoMars TGO (−143, marked its 10th anniversary
   at Mars on 2026-10-19: no confirmed methane despite earlier reports from other missions, a first detection of
@@ -981,8 +994,10 @@ the audit flags:
   2026-10-18/19, thruster-branch fault-protection safing, resolved 2026-10-20, cause still under investigation;
   reaches one light-day from Earth 2026-11-18) and 2 (−32), New Horizons (−98), Juno (−61, still operating as of
   perijove PJ90 2026-12-16 per a 2026 EPSC abstract, end date unconfirmed), Parker (−96, 6 h
-  step), Solar Orbiter (−144), BepiColombo (−121, Mercury orbit insertion began 2026-11-21; a shortened burn left a 75-hour orbit instead
-  of the planned 58, MPO/Mio separation 2026-12-09/10, science from April 2027), JUICE (−28, Earth flyby
+  step), Solar Orbiter (−144), BepiColombo (in Mercury orbit since 2026-11-21;
+  separated 2026-12-09 22:47 UTC into MPO, −121, being lowered to 480 × 1,500 km by March 2027, and Mio (JAXA), no
+  Horizons entry, 590 × 11,640 km; MPO's MOSIF sunshield, to be ejected 2026-12-16, is still attached per ESA
+  (12-18) — re-check; science from April 2027), JUICE (−28, Earth flyby
   2026-09-28), Europa Clipper (−159, completed its Earth gravity assist 2026-12-03), Psyche (−255, solar-electric thrusting resumed October 2026), Lucy (−49,
   entered the Jupiter Trojan asteroid swarm region 2026-10-28), OSIRIS-APEX (−64), Hera (−91, arrived at
   Didymos-Dimorphos November 2026, flying safety-first ~25–30 km "rectangular" orbits in an early

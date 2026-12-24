@@ -35,7 +35,13 @@ import {
 } from '../astro/bodies';
 import { AU_KM, DEG_TO_RAD, J2000_JD, MS_PER_DAY, SECONDS_PER_DAY } from '../astro/constants';
 import { latLonToUnit } from '../astro/frames';
-import { ellipseOffsetsAround, GM_KM3_S2, osculatingElements } from '../astro/kepler';
+import {
+  ellipseOffsetsAround,
+  GM_KM3_S2,
+  osculatingElements,
+  type OsculatingElements,
+} from '../astro/kepler';
+import { inPlanetOrbit, orbiterSample, orbiterTrack } from '../astro/planetOrbit';
 import {
   OBLIQUITY_J2000_RAD,
   PLANETS,
@@ -389,6 +395,23 @@ interface ProbeObject extends LazyLoad {
   entry: EphemerisEntry | undefined;
   sample: TrackSample;
   scene: Vec3 | undefined;
+  /** In orbit around a planet (`planetOrbit`, Mercury): its own orbit line and planet-relative data. */
+  readonly orbiter: PlanetOrbiter | undefined;
+}
+
+/** A spacecraft placed relative to the planet it orbits, drawn like a moon (its orbit, when wide enough on screen). */
+interface PlanetOrbiter {
+  readonly planet: PlanetObject;
+  /** Osculating ellipse; vertices and `anchorKm` relative to the spacecraft and the planet (EQJ). */
+  readonly line: Line<BufferGeometry, LineBasicMaterial | LineDashedMaterial>;
+  anchorKm: Vec3;
+  builtMs: number;
+  key: string;
+  elements: OsculatingElements | undefined;
+  track: EphemerisTrack | undefined;
+  entry: Manifest['orbiters'][string] | undefined;
+  /** Planet-relative state; undefined before the insertion, or while hidden or without its own data. */
+  state: StateVector | undefined;
 }
 
 function tdbJdToDate(tdbJd: number): Date {
@@ -697,6 +720,7 @@ class SolarView implements View {
         entry: undefined,
         sample: { kind: 'none', state: undefined, beyondS: 0 },
         scene: undefined,
+        orbiter: this.createOrbiter(mission, color),
       });
     });
     const comets = CometsCatalogSchema.parse(cometsJson).comets;
@@ -745,7 +769,7 @@ class SolarView implements View {
       this.stars.map((s) => s.star),
       this.missions,
       this.colors,
-      (m) => m.ephemeris === 'horizons',
+      (m) => m.ephemeris !== 'none',
       this.logScale,
       {
         onSelectPlanet: (p) => this.select({ kind: 'planet', planet: p }, { focus: true, frame: true }),
@@ -875,7 +899,7 @@ class SolarView implements View {
       p.mesh.mesh.visible = !this.logScale;
     }
     for (const t of this.probes) {
-      t.sample = t.track.sample(this.tdbJd);
+      t.sample = this.sampleOrbiter(t, date) ?? t.track.sample(this.tdbJd);
       const s = t.sample.state;
       t.scene =
         s && !this.hiddenMissions.has(t.mission.id) && this.missionDrawn(t.mission)
@@ -894,7 +918,7 @@ class SolarView implements View {
       this.probeMarkers.setColor(
         t.index,
         this.colors.get(t.mission.id) ?? DEFAULT_PROBE_COLOR,
-        t.sample.kind === 'extrapolated' ? 0.45 : 1,
+        t.sample.kind === 'extrapolated' || t.sample.kind === 'modelled' ? 0.45 : 1,
       );
     }
 
@@ -921,6 +945,7 @@ class SolarView implements View {
       if (!state || !t.orbit.line.visible || !needsRebuild(t.orbit, orbitsKey, f.nowMs)) continue;
       this.buildOrbit(t.orbit, state, GM_KM3_S2.sun, t.mission.radiusKm ?? 100, orbitsKey, f.nowMs, map);
     }
+    for (const t of this.probes) this.updateOrbiterLine(t, orbitsKey, f.nowMs);
     this.updateSmallBodies(orbitsKey, f.nowMs, map);
     this.updateMoons(date, f.nowMs, orbitsKey);
     if (this.pendingFrame && this.selection?.kind === 'moon') {
@@ -938,6 +963,19 @@ class SolarView implements View {
         });
       }
       this.pendingFrame = false;
+    }
+    if (this.pendingFrame && this.selection?.kind === 'mission') {
+      const { mission } = this.selection;
+      const t = this.probes.find((x) => x.mission.id === mission.id);
+      if (t?.scene && t.orbiter?.elements && !this.logScale) {
+        // The whole orbit and its planet, like a moon's.
+        this.host.frameObject(t.scene, {
+          tiltRad: 35 * DEG_TO_RAD,
+          targetFraction: 1,
+          distanceKm: t.orbiter.elements.semiMajorAxisKm * 4,
+        });
+        this.pendingFrame = false;
+      }
     }
     if (this.pendingFrame && this.selection?.kind === 'star') {
       this.host.aimAt(quatRotate(this.sceneQ, this.starOf(this.selection.star).dirEqj));
@@ -998,6 +1036,7 @@ class SolarView implements View {
         t.near.quaternion.set(q.x, q.y, q.z, q.w);
       }
       this.placeCapturedLine(t, rel);
+      this.placeOrbiterLine(t, rel);
     }
     const map = (p: Vec3): Vec3 => (this.logScale ? logScalePosition(p) : p);
     for (const orbit of [...this.planets.map((p) => p.orbit), ...this.probes.map((t) => t.orbit)]) {
@@ -1049,7 +1088,11 @@ class SolarView implements View {
     for (const t of this.probes) {
       if (t.scene) {
         const r = rel(t.scene);
-        if (this.behindBody(t.scene, t.mission.id) || (large && selKey === `mission:${t.mission.id}`))
+        if (
+          this.unresolved(t) ||
+          this.behindBody(t.scene, t.mission.id) ||
+          (large && selKey === `mission:${t.mission.id}`)
+        )
           this.probeMarkers.hide(t.index);
         else this.probeMarkers.setPosition(t.index, r[0], r[1], r[2]);
         t.mesh?.mesh.position.set(r[0], r[1], r[2]);
@@ -1224,7 +1267,8 @@ class SolarView implements View {
       if (better) best = { sel, d, depth };
     };
     for (const p of this.planets) consider({ kind: 'planet', planet: p.info }, p.scene);
-    for (const t of this.probes) consider({ kind: 'mission', mission: t.mission }, t.scene);
+    for (const t of this.probes)
+      if (!this.unresolved(t)) consider({ kind: 'mission', mission: t.mission }, t.scene);
     for (const m of this.moons) if (m.shown) consider({ kind: 'moon', moon: m.moon }, m.scene);
     for (const b of this.smallBodies) consider(this.smallBodySelection(b), b.scene);
     // The Sun: anywhere on its disc (objects in front of it are picked first).
@@ -1314,6 +1358,11 @@ class SolarView implements View {
       t.capturedLine.geometry.dispose();
       t.near.geometry.dispose();
       t.line.material.dispose();
+      if (t.orbiter) {
+        scene.remove(t.orbiter.line);
+        t.orbiter.line.geometry.dispose();
+        t.orbiter.line.material.dispose();
+      }
       if (t.orbit) {
         scene.remove(t.orbit.line);
         t.orbit.line.geometry.dispose();
@@ -1452,6 +1501,8 @@ class SolarView implements View {
       let loaded = 0;
       await Promise.all(
         this.probes.map(async (t) => {
+          await this.loadOrbiter(t, manifest);
+          if (this.disposed) return;
           const entry = manifest.ephemerides[t.mission.id];
           if (!entry || entry.centralBody !== 'sun') return;
           let table;
@@ -1482,6 +1533,108 @@ class SolarView implements View {
       this.ephemeridesSettled = true;
       host.showNotice(host.i18n.t('solar.unavailable'));
     }
+  }
+
+  /** The orbit line and state of a spacecraft that orbits a planet of this view (`planetOrbit`). */
+  private createOrbiter(mission: Mission, color: string): PlanetOrbiter | undefined {
+    const planet = this.planets.find((p) => p.info.id === mission.planetOrbit?.planet);
+    if (!planet) return undefined;
+    // Dashed: modelled from elements, not from an ephemeris.
+    const line = new Line(
+      new BufferGeometry(),
+      mission.planetOrbit?.elements
+        ? new LineDashedMaterial({
+            color,
+            dashSize: 500,
+            gapSize: 350,
+            transparent: true,
+            opacity: ORBIT_OPACITY,
+          })
+        : new LineBasicMaterial({ color, transparent: true, opacity: ORBIT_OPACITY }),
+    );
+    line.frustumCulled = false;
+    line.visible = false;
+    this.host.renderer.scene.add(line);
+    return {
+      planet,
+      line,
+      anchorKm: [0, 0, 0],
+      builtMs: 0,
+      key: '',
+      elements: undefined,
+      track: undefined,
+      entry: undefined,
+      state: undefined,
+    };
+  }
+
+  /** Its Horizons vectors relative to the planet; without them it keeps its heliocentric ones. */
+  private async loadOrbiter(t: ProbeObject, manifest: Manifest): Promise<void> {
+    const entry = manifest.orbiters[t.mission.id];
+    if (!t.orbiter || !entry) return;
+    try {
+      const table = await loadEphemeris(this.host.baseUrl, entry);
+      t.orbiter.track = orbiterTrack(table, t.orbiter.planet.info.gmKm3S2);
+      t.orbiter.entry = entry;
+    } catch (err) {
+      console.warn(`Orbiter ephemeris unavailable: ${t.mission.id}`, err);
+    }
+  }
+
+  /** Heliocentric sample of a spacecraft in orbit around a planet, from its planet-relative data. */
+  private sampleOrbiter(t: ProbeObject, date: Date): TrackSample | undefined {
+    const o = t.orbiter;
+    const orbit = t.mission.planetOrbit;
+    if (!o) return undefined;
+    o.state = undefined;
+    if (!inPlanetOrbit(orbit, date.getTime())) return undefined;
+    const rel = orbiterSample(orbit, o.track, this.tdbJd);
+    if (!rel?.state) return rel;
+    o.state = rel.state;
+    const p = heliocentricState(o.planet.info.body, date);
+    return {
+      ...rel,
+      state: { posKm: add(o.planet.eqj, rel.state.posKm), velKmS: add(p.velKmS, rel.state.velKmS) },
+    };
+  }
+
+  /** Osculating ellipse around the planet; rebuilt every frame while selected (the camera can be metres away). */
+  private updateOrbiterLine(t: ProbeObject, orbitsKey: string, nowMs: number): void {
+    const o = t.orbiter;
+    if (!o?.state) return;
+    const period = (o.elements?.periodS ?? 0) * 1000;
+    const selected = this.selection?.kind === 'mission' && this.selection.mission.id === t.mission.id;
+    if (!selected && o.key === orbitsKey && Math.abs(nowMs - o.builtMs) <= ORBIT_REBUILD_FRACTION * period)
+      return;
+    const mu = o.planet.info.gmKm3S2;
+    o.elements = osculatingElements(o.state, mu);
+    const offsets = ellipseOffsetsAround(o.state, mu, 1e-6);
+    if (offsets) setLinePositions(o.line, Array.from(offsets));
+    if (o.line.material instanceof LineDashedMaterial) o.line.computeLineDistances();
+    o.anchorKm = o.state.posKm;
+    o.builtMs = nowMs;
+    o.key = orbitsKey;
+  }
+
+  private placeOrbiterLine(t: ProbeObject, rel: (p: Vec3) => Vec3): void {
+    const o = t.orbiter;
+    if (!o) return;
+    o.line.visible = o.state !== undefined && t.scene !== undefined && !this.logScale && !this.unresolved(t);
+    if (!o.line.visible) return;
+    const r = rel(add(o.planet.scene, quatRotate(this.sceneQ, o.anchorKm)));
+    o.line.position.set(r[0], r[1], r[2]);
+    o.line.quaternion.set(this.sceneQ.x, this.sceneQ.y, this.sceneQ.z, this.sceneQ.w);
+  }
+
+  /** An orbiter too close to its planet on screen to be told apart: not drawn unless selected, like the moons. */
+  private unresolved(t: ProbeObject): boolean {
+    const o = t.orbiter;
+    if (!o?.state) return false;
+    if (this.selection?.kind === 'mission' && this.selection.mission.id === t.mission.id) return false;
+    if (this.logScale) return true;
+    const aKm = o.elements?.semiMajorAxisKm ?? length(o.state.posKm);
+    const toPlanet = Math.max(1, length(sub(o.planet.scene, this.originKm)));
+    return (aKm / toPlanet) * this.focalPx() < MOON_MIN_ORBIT_PX;
   }
 
   /** Whole ephemeris window; solid while interpolated, dashed when extrapolated, grey when too old. */
@@ -1551,7 +1704,8 @@ class SolarView implements View {
     table: NonNullable<EphemerisTrack['table']>,
     interval: number,
   ): void {
-    const captured = t.captured;
+    // A planet orbiter draws its own ellipse: daily heliocentric samples cannot follow its orbit.
+    const captured = t.orbiter ? undefined : t.captured;
     const code = captured
       ? interval >= 0 && captured[interval] && captured[interval] === captured[interval + 1]
         ? captured[interval]
@@ -1620,7 +1774,8 @@ class SolarView implements View {
     const code = t.captured?.[i];
     const planet =
       code && t.captured?.[i + 1] === code && !this.logScale ? this.planets[code - 1] : undefined;
-    t.near.visible = t.line.visible && table !== undefined && i >= 0 && now !== undefined;
+    t.near.visible =
+      t.line.visible && table !== undefined && i >= 0 && now !== undefined && !(t.orbiter && code);
     if (!t.near.visible || !table || !now) return;
     // A free-flying probe moves along its own curve: the line (relative to where it was built) is rebuilt after
     // NEAR_REBUILD_FRACTION of the interval (43 s for a one-day step; every frame at high rates). The selected
@@ -1695,6 +1850,7 @@ class SolarView implements View {
       set(p.orbit.line.material, sel?.kind === 'planet' && sel.planet.id === p.info.id);
     for (const t of this.probes) {
       const selected = sel?.kind === 'mission' && sel.mission.id === t.mission.id;
+      if (t.orbiter) set(t.orbiter.line.material, selected);
       if (t.orbit) set(t.orbit.line.material, selected);
       else this.styleTrajectory(t);
     }
@@ -2094,6 +2250,7 @@ class SolarView implements View {
       if (!t.scene) continue;
       const selected = sel?.kind === 'mission' && sel.mission.id === t.mission.id;
       const hiddenM =
+        this.unresolved(t) ||
         this.behindBody(t.scene, t.mission.id) ||
         (!selected && this.host.isTracked(t.mission.id)) ||
         (selected &&
@@ -2359,7 +2516,11 @@ class SolarView implements View {
           ? selectionKey(sel)
           : undefined;
     const modelKm = modelTarget && !this.logScale ? modelFollowDistanceKm(modelTarget) : undefined;
-    const distanceKm = this.logScale ? 0.08 * AU_KM : (body?.distanceKm ?? modelKm ?? 3e6);
+    // A planet orbiter without a model: from far enough to see its whole orbit and the planet.
+    const orbiter =
+      sel.kind === 'mission' ? this.probes.find((t) => t.mission === sel.mission)?.orbiter : undefined;
+    const orbitKm = orbiter?.state && orbiter.elements ? orbiter.elements.semiMajorAxisKm * 4 : undefined;
+    const distanceKm = this.logScale ? 0.08 * AU_KM : (body?.distanceKm ?? modelKm ?? orbitKm ?? 3e6);
     // Seen from the day side, 45° from the Sun direction towards the scene north (the Sun is at the origin).
     // The Sun is seen from the Earth's side, where its spots were observed.
     const pos = this.scenePositionOf(sel) ?? [1, 0, 0];
@@ -2373,7 +2534,9 @@ class SolarView implements View {
         viewFrom: viewFrom ?? daySide,
         ...(body
           ? { minDistanceKm: body.minDistanceKm, surfaceRadiusKm: body.surfaceRadiusKm }
-          : modelMinDistance(modelTarget ?? '')),
+          : orbitKm !== undefined && modelKm === undefined
+            ? { minDistanceKm: 100 }
+            : modelMinDistance(modelTarget ?? '')),
       },
     );
   }
@@ -3176,6 +3339,7 @@ class SolarView implements View {
     } else {
       rows.push([t('info.status'), i18n.maybe(`mission.status.${m.status}`) ?? m.status]);
     }
+    if (m.planetOrbit && m.orbit) rows.push([t('info.orbit'), m.orbit[i18n.lang]]);
     if (m.phase) rows.push([t('info.phase'), m.phase[i18n.lang]]);
     if (m.nextEvent) {
       rows.push([
@@ -3189,6 +3353,8 @@ class SolarView implements View {
     const sample = probe?.sample;
     let badge: { text: string; state: BadgeState };
     if (m.status === 'planned') badge = { text: t('ephem.planned'), state: 'invalid' };
+    else if (sample?.kind === 'modelled') badge = { text: t('ephem.modelledOrbit'), state: 'stale' };
+    else if (m.planetOrbit?.elements) badge = { text: t('ephem.attached'), state: 'invalid' };
     else if (!probe || !sample || sample.kind === 'none') badge = { text: t('ephem.none'), state: 'invalid' };
     else if (sample.kind === 'interpolated') badge = { text: t('ephem.interpolated'), state: 'fresh' };
     else if (sample.kind === 'extrapolated') {
@@ -3203,14 +3369,22 @@ class SolarView implements View {
       };
     }
     const s = sample?.state;
+    const o = probe?.orbiter;
+    if (o?.state) {
+      rows.push([t('info.parent'), o.planet.info.name[i18n.lang]]);
+      rows.push([t('info.altitude'), `${num(length(o.state.posKm) - o.planet.info.radiusKm)} km`]);
+      rows.push([t('info.speedPlanet'), `${num(length(o.state.velKmS), 2)} km/s`]);
+      if (o.elements?.periodS) rows.push([t('info.orbitalPeriod'), `${num(o.elements.periodS / 3600, 1)} h`]);
+    }
     if (s) {
       rows.push(...this.distanceRows(s.posKm));
-      rows.push([t('info.speedSun'), `${num(length(s.velKmS), 2)} km/s`]);
+      if (!o?.state) rows.push([t('info.speedSun'), `${num(length(s.velKmS), 2)} km/s`]);
     }
-    if (probe?.entry) {
+    const windowEntry = (o?.state && o.entry) || probe?.entry;
+    if (windowEntry) {
       rows.push([
         t('info.window'),
-        `${i18n.dateTime(tdbJdToDate(probe.entry.startTdbJd))} → ${i18n.dateTime(tdbJdToDate(probe.entry.endTdbJd))}`,
+        `${i18n.dateTime(tdbJdToDate(windowEntry.startTdbJd))} → ${i18n.dateTime(tdbJdToDate(windowEntry.endTdbJd))}`,
       ]);
     }
     const notes = [m.notes?.[i18n.lang], this.logScale ? t('solar.logWarning') : undefined]

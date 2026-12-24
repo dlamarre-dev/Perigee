@@ -481,5 +481,10 @@ describe('moon ephemerides', () => {
     await publishMoonEphemerides(dir, [write(10)]);
     m = await readManifest(dir);
     expect(m.moons['titan']?.count).toBe(100);
+    // Spacecraft orbiting a planet: same format, their own manifest field and folder.
+    await publishMoonEphemerides(dir, [{ ...write(100), moonId: 'bepicolombo' }], 'orbiters');
+    m = await readManifest(dir);
+    expect(m.orbiters['bepicolombo']?.path).toBe('ephem/orbiters/bepicolombo.bin');
+    expect(Object.keys(m.moons)).toEqual(['titan']);
   });
 });

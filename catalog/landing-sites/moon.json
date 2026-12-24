@@ -14,7 +14,10 @@
       "type": "crewed",
       "latDeg": 0.67416,
       "lonDeg": 23.47314,
-      "note": { "en": "Lunar Module descent stage", "fr": "Étage de descente du module lunaire" },
+      "note": {
+        "en": "Lunar Module descent stage",
+        "fr": "Étage de descente du module lunaire"
+      },
       "sources": [
         "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_sites.html",
         "https://lroc.im-ldi.com/images/938"
@@ -33,7 +36,10 @@
       "type": "crewed",
       "latDeg": -3.0128,
       "lonDeg": -23.4219,
-      "note": { "en": "Lunar Module descent stage", "fr": "Étage de descente du module lunaire" },
+      "note": {
+        "en": "Lunar Module descent stage",
+        "fr": "Étage de descente du module lunaire"
+      },
       "sources": [
         "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_sites.html",
         "https://lroc.im-ldi.com/images/938"
@@ -52,7 +58,10 @@
       "type": "crewed",
       "latDeg": -3.64589,
       "lonDeg": -17.47194,
-      "note": { "en": "Lunar Module descent stage", "fr": "Étage de descente du module lunaire" },
+      "note": {
+        "en": "Lunar Module descent stage",
+        "fr": "Étage de descente du module lunaire"
+      },
       "sources": [
         "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_sites.html",
         "https://lroc.im-ldi.com/images/938"
@@ -71,7 +80,10 @@
       "type": "crewed",
       "latDeg": 26.13239,
       "lonDeg": 3.6333,
-      "note": { "en": "Lunar Module descent stage", "fr": "Étage de descente du module lunaire" },
+      "note": {
+        "en": "Lunar Module descent stage",
+        "fr": "Étage de descente du module lunaire"
+      },
       "traverse": {
         "path": "traverses/apollo-15.json",
         "source": "https://an.rsl.wustl.edu/apollo/"
@@ -94,7 +106,10 @@
       "type": "crewed",
       "latDeg": -8.9734,
       "lonDeg": 15.5011,
-      "note": { "en": "Lunar Module descent stage", "fr": "Étage de descente du module lunaire" },
+      "note": {
+        "en": "Lunar Module descent stage",
+        "fr": "Étage de descente du module lunaire"
+      },
       "traverse": {
         "path": "traverses/apollo-16.json",
         "source": "https://an.rsl.wustl.edu/apollo/"
@@ -117,7 +132,10 @@
       "type": "crewed",
       "latDeg": 20.1911,
       "lonDeg": 30.7723,
-      "note": { "en": "Lunar Module descent stage", "fr": "Étage de descente du module lunaire" },
+      "note": {
+        "en": "Lunar Module descent stage",
+        "fr": "Étage de descente du module lunaire"
+      },
       "traverse": {
         "path": "traverses/apollo-17.json",
         "source": "https://an.rsl.wustl.edu/apollo/"
@@ -431,9 +449,10 @@
       "latDeg": -45.4562,
       "lonDeg": 177.5885,
       "note": {
-        "en": "LROC refined value (Dec 2020, +/-13 m); LROC Jan 2019 gave 45.457S 177.589E",
-        "fr": "Valeur affinée par LROC (déc. 2020, ±13 m); LROC donnait en janv. 2019 45,457° S 177,589° E"
+        "en": "First landing on the far side of the Moon; position accurate to about 13 m.",
+        "fr": "Premier atterrissage sur la face cachée de la Lune; position précise à environ 13 m."
       },
+      "internalNote": "LROC refined value (Dec 2020, +/-13 m); LROC Jan 2019 gave 45.457S 177.589E",
       "sources": ["https://lroc.im-ldi.com/images/1168", "https://lroc.im-ldi.com/images/1087"]
     },
     {
@@ -510,9 +529,10 @@
       "latDeg": -89.55,
       "lonDeg": -122.93,
       "note": {
-        "en": "Refined estimate (Stooke et al., LPSC 2021); crater not identified; earlier published estimates 89.76S 39.40W and 89.54S 44.71W",
-        "fr": "Estimation affinée (Stooke et al., LPSC 2021); cratère non identifié; estimations publiées auparavant : 89,76° S 39,40° O et 89,54° S 44,71° O"
+        "en": "Best estimate of the impact point, near the south pole; its crater has not been identified.",
+        "fr": "Meilleure estimation du point d’impact, près du pôle Sud; son cratère n’a pas été identifié."
       },
+      "internalNote": "Refined estimate (Stooke et al., LPSC 2021); crater not identified; earlier published estimates 89.76S 39.40W and 89.54S 44.71W",
       "sources": ["https://www.hou.usra.edu/meetings/lpsc2021/pdf/1013.pdf"]
     },
     {
@@ -543,7 +563,10 @@
       "type": "soft",
       "latDeg": -80.13,
       "lonDeg": 1.44,
-      "note": { "en": "Came to rest tipped over", "fr": "Immobilisé renversé" },
+      "note": {
+        "en": "Came to rest tipped over",
+        "fr": "Immobilisé renversé"
+      },
       "sources": ["https://lroc.im-ldi.com/images/1360"]
     },
     {
