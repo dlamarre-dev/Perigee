@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: read
+  actions: read # tools/ci/browserTests.ts looks up what already passed
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -34,6 +35,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2 # a pull request's merge commit and its base
       - uses: actions/setup-node@v7
         with:
           node-version: 24
@@ -51,8 +54,28 @@ jobs:
       - run: npm run ext:build
       # Tool Definition Quality Score lint (tdqs.dev rules, local: no model, no network request).
       - run: npx tdqs lint --command "node mcp/dist/perigee-mcp.js" --server-name Perigee --fail-on error --format markdown >> "$GITHUB_STEP_SUMMARY"
-      - run: npx playwright install --with-deps chromium
-      - run: npm run test:e2e
+      # The browser tests take most of the run: skipped for documentation and version numbers alone, and on master
+      # when the same content passed them in its pull request. Steps, not a job: the required check always reports.
+      - name: Are the browser tests needed?
+        id: browser
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BEFORE: ${{ github.event.before }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: npx tsx tools/ci/browserTests.ts
+      - if: steps.browser.outputs.needed != 'false'
+        run: npx playwright install --with-deps chromium
+      - if: steps.browser.outputs.needed != 'false'
+        run: npm run test:e2e
+      - name: Remember that this content passed
+        if: steps.browser.outputs.needed != 'false' && steps.browser.outputs.artifact != ''
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ steps.browser.outputs.artifact }}
+          path: package.json
+          retention-days: 14
+          overwrite: true
       - uses: actions/upload-artifact@v7
         if: failure()
         with:
