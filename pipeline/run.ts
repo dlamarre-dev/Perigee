@@ -51,6 +51,7 @@ import {
   checkEarthScienceMembers,
   checkMoonAnchors,
   checkMoonEphemerides,
+  checkOrbiterEphemerides,
   checkCometEphemerides,
   checkAsteroidEphemerides,
   checkCometCandidates,
@@ -82,6 +83,7 @@ import {
 } from './celestrak';
 import {
   CENTER_CODES,
+  PLANET_CENTERS,
   fetchMissionPast,
   fetchMissionVectors,
   fetchMoonVectors,
@@ -378,6 +380,33 @@ async function runHorizons(dataDir: string, bootstrapPast = false): Promise<void
     });
   }
 
+  // Spacecraft orbiting Mercury (`planetOrbit`): one more request each, relative to the planet and fine enough for
+  // their orbit of a few hours. An enhancement: the client falls back to the heliocentric vectors above.
+  const orbiterOut: MoonEphemerisToWrite[] = [];
+  for (const mission of catalog.missions) {
+    const orbit = mission.planetOrbit;
+    if (!orbit?.sampling || !mission.horizonsId) continue;
+    const center = PLANET_CENTERS[orbit.planet];
+    try {
+      const { data, url } = await fetchMissionVectors({ ...mission, sampling: orbit.sampling, center }, now);
+      orbiterOut.push({
+        moonId: mission.id,
+        horizonsId: mission.horizonsId,
+        center,
+        planet: orbit.planet,
+        stepMin: orbit.sampling.stepMin,
+        source: url,
+        fetchedAt: now,
+        rows: data,
+        bytes: float64LittleEndian(data),
+      });
+    } catch (err) {
+      console.warn(`::warning::${mission.id} around ${orbit.planet}: ${String(err)}; previous file kept`);
+      if (!(err instanceof ProviderError) || err.status !== 200) break;
+    }
+  }
+  await publishMoonEphemerides(dataDir, orbiterOut, 'orbiters');
+
   const moons = MoonsCatalogSchema.parse(JSON.parse(await readFile(resolve('catalog/moons.json'), 'utf8')));
   const moonOut: MoonEphemerisToWrite[] = [];
   for (const moon of moons.moons) {
@@ -672,6 +701,7 @@ async function runAudit(dataDir: string, guard: LocalFetchGuard): Promise<void> 
     ...checkEarthScienceMembers(publishedGroups, earthScience.satellites, satcatNames),
     ...checkMoonAnchors(moons.moons, now),
     ...checkMoonEphemerides(manifest, moons.moons, now),
+    ...checkOrbiterEphemerides(manifest, missions, now),
     ...checkCometEphemerides(manifest, comets.comets, now),
     ...checkAsteroidEphemerides(manifest, asteroids.asteroids, now),
     ...cometItems,

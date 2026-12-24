@@ -41,6 +41,7 @@ export async function readManifest(dataDir: string): Promise<Manifest> {
       datasets: {},
       ephemerides: {},
       moons: {},
+      orbiters: {},
       comets: {},
       asteroids: {},
     };
@@ -504,28 +505,31 @@ export interface MoonEphemerisToWrite {
 /**
  * Writes data/ephem/moons/<id>.bin and the manifest's `moons` entries. Same guard as the missions (an empty
  * table, or below half the previous one without a coarser step, keeps the previous file), but refusals only
- * warn: moons have a fallback (mean elements), and the weekly audit flags those not refreshed.
+ * warn: moons have a fallback (mean elements), and the weekly audit flags those not refreshed. `orbiters`: the same
+ * for the spacecraft orbiting a planet of the solar view (`planetOrbit`), whose fallback is their heliocentric vectors.
  */
 export async function publishMoonEphemerides(
   dataDir: string,
   list: readonly MoonEphemerisToWrite[],
+  kind: 'moons' | 'orbiters' = 'moons',
 ): Promise<Manifest> {
   const manifest = await readManifest(dataDir);
-  const next: Manifest = { ...manifest, moons: { ...manifest.moons } };
+  const entries = { ...manifest[kind] };
+  const next: Manifest = { ...manifest, [kind]: entries };
   for (const m of list) {
     const count = m.rows.length / 7;
-    const prev = manifest.moons[m.moonId];
+    const prev = manifest[kind][m.moonId];
     if (count === 0 || (prev && count < prev.count * MIN_RATIO_VS_PREVIOUS && !(m.stepMin > prev.stepMin))) {
       console.warn(
-        `moon ${m.moonId}: ${count} states is below half of the previous ${prev?.count ?? 0}; kept`,
+        `${kind} ${m.moonId}: ${count} states is below half of the previous ${prev?.count ?? 0}; kept`,
       );
       continue;
     }
-    const path = `ephem/moons/${m.moonId}.bin`;
+    const path = `ephem/${kind}/${m.moonId}.bin`;
     const file = join(dataDir, path);
     await mkdir(dirname(file), { recursive: true });
     await writeFile(file, m.bytes);
-    next.moons[m.moonId] = {
+    entries[m.moonId] = {
       path,
       source: m.source,
       fetchedAt: m.fetchedAt.toISOString(),

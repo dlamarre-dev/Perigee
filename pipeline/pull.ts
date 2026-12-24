@@ -27,6 +27,7 @@ async function main(): Promise<void> {
     ...Object.values(manifest.datasets),
     ...Object.values(manifest.ephemerides),
     ...Object.values(manifest.moons),
+    ...Object.values(manifest.orbiters),
     ...Object.values(manifest.comets),
     ...Object.values(manifest.asteroids),
     // The 30-day archives before the windows (past dates), with their mission's fetch time.

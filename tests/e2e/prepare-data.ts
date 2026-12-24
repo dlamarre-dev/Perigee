@@ -15,7 +15,12 @@ import {
 import { MARS_RADIUS_KM, MOON_RADIUS_KM } from '../../src/astro/bodies';
 import { GM_KM3_S2, propagateKepler } from '../../src/astro/kepler';
 import { utcToTdbJd } from '../../src/astro/time';
-import { MoonsCatalogSchema, OmmListSchema, type SatcatRecord } from '../../src/data/schemas';
+import {
+  MissionsCatalogSchema,
+  MoonsCatalogSchema,
+  OmmListSchema,
+  type SatcatRecord,
+} from '../../src/data/schemas';
 import { meanElementsState } from '../../src/astro/moons';
 
 const dataDir = resolve('dist/data');
@@ -272,4 +277,38 @@ if (titan?.elements) {
       bytes: float64LittleEndian(titanTable),
     },
   ]);
+}
+
+// BepiColombo MPO around Mercury (solar view), ±1 day around 2026-12-20: Mio's catalogue orbit an hour late. Its
+// heliocentric vectors (which the view loads first) are a synthetic Kepler orbit. Not real Horizons data.
+const missionsCatalog = MissionsCatalogSchema.parse(
+  JSON.parse(readFileSync(resolve('catalog/missions.json'), 'utf8')),
+);
+const mioElements = missionsCatalog.missions.find((m) => m.id === 'mio')?.planetOrbit?.elements;
+if (mioElements) {
+  const midJd = Date.parse('2026-12-20T00:00:00Z') / 86_400_000 + 2_440_587.5;
+  const around: number[] = [];
+  for (let k = -288; k <= 288; k++) {
+    const jd = midJd + (k * 5) / 1440;
+    const s = meanElementsState(mioElements, jd - 1 / 24);
+    around.push(jd, ...s.posKm, ...s.velKmS);
+  }
+  const rows = Float64Array.from(around);
+  await publishMoonEphemerides(
+    dataDir,
+    [
+      {
+        moonId: 'bepicolombo',
+        horizonsId: '-121',
+        center: '500@199',
+        planet: 'mercury',
+        stepMin: 5,
+        source: 'fixture (catalogue elements)',
+        fetchedAt,
+        rows,
+        bytes: float64LittleEndian(rows),
+      },
+    ],
+    'orbiters',
+  );
 }

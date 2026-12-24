@@ -486,6 +486,9 @@ export const en = {
   'ephem.archived': 'Position interpolated from archived JPL Horizons ephemerides (kept 30 days)',
   'ephem.extrapolated': 'Extrapolated (two-body Kepler) {h} h beyond the ephemeris window: approximate',
   'ephem.hidden': 'Ephemeris {d} days old: position not shown, last known trajectory in grey',
+  'ephem.modelledOrbit':
+    'No public ephemeris: modelled on the orbit where it was released, place along it approximate',
+  'ephem.attached': 'Not flying on its own yet: attached to the spacecraft that carried it',
   'ephem.none': 'No public ephemeris: listed only, not shown in 3D',
   'ephem.planned': 'Not launched yet',
 

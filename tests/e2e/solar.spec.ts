@@ -322,3 +322,20 @@ test("a followed body's label gives way to its disc and comes back when zooming 
   for (let i = 0; i < 40; i++) await page.keyboard.press('Minus');
   await expect(saturn).toHaveAttribute('data-shown', 'true', { timeout: 15_000 });
 });
+
+test('BepiColombo: its two orbiters are followed separately around Mercury', async ({ page }) => {
+  const info = page.locator('aside.info:visible');
+  await page.goto('./?lang=en&view=solar&t=2026-12-20T00:00:00Z&rate=0&sel=bepicolombo');
+  await expect(info.locator('.panel-title')).toHaveText('BepiColombo MPO');
+  await expect(info).toContainText('Mercury');
+  await expect(info).toContainText('9.3 h');
+  await expect(info.locator('.freshness')).toHaveAttribute('data-state', 'fresh');
+  // Mio has no public ephemeris: modelled, and the panel says so.
+  await page.locator('#side-panel [data-mission="mio"]').click();
+  await expect(info.locator('.panel-title')).toHaveText('BepiColombo Mio');
+  await expect(info.locator('.freshness')).toContainText('modelled');
+  await expect(info).toContainText('Altitude');
+  // Before the separation it had no position of its own.
+  await page.goto('./?lang=en&view=solar&t=2026-12-01T00:00:00Z&rate=0&sel=mio');
+  await expect(info.locator('.freshness')).toContainText('Not flying on its own yet');
+});

@@ -69,12 +69,13 @@
         "fr": "L’orbiteur de Chandrayaan-2 étudie la Lune depuis une orbite polaire basse grâce à huit instruments scientifiques. Il cartographie les minéraux et les éléments chimiques de la surface, recherche des molécules d’eau et de la glace dans les régions polaires et analyse la très ténue atmosphère lunaire. Ces données aident à comprendre comment la Lune s’est formée et a évolué."
       },
       "notes": {
-        "en": "Planned 7-year life reached around mid-2026; no end-of-mission announcement found as of 2026-12-05. ISRO's own \"Update on Chandrayaan-2\" page still describes the orbiter as healthy, with all payloads powered, performing its scheduled science experiments.",
-        "fr": "Durée de vie prévue de 7 ans atteinte vers la mi-2026 ; aucune annonce de fin de mission au 2026-12-05. La page « Update on Chandrayaan-2 » de l'ISRO décrit toujours l'orbiteur comme étant en bon état, toutes les charges utiles alimentées, en train de mener ses expériences scientifiques prévues."
+        "en": "Its planned 7-year life ended around mid-2026, but ISRO still describes the orbiter as healthy, with all its instruments powered and carrying out their planned science.",
+        "fr": "Sa durée de vie prévue de 7 ans s'est achevée vers la mi-2026, mais l'ISRO décrit toujours l'orbiteur comme étant en bon état, tous ses instruments alimentés et menant leurs observations scientifiques prévues."
       },
       "website": {
         "url": "https://www.isro.gov.in/Chandrayaan_2.html"
       },
+      "internalNote": "2026-12-05: no end-of-mission announcement found; ISRO's \"Update on Chandrayaan-2\" page is the evidence that it still operates.",
       "verified": "2026-12-05",
       "sources": [
         "https://www.isro.gov.in/Chandrayaan_2.html",
@@ -113,12 +114,13 @@
         "fr": "Danuri est la première mission lunaire de la Corée du Sud, conçue pour mettre au point et tester les technologies nécessaires à l’exploration de la Lune. Ses caméras et instruments cartographient la surface pour aider à choisir de futurs sites d’atterrissage, étudient le champ magnétique et la géologie lunaires et recherchent des ressources comme la glace d’eau. La caméra ShadowCam de la NASA photographie les cratères polaires plongés dans l’ombre permanente."
       },
       "notes": {
-        "en": "Extended through 2027 (decision 2025-02-10), with the orbit being lowered from about 100 km to 60 km; controlled impact planned in early 2028. No further extension or status change found as of 2026-12-05.",
-        "fr": "Prolongée jusqu'en 2027 (décision du 2025-02-10), avec un abaissement de l'orbite d'environ 100 km à 60 km ; impact contrôlé prévu début 2028. Aucune nouvelle prolongation ni changement de statut constaté au 2026-12-05."
+        "en": "Extended through 2027 (decision 2025-02-10), with the orbit being lowered from about 100 km to 60 km; controlled impact planned in early 2028.",
+        "fr": "Prolongée jusqu'en 2027 (décision du 2025-02-10), avec un abaissement de l'orbite d'environ 100 km à 60 km ; impact contrôlé prévu début 2028."
       },
       "website": {
         "url": "https://www.kari.re.kr/eng/contents/193"
       },
+      "internalNote": "2026-12-05: no further extension or status change found.",
       "verified": "2026-12-05",
       "sources": [
         "https://www.koreaherald.com/article/10416318",
@@ -157,12 +159,13 @@
         "fr": "ARTEMIS P1 est l’une des deux sondes THEMIS déplacées de l’orbite terrestre vers la Lune pour une seconde mission. Avec sa jumelle P2, elle mesure simultanément en deux points le vent solaire, la queue magnétique de la Terre et le « sillage » que la Lune laisse dans le vent solaire. P1 a aussi été le premier engin à se placer en orbite autour des points L1 et L2 du système Terre–Lune."
       },
       "notes": {
-        "en": "Still operating: a UCLA/IGPP science result using ARTEMIS data was published in Science Advances in March 2026, implying the pair was still returning data at that time. No status change or decommissioning announcement found as of 2026-12-05.",
-        "fr": "Toujours en service : un résultat scientifique de l'UCLA/IGPP utilisant les données d'ARTEMIS a été publié dans Science Advances en mars 2026, ce qui indique que le duo transmettait encore des données à cette date. Aucun changement de statut ni annonce de fin de mission constaté au 2026-12-05."
+        "en": "Still operating: a scientific result based on ARTEMIS data, led by UCLA, was published in Science Advances in March 2026.",
+        "fr": "Toujours en service : un résultat scientifique fondé sur les données d'ARTEMIS, dirigé par l'UCLA, a été publié dans Science Advances en mars 2026."
       },
       "website": {
         "url": "https://artemis.igpp.ucla.edu/"
       },
+      "internalNote": "2026-12-05: no status change or decommissioning announcement found; the March 2026 paper is the latest evidence of activity.",
       "verified": "2026-12-05",
       "sources": [
         "https://artemis.igpp.ucla.edu/",
@@ -200,12 +203,13 @@
         "fr": "ARTEMIS P2 est la seconde des deux sondes THEMIS envoyées en orbite autour de la Lune. Volant avec P1, elle permet des mesures en deux points du vent solaire, de la queue magnétique terrestre et du sillage lunaire, pour comprendre comment les particules sont accélérées et comment les champs magnétiques se reconnectent. Le duo étudie aussi la Lune elle-même : son exosphère ténue, la charge électrique de sa surface et son intérieur, par induction magnétique."
       },
       "notes": {
-        "en": "Still operating: a UCLA/IGPP science result using ARTEMIS data was published in Science Advances in March 2026, implying the pair was still returning data at that time. No status change or decommissioning announcement found as of 2026-12-05.",
-        "fr": "Toujours en service : un résultat scientifique de l'UCLA/IGPP utilisant les données d'ARTEMIS a été publié dans Science Advances en mars 2026, ce qui indique que le duo transmettait encore des données à cette date. Aucun changement de statut ni annonce de fin de mission constaté au 2026-12-05."
+        "en": "Still operating: a scientific result based on ARTEMIS data, led by UCLA, was published in Science Advances in March 2026.",
+        "fr": "Toujours en service : un résultat scientifique fondé sur les données d'ARTEMIS, dirigé par l'UCLA, a été publié dans Science Advances en mars 2026."
       },
       "website": {
         "url": "https://artemis.igpp.ucla.edu/"
       },
+      "internalNote": "2026-12-05: no status change or decommissioning announcement found; the March 2026 paper is the latest evidence of activity.",
       "verified": "2026-12-05",
       "sources": [
         "https://artemis.igpp.ucla.edu/",
@@ -243,12 +247,13 @@
         "fr": "CAPSTONE est un CubeSat de la taille d’un four à micro-ondes conçu pour tester l’orbite de halo quasi rectiligne prévue pour la station lunaire Gateway de la NASA : comment s’y insérer et s’y maintenir avec peu de carburant. Il démontre aussi un système de navigation où les engins se localisent en échangeant des signaux entre eux (ici avec LRO) plutôt qu’en dépendant uniquement du suivi depuis la Terre."
       },
       "notes": {
-        "en": "NASA’s mission ended June 2026 (declared complete 2026-07-06); Advanced Space continues flying the spacecraft commercially, station-keeping in the NRHO roughly weekly as of mid-2026. The public Horizons ephemeris stops on 2026-08-14 and has not resumed, likely because orbit-determination data is no longer submitted to JPL now that NASA's DSN-tracked mission has ended; shown as extrapolated/hidden per CLAUDE.md §5.2 beyond the public window. CelesTrak's SATCAT still lists it as tracked (no decay date) as of 2026-12-12. Advanced Space announced a CAPSTONE 02 follow-on mission (two new spacecraft built with Terran Orbital, planned for a 2027 launch, to demonstrate rendezvous and proximity operations in cislunar space; its Critical Design Review was completed 2026-08-25), implying CAPSTONE itself keeps flying in the meantime.",
-        "fr": "La mission de la NASA s’est terminée en juin 2026 (déclarée achevée le 2026-07-06) ; Advanced Space continue d’exploiter l’engin commercialement, avec un maintien d’orbite hebdomadaire dans la NRHO à la mi-2026. L’éphéméride publique Horizons s’arrête le 2026-08-14 et n’a pas repris, probablement parce que les données d’orbitographie ne sont plus soumises au JPL maintenant que la mission suivie par le DSN de la NASA est terminée ; affichée comme extrapolée/masquée selon le §5.2 du CLAUDE.md au-delà de la fenêtre publique. Le SATCAT de CelesTrak le liste toujours comme suivi (aucune date de rentrée) en date du 2026-12-12. Advanced Space a annoncé une mission de suite, CAPSTONE 02 (deux nouveaux engins construits avec Terran Orbital, lancement prévu en 2027, pour démontrer des opérations de rendez-vous et de proximité en espace cislunaire ; revue de conception critique achevée le 2026-08-25), ce qui laisse entendre que CAPSTONE continue de voler entretemps."
+        "en": "NASA's mission was declared complete on 2026-07-06; the company Advanced Space keeps flying the spacecraft, adjusting its orbit about once a week. Its public trajectory stops on 2026-08-14: after that date its position is first extrapolated, then hidden. Advanced Space has announced a follow-on, CAPSTONE 02: two new spacecraft, planned for launch in 2027, to practise rendezvous and flying close together between the Earth and the Moon.",
+        "fr": "La mission de la NASA a été déclarée achevée le 2026-07-06 ; l'entreprise Advanced Space continue d'exploiter l'engin et corrige son orbite environ une fois par semaine. Sa trajectoire publique s'arrête le 2026-08-14 : après cette date, sa position est d'abord extrapolée, puis masquée. Advanced Space a annoncé une suite, CAPSTONE 02 : deux nouveaux engins, dont le lancement est prévu en 2027, pour s'exercer aux rendez-vous et au vol rapproché entre la Terre et la Lune."
       },
       "website": {
         "url": "https://www.nasa.gov/smallspacecraft/capstone/"
       },
+      "internalNote": "The Horizons ephemeris has not resumed since 2026-08-14, probably because orbit determination is no longer submitted to JPL. CelesTrak's SATCAT still lists it without a decay date (2026-12-12). CAPSTONE 02: Critical Design Review completed 2026-08-25. Re-check the coverage periodically.",
       "verified": "2026-12-19",
       "sources": [
         "https://www.nasa.gov/technology/space-comms/nasas-capstone-completes-extended-mission-testing-lunar-technologies/",
@@ -289,9 +294,10 @@
         "fr": "Shams (Space Weather CubeSat-1) est un petit satellite saoudien conçu pour étudier la météo spatiale loin de la Terre, là où le champ magnétique terrestre ne protège plus les engins. Il mesure les radiations spatiales, les rayons X solaires, les particules solaires très énergétiques et le champ magnétique terrestre, afin de mieux comprendre l’effet de l’activité solaire sur les communications et la navigation."
       },
       "notes": {
-        "en": "12U CubeSat deployed from the Artemis II SLS adapter (2026-04-01) to study space weather beyond Earth's magnetosphere; first Saudi/Arab spacecraft flown under the Artemis Accords. Still tracked in high Earth orbit (NORAD 68540: CelesTrak's SATCAT confirms it operational with no decay date as of 2026-11-14, orbit ~475 × 70,229 km matching the catalogued elements), but its public JPL Horizons ephemeris ended on 2026-04-07: listed here without a 3D position.",
-        "fr": "CubeSat 12U déployé depuis l'adaptateur du SLS d'Artemis II (2026-04-01) pour étudier la météo spatiale au-delà de la magnétosphère terrestre ; premier engin saoudien/arabe volant dans le cadre des Accords Artemis. Toujours suivi en orbite terrestre haute (NORAD 68540 : le SATCAT de CelesTrak le confirme opérationnel, sans date de rentrée, en date du 2026-11-14, orbite d'environ 475 × 70 229 km conforme aux éléments catalogués), mais son éphéméride publique JPL Horizons s'arrête le 2026-04-07 : listé ici sans position 3D."
+        "en": "Shoebox-sized satellite (12U CubeSat) released by the Artemis II rocket in April 2026 to study space weather beyond Earth's magnetosphere, the first Saudi spacecraft flown under the Artemis Accords. It circles in a high Earth orbit, from about 475 to 70,229 km. Its public trajectory ended on 2026-04-07, so it is listed without a position.",
+        "fr": "Petit satellite (CubeSat 12U) largué par la fusée d'Artemis II en avril 2026 pour étudier la météo spatiale au-delà de la magnétosphère terrestre, premier engin saoudien à voler dans le cadre des accords Artemis. Il tourne sur une orbite terrestre haute, d'environ 475 à 70 229 km. Sa trajectoire publique s'est arrêtée le 2026-04-07 : il est donc listé sans position."
       },
+      "internalNote": "NORAD 68540: CelesTrak's SATCAT lists it operational, no decay date (2026-11-14).",
       "verified": "2026-11-14",
       "recheckDays": 60,
       "sources": [
@@ -357,9 +363,10 @@
         "fr": "Tiandu-2 est un petit satellite expérimental lancé avec Queqiao-2 pour tester les technologies d’une future constellation chinoise de navigation et de communication autour de la Lune. Volant en formation avec Tiandu-1, il emporte une charge de communication et des équipements de navigation pour tester les liaisons entre les deux engins et avec la Terre."
       },
       "notes": {
-        "en": "No 2026 update from CNSA or the Deep Space Exploration Laboratory on its status or orbit since the 2024-2025 reports. Independent tracking aggregators disagree (one lists it operational with no end date, another shows it decayed with no decay date given): kept as “unknown” here.",
-        "fr": "Aucune mise à jour 2026 de la CNSA ou du Laboratoire d'exploration de l'espace lointain sur son état ou son orbite depuis les rapports de 2024-2025. Les agrégateurs de suivi indépendants se contredisent (l'un le dit opérationnel sans date de fin, l'autre le montre rentré sans indiquer de date) : son statut reste donc « inconnu » ici."
+        "en": "No public news of its state or orbit since 2025, and independent trackers disagree: one lists it as operating, another as gone. Its status is therefore given as unknown.",
+        "fr": "Aucune nouvelle publique de son état ou de son orbite depuis 2025, et les suivis indépendants se contredisent : l'un le dit en service, l'autre disparu. Son statut est donc indiqué comme inconnu."
       },
+      "internalNote": "No 2026 update from CNSA or the Deep Space Exploration Laboratory; the tracker showing it decayed gives no decay date.",
       "verified": "2026-12-12",
       "sources": [
         "https://space.skyrocket.de/doc_sdat/tiandu-1.htm",
@@ -420,9 +427,10 @@
         "fr": "Queqiao a été le premier satellite relais placé au-delà de la Lune, près du point L2 Terre–Lune. Il a été conçu pour que l’atterrisseur chinois Chang’e-4 et le rover Yutu-2, premiers à se poser sur la face cachée de la Lune, puissent communiquer avec la Terre, qui ne voit jamais cette face. Il emportait aussi un instrument sino-néerlandais de radioastronomie à basse fréquence."
       },
       "notes": {
-        "en": "Well past its 5-year design life (launched 2018); no end-of-mission announcement found as of 2026-10-24, and Queqiao-2 (2024) now carries most of the relay traffic.",
-        "fr": "Bien au-delà de sa durée de vie prévue de 5 ans (lancé en 2018) ; aucune annonce de fin de mission au 2026-10-24, et Queqiao-2 (2024) assure désormais l'essentiel du relais."
+        "en": "Well past its 5-year design life (launched 2018); Queqiao-2 (2024) now carries most of the relay traffic.",
+        "fr": "Bien au-delà de sa durée de vie prévue de 5 ans (lancé en 2018) ; Queqiao-2 (2024) assure désormais l'essentiel du relais."
       },
+      "internalNote": "2026-10-24: no end-of-mission announcement found.",
       "verified": "2026-12-12",
       "sources": [
         "https://en.wikipedia.org/wiki/Queqiao_relay_satellite",
@@ -520,9 +528,10 @@
         "fr": "ICUBE-Q était le premier satellite lunaire du Pakistan, construit par l’Institute of Space Technology avec la SUPARCO et l’université Jiao Tong de Shanghai, et emporté vers la Lune par la mission chinoise Chang’e-6. Il devait prouver qu’un petit satellite pouvait être largué en orbite lunaire et y fonctionner, photographier la surface de la Lune avec deux caméras et recueillir des données sur le champ magnétique."
       },
       "notes": {
-        "en": "Contact lost around July 2024; a published study predicted lunar impact by about April 2025. No source found confirming or denying that impact as of 2026-12-05.",
-        "fr": "Contact perdu vers juillet 2024 ; une étude publiée prévoyait un impact lunaire vers avril 2025. Aucune source trouvée confirmant ou infirmant cet impact au 2026-12-05."
+        "en": "Contact was lost around July 2024. A published study predicted that it would hit the Moon by about April 2025; that impact has never been confirmed.",
+        "fr": "Le contact a été perdu vers juillet 2024. Une étude publiée prévoyait qu'il s'écraserait sur la Lune vers avril 2025 ; cet impact n'a jamais été confirmé."
       },
+      "internalNote": "2026-12-05: no source confirms or denies the impact.",
       "verified": "2026-12-05",
       "sources": [
         "https://en.wikipedia.org/wiki/ICUBE-Q",
@@ -546,9 +555,10 @@
         "fr": "Chang'e-7 est une mission robotique chinoise vers le pôle Sud de la Lune, composée d'un orbiteur, d'un atterrisseur, d'un rover et d'une petite sonde sauteuse. Elle doit surtout rechercher de la glace d'eau et d'autres substances volatiles dans les cratères plongés dans une ombre permanente, et étudier la composition du sol, l'environnement et le relief de la région. Ces résultats aideront à préparer une future station de recherche lunaire."
       },
       "notes": {
-        "en": "Not launched: the August 2026 window was lost to Typhoon Narra; launch postponed to 2027, with no official new date confirmed as of 2026-12-05.",
-        "fr": "Pas lancée : la fenêtre d'août 2026 a été perdue à cause du typhon Narra ; lancement reporté à 2027, sans nouvelle date officielle confirmée au 2026-12-05."
+        "en": "Not launched yet: Typhoon Narra closed the August 2026 launch window, and the launch was postponed to 2027. No new official date has been given.",
+        "fr": "Pas encore lancée : le typhon Narra a fait perdre la fenêtre de tir d'août 2026, et le lancement a été reporté à 2027. Aucune nouvelle date officielle n'a été donnée."
       },
+      "internalNote": "No official new date as of 2026-12-05.",
       "verified": "2026-12-05",
       "sources": [
         "https://en.wikipedia.org/wiki/Chang'e_7",
@@ -566,10 +576,10 @@
       "country": "us",
       "launchDate": "2001-04-07",
       "centralBody": "mars",
-      "status": "active",
+      "status": "ended",
       "orbit": {
-        "en": "Near-circular sun-synchronous polar orbit, ~400 km, 93.06° inclination, ~2 h period",
-        "fr": "Orbite polaire héliosynchrone quasi circulaire, ~400 km, inclinaison 93,06°, période ~2 h"
+        "en": "Last orbit: near-circular, over the poles, ~400 km, 93.06° inclination, ~2 h period",
+        "fr": "Dernière orbite : quasi circulaire, au-dessus des pôles, ~400 km, inclinaison 93,06°, période ~2 h"
       },
       "ephemeris": "horizons",
       "horizonsId": "-53",
@@ -582,20 +592,21 @@
       "lowOrbit": true,
       "color": "#ffb74d",
       "goals": {
-        "en": "2001 Mars Odyssey was sent to map the chemical elements and minerals of the Martian surface and to look for signs of water, as part of NASA's \"follow the water\" strategy. It found large amounts of ice hidden just below the surface at high latitudes. It also studies clouds, fog and frost, helps choose safe landing sites and relays data from rovers to Earth.",
-        "fr": "2001 Mars Odyssey devait cartographier les éléments chimiques et les minéraux de la surface martienne et y chercher des traces d'eau, selon la stratégie de la NASA « suivre l'eau ». Elle a découvert de grandes quantités de glace cachées juste sous la surface aux hautes latitudes. Elle étudie aussi les nuages, le brouillard et le givre, aide à choisir des sites d'atterrissage sûrs et relaie vers la Terre les données des rovers."
+        "en": "2001 Mars Odyssey was sent to map the chemical elements and minerals of the Martian surface and to look for signs of water, as part of NASA's \"follow the water\" strategy. It found large amounts of ice hidden just below the surface at high latitudes. It also studied clouds, fog and frost, helped choose safe landing sites and relayed data from rovers to Earth.",
+        "fr": "2001 Mars Odyssey devait cartographier les éléments chimiques et les minéraux de la surface martienne et y chercher des traces d'eau, selon la stratégie de la NASA « suivre l'eau ». Elle a découvert de grandes quantités de glace cachées juste sous la surface aux hautes latitudes. Elle a aussi étudié les nuages, le brouillard et le givre, aidé à choisir des sites d'atterrissage sûrs et relayé vers la Terre les données des rovers."
       },
       "notes": {
-        "en": "Longest continually active spacecraft at another planet (Mars orbit since 2001-10-24). NASA still lists the mission as active (over 100,000 orbits); propellant remains low, so an end-of-mission announcement is plausible soon. Re-verify before each release.",
-        "fr": "Plus longue mission active en continu autour d'une autre planète (en orbite martienne depuis le 2001-10-24). La NASA la considère toujours active (plus de 100 000 orbites) ; ergols toujours presque épuisés, une fin de mission pourrait être annoncée prochainement. À revérifier avant chaque version."
+        "en": "In orbit around Mars from 2001-10-24, it holds the record for the longest continuous service around another planet: 25 years and more than 110,000 orbits. In November 2026 a second reaction wheel failed; the spacecraft then had to use its thrusters to keep its orientation, which emptied its tanks. NASA ended the mission on 2026-12-07. Odyssey stays in orbit around Mars, silent; the position shown is a prediction from its last tracked orbit.",
+        "fr": "En orbite autour de Mars depuis le 2001-10-24, elle détient le record du plus long service continu autour d'une autre planète : 25 ans et plus de 110 000 orbites. En novembre 2026, une deuxième roue à réaction est tombée en panne ; la sonde a alors dû utiliser ses propulseurs pour garder son orientation, ce qui a vidé ses réservoirs. La NASA a mis fin à la mission le 2026-12-07. Odyssey reste en orbite autour de Mars, silencieuse ; la position affichée est une prévision d'après sa dernière orbite suivie."
       },
       "website": {
         "url": "https://science.nasa.gov/mission/odyssey/"
       },
-      "verified": "2026-11-07",
+      "internalNote": "Horizons (-53): fit to data through 2026-12-09, prediction to 2027-02-23, possibly one more update.",
+      "verified": "2026-12-24",
       "sources": [
         "https://science.nasa.gov/mission/odyssey/",
-        "https://arstechnica.com/space/2025/12/nasa-just-lost-contact-with-a-mars-orbiter-and-will-soon-lose-another-one/",
+        "https://science.nasa.gov/blogs/mars/2026/12/08/nasas-2001-mars-odyssey-ceases-operations-perseverance-returns-to-science/",
         "https://en.wikipedia.org/wiki/2001_Mars_Odyssey",
         "https://ssd.jpl.nasa.gov/api/horizons_lookup.api?sstr=Mars%20Odyssey"
       ]
@@ -630,8 +641,8 @@
         "fr": "Mars Express, première mission de l'ESA vers une autre planète, étudie Mars de son sous-sol jusqu'à sa haute atmosphère, ainsi que ses deux lunes, Phobos et Deimos. Sa caméra livre des vues en relief des paysages, son radar sonde le sous-sol et ses spectromètres analysent l'air et les minéraux. Elle cherche notamment à retracer l'histoire de l'eau et à savoir si la jeune planète a pu abriter la vie."
       },
       "notes": {
-        "en": "In Mars orbit since 2003-12-25. ESA confirmed funding only through 2026-12-31 in its June 2026 extension round; a 2027–2029 extension (modelled on Rosetta's end-of-mission archiving) was proposed in a July 2026 conference abstract but had not been formally confirmed by the Science Programme Committee as of 2026-12-19. ESA continues to publish new imagery and science, including a flyover video of Aram Chaos (2026-12-16), a feature on the volcanic peak Tharsis Tholus (2026-11-18) and a study using Mars Express data and a weather model to explain the unusually elongated cloud at the volcano Arsia Mons (2026-10-07).",
-        "fr": "En orbite martienne depuis le 2003-12-25. L'ESA n'a confirmé le financement que jusqu'au 2026-12-31 lors de son cycle d'extension de juin 2026 ; une extension 2027–2029 (sur le modèle de l'archivage de fin de mission de Rosetta) a été proposée dans un résumé de conférence de juillet 2026, mais n'avait pas été formellement confirmée par le comité du programme scientifique au 2026-12-19. L'ESA continue de publier de nouvelles images et études, dont une vidéo de survol d'Aram Chaos (2026-12-16), un reportage sur le volcan Tharsis Tholus (2026-11-18) et une étude utilisant les données de Mars Express et un modèle météorologique pour expliquer le nuage anormalement allongé du volcan Arsia Mons (2026-10-07)."
+        "en": "In Mars orbit since 2003-12-25. Its funding is confirmed until the end of 2026; an extension for 2027–2029 has been proposed. ESA continues to publish new imagery and science, including a flyover video of Aram Chaos (2026-12-16), a feature on the volcanic peak Tharsis Tholus (2026-11-18) and a study using Mars Express data and a weather model to explain the unusually elongated cloud at the volcano Arsia Mons (2026-10-07).",
+        "fr": "En orbite martienne depuis le 2003-12-25. Son financement est confirmé jusqu'à la fin de 2026 ; une prolongation pour 2027–2029 a été proposée. L'ESA continue de publier de nouvelles images et études, dont une vidéo de survol d'Aram Chaos (2026-12-16), un reportage sur le volcan Tharsis Tholus (2026-11-18) et une étude utilisant les données de Mars Express et un modèle météorologique pour expliquer le nuage anormalement allongé du volcan Arsia Mons (2026-10-07)."
       },
       "website": {
         "url": "https://www.esa.int/missions/about-us/directorates/science/mars-express"
@@ -639,6 +650,7 @@
       "model3d": {
         "url": "https://scifleet.esa.int/model/mars_express/"
       },
+      "internalNote": "2027–2029 extension: proposed in a July 2026 conference abstract, not formally confirmed by ESA's Science Programme Committee as of 2026-12-19. Re-check early 2027.",
       "verified": "2026-12-19",
       "sources": [
         "https://www.esa.int/missions/about-us/directorates/science/mars-express",
@@ -807,9 +819,10 @@
         "fr": "Tianwen-1 est la première mission martienne menée par la Chine seule, réunissant en un seul vol un orbiteur, un atterrisseur et le rover Zhurong. L'orbiteur cartographie les reliefs et la géologie de la planète, étudie le sol, la répartition de la glace d'eau et la composition de la surface, et mesure l'ionosphère, le climat ainsi que les champs magnétique et gravitationnel de Mars. Il a aussi servi de relais entre le rover et la Terre."
       },
       "notes": {
-        "en": "Mars orbit since 2021-02-10. Latest official confirmation opened: Xinhua (2025-11-06), operating stably for over 4 years in good condition (observed interstellar comet 3I/ATLAS). No public ephemerides; orbit parameters from Wikipedia and may be outdated. CNSA's own pages are not reachable from this environment and no newer Chinese state-media report has surfaced since; re-checked again in November 2026 with no change.",
-        "fr": "En orbite martienne depuis le 2021-02-10. Dernière confirmation officielle consultée : Xinhua (2025-11-06), fonctionnement stable depuis plus de 4 ans, bon état (observation de la comète interstellaire 3I/ATLAS). Pas d'éphémérides publiques ; paramètres orbitaux issus de Wikipédia, possiblement périmés. Les pages officielles de la CNSA sont inaccessibles depuis cet environnement et aucun rapport plus récent des médias d'État chinois n'est apparu depuis ; revérifié en novembre 2026 sans changement."
+        "en": "In orbit around Mars since 2021-02-10. In November 2025, Chinese state media reported it in good condition after more than four years, and it had observed the interstellar comet 3I/ATLAS. China publishes no trajectory for it, so it is listed without a position; the figures of its orbit may be out of date.",
+        "fr": "En orbite autour de Mars depuis le 2021-02-10. En novembre 2025, les médias d'État chinois la disaient en bon état après plus de quatre ans, et elle avait observé la comète interstellaire 3I/ATLAS. La Chine ne publie pas sa trajectoire : elle est donc listée sans position, et les chiffres de son orbite peuvent être périmés."
       },
+      "internalNote": "Latest official confirmation read: Xinhua, 2025-11-06. Orbit parameters from Wikipedia. CNSA's pages refuse the maintenance agent's requests; re-checked in November 2026 with no change.",
       "verified": "2026-11-07",
       "recheckDays": 60,
       "sources": [
@@ -915,12 +928,13 @@
         "fr": "ESCAPADE Blue est l'une des deux petites sondes identiques, avec sa jumelle Gold, qui tourneront ensemble autour de Mars pour étudier l'action du vent solaire sur le champ magnétique morcelé de la planète. En mesurant en deux points à la fois, elles verront comment cet environnement spatial change d'une minute à l'autre et comment il arrache l'atmosphère. De quoi comprendre comment Mars, autrefois plus chaude et humide, est devenue froide."
       },
       "notes": {
-        "en": "Twin smallsats launched on the second New Glenn flight (NG-2). Both completed Earth-flyby trans-Mars injection burns in November 2026 (2026-11-07 and 2026-11-09, roughly 9-minute burns at about 1,000 mi and 650 mi altitude) and are now in heliocentric cruise; NASA's own materials describe them only as the “first” and “second” spacecraft rather than by name (secondary sources associate the first burn with Blue). Mars orbit insertion is planned for 2027-09-07 and 2027-09-09, about two days apart. A low-thrust TCM on one spacecraft in Dec 2025 was completed in Jan 2026.",
-        "fr": "Deux petits satellites lancés par le 2e vol de New Glenn (NG-2). Les deux ont achevé leurs manœuvres d'injection vers Mars par survol terrestre en novembre 2026 (les 7 et 9 novembre 2026, combustions d'environ 9 minutes à environ 1 000 et 650 milles d'altitude) et sont désormais en croisière héliocentrique ; la NASA ne les désigne que comme la « première » et la « seconde » sonde, sans les nommer (des sources secondaires associent la première manœuvre à Blue). L'insertion en orbite martienne est prévue les 2027-09-07 et 2027-09-09, à environ deux jours d'intervalle. Une manœuvre à poussée insuffisante sur l'un des engins en déc. 2025 a été complétée en janv. 2026."
+        "en": "One of two small twin spacecraft launched together on the second flight of the New Glenn rocket. Both swung past the Earth in November 2026 and fired their engines for about 9 minutes, on 7 and 9 November, to head for Mars. They are due in orbit around Mars two days apart, on 2027-09-07 and 2027-09-09.",
+        "fr": "L'un de deux petits engins jumeaux lancés ensemble par le deuxième vol de la fusée New Glenn. Tous deux ont frôlé la Terre en novembre 2026 et allumé leurs moteurs pendant environ 9 minutes, les 7 et 9 novembre, pour partir vers Mars. Ils doivent se placer en orbite martienne à deux jours d'intervalle, les 2027-09-07 et 2027-09-09."
       },
       "website": {
         "url": "https://science.nasa.gov/mission/escapade/"
       },
+      "internalNote": "NASA only speaks of the \"first\" and \"second\" spacecraft for the November burns; secondary sources associate the first with Blue. A low-thrust correction manoeuvre of December 2025 on one spacecraft was completed in January 2026.",
       "verified": "2026-12-19",
       "sources": [
         "https://science.nasa.gov/mission/escapade/",
@@ -952,8 +966,8 @@
         "fr": "ESCAPADE Gold est l'une des deux petites sondes identiques, avec sa jumelle Blue, qui tourneront ensemble autour de Mars pour étudier l'action du vent solaire sur le champ magnétique morcelé de la planète. En mesurant en deux points à la fois, elles verront comment cet environnement spatial change d'une minute à l'autre et comment il arrache l'atmosphère. De quoi comprendre comment Mars, autrefois plus chaude et humide, est devenue froide."
       },
       "notes": {
-        "en": "Twin of Blue: see Blue's entry for the shared trans-Mars injection (November 2026) and Mars-arrival timeline (September 2027). In science campaign B their apoapses diverge (Blue ~7,000 km, Gold ~10,000 km).",
-        "fr": "Jumeau de Blue : voir sa fiche pour l'injection vers Mars commune (novembre 2026) et le calendrier d'arrivée à Mars (septembre 2027). En campagne scientifique B, apoapsides différentes (Blue ~7 000 km, Gold ~10 000 km)."
+        "en": "Twin of ESCAPADE Blue: launched together, both left the Earth's neighbourhood for Mars in November 2026 and arrive in September 2027. In the second part of the science mission their orbits will differ, reaching about 7,000 km from Mars for Blue and 10,000 km for Gold, to measure two places at once.",
+        "fr": "Jumeau d'ESCAPADE Blue : lancés ensemble, ils ont quitté les parages de la Terre pour Mars en novembre 2026 et arriveront en septembre 2027. Dans la seconde partie de la mission scientifique, leurs orbites différeront, atteignant environ 7 000 km pour Blue et 10 000 km pour Gold, afin de mesurer deux endroits à la fois."
       },
       "website": {
         "url": "https://science.nasa.gov/mission/escapade/"
@@ -994,12 +1008,13 @@
         "fr": "MMX (Martian Moons eXploration) est une mission japonaise vers Phobos et Deimos, les deux lunes de Mars. Elle étudiera de près les deux lunes, se posera sur Phobos pour y prélever au moins 10 grammes de sol et les rapporter sur Terre, afin de savoir si ces lunes sont des astéroïdes capturés ou des débris d'un impact géant sur Mars. Elle emporte IDEFIX, un petit rover franco-allemand."
       },
       "notes": {
-        "en": "Launched 2026-10-20 04:41:03 JST (= 2026-10-19 19:41:03 UTC) on H3 F10 from Tanegashima; the rocket placed MMX into its planned orbit about 71 minutes after liftoff. Carries the CNES/DLR IDEFIX rover and NASA MEGANE. NORAD 101109 / COSPAR 2026-236A; centred on the Sun during the heliocentric cruise (switches to Mars once in the Martian system). JAXA declared the initial critical operations phase complete on 2026-10-21, with the spacecraft in good health after deploying its solar array paddles, achieving three-axis attitude control and releasing the medium-gain antenna hold-down mechanism; it now runs initial functional checks before outbound cruise operations.",
-        "fr": "Lancée le 2026-10-20 à 04:41:03 JST (= 2026-10-19 19:41:03 UTC) sur H3 F10 depuis Tanegashima ; la fusée a placé MMX sur son orbite prévue environ 71 minutes après le décollage. Emporte le rover IDEFIX (CNES/DLR) et MEGANE (NASA). NORAD 101109 / COSPAR 2026-236A ; centrée sur le Soleil pendant la croisière héliocentrique (passera à Mars une fois dans le système martien). Le JAXA a déclaré la phase critique initiale terminée le 2026-10-21, l'engin étant en bonne santé après le déploiement des panneaux solaires, l'obtention d'un contrôle d'attitude trois axes et la libération du mécanisme de maintien de l'antenne à gain moyen ; il procède maintenant aux vérifications fonctionnelles initiales avant la croisière vers Mars."
+        "en": "Launched from Tanegashima on an H3 rocket on 2026-10-19 at 19:41 UTC (the 20th in Japan), which put it on its planned path about 71 minutes later. It carries the French–German rover IDEFIX and NASA's instrument MEGANE. Two days after launch, JAXA reported the spacecraft in good health, its solar panels deployed and its attitude under control.",
+        "fr": "Lancée de Tanegashima par une fusée H3 le 2026-10-19 à 19 h 41 UTC (le 20 au Japon), qui l'a placée sur la trajectoire prévue environ 71 minutes plus tard. Elle emporte le rover franco-allemand IDEFIX et l'instrument MEGANE de la NASA. Deux jours après le lancement, la JAXA annonçait l'engin en bonne santé, panneaux solaires déployés et orientation maîtrisée."
       },
       "website": {
         "url": "https://www.mmx.jaxa.jp/en/"
       },
+      "internalNote": "NORAD 101109 / COSPAR 2026-236A. centralBody is the Sun during the cruise: change it to Mars once it is in the Martian system.",
       "verified": "2026-12-05",
       "sources": [
         "https://global.jaxa.jp/press/2026/08/20260820-1_e.html",
@@ -1787,8 +1802,8 @@
         "fr": "Gaia a été conçu pour dresser la carte en trois dimensions la plus précise de notre galaxie, la Voie lactée. En mesurant à de nombreuses reprises la position, la distance, le mouvement, l'éclat et la couleur de près de deux milliards d'étoiles et d'autres objets, il aide à comprendre comment la Voie lactée s'est formée et a évolué. Son catalogue sert de référence à presque toute l'astronomie."
       },
       "notes": {
-        "en": "Confirmed: passivated and switched off 2025-03-27 after being moved from L2 to a heliocentric retirement orbit keeping it >10 million km from Earth for at least a century. Final legacy catalogue not before end of 2030. JPL Horizons publishes its predicted heliocentric trajectory, so the position shown is a prediction.",
-        "fr": "Confirmé : passivé et éteint le 2025-03-27 après avoir quitté L2 pour une orbite héliocentrique de retraite qui le maintient à plus de 10 millions de km de la Terre pendant au moins un siècle. Catalogue final pas avant fin 2030. JPL Horizons publie sa trajectoire héliocentrique prédite : la position affichée est donc une prévision."
+        "en": "Passivated and switched off 2025-03-27 after being moved from L2 to a heliocentric retirement orbit keeping it >10 million km from Earth for at least a century. Final legacy catalogue not before end of 2030. JPL Horizons publishes its predicted heliocentric trajectory, so the position shown is a prediction.",
+        "fr": "Passivé et éteint le 2025-03-27 après avoir quitté L2 pour une orbite héliocentrique de retraite qui le maintient à plus de 10 millions de km de la Terre pendant au moins un siècle. Catalogue final pas avant fin 2030. JPL Horizons publie sa trajectoire héliocentrique prédite : la position affichée est donc une prévision."
       },
       "website": {
         "url": "https://www.esa.int/missions/about-us/directorates/science/gaia/gaia"
@@ -1824,12 +1839,13 @@
         "fr": "DART a été le premier essai de défense planétaire, pour vérifier si un engin spatial projeté volontairement contre un astéroïde peut modifier sa trajectoire. Sa cible était Dimorphos, une petite lune d'environ 160 m qui tourne autour de l'astéroïde Didymos, sans aucun danger pour la Terre. Mesurer la modification de son orbite montre comment on pourrait un jour dévier un astéroïde menaçant."
       },
       "notes": {
-        "en": "Kinetic impact on Dimorphos 2022-09-26 (launch 2021-11-23 PST). Aftermath to be surveyed by ESA's Hera from late 2026. Show only as a historical marker, no trajectory after impact.",
-        "fr": "Impact cinétique sur Dimorphos le 2022-09-26 (lancement le 2021-11-23 heure du Pacifique). Suites étudiées par Hera (ESA) à partir de fin 2026. À afficher seulement comme repère historique, sans trajectoire après l'impact."
+        "en": "Kinetic impact on Dimorphos 2022-09-26 (launch 2021-11-23 PST). ESA's Hera arrived in November 2026 to survey the aftermath, and its first images show the crater.",
+        "fr": "Impact cinétique sur Dimorphos le 2022-09-26 (lancement le 2021-11-23 heure du Pacifique). Hera (ESA) est arrivée en novembre 2026 pour en étudier les suites, et ses premières images montrent le cratère."
       },
       "website": {
         "url": "https://science.nasa.gov/mission/dart/"
       },
+      "internalNote": "No trajectory after the impact: keep ephemeris none.",
       "verified": "2026-09-27",
       "sources": ["https://science.nasa.gov/mission/dart/"]
     },
@@ -2049,12 +2065,13 @@
         "fr": "Juno étudie Jupiter pour comprendre comment la plus grande planète s'est formée et a évolué, car elle a conservé une grande partie de la matière des débuts du Système solaire. Depuis une orbite polaire, elle mesure sa gravité et son champ magnétique pour sonder son intérieur et son noyau, et étudie l'eau et l'ammoniac de son atmosphère, ses cyclones polaires et ses aurores. Sa mission étendue observe aussi Ganymède, Europe, Io et les anneaux ténus."
       },
       "notes": {
-        "en": "Still operating in 2026: imaged the inner moon Thebe on 2026-05-01. Mission status was uncertain in late 2025 (FY2026 budget request zeroed it; first extension ended 2025-09-30). Wikipedia states a 3-year second extended mission began October 2025 (to ~September 2028) and that no deorbit is planned; NASA's mission page still shows the old 'through September 2025' text. No deliberate plunge into Jupiter is announced. A 2026 EPSC conference abstract lists perijove PJ90 on 2026-12-16, with further perijoves planned through PJ98 (2027-09-03), confirming operations continue well past NASA's still unrevised public ‘through September 2025’ text.",
-        "fr": "Toujours en service en 2026 : image de la lune interne Thébé le 2026-05-01. Statut incertain fin 2025 (financement supprimé dans la demande budgétaire FY2026 ; première extension terminée le 2025-09-30). Wikipédia indique une deuxième mission étendue de 3 ans depuis octobre 2025 (jusqu'à ~septembre 2028) sans désorbitation prévue ; la page NASA affiche encore « jusqu'en septembre 2025 ». Aucune plongée volontaire dans Jupiter n'est annoncée. Un résumé de conférence EPSC 2026 mentionne le périjove PJ90 le 2026-12-16, avec d'autres périjoves prévus jusqu'à PJ98 (2027-09-03), confirmant que la mission se poursuit bien au-delà du texte « jusqu'en septembre 2025 » encore affiché par la NASA."
+        "en": "Still in service in 2026: it photographed the inner moon Thebe on 2026-05-01. Its future was uncertain in late 2025, when its first extension ended and the American budget request cut its funding, but operations have continued: passes close to Jupiter are planned until at least September 2027. No deliberate plunge into Jupiter has been announced.",
+        "fr": "Toujours en service en 2026 : elle a photographié la lune interne Thébé le 2026-05-01. Son avenir était incertain fin 2025, quand sa première prolongation s'est terminée et que la demande budgétaire américaine supprimait son financement, mais ses activités se sont poursuivies : des passages près de Jupiter sont prévus au moins jusqu'en septembre 2027. Aucune plongée volontaire dans Jupiter n'a été annoncée."
       },
       "website": {
         "url": "https://science.nasa.gov/mission/juno/"
       },
+      "internalNote": "Evidence: a 2026 EPSC abstract lists PJ90 on 2026-12-16 and perijoves through PJ98 (2027-09-03). NASA's mission page still says \"through September 2025\"; Wikipedia gives a 3-year second extension from October 2025.",
       "verified": "2026-12-19",
       "sources": [
         "https://science.nasa.gov/photojournal/nasas-juno-misson-captures-jupiter-moon-thebe/",
@@ -2092,12 +2109,13 @@
         "fr": "La sonde solaire Parker traverse l'atmosphère externe du Soleil, la couronne, de plus près qu'aucun engin avant elle. Elle cherche à comprendre pourquoi la couronne est bien plus chaude que la surface visible du Soleil, ce qui accélère le vent solaire et d'où viennent ses particules les plus énergétiques. Ces réponses aident à prévoir la météo spatiale, qui peut perturber les satellites et leur électronique."
       },
       "notes": {
-        "en": "29th perihelion on 2026-09-04 (3.8 million miles, 430,000 mph), healthy beacon 2026-09-07. Extended into 2029 by the 2026 Heliophysics Senior Review. Perihelia recur roughly every 88 days (next date not confirmed by an opened source).",
-        "fr": "29e périhélie le 2026-09-04 (6,1 millions de km, 692 000 km/h), signal de bonne santé le 2026-09-07. Prolongée jusqu'en 2029 par la revue héliophysique de 2026. Périhélies environ tous les 88 jours (prochaine date non confirmée par une source consultée)."
+        "en": "29th perihelion on 2026-09-04 (3.8 million miles, 430,000 mph), healthy beacon 2026-09-07. Extended into 2029 by the 2026 Heliophysics Senior Review. Perihelia recur roughly every 88 days.",
+        "fr": "29e périhélie le 2026-09-04 (6,1 millions de km, 692 000 km/h), signal de bonne santé le 2026-09-07. Prolongée jusqu'en 2029 par la revue héliophysique de 2026. Périhélies environ tous les 88 jours."
       },
       "website": {
         "url": "https://science.nasa.gov/mission/parker-solar-probe/"
       },
+      "internalNote": "Next perihelion date not confirmed by a source read.",
       "verified": "2026-11-07",
       "sources": [
         "https://science.nasa.gov/blogs/parker-solar-probe/2026/09/10/after-latest-swing-past-sun-nasas-parker-solar-probe-checks-in/",
@@ -2156,22 +2174,26 @@
     {
       "id": "bepicolombo",
       "name": {
-        "en": "BepiColombo",
-        "fr": "BepiColombo"
+        "en": "BepiColombo MPO",
+        "fr": "BepiColombo MPO"
       },
-      "agency": "ESA / JAXA",
+      "agency": "ESA",
       "country": "eu",
       "launchDate": "2018-10-20",
       "centralBody": "sun",
-      "status": "cruise",
+      "status": "active",
+      "orbit": {
+        "en": "Around Mercury, over the poles; being lowered to its science orbit, 480 × 1,500 km, about 2.3 h",
+        "fr": "Autour de Mercure, au-dessus des pôles ; en cours d'abaissement vers son orbite scientifique, 480 × 1 500 km, environ 2,3 h"
+      },
       "phase": {
-        "en": "In Mercury orbit (insertion complete)",
-        "fr": "En orbite de Mercure (insertion terminée)"
+        "en": "In orbit around Mercury, on its way to its science orbit",
+        "fr": "En orbite autour de Mercure, en route vers son orbite scientifique"
       },
       "nextEvent": {
-        "en": "MPO/Mio separation",
-        "fr": "Séparation de MPO et Mio",
-        "date": "2026-12-09"
+        "en": "Arrival in its science orbit",
+        "fr": "Arrivée sur son orbite scientifique",
+        "date": "2027-03"
       },
       "ephemeris": "horizons",
       "horizonsId": "-121",
@@ -2180,14 +2202,23 @@
         "pastDays": 60,
         "futureDays": 365
       },
+      "planetOrbit": {
+        "planet": "mercury",
+        "since": "2026-11-21T19:00:00Z",
+        "sampling": {
+          "stepMin": 10,
+          "pastDays": 30,
+          "futureDays": 7
+        }
+      },
       "lowOrbit": false,
       "goals": {
-        "en": "BepiColombo sends two orbiters to Mercury, the smallest planet and the closest to the Sun, still the least explored of the inner planets. Europe's MPO maps its surface, composition and interior, while Japan's Mio studies its magnetic field and its surroundings. Scientists want to know why Mercury has a magnetic field, how ice survives in its polar craters and what its strange 'hollows' are, shedding light on the history of the Solar System.",
-        "fr": "BepiColombo envoie deux orbiteurs autour de Mercure, la plus petite planète et la plus proche du Soleil, encore la moins explorée des planètes intérieures. Le MPO européen cartographie sa surface, sa composition et son intérieur, tandis que le Mio japonais étudie son champ magnétique et son environnement. Les scientifiques veulent comprendre pourquoi Mercure a un champ magnétique, comment de la glace subsiste dans ses cratères polaires et ce que sont ses mystérieux « creux », pour éclairer l'histoire du Système solaire."
+        "en": "MPO (Mercury Planetary Orbiter) is the European half of BepiColombo, a mission sent with Japan to Mercury, the smallest planet and the closest to the Sun. It will map the surface, its composition and the interior of the planet. Scientists want to know why Mercury has a magnetic field, how ice survives in its polar craters and what its strange 'hollows' are, shedding light on the history of the Solar System.",
+        "fr": "Le MPO (Mercury Planetary Orbiter) est la moitié européenne de BepiColombo, une mission envoyée avec le Japon vers Mercure, la plus petite planète et la plus proche du Soleil. Il cartographiera sa surface, sa composition et son intérieur. Les scientifiques veulent comprendre pourquoi Mercure a un champ magnétique, comment de la glace subsiste dans ses cratères polaires et ce que sont ses mystérieux « creux », pour éclairer l'histoire du Système solaire."
       },
       "notes": {
-        "en": "Mercury Transfer Module separated 2026-09-03, all systems nominal. Mercury orbit insertion began 2026-11-21, 18:24 UTC, the first planetary orbit insertion ever done by \"weak stability capture\" rather than a single large burn. A software issue in attitude guidance and thruster control cut the insertion burn short and briefly put the spacecraft in safe mode; contact was re-established, and ESA says the resulting orbit (about 75 hours instead of the planned 58) does not affect the schedule below. MPO (ESA) and Mio (JAXA) separate 2026-12-09/10; science phase from April 2027. Arrival had been delayed from 2025 by a 2024 thruster power anomaly.",
-        "fr": "Module de transfert séparé le 2026-09-03, systèmes nominaux. L'insertion en orbite de Mercure a débuté le 2026-11-21 à 18 h 24 UTC, la première insertion orbitale planétaire réalisée par « capture de stabilité faible » plutôt que par une seule grande manœuvre. Un problème logiciel de guidage d'attitude et de contrôle des propulseurs a écourté la manœuvre d'insertion et placé brièvement la sonde en mode sans échec ; le contact a été rétabli et l'ESA indique que l'orbite résultante (environ 75 heures au lieu des 58 prévues) n'affecte pas le calendrier ci-dessous. Séparation de MPO (ESA) et Mio (JAXA) les 2026-12-09/10 ; phase scientifique à partir d'avril 2027. Arrivée retardée de 2025 par une anomalie d'alimentation des propulseurs en 2024."
+        "en": "BepiColombo entered orbit around Mercury on 2026-11-21, after eight years of travel and nine planet flybys. A software fault cut the first engine burn short, and a new route was worked out within days. On 2026-12-09 at 22:47 UTC, 8,847 km above the planet, MPO released the Japanese orbiter Mio: it is the first time two spacecraft of one mission orbit Mercury together. On 16 December MPO was to drop the sunshield that had protected Mio, but ESA later concluded that it was still attached. Science begins in April 2027.",
+        "fr": "BepiColombo s'est placée en orbite autour de Mercure le 2026-11-21, après huit ans de voyage et neuf survols de planètes. Une erreur logicielle a écourté la première manœuvre, et un nouvel itinéraire a été établi en quelques jours. Le 2026-12-09 à 22 h 47 UTC, à 8 847 km de la planète, le MPO a libéré l'orbiteur japonais Mio : c'est la première fois que deux engins d'une même mission tournent ensemble autour de Mercure. Le 16 décembre, le MPO devait larguer le bouclier thermique qui protégeait Mio, mais l'ESA a ensuite conclu qu'il était toujours attaché. La phase scientifique commence en avril 2027."
       },
       "website": {
         "url": "https://www.esa.int/missions/about-us/directorates/science/bepicolombo"
@@ -2195,11 +2226,76 @@
       "model3d": {
         "url": "https://scifleet.esa.int/model/bepi_mcs/"
       },
-      "verified": "2026-12-05",
+      "internalNote": "The id stays 'bepicolombo' (links, guides, published data); Mio has its own entry. Horizons -121 is MPO since the separation. Re-check: MOSIF sunshield (still attached per ESA, 2026-12-18), science orbit (planned 2027-03-10).",
+      "verified": "2026-12-24",
       "sources": [
-        "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo/Latest_updates_BepiColombo_s_arrival_at_Mercury",
+        "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/arrival-bepicolombo-becomes-first-two-spacecraft-mission-at-mercury",
+        "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/latest-updates-bepicolombo-s-arrival-at-mercury",
         "https://www.esa.int/Enabling_Support/Operations/BepiColombo_begins_Mercury_arrival_with_MTM_separation_success",
-        "https://ssd.jpl.nasa.gov/api/horizons_lookup.api?sstr=BepiColombo"
+        "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND='-121'&OBJ_DATA=YES&MAKE_EPHEM=NO"
+      ]
+    },
+    {
+      "id": "mio",
+      "name": {
+        "en": "BepiColombo Mio",
+        "fr": "BepiColombo Mio"
+      },
+      "agency": "JAXA",
+      "country": "jp",
+      "launchDate": "2018-10-20",
+      "centralBody": "sun",
+      "status": "active",
+      "orbit": {
+        "en": "Elliptical orbit over Mercury's poles, about 590 × 11,640 km, 9.3 h",
+        "fr": "Orbite elliptique au-dessus des pôles de Mercure, environ 590 × 11 640 km, 9,3 h"
+      },
+      "phase": {
+        "en": "In its science orbit around Mercury, being prepared",
+        "fr": "Sur son orbite scientifique autour de Mercure, en préparation"
+      },
+      "nextEvent": {
+        "en": "Start of science operations",
+        "fr": "Début des observations scientifiques",
+        "date": "2027-04"
+      },
+      "ephemeris": "kepler",
+      "planetOrbit": {
+        "planet": "mercury",
+        "since": "2026-12-09T22:47:00Z",
+        "elements": {
+          "epochJdTdb": 2461384.538447,
+          "aKm": 8553.7,
+          "e": 0.6457,
+          "wDeg": 24.896,
+          "MDeg": 0,
+          "iDeg": 100.4225,
+          "nodeDeg": 81.297,
+          "nDegPerDay": 928.769,
+          "periodDays": 0.38761,
+          "referencePlane": "icrf"
+        }
+      },
+      "lowOrbit": false,
+      "color": "#ff8a80",
+      "goals": {
+        "en": "Mio is the Japanese half of BepiColombo. This eight-sided spacecraft, spinning on itself, studies Mercury's magnetic field, the particles around the planet and how the solar wind strikes them. Measuring from one place while MPO measures from another will show what changes in time and what changes from place to place.",
+        "fr": "Mio est la moitié japonaise de BepiColombo. Cet engin à huit faces, qui tourne sur lui-même, étudie le champ magnétique de Mercure, les particules qui entourent la planète et la façon dont le vent solaire les frappe. Mesurer à un endroit pendant que le MPO mesure à un autre montrera ce qui change dans le temps et ce qui change d'un lieu à l'autre."
+      },
+      "notes": {
+        "en": "Mio travelled eight years behind a sunshield, attached to the European orbiter MPO, which released it on 2026-12-09 at 22:47 UTC. It now makes its own electricity and must still extend two booms and four wire antennas. No public trajectory exists for Mio: it is drawn on the orbit where MPO released it, so its orbit is reliable but its place along it is approximate.",
+        "fr": "Mio a voyagé huit ans derrière un bouclier thermique, attaché à l'orbiteur européen MPO, qui l'a libéré le 2026-12-09 à 22 h 47 UTC. Il produit maintenant sa propre électricité et doit encore déployer deux mâts et quatre antennes filaires. Il n'existe aucune trajectoire publique de Mio : il est dessiné sur l'orbite où le MPO l'a libéré ; son orbite est donc fiable, mais sa place le long de celle-ci est approximative."
+      },
+      "website": {
+        "url": "https://www.isas.jaxa.jp/en/missions/spacecraft/current/mmo.html"
+      },
+      "internalNote": "Elements: Horizons osculating elements of the stack (-121, centre 500@199, ICRF) at 2026-12-09 22:44 UTC; mean period from the periapsis passages of 10-13 December, before MPO's first burn. The node drifts by about 0.03° a day and the phase by minutes a month. JPL will add Mio (MMO) to Horizons if ESA provides its trajectory: then use ephemeris horizons with planetOrbit.sampling.",
+      "verified": "2026-12-24",
+      "sources": [
+        "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/arrival-bepicolombo-becomes-first-two-spacecraft-mission-at-mercury",
+        "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/latest-updates-bepicolombo-s-arrival-at-mercury",
+        "https://www.isas.jaxa.jp/en/missions/spacecraft/current/mmo.html",
+        "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND='-121'&OBJ_DATA=YES&MAKE_EPHEM=NO"
       ]
     },
     {
@@ -2585,12 +2681,13 @@
         "fr": "Aditya-L1 est le premier observatoire spatial indien consacré au Soleil, qu'il observe sans interruption depuis le point L1, à 1,5 million de km de la Terre en direction du Soleil. Il étudie les couches supérieures du Soleil, la chromosphère et la couronne : ce qui les chauffe, ce qui déclenche les éruptions solaires et les éjections de masse coronale, et comment se forme le vent solaire. Il analyse aussi les particules qui atteignent L1, pour mieux comprendre la météo spatiale."
       },
       "notes": {
-        "en": "Halo orbit insertion 2024-01-06. Operating: ISRO science release dated 2026-08-28. Its Announcement-of-Opportunity guest-observer program has run four cycles so far: 1st (observations April-June 2026), 2nd (announced 2026-04-02, observations July-September 2026), 3rd (announced 2026-07-16, observations October-December 2026) and 4th (announced 2026-10-16, proposal deadline 2026-11-20); only the VELC and SUIT instruments have been offered in these calls. No end date published.",
-        "fr": "Insertion en orbite de halo le 2024-01-06. En service : communiqué scientifique de l'ISRO daté du 2026-08-28. Son programme d'appel à propositions pour observateurs invités en est à son quatrième cycle : 1er (observations avril-juin 2026), 2e (annoncé le 2026-04-02, observations juillet-septembre 2026), 3e (annoncé le 2026-07-16, observations octobre-décembre 2026) et 4e (annoncé le 2026-10-16, date limite de proposition le 2026-11-20) ; seuls les instruments VELC et SUIT ont été offerts dans ces appels. Aucune date de fin publiée."
+        "en": "In its halo orbit since 2024-01-06, and still observing the Sun. Since 2026, scientists from outside the mission can also apply for observing time with two of its instruments, VELC and SUIT, in rounds of about three months.",
+        "fr": "Sur son orbite de halo depuis le 2024-01-06, elle observe toujours le Soleil. Depuis 2026, des scientifiques extérieurs à la mission peuvent aussi demander du temps d'observation avec deux de ses instruments, VELC et SUIT, par périodes d'environ trois mois."
       },
       "website": {
         "url": "https://www.isro.gov.in/Aditya_L1.html"
       },
+      "internalNote": "Evidence that it operates: ISRO science release dated 2026-08-28; 4th guest-observer call announced 2026-10-16, proposals due 2026-11-20. No end date published.",
       "verified": "2026-12-05",
       "sources": [
         "https://www.isro.gov.in/Aditya_L1_Catches_the_Suns_Early_Warning_Signs.html",
@@ -2626,8 +2723,8 @@
         "fr": "SOHO, un observatoire commun de l'ESA et de la NASA, surveille le Soleil sans interruption depuis un point situé à environ 1,5 million de km de la Terre. Il étudie l'astre de son cœur, sondé grâce aux vibrations de sa surface, jusqu'à sa haute atmosphère brûlante (la couronne) et au vent solaire qui s'échappe dans l'espace. Ses images des tempêtes solaires aident aussi à prévoir la météo spatiale."
       },
       "notes": {
-        "en": "Extension endorsed by ESA's Science Programme Committee on 10-11 June 2026, one of 13 missions extended (BepiColombo, Cheops, Einstein Probe, Hinode, Hubble, IRIS, Mars Express, Proba-3, SOHO, Solar Orbiter, Webb, XMM-Newton, XRISM). End date of the new extension still not stated in any source read so far.",
-        "fr": "Prolongation approuvée par le Comité du programme scientifique de l'ESA les 10-11 juin 2026, l'une de 13 missions prolongées (BepiColombo, Cheops, Einstein Probe, Hinode, Hubble, IRIS, Mars Express, Proba-3, SOHO, Solar Orbiter, Webb, XMM-Newton, XRISM). Date de fin de la nouvelle extension toujours non précisée dans les sources consultées à ce jour."
+        "en": "Extension endorsed by ESA's Science Programme Committee on 10-11 June 2026, one of 13 missions extended (BepiColombo, Cheops, Einstein Probe, Hinode, Hubble, IRIS, Mars Express, Proba-3, SOHO, Solar Orbiter, Webb, XMM-Newton, XRISM).",
+        "fr": "Prolongation approuvée par le Comité du programme scientifique de l'ESA les 10-11 juin 2026, l'une de 13 missions prolongées (BepiColombo, Cheops, Einstein Probe, Hinode, Hubble, IRIS, Mars Express, Proba-3, SOHO, Solar Orbiter, Webb, XMM-Newton, XRISM)."
       },
       "website": {
         "url": "https://www.esa.int/missions/about-us/directorates/science/soho/soho"
@@ -2635,6 +2732,7 @@
       "model3d": {
         "url": "https://scifleet.esa.int/model/soho/"
       },
+      "internalNote": "End date of the new extension not stated in any source read so far.",
       "verified": "2026-12-05",
       "sources": [
         "https://www.esa.int/Science_Exploration/Space_Science/ESA_science_missions_get_green_light_for_new_discoveries",
@@ -2763,12 +2861,13 @@
         "fr": "Roman est un télescope spatial infrarouge dont le champ de vision est plus de 100 fois plus large que celui de Hubble. Il observera la lumière d'environ un milliard de galaxies pour étudier l'énergie noire, recensera les planètes de la Voie lactée et testera un coronographe qui masque la lumière des étoiles pour photographier des planètes et les disques de poussière où elles se forment."
       },
       "notes": {
-        "en": "Launched 2026-08-30 on a Falcon Heavy. As of 2026-12-05, still finishing its cruise to Sun-Earth L2: NASA's own schedule put final orbit insertion at about 100 days after launch (around 2026-12-08), and no source yet confirms that burn has occurred. Commissioning is proceeding on its own track regardless: NASA declared the observatory \"fully functional\" entering its science commissioning phase on 2026-10-22, and on 2026-11-13 reported its instruments internally aligned to a tiny fraction of a hair's breadth; next comes exercising the coronagraph's 3,000+ deformable-mirror actuators. Science operations are still expected in early 2027. No Horizons match confirmed yet (deep-space-candidate audit); add horizonsId once one appears and is verified.",
-        "fr": "Lancé le 2026-08-30 sur une Falcon Heavy. Au 2026-12-05, la croisière vers le point L2 Soleil-Terre n'est pas encore terminée : le calendrier de la NASA prévoyait l'insertion en orbite finale environ 100 jours après le lancement (vers le 2026-12-08), et aucune source ne confirme encore que cette manœuvre a eu lieu. La mise en service se poursuit de son côté : la NASA a déclaré l'observatoire « pleinement fonctionnel » à l'entrée de sa phase de mise en service scientifique le 2026-10-22, et a signalé le 2026-11-13 que ses instruments étaient alignés à une infime fraction de l'épaisseur d'un cheveu ; la suite consiste à faire fonctionner les plus de 3 000 actionneurs du miroir déformable du coronographe. Les opérations scientifiques sont toujours prévues au début de 2027. Aucune correspondance Horizons confirmée pour l'instant (audit deep-space-candidate) ; ajouter horizonsId dès qu'une correspondance apparaît et est vérifiée."
+        "en": "Launched on 2026-08-30 on a Falcon Heavy. NASA planned its arrival in orbit around the Sun-Earth L2 point about 100 days after launch, in December 2026. The observatory was declared fully functional on 2026-10-22, and its instruments were reported aligned to a tiny fraction of a hair's breadth on 2026-11-13. Next comes exercising the more than 3,000 tiny pistons that shape the deformable mirrors of its coronagraph. Science should begin in early 2027.",
+        "fr": "Lancé le 2026-08-30 sur une Falcon Heavy. La NASA prévoyait son arrivée en orbite autour du point L2 Soleil-Terre environ 100 jours après le lancement, en décembre 2026. L'observatoire a été déclaré pleinement fonctionnel le 2026-10-22, et ses instruments alignés à une infime fraction de l'épaisseur d'un cheveu le 2026-11-13. Il reste à exercer les plus de 3 000 minuscules pistons qui façonnent les miroirs déformables de son coronographe. Les observations scientifiques devraient commencer au début de 2027."
       },
       "website": {
         "url": "https://science.nasa.gov/mission/roman-space-telescope/"
       },
+      "internalNote": "2026-12-05: no source confirmed the L2 insertion burn yet. No Horizons match so far (deep-space-candidate audit): add horizonsId once one appears and is verified.",
       "verified": "2026-12-05",
       "sources": [
         "https://science.nasa.gov/mission/roman-space-telescope/roman-launch/",
@@ -2883,12 +2982,13 @@
         "fr": "SOLAR-1 est le premier satellite de la NOAA entièrement consacré à la surveillance opérationnelle de la météo spatiale. Depuis le point L1 Soleil-Terre, il guette avec un coronographe les éruptions dirigées vers la Terre et mesure le vent solaire et son champ magnétique, en transmettant ses données aux prévisionnistes en quelques minutes. Ces alertes précoces aident à protéger les réseaux électriques, les télécommunications, la navigation, les satellites et les astronautes."
       },
       "notes": {
-        "en": "Final L1 burn 2026-01-23, renamed SOLAR-1. NOAA's own transition notice confirms it entered operational service on 2026-06-10; its live status page shows all four instruments nominal as of early November 2026, with only routine planned station-keeping/calibration outages.",
-        "fr": "Dernière manœuvre en L1 le 2026-01-23, renommé SOLAR-1. L'avis de transition de la NOAA confirme son entrée en service opérationnel le 2026-06-10 ; sa page d'état en direct montre les quatre instruments nominaux début novembre 2026, avec seulement des interruptions planifiées de routine (maintien d'orbite, étalonnage)."
+        "en": "Reached its final orbit around L1 on 2026-01-23 and was renamed SOLAR-1. In operational service since 2026-06-10, with its four instruments working normally.",
+        "fr": "Arrivé sur son orbite finale autour de L1 le 2026-01-23, il a été renommé SOLAR-1. En service opérationnel depuis le 2026-06-10, avec ses quatre instruments en bon fonctionnement."
       },
       "website": {
         "url": "https://www.nesdis.noaa.gov/OPPA/swfo-L1.php"
       },
+      "internalNote": "Evidence: NOAA's transition notice (2026-06-10) and its live status page, all four instruments nominal in early November 2026.",
       "verified": "2026-11-07",
       "sources": [
         "https://www.nesdis.noaa.gov/news/swfo-l1-renamed-solar-1-reaches-final-destination-one-million-miles-earth",
@@ -2963,8 +3063,8 @@
         "fr": "NEO Surveyor sera le premier télescope spatial de la NASA conçu pour la défense planétaire. Ses détecteurs infrarouges repéreront des astéroïdes et des comètes sombres, difficiles à voir en lumière visible mais qui rayonnent quand le Soleil les chauffe, y compris ceux qui arrivent depuis la direction du Soleil, inobservable depuis le sol. Ses données aideront aussi à comprendre l'évolution du système solaire."
       },
       "notes": {
-        "en": "Launch NET September 2027; sunshade hardware on track (delivered to BAE Systems ahead of schedule). Not displayed in 3D until launched.",
-        "fr": "Lancement au plus tôt en septembre 2027 ; le pare-soleil est en bonne voie (livré à BAE Systems en avance sur l'échéancier). Pas d'affichage 3D avant le lancement."
+        "en": "Launch planned no earlier than September 2027. Its sunshade was delivered ahead of schedule. It will appear in the 3D view once launched.",
+        "fr": "Lancement prévu au plus tôt en septembre 2027. Son pare-soleil a été livré en avance. Il apparaîtra dans la vue 3D une fois lancé."
       },
       "website": {
         "url": "https://science.nasa.gov/mission/neo-surveyor/"
@@ -3459,9 +3559,10 @@
       "lowOrbit": false,
       "color": "#9c9894",
       "notes": {
-        "en": "The first dwarf planet candidate found by the Vera C. Rubin Observatory, announced on 27 October 2026. Seen 30 times in 2026 and traced back to 2016 in older images, it is about 46 AU from the Sun. Its size, between 600 and 1,500 km, is estimated from its brightness alone: further observations must measure it before it can be called a dwarf planet. Drawn here at 1,000 km. Precovery images (DECam, down to 1937) have since extended its observation arc to 88.5 years, improving JPL's orbit solution (condition code 2, down from 3) without yet giving it a permanent MPC number, measuring its size, or finding a moon.",
-        "fr": "Première candidate planète naine trouvée par l’observatoire Vera C. Rubin, annoncée le 27 octobre 2026. Observée 30 fois en 2026 et retrouvée jusqu’en 2016 sur des images plus anciennes, elle est à environ 46 AU du Soleil. Sa taille, entre 600 et 1 500 km, est estimée d’après son éclat seulement : il faudra la mesurer avant de pouvoir parler de planète naine. Dessinée ici à 1 000 km. Des images antérieures (DECam, jusqu’en 1937) ont depuis allongé son arc d’observation à 88,5 ans, améliorant la solution orbitale du JPL (code de condition 2, contre 3 auparavant), sans toutefois lui donner de numéro permanent du MPC, en mesurer la taille ni lui trouver de lune."
+        "en": "The first dwarf planet candidate found by the Vera C. Rubin Observatory, announced on 27 October 2026. Seen 30 times in 2026, it was then recognised in much older images, the earliest from 1937, which makes its orbit well known. It is about 46 AU from the Sun. Its size, between 600 and 1,500 km, is estimated from its brightness alone: further observations must measure it before it can be called a dwarf planet. Drawn here at 1,000 km. No moon has been seen around it so far.",
+        "fr": "Première candidate planète naine trouvée par l’observatoire Vera C. Rubin, annoncée le 27 octobre 2026. Observée 30 fois en 2026, elle a ensuite été reconnue sur des images bien plus anciennes, dont la première date de 1937, ce qui permet de bien connaître son orbite. Elle est à environ 46 AU du Soleil. Sa taille, entre 600 et 1 500 km, est estimée d’après son éclat seulement : il faudra la mesurer avant de pouvoir parler de planète naine. Dessinée ici à 1 000 km. Aucune lune n’a été vue autour d’elle jusqu’ici."
       },
+      "internalNote": "JPL orbit condition code 2 (was 3), arc 88.5 years; no permanent MPC number yet (2026-12-12). Re-check its number, size and any moon.",
       "verified": "2026-12-12",
       "sources": [
         "https://www.washington.edu/news/2026/10/27/rubin-observatory-new-dwarf-planet-candidate/",

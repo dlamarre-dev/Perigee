@@ -6,12 +6,14 @@
  * - no entry is deleted (an ended mission changes status instead);
  * - every added or changed entry cites https sources and carries a `verified` date that did not go back in
  *   time and is not in the future;
+ * - no working note in a text visitors read (pipeline/visitorText.ts): those go to `internalNote`;
  * - at most MAX_CHANGED_ENTRIES entries change per pull request.
  *
  *   tsx pipeline/catalog-guard.ts <base-ref>
  */
 import { execFileSync } from 'node:child_process';
 import type { z } from 'zod';
+import { findInternalWording } from './visitorText';
 import {
   LandingSitesSchema,
   LaunchSitesSchema,
@@ -167,6 +169,10 @@ export function checkChanges(files: readonly ChangedFile[], today: string): stri
       errors.push(`${f.path}: invalid (${err instanceof Error ? err.message.split('\n')[0] : String(err)})`);
       continue;
     }
+    for (const w of findInternalWording(head))
+      errors.push(
+        `${f.path}: ${w.path} reads like a working note, "${w.match}" (${w.why}): move it to internalNote`,
+      );
     // Parsed like the head (schema defaults applied), so only real edits count as changes.
     const baseRaw = f.base === undefined ? undefined : (JSON.parse(f.base) as unknown);
     const baseParsed = baseRaw === undefined ? undefined : catalog.schema.safeParse(baseRaw);

@@ -66,6 +66,18 @@ describe('catalog guard (maintenance PRs)', () => {
     expect(checkChanges([{ path: MISSIONS, base, head: future }], TODAY).join()).toContain('future verified');
   });
 
+  it('rejects working notes in a text visitors read, and accepts them in internalNote', () => {
+    const leak = 'Propellant is very low. Re-verify before each release.';
+    const change = (fields: object) =>
+      edit((c) => void Object.assign(c.missions[0] ?? {}, { verified: TODAY, ...fields }));
+    const inText = change({ notes: { en: leak, fr: 'Ergols très bas.' } });
+    expect(checkChanges([{ path: MISSIONS, base, head: inText }], TODAY).join()).toMatch(
+      /notes\/en reads like a working note.*internalNote/,
+    );
+    const inNote = change({ internalNote: leak });
+    expect(checkChanges([{ path: MISSIONS, base, head: inNote }], TODAY)).toEqual([]);
+  });
+
   it('rejects invalid files and oversized changes', () => {
     expect(checkChanges([{ path: MISSIONS, base, head: '{"verified":"x"}' }], TODAY).join()).toContain(
       'invalid',

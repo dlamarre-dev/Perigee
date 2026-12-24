@@ -502,6 +502,9 @@ export const fr: Messages = {
   'ephem.extrapolated':
     'Extrapolée (Kepler à deux corps) {h} h au-delà de la fenêtre d’éphémérides : approximative',
   'ephem.hidden': 'Éphéméride vieille de {d} jours : position masquée, dernière trajectoire connue en gris',
+  'ephem.modelledOrbit':
+    'Aucune éphéméride publique : modélisée sur l’orbite où elle a été larguée, place le long de l’orbite approximative',
+  'ephem.attached': 'Ne vole pas encore seule : attachée à l’engin qui la transportait',
   'ephem.none': 'Aucune éphéméride publique : listée seulement, non affichée en 3D',
   'ephem.planned': 'Pas encore lancée',
 

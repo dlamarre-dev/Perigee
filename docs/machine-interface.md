@@ -74,15 +74,15 @@ into the Worker.
 
 ### Data the engine reads
 
-| File (under `data/`)                                        | Written by         | Used for                                                                        |
-| ----------------------------------------------------------- | ------------------ | ------------------------------------------------------------------------------- |
-| `manifest.json`                                             | every pipeline run | hashes, fetch times, shard templates, stats entry                               |
-| `earth/gp-active/{shard}.json.gz` (256) and `index.json.gz` | GP run             | one satellite's elements (≈ 65 per shard); the index lists each shard's SHA-256 |
-| `earth/gp-names.txt.gz`                                     | GP run             | name, NORAD and COSPAR search (text scan)                                       |
-| `earth/satcat/{shard}.json.gz` (256)                        | SATCAT run         | one satellite's owner, launch, type                                             |
-| `earth/stats.json.gz` (manifest `stats`)                    | GP and SATCAT runs | counts by owner, operator, group, regime…                                       |
-| `ephem/<mission>.bin`, `ephem/moons/<id>.bin`               | Horizons run       | probe and moon state vectors                                                    |
-| `earth/gp-active.json.gz`, `earth/satcat.json.gz`           | GP / SATCAT runs   | the app (whole files); engine fallback when no shards                           |
+| File (under `data/`)                                                     | Written by         | Used for                                                                        |
+| ------------------------------------------------------------------------ | ------------------ | ------------------------------------------------------------------------------- |
+| `manifest.json`                                                          | every pipeline run | hashes, fetch times, shard templates, stats entry                               |
+| `earth/gp-active/{shard}.json.gz` (256) and `index.json.gz`              | GP run             | one satellite's elements (≈ 65 per shard); the index lists each shard's SHA-256 |
+| `earth/gp-names.txt.gz`                                                  | GP run             | name, NORAD and COSPAR search (text scan)                                       |
+| `earth/satcat/{shard}.json.gz` (256)                                     | SATCAT run         | one satellite's owner, launch, type                                             |
+| `earth/stats.json.gz` (manifest `stats`)                                 | GP and SATCAT runs | counts by owner, operator, group, regime…                                       |
+| `ephem/<mission>.bin`, `ephem/moons/<id>.bin`, `ephem/orbiters/<id>.bin` | Horizons run       | probe and moon state vectors, spacecraft around Mercury                         |
+| `earth/gp-active.json.gz`, `earth/satcat.json.gz`                        | GP / SATCAT runs   | the app (whole files); engine fallback when no shards                           |
 
 New manifest information always goes in **extra fields** of existing entries (or a new top-level field), never in a
 new dataset key: older app versions validate `datasets` with a zod `partialRecord`, which rejects unknown keys.

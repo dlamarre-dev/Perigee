@@ -52,8 +52,8 @@ export const THEMES: readonly Theme[] = [
     id: 'mars',
     name: { en: 'Mars', fr: 'Mars' },
     description: {
-      en: 'Live guides to Mars: each spacecraft orbiting it (MRO, Mars Express, Odyssey, TGO, Hope…), the Perseverance and Curiosity rovers, and its distance.',
-      fr: 'Guides en direct sur Mars : chaque sonde en orbite (MRO, Mars Express, Odyssey, TGO, Hope…), les rovers Perseverance et Curiosity, et sa distance.',
+      en: 'Live guides to Mars: each spacecraft orbiting it (MRO, Mars Express, TGO, Hope…), the Perseverance and Curiosity rovers, and its distance.',
+      fr: 'Guides en direct sur Mars : chaque sonde en orbite (MRO, Mars Express, TGO, Hope…), les rovers Perseverance et Curiosity, et sa distance.',
     },
     slug: { en: 'mars', fr: 'mars' },
     thumb: 'mars-orbiters',

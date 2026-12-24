@@ -215,6 +215,11 @@ export const ManifestSchema = z.object({
   ephemerides: z.record(z.string(), EphemerisEntrySchema).default({}),
   /** Moons positioned from Horizons in the solar view (the others use astronomy-engine). */
   moons: z.record(z.string(), MoonEphemerisEntrySchema).default({}),
+  /**
+   * Spacecraft orbiting a planet of the solar view (`planetOrbit.sampling` in catalog/missions.json), relative to it.
+   * An extra field: older clients ignore it and keep the heliocentric vectors of `ephemerides`.
+   */
+  orbiters: z.record(z.string(), MoonEphemerisEntrySchema).default({}),
   /** Comets of catalog/comets.json (solar view). An extra field: older clients ignore it. */
   comets: z.record(z.string(), SmallBodyEphemerisEntrySchema).default({}),
   /** Asteroids of catalog/asteroids.json (solar view), refreshed weekly. An extra field: older clients ignore it. */
@@ -310,6 +315,60 @@ const partialDate = z.string().regex(/^\d{4}(-\d{2}(-\d{2})?)?$/);
 export const MissionStatusSchema = z.enum(['active', 'inactive', 'ended', 'cruise', 'planned', 'unknown']);
 export type MissionStatus = z.infer<typeof MissionStatusSchema>;
 
+export const MoonElementsSchema = z.object({
+  /** Epoch of the elements, Julian date (TDB). */
+  epochJdTdb: z.number(),
+  aKm: z.number().positive(),
+  e: z.number().min(0).max(1),
+  /** Argument of periapsis, mean anomaly, inclination, longitude of the ascending node (degrees). */
+  wDeg: z.number(),
+  MDeg: z.number(),
+  iDeg: z.number(),
+  nodeDeg: z.number(),
+  nDegPerDay: z.number().positive(),
+  periodDays: z.number().positive(),
+  /** Precession periods (years); positive = apsides advance / node regresses, as JPL tabulates them. */
+  apsidalPeriodYears: z.number().optional(),
+  nodalPeriodYears: z.number().optional(),
+  /** Plane the angles refer to: the local Laplace plane (pole given), the planet's equator, or the ecliptic. */
+  referencePlane: z.enum(['laplace', 'equator', 'ecliptic', 'icrf']),
+  laplacePoleRaDeg: z.number().optional(),
+  laplacePoleDecDeg: z.number().optional(),
+});
+export type MoonElements = z.infer<typeof MoonElementsSchema>;
+
+/**
+ * A note for the maintainers and the maintenance agent (what to re-check, which page could not be read, why a value
+ * was preferred): kept in the catalogue, never shown nor published (src/engine/apiDocs.ts leaves it out). The texts
+ * visitors read must not carry such notes (pipeline/visitorText.ts, enforced by the tests and catalog-guard).
+ */
+const internalNote = z.string().optional();
+
+/**
+ * A spacecraft of the solar view in orbit around a planet that has no view of its own (Mercury): once `since`, it is
+ * placed relative to that planet, from its own fine Horizons vectors (`sampling`; heliocentric daily samples cannot
+ * follow an orbit of a few hours) or, without a public ephemeris, from published orbital elements (`elements`:
+ * two-body motion, shown as modelled).
+ */
+export const PlanetOrbitSchema = z
+  .object({
+    planet: z.enum(['mercury']),
+    /** Orbit insertion, or separation from the spacecraft that carried it (ISO UTC). */
+    since: z.iso.datetime(),
+    sampling: z
+      .object({
+        stepMin: z.number().positive(),
+        pastDays: z.number().nonnegative(),
+        futureDays: z.number().nonnegative(),
+      })
+      .optional(),
+    elements: MoonElementsSchema.optional(),
+  })
+  .refine((o) => (o.sampling === undefined) !== (o.elements === undefined), {
+    message: 'A planet orbit has either Horizons sampling or elements',
+  });
+export type PlanetOrbit = z.infer<typeof PlanetOrbitSchema>;
+
 /** catalog/missions.json — missions beyond Earth orbit (CLAUDE.md §4.4). */
 export const MissionSchema = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
@@ -360,6 +419,7 @@ export const MissionSchema = z.object({
       futureDays: z.number().nonnegative(),
     })
     .optional(),
+  planetOrbit: PlanetOrbitSchema.optional(),
   /** Low orbiters are hidden when extrapolated more than 7 days beyond their window (CLAUDE.md §5.2). */
   lowOrbit: z.boolean().default(true),
   color: hexColor.optional(),
@@ -368,6 +428,7 @@ export const MissionSchema = z.object({
   notes: localized.optional(),
   website: WebsiteSchema.optional(),
   model3d: ModelLinkSchema.optional(),
+  internalNote,
   verified: isoDate,
   /**
    * Days between re-verifications when longer than the monthly default (pipeline/audit.ts): for missions whose
@@ -389,6 +450,12 @@ export const MissionsCatalogSchema = z
     message: 'Missions with ephemeris "horizons" need horizonsId and sampling',
   })
   .refine(
+    (c) => c.missions.every((m) => (m.ephemeris === 'kepler') === (m.planetOrbit?.elements !== undefined)),
+    {
+      message: 'Missions with ephemeris "kepler", and only they, need planetOrbit.elements',
+    },
+  )
+  .refine(
     (c) =>
       c.missions.every(
         (m) => !m.dwarfStatus || (m.objectType === 'natural' && m.radiusKm !== undefined && m.sizeMethod),
@@ -407,27 +474,6 @@ export type LandingSiteType = z.infer<typeof LandingSiteTypeSchema>;
  */
 export const MoonPlanetSchema = z.enum(['earth', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune', 'pluto']);
 export type MoonPlanet = z.infer<typeof MoonPlanetSchema>;
-export const MoonElementsSchema = z.object({
-  /** Epoch of the elements, Julian date (TDB). */
-  epochJdTdb: z.number(),
-  aKm: z.number().positive(),
-  e: z.number().min(0).max(1),
-  /** Argument of periapsis, mean anomaly, inclination, longitude of the ascending node (degrees). */
-  wDeg: z.number(),
-  MDeg: z.number(),
-  iDeg: z.number(),
-  nodeDeg: z.number(),
-  nDegPerDay: z.number().positive(),
-  periodDays: z.number().positive(),
-  /** Precession periods (years); positive = apsides advance / node regresses, as JPL tabulates them. */
-  apsidalPeriodYears: z.number().optional(),
-  nodalPeriodYears: z.number().optional(),
-  /** Plane the angles refer to: the local Laplace plane (pole given), the planet's equator, or the ecliptic. */
-  referencePlane: z.enum(['laplace', 'equator', 'ecliptic', 'icrf']),
-  laplacePoleRaDeg: z.number().optional(),
-  laplacePoleDecDeg: z.number().optional(),
-});
-export type MoonElements = z.infer<typeof MoonElementsSchema>;
 export const MoonSchema = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
   name: localized,
@@ -445,6 +491,7 @@ export const MoonSchema = z.object({
   /** Irregular body: radius grid in public/shapes/<id>.json (tools/shapes) instead of a sphere. */
   shape: z.literal('grid').optional(),
   notes: localized.optional(),
+  internalNote,
   verified: isoDate,
   sources: z.array(z.url()).min(1),
 });
@@ -477,6 +524,7 @@ export const StarSchema = z.object({
   temperatureK: z.number().positive().optional(),
   luminositySun: z.number().positive().optional(),
   notes: localized,
+  internalNote,
   verified: isoDate,
   sources: z.array(z.url()).min(1),
 });
@@ -503,6 +551,7 @@ export const CometSchema = z.object({
   /** Mean nucleus diameter when measured. */
   nucleusKm: z.number().positive().optional(),
   notes: localized,
+  internalNote,
   verified: isoDate,
   sources: z.array(z.url()).min(1),
 });
@@ -555,6 +604,7 @@ export const AsteroidSchema = z.object({
     .optional(),
   moons: z.array(localized).optional(),
   notes: localized,
+  internalNote,
   verified: isoDate,
   sources: z.array(z.url()).min(1),
 });
@@ -798,6 +848,7 @@ export const LandingSitesSchema = z.object({
       lonDeg: z.number().min(-180).max(180),
       /** Precision caveats or source discrepancies (shown in the info panel, so in both languages). */
       note: localized.optional(),
+      internalNote,
       /**
        * Live position feed (NASA MMGIS current waypoint, GeoJSON), refreshed daily by the pipeline; `traverse`: the
        * MMGIS GeoJSON of the whole path driven, fetched by the same run (data/mars/traverses.json.gz).
@@ -886,6 +937,7 @@ export const LaunchSitesSchema = z.object({
       firstOrbitalLaunch: isoDate.optional(),
       active: z.boolean(),
       note: localized.optional(),
+      internalNote,
       sources: z.array(z.url()).min(1),
     }),
   ),
@@ -959,6 +1011,7 @@ export const EarthScienceSatelliteSchema = z.object({
   notes: localized.optional(),
   website: WebsiteSchema.optional(),
   model3d: ModelLinkSchema.optional(),
+  internalNote,
   verified: isoDate,
   sources: z.array(z.url()).min(1),
 });

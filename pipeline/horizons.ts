@@ -5,7 +5,7 @@
  * Request: EPHEM_TYPE=VECTORS, ICRF, REF_PLANE=FRAME (J2000 equator), km & km/s, CSV, VEC_TABLE=2,
  * output times in TDB (JD).
  */
-import type { CentralBody, Mission, Moon, MoonPlanet } from '../src/data/schemas';
+import type { CentralBody, Mission, Moon, MoonPlanet, PlanetOrbit } from '../src/data/schemas';
 import { ProviderError, politeGet } from './http';
 
 export const HORIZONS_API = 'https://ssd.jpl.nasa.gov/api/horizons.api';
@@ -185,7 +185,10 @@ export function clampWindow(
  * window, the window is moved once to the covered side — e.g. a mission whose public ephemeris stopped.
  */
 /** What a vectors request needs: a mission, or a comet (heliocentric). */
-export type VectorsTarget = Pick<Mission, 'id' | 'horizonsId' | 'sampling' | 'centralBody'>;
+export type VectorsTarget = Pick<Mission, 'id' | 'horizonsId' | 'sampling' | 'centralBody'> & {
+  /** Horizons CENTER code, when not that of `centralBody` (a spacecraft orbiting Mercury). */
+  readonly center?: string;
+};
 
 export async function fetchMissionVectors(
   mission: VectorsTarget,
@@ -194,7 +197,7 @@ export async function fetchMissionVectors(
 ): Promise<MissionVectors> {
   const { horizonsId, sampling } = mission;
   if (!horizonsId || !sampling) throw new Error(`${mission.id}: missing horizonsId or sampling`);
-  const center = CENTER_CODES[mission.centralBody];
+  const center = mission.center ?? CENTER_CODES[mission.centralBody];
   const spanMs = (sampling.pastDays + sampling.futureDays) * 86_400_000;
   let start = new Date(now.getTime() - sampling.pastDays * 86_400_000);
   let stop = new Date(now.getTime() + sampling.futureDays * 86_400_000);
@@ -250,7 +253,8 @@ export function float64LittleEndian(data: Float64Array): Buffer {
 }
 
 /** Horizons CENTER codes of the planets (body centre), for moon vectors relative to their planet. */
-export const PLANET_CENTERS: Readonly<Record<MoonPlanet, string>> = {
+export const PLANET_CENTERS: Readonly<Record<MoonPlanet | PlanetOrbit['planet'], string>> = {
+  mercury: '500@199',
   earth: '500@399',
   mars: '500@499',
   jupiter: '500@599',

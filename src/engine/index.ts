@@ -46,6 +46,7 @@ import { compassLabel, LIGHT_LABELS, NOTES } from './notes';
 import { propagateTeme } from '../earth/sgp4';
 import * as Astronomy from 'astronomy-engine';
 import { localTime } from './timeFormat';
+import { inPlanetOrbit } from '../astro/planetOrbit';
 import { helioState, missionTrack, satelliteElementsAt } from './state';
 import { utcToTdbJd } from '../astro/time';
 import { suggestObjects, type Suggestion } from './suggest';
@@ -185,7 +186,7 @@ export interface ViewLinkOptions {
 }
 
 /** Default reference point of a position: the body an object orbits or stands on. */
-function defaultCentre(ref: ObjectRef): string {
+function defaultCentre(ref: ObjectRef, date: Date): string {
   switch (ref.kind) {
     case 'satellite':
     case 'launch':
@@ -193,6 +194,7 @@ function defaultCentre(ref: ObjectRef): string {
     case 'site':
       return ref.body === 'moon' ? 'moon:moon' : ref.body === 'titan' ? 'moon:titan' : ref.body;
     case 'mission':
+      if (inPlanetOrbit(ref.mission.planetOrbit, date.getTime())) return ref.mission.planetOrbit.planet;
       return ref.mission.centralBody === 'moon' ? 'moon:moon' : ref.mission.centralBody;
     case 'moon':
       return ref.moon.id === 'moon' ? 'earth' : ref.moon.planet;
@@ -275,6 +277,7 @@ export class Engine {
           country: m.country,
           launchDate: m.launchDate,
           centralBody: m.centralBody,
+          ...(m.planetOrbit ? { orbits: m.planetOrbit.planet } : {}),
           status: m.status,
           // A dwarf planet (or candidate): its size, how it was measured, discovery and moons.
           ...(m.objectType === 'natural'
@@ -460,13 +463,13 @@ export class Engine {
   async state(id: string, date?: Date | string, centre?: string): Promise<StateAnswer> {
     const when = parseDate(date);
     const ref = resolve(id);
-    const centreRef = resolve(centre ?? defaultCentre(ref));
+    const centreRef = resolve(centre ?? defaultCentre(ref, when));
     const [a, c] = await Promise.all([
       helioState(ref, when, this.data),
       helioState(centreRef, when, this.data),
     ]);
     // Around its own centre an object's position is computed relative to it: the centre's model cancels out.
-    const ownCentre = centreRef.kind === 'sun' || centreRef.id === resolve(defaultCentre(ref)).id;
+    const ownCentre = centreRef.kind === 'sun' || centreRef.id === resolve(defaultCentre(ref, when)).id;
     const provenance = ownCentre ? [a.provenance] : [a.provenance, c.provenance];
     const answer = {
       id: ref.id,
@@ -844,7 +847,7 @@ export class Engine {
     const when = parseDate(options.date);
     const lang = options.lang ?? 'en';
     const ref = resolve(id);
-    const centreRef = resolve(options.centre ?? defaultCentre(ref));
+    const centreRef = resolve(options.centre ?? defaultCentre(ref, when));
     const local = options.timeZone ? localTime(options.timeZone) : undefined;
     let fraction: (ms: number) => number | Promise<number>;
     let periodMin: number | undefined;
@@ -888,7 +891,7 @@ export class Engine {
         ref.kind === 'mission' &&
         entry &&
         ref.mission.centralBody !== 'sun' &&
-        centreRef.id === defaultCentre(ref)
+        centreRef.id === defaultCentre(ref, when)
       ) {
         // A lunar or Martian orbiter: its track around the centre, built once.
         const track = await missionTrack(ref.mission, entry, utcToTdbJd(when), this.data);
@@ -898,9 +901,13 @@ export class Engine {
           return rel && c ? sunlight(add(c, rel.posKm), c, radius) : Number.NaN;
         };
       } else {
+        // Mercury bends its path too much for the hourly grid: its place is computed at each step.
+        const exact = ref.kind === 'mission' && inPlanetOrbit(ref.mission.planetOrbit, when.getTime());
         fraction = async (ms) => {
           const a = await helioState(ref, new Date(ms), this.data);
-          const c = await centreAt(ms);
+          const c = exact
+            ? (await helioState(centreRef, new Date(ms), this.data)).state?.posKm
+            : await centreAt(ms);
           return a.state && c ? sunlight(a.state.posKm, c, radius) : Number.NaN;
         };
       }

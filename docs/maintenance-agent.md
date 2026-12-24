@@ -47,6 +47,9 @@ to do anything unless you explicitly ask for help.
      requests only warn and the client falls back to mean elements. Read the last `data-horizons` run logs: if
      Horizons rejected one moon (e.g. a changed `spkid`), verify the id with `horizons_lookup.api` and fix
      `catalog/moons.json` with the source; otherwise list it under "Needs a human".
+   - `orbiter-ephemeris-stale`: a spacecraft orbiting Mercury (`planetOrbit` in `missions.json`) whose vectors
+     relative to the planet were not refreshed for days (their request only warns; the view then falls back to its
+     heliocentric vectors). Read the last `data-horizons` run logs; list it under "Needs a human".
    - `comet-candidate`: a comet near perihelion (within 120 days) that comes close to the Sun or is
      intrinsically bright, found in JPL SBDB, not in `catalog/comets.json`. Add it when it is a good target for
      students: forecast or observed brighter than about magnitude 12, or newsworthy (a mission target, an
@@ -127,7 +130,14 @@ to do anything unless you explicitly ask for help.
   commands inside subagents.
 - Language: code, catalog `en` fields, commit and PR text in English; `fr` fields in French (Quebec
   typography: a non-breaking space before `:`). Every text a visitor reads (names, `note`, `notes`, `goals`,
-  `orbit`, `purpose`…) has both an `en` and an `fr` value, including source notes on landing sites; translate when
+  `orbit`, `purpose`…) has both an `en` and an `fr` value, landing sites' included; translate when
   adding or editing one.
+- **Texts visitors read** (every `{ en, fr }` value) tell students about the object, never about your work. No
+  reminder ("re-verify…"), no page you could not open, no "no … found as of <date>", no comparison of sources, no
+  field, file or tool name, no reference to CLAUDE.md or this procedure, no instruction for the site. Put all of that
+  in the entry's `internalNote` (English, never shown; missions, moons, small bodies, stars, science satellites,
+  landing and launch sites), and read the one already there before re-checking the entry. When nothing changed, only
+  the `internalNote` and `verified` change. `catalog-guard` and the tests reject such wording
+  (`pipeline/visitorText.ts`); if they stop you, move the sentence, do not reword it to get through.
 - Budget: stop after about 25 researched items (re-verifications included); carry the rest over to next week in
   the report.
