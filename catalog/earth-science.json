@@ -148,16 +148,19 @@
         "fr": "Chandra a été conçu pour étudier les régions les plus chaudes et les plus violentes de l'Univers, qui brillent en rayons X, arrêtés par l'atmosphère terrestre. Ses images X très fines permettent d'étudier les trous noirs, les étoiles qui ont explosé, les étoiles à neutrons et le gaz brûlant des amas de galaxies, afin de retracer la structure et l'évolution de l'Univers."
       },
       "notes": {
-        "en": "NASA's flagship X-ray observatory, on a highly elliptical orbit reaching about a third of the way to the Moon. Proposed for cancellation, it was funded again by Congress in the FY2026 budget (January 2026) and keeps observing; the FY2027 budget request again proposes terminating it, and a House appropriations bill advanced in May 2026 would again restore its funding, so the outcome is still unresolved.",
-        "fr": "Grand observatoire de rayons X de la NASA, sur une orbite très elliptique qui s'éloigne jusqu'au tiers environ de la distance de la Lune. Menacé d'annulation, il a été refinancé par le Congrès dans le budget 2026 (janvier 2026) et poursuit ses observations ; le projet de budget 2027 propose à nouveau d'y mettre fin, et un projet de loi de crédits de la Chambre des représentants adopté en mai 2026 rétablirait de nouveau son financement, l'issue restant donc incertaine."
+        "en": "NASA's flagship X-ray observatory, on a highly elliptical orbit reaching about a third of the way to the Moon. Proposed for cancellation, it was funded again by Congress in the FY2026 budget (January 2026) and keeps observing. The FY2027 budget request again proposed ending it, but both the House (May 2026) and the Senate Appropriations Committee, which proposed $24.9 billion for NASA, put forward bills that would keep it funded; Congress has not yet passed a final FY2027 budget and is operating under stop-gap funding through 2027-03-19.",
+        "fr": "Grand observatoire de rayons X de la NASA, sur une orbite très elliptique qui s'éloigne jusqu'au tiers environ de la distance de la Lune. Menacé d'annulation, il a été refinancé par le Congrès dans le budget 2026 (janvier 2026) et poursuit ses observations. Le projet de budget 2027 propose à nouveau d'y mettre fin, mais la Chambre des représentants (mai 2026) et la commission des crédits du Sénat, qui propose 24,9 milliards de dollars pour la NASA, ont toutes deux présenté des projets de loi qui maintiendraient son financement ; le Congrès n'a pas encore adopté de budget définitif pour 2027 et fonctionne sous financement provisoire jusqu'au 2027-03-19."
       },
       "website": { "url": "https://science.nasa.gov/mission/chandra/" },
-      "verified": "2026-11-14",
+      "internalNote": "Re-checked 2026-12-26: AIP's FYI tracker confirms a second continuing resolution (signed 2026-12-12) extends funding through 2027-03-19; no final FY2027 appropriations bill yet.",
+      "verified": "2026-12-26",
       "sources": [
         "https://science.nasa.gov/mission/chandra/",
         "https://aas.org/posts/news/2026/01/congress-passes-fiscal-year-2026-spending-bills-nsf-nasa-and-doe",
         "https://www.planetary.org/articles/analyzing-the-fy-2027-nasa-budget-request",
-        "https://www.planetary.org/articles/house-appropriators-advance-key-nasa-funding-bill"
+        "https://www.planetary.org/articles/house-appropriators-advance-key-nasa-funding-bill",
+        "https://spacepolicyonline.com/news/senate-appropriations-cjs-subcommittee-proposes-24-9-billion-for-nasa-in-fy2027/",
+        "https://www.aip.org/fyi/fy2027-national-aeronautics-and-space-administration"
       ]
     },
     {
@@ -649,7 +652,7 @@
       "agency": "TU Graz",
       "country": "at",
       "launchDate": "2013-02-25",
-      "status": "unknown",
+      "status": "ended",
       "purpose": {
         "en": "Bright-star photometry nanosatellite",
         "fr": "Nanosatellite de photométrie d'étoiles brillantes"
@@ -659,14 +662,16 @@
         "fr": "Construit par l'Université technique de Graz, BRITE-Austria devait prouver que l'Autriche pouvait développer, lancer et exploiter son propre satellite. Sur le plan scientifique, il sert l'objectif de la constellation BRITE, qui mesure d'infimes variations d'éclat des étoiles les plus brillantes du ciel. Ces vibrations révèlent l'intérieur caché des étoiles massives et montrent comment elles évoluent et enrichissent la Galaxie en éléments chimiques."
       },
       "notes": {
-        "en": "Austria's first satellite and one of the six 7-kg BRITE-Constellation nanosatellites that monitor the brightness of the brightest stars (blue filter). Last reported as one of the three still operating; no recent official update, so listed as unknown.",
-        "fr": "Premier satellite autrichien et l'un des six nanosatellites de 7 kg de la constellation BRITE, qui suivent l'éclat des étoiles les plus brillantes (filtre bleu). Signalé comme l'un des trois encore actifs, sans mise à jour officielle récente : statut inconnu."
+        "en": "Austria's first satellite and one of the six 7-kg BRITE-Constellation nanosatellites that monitored the brightness of the brightest stars (blue filter). It delivered science data until 2022 and kept sending telemetry afterward; in early 2025 TU Graz declared the mission officially complete and began decommissioning it.",
+        "fr": "Premier satellite autrichien et l'un des six nanosatellites de 7 kg de la constellation BRITE, qui ont suivi l'éclat des étoiles les plus brillantes (filtre bleu). Il a fourni des données scientifiques jusqu'en 2022 et a continué à transmettre sa télémétrie ensuite ; début 2025, l'Université technique de Graz a déclaré la mission officiellement terminée et a entamé sa mise hors service."
       },
       "website": { "url": "https://www.tugraz.at/en/institute/iks/space-missions/brite-austria-tugsat-1" },
-      "verified": "2026-11-14",
+      "internalNote": "Re-checked 2026-12-26: TU Graz's own mission page (operations-launch-and-mission-success) states the mission was declared officially complete in early 2025 and decommissioning procedures were initiated, resolving the earlier unknown status. A Sept 2026 studium.at article (found via search snippet only, direct fetch returned HTTP 403) separately describes a funding threat to continued operation of TUGSAT-1/UniBRITE needing crowd-sourced sponsorship; not used as a primary source here since TU Graz's own page already documents the mission as complete. Trackers are split (SatNOGS: operational; N2YO: inactive), consistent with a satellite past end of mission but not yet confirmed decayed.",
+      "verified": "2026-12-26",
       "sources": [
         "https://brite-constellation.at/constellation/basic_information/",
-        "https://link.springer.com/article/10.1007/s00502-022-00987-5"
+        "https://link.springer.com/article/10.1007/s00502-022-00987-5",
+        "https://www.tugraz.at/en/institute/iks/space-missions/brite-austria-tugsat-1/operations-launch-and-mission-success"
       ]
     },
     {
@@ -869,11 +874,12 @@
         "fr": "Membre canadien de la constellation BRITE (filtre rouge), construit par le Space Flight Laboratory de l'Université de Toronto. Signalé comme l'un des trois encore actifs, mais son constructeur le classe parmi ses missions passées et aucune mise à jour officielle récente n'existe : statut inconnu."
       },
       "website": { "url": "https://www.asc-csa.gc.ca/eng/satellites/brite/" },
-      "verified": "2026-11-14",
+      "internalNote": "Re-checked 2026-12-26: confirmed directly on sflmissions.com that BRITE-Toronto/BRITE-Montreal is now listed under \"Legacy Missions\", not \"Current Missions\" (the old source URL has moved); the page gives no operational status beyond that classification, so still genuinely unknown whether science operations continue.",
+      "verified": "2026-12-26",
       "sources": [
         "https://www.asc-csa.gc.ca/eng/satellites/brite/",
         "https://sflmissions.com/brite-toronto-brite-montreal/",
-        "https://sflmissions.com/missions/current-missions/"
+        "https://sflmissions.com/missions/legacy-missions/"
       ]
     },
     {
@@ -925,7 +931,8 @@
         "fr": "Membre polonais de la constellation BRITE (filtre rouge), nommé en l'honneur de l'astronome Johannes Hevelius. Signalé comme l'un des trois encore actifs, sans mise à jour officielle récente : statut inconnu."
       },
       "website": { "url": "https://brite-constellation.at/" },
-      "verified": "2026-11-14",
+      "internalNote": "Re-checked 2026-12-26: no CBK PAN or CAMK update found; tracking sites (SatNOGS, KeepTrack) still show it operational, but that reflects tracking, not confirmed science operations. Still genuinely unconfirmed, unlike brite-austria.",
+      "verified": "2026-12-26",
       "sources": [
         "https://brite-constellation.at/constellation/basic_information/",
         "https://www.eoportal.org/satellite-missions/brite-poland"
@@ -1048,8 +1055,12 @@
         "fr": "Premier observatoire spatial indien, qui observe simultanément en ultraviolet, en visible et en rayons X. Conçu pour 5 ans, il a franchi le cap des 10 ans d'exploitation en septembre 2025 et fournit toujours des données."
       },
       "website": { "url": "https://www.isro.gov.in/AstroSat.html" },
-      "verified": "2026-11-14",
-      "sources": ["https://www.isro.gov.in/Celebrating_Ten_years_of_AstroSat.html"]
+      "internalNote": "Re-checked 2026-12-26: no ISRO news beyond the decade-anniversary page already cited; CelesTrak SATCAT still shows it operational with no decay date.",
+      "verified": "2026-12-26",
+      "sources": [
+        "https://www.isro.gov.in/Celebrating_Ten_years_of_AstroSat.html",
+        "https://celestrak.org/satcat/records.php?CATNR=40930&FORMAT=JSON"
+      ]
     },
     {
       "id": "dampe",

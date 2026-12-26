@@ -690,17 +690,18 @@
         "fr": "Mars Reconnaissance Orbiter a été conçue pour comprendre où l'eau s'est trouvée sur Mars et comment sa répartition a évolué. Sa caméra HiRISE, la plus puissante jamais envoyée vers une autre planète, distingue des objets de la taille d'une table de cuisine, tandis que d'autres instruments cartographient les minéraux formés dans l'eau, sondent la glace du sous-sol et suivent la météo au jour le jour. C'est aussi un relais essentiel pour les rovers."
       },
       "notes": {
-        "en": "In Mars orbit since 2006-03-10; key relay for Curiosity and Perseverance. CRISM retired 2023; HiRISE has partial CCD degradation. Fuel reported sufficient to ~2035 (Jan 2024 estimate; a Dec 2025 report put it more loosely as \"into the 2030s\").",
-        "fr": "En orbite martienne depuis le 2006-03-10 ; relais essentiel pour Curiosity et Perseverance. CRISM retiré en 2023 ; HiRISE partiellement dégradé. Ergols suffisants jusqu'à ~2035 (estimation de janvier 2024 ; un rapport de décembre 2025 l'évoque plus largement comme « jusque dans les années 2030 »)."
+        "en": "In Mars orbit since 2006-03-10; key relay for Curiosity and Perseverance. CRISM retired 2023; HiRISE has partial CCD degradation. Fuel reported sufficient to ~2035 (Jan 2024 estimate; a Dec 2025 report put it more loosely as \"into the 2030s\"). Since 2001 Mars Odyssey ended on 2026-12-07, MRO is now NASA's only active orbiter at Mars.",
+        "fr": "En orbite martienne depuis le 2006-03-10 ; relais essentiel pour Curiosity et Perseverance. CRISM retiré en 2023 ; HiRISE partiellement dégradé. Ergols suffisants jusqu'à ~2035 (estimation de janvier 2024 ; un rapport de décembre 2025 l'évoque plus largement comme « jusque dans les années 2030 »). Depuis la fin de la mission de 2001 Mars Odyssey le 2026-12-07, MRO est désormais le seul orbiteur actif de la NASA autour de Mars."
       },
       "website": {
         "url": "https://science.nasa.gov/mission/mars-reconnaissance-orbiter/"
       },
-      "verified": "2026-11-07",
+      "verified": "2026-12-26",
       "sources": [
         "https://science.nasa.gov/mission/mars-reconnaissance-orbiter/",
         "https://arstechnica.com/space/2025/12/nasa-just-lost-contact-with-a-mars-orbiter-and-will-soon-lose-another-one/",
         "https://en.wikipedia.org/wiki/Mars_Reconnaissance_Orbiter",
+        "https://science.nasa.gov/blogs/mars/2026/12/08/nasas-2001-mars-odyssey-ceases-operations-perseverance-returns-to-science/",
         "https://ssd.jpl.nasa.gov/api/horizons_lookup.api?sstr=MRO"
       ]
     },
@@ -1014,8 +1015,8 @@
       "website": {
         "url": "https://www.mmx.jaxa.jp/en/"
       },
-      "internalNote": "NORAD 101109 / COSPAR 2026-236A. centralBody is the Sun during the cruise: change it to Mars once it is in the Martian system.",
-      "verified": "2026-12-05",
+      "internalNote": "NORAD 101109 / COSPAR 2026-236A. centralBody is the Sun during the cruise: change it to Mars once it is in the Martian system. Re-checked 2026-12-26: JAXA's Martian Moons topics page has no entries newer than 2026-10-21; no sign of any problem, consistent with a quiet nominal cruise.",
+      "verified": "2026-12-26",
       "sources": [
         "https://global.jaxa.jp/press/2026/08/20260820-1_e.html",
         "https://global.jaxa.jp/press/2026/10/20261021-1_e.html",
@@ -1872,7 +1873,8 @@
       },
       "lowOrbit": false,
       "color": "#c9b8a6",
-      "verified": "2026-11-07",
+      "internalNote": "Re-verified 2026-12-26: JPL SSD physical parameters and orbit figures unchanged.",
+      "verified": "2026-12-26",
       "sources": [
         "https://ssd.jpl.nasa.gov/sats/phys_par/",
         "https://ssd.jpl.nasa.gov/api/horizons_lookup.api?sstr=Phobos"
@@ -2031,7 +2033,8 @@
       "website": {
         "url": "https://science.nasa.gov/mission/new-horizons/"
       },
-      "verified": "2026-11-07",
+      "internalNote": "Re-checked 2026-12-26: no official update found since the July 2026 hibernation report; still nominal.",
+      "verified": "2026-12-26",
       "sources": [
         "https://science.nasa.gov/mission/new-horizons/",
         "https://ssd.jpl.nasa.gov/api/horizons_lookup.api?sstr=New%20Horizons"
@@ -2109,16 +2112,17 @@
         "fr": "La sonde solaire Parker traverse l'atmosphère externe du Soleil, la couronne, de plus près qu'aucun engin avant elle. Elle cherche à comprendre pourquoi la couronne est bien plus chaude que la surface visible du Soleil, ce qui accélère le vent solaire et d'où viennent ses particules les plus énergétiques. Ces réponses aident à prévoir la météo spatiale, qui peut perturber les satellites et leur électronique."
       },
       "notes": {
-        "en": "29th perihelion on 2026-09-04 (3.8 million miles, 430,000 mph), healthy beacon 2026-09-07. Extended into 2029 by the 2026 Heliophysics Senior Review. Perihelia recur roughly every 88 days.",
-        "fr": "29e périhélie le 2026-09-04 (6,1 millions de km, 692 000 km/h), signal de bonne santé le 2026-09-07. Prolongée jusqu'en 2029 par la revue héliophysique de 2026. Périhélies environ tous les 88 jours."
+        "en": "30th perihelion on 2026-12-01 (3.8 million miles, 430,000 mph), healthy beacon confirmed 2026-12-05. Extended into 2029 by the 2026 Heliophysics Senior Review. Perihelia recur roughly every 88 days.",
+        "fr": "30e périhélie le 2026-12-01 (6,1 millions de km, 692 000 km/h), signal de bonne santé confirmé le 2026-12-05. Prolongée jusqu'en 2029 par la revue héliophysique de 2026. Périhélies environ tous les 88 jours."
       },
       "website": {
         "url": "https://science.nasa.gov/mission/parker-solar-probe/"
       },
       "internalNote": "Next perihelion date not confirmed by a source read.",
-      "verified": "2026-11-07",
+      "verified": "2026-12-26",
       "sources": [
         "https://science.nasa.gov/blogs/parker-solar-probe/2026/09/10/after-latest-swing-past-sun-nasas-parker-solar-probe-checks-in/",
+        "https://science.nasa.gov/blogs/parker-solar-probe/2026/12/09/nasas-parker-solar-probe-marks-30th-solar-encounter/",
         "https://ssd.jpl.nasa.gov/api/horizons_lookup.api?sstr=Parker%20Solar%20Probe"
       ]
     },
@@ -2164,7 +2168,8 @@
       "model3d": {
         "url": "https://scifleet.esa.int/model/solar_orbiter/"
       },
-      "verified": "2026-11-07",
+      "internalNote": "Re-checked 2026-12-26: the 2026-12-24 Venus flyby (raising inclination to 24°) is confirmed scheduled by ESA's own perihelia/flybys page, but no post-flyby outcome report had been published yet; re-check next week.",
+      "verified": "2026-12-26",
       "sources": [
         "https://www.esa.int/Science_Exploration/Space_Science/Solar_Orbiter/Solar_Orbiter_perihelia_and_flybys",
         "https://www.esa.int/Science_Exploration/Space_Science/ESA_science_missions_get_green_light_for_new_discoveries",
@@ -2420,7 +2425,8 @@
       "website": {
         "url": "https://science.nasa.gov/mission/psyche/"
       },
-      "verified": "2026-11-07",
+      "internalNote": "Re-checked 2026-12-26: no NASA blog post newer than the 2026-10-22 one already cited; still nominal cruise.",
+      "verified": "2026-12-26",
       "sources": [
         "https://science.nasa.gov/blogs/psyche/2026/10/22/pedal-to-the-metal-nasas-psyche-heads-toward-asteroid-belt/",
         "https://science.nasa.gov/blogs/psyche/2026/07/17/nasas-psyche-mission-delivers-mars-flyby-data-time-lapse-video/",
@@ -2513,7 +2519,8 @@
       "website": {
         "url": "https://science.nasa.gov/mission/osiris-apex/"
       },
-      "verified": "2026-11-07",
+      "internalNote": "Re-checked 2026-12-26: OSIRIS-APEx blog's latest post is still from 2025-11-25; quiet cruise, no change.",
+      "verified": "2026-12-26",
       "sources": [
         "https://science.nasa.gov/mission/osiris-apex/",
         "https://www.planetary.org/space-missions/osiris-apex",
@@ -2536,9 +2543,9 @@
         "fr": "À Didymos-Dimorphos, phase de caractérisation précoce"
       },
       "nextEvent": {
-        "en": "Detailed characterisation phase (~20 km) and deployment of the CubeSats Milani and Juventas",
-        "fr": "Phase de caractérisation détaillée (~20 km) et largage des CubeSats Milani et Juventas",
-        "date": "2026-12"
+        "en": "Detailed characterisation phase (~20 km), then separation of the CubeSats Milani and Juventas",
+        "fr": "Phase de caractérisation détaillée (~20 km), puis séparation des CubeSats Milani et Juventas",
+        "date": "2027-01"
       },
       "ephemeris": "horizons",
       "horizonsId": "-91",
@@ -2553,13 +2560,14 @@
         "fr": "Hera est la mission européenne de défense planétaire. Elle étudie l'astéroïde double Didymos et sa petite lune Dimorphos, que la sonde DART de la NASA a percutée volontairement pour modifier son orbite, afin de mesurer en détail les effets de l'impact. L'expérience de DART devient ainsi une technique bien comprise et reproductible pour dévier un astéroïde dangereux. Hera est aussi la première sonde à visiter un astéroïde double et teste la navigation autonome près des astéroïdes."
       },
       "notes": {
-        "en": "Arrived at the Didymos-Dimorphos binary asteroid system in November 2026, about a month earlier than planned. Since then it has flown safety-first “rectangular” orbits roughly 25–30 km from the pair (gravity there is tens of thousands of times weaker than Earth's), and has returned its first images, which clearly show DART's 2022 impact crater on Dimorphos; the six-month survey of the impact's aftermath is now underway. ESA plans to move the spacecraft to about 20 km for a more detailed characterisation phase and to deploy the CubeSats Milani and Juventas in the coming months; neither had been released as of late November 2026. Second deep-space manoeuvre March 2026 (367 m/s).",
-        "fr": "Arrivée dans le système binaire Didymos-Dimorphos en novembre 2026, environ un mois plus tôt que prévu. Depuis, la sonde a suivi des orbites « rectangulaires » prudentes à environ 25 à 30 km de la paire d'astéroïdes (la gravité y est des dizaines de milliers de fois plus faible que sur Terre), et a renvoyé ses premières images, qui montrent clairement le cratère d'impact de DART (2022) sur Dimorphos ; l'étude de six mois des suites de l'impact est en cours. L'ESA prévoit de rapprocher la sonde à environ 20 km pour une phase de caractérisation plus détaillée et de larguer les CubeSats Milani et Juventas dans les mois à venir ; aucun des deux n'avait été libéré fin novembre 2026. Deuxième manœuvre en espace lointain en mars 2026 (367 m/s)."
+        "en": "Arrived at the Didymos-Dimorphos binary asteroid system in November 2026, about a month earlier than planned. Since then it has flown safety-first “rectangular” orbits roughly 25–30 km from the pair (gravity there is tens of thousands of times weaker than Earth's), and has returned its first images, which clearly show DART's 2022 impact crater on Dimorphos; the six-month survey of the impact's aftermath is now underway. ESA plans to move the spacecraft to about 20 km for a more detailed characterisation phase in December 2026, and its partner CNES expects the CubeSats Milani and Juventas to separate from the main spacecraft around January 2027. Second deep-space manoeuvre March 2026 (367 m/s).",
+        "fr": "Arrivée dans le système binaire Didymos-Dimorphos en novembre 2026, environ un mois plus tôt que prévu. Depuis, la sonde a suivi des orbites « rectangulaires » prudentes à environ 25 à 30 km de la paire d'astéroïdes (la gravité y est des dizaines de milliers de fois plus faible que sur Terre), et a renvoyé ses premières images, qui montrent clairement le cratère d'impact de DART (2022) sur Dimorphos ; l'étude de six mois des suites de l'impact est en cours. L'ESA prévoit de rapprocher la sonde à environ 20 km pour une phase de caractérisation plus détaillée en décembre 2026, et son partenaire le CNES prévoit la séparation des CubeSats Milani et Juventas de la sonde principale vers janvier 2027. Deuxième manœuvre en espace lointain en mars 2026 (367 m/s)."
       },
       "website": {
         "url": "https://www.esa.int/missions/about-us/directorates/operations/space-safety/hera"
       },
-      "verified": "2026-12-19",
+      "internalNote": "Re-checked 2026-12-26: ESA's Nov 11 article (already cited) is the latest status update found; CNES's project page (updated 2026-06-26) gives Jan 2027 for CubeSat separation/proximity-ops start, more specific than the earlier \"coming months\" wording.",
+      "verified": "2026-12-26",
       "sources": [
         "https://www.esa.int/Space_Safety/Hera/ESA_s_Hera_targets_early_arrival_at_Didymos_asteroids",
         "https://www.esa.int/Enabling_Support/Operations/Hera_operations",
@@ -2567,7 +2575,8 @@
         "https://en.wikipedia.org/wiki/Hera_(space_mission)",
         "https://ssd.jpl.nasa.gov/api/horizons_lookup.api?sstr=Hera",
         "https://www.esa.int/articles/hera-spacecraft-in-rectangular-orbit-around-target-asteroids",
-        "https://www.dlr.de/en/latest/news/2026/asteroid-defence-hera-spacecraft-reaches-its-destination"
+        "https://www.dlr.de/en/latest/news/2026/asteroid-defence-hera-spacecraft-reaches-its-destination",
+        "https://cnes.fr/index.php/en/projects/hera"
       ]
     },
     {
@@ -2988,8 +2997,8 @@
       "website": {
         "url": "https://www.nesdis.noaa.gov/OPPA/swfo-L1.php"
       },
-      "internalNote": "Evidence: NOAA's transition notice (2026-06-10) and its live status page, all four instruments nominal in early November 2026.",
-      "verified": "2026-11-07",
+      "internalNote": "Evidence: NOAA's transition notice (2026-06-10) and its live status page, all four instruments nominal in early November 2026. Re-checked 2026-12-26: the NOAA status page's own \"last updated\" stamp is still August 2026, but it still shows every instrument green; no newer official update found.",
+      "verified": "2026-12-26",
       "sources": [
         "https://www.nesdis.noaa.gov/news/swfo-l1-renamed-solar-1-reaches-final-destination-one-million-miles-earth",
         "https://ospo.noaa.gov/data/messages/2026/06/MSG_20260610_2105.html",
@@ -3030,7 +3039,8 @@
       "website": {
         "url": "https://science.nasa.gov/mission/stereo/"
       },
-      "verified": "2026-11-07",
+      "internalNote": "Re-checked 2026-12-26: the December weekly-minutes page could not be fetched (503); the latest readable minutes (Aug/Sep 2026) reported nominal no-gyro operations. No sign of a problem found.",
+      "verified": "2026-12-26",
       "sources": [
         "https://science.nasa.gov/mission/stereo/",
         "https://stereo-ssc.nascom.nasa.gov/minutes/weekly_20261027.txt",
@@ -3069,7 +3079,8 @@
       "website": {
         "url": "https://science.nasa.gov/mission/neo-surveyor/"
       },
-      "verified": "2026-11-07",
+      "internalNote": "Re-checked 2026-12-26: JPL mission page still gives the same September 2027 NET launch date; no schedule change found.",
+      "verified": "2026-12-26",
       "sources": [
         "https://science.nasa.gov/mission/neo-surveyor/",
         "https://science.nasa.gov/blogs/neo-surveyor/2026/10/26/sunshade-for-nasas-neo-surveyor-mission-ready-for-its-day-in-sun/"
