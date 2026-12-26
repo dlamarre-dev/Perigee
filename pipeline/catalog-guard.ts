@@ -139,6 +139,14 @@ const CATALOGS: Readonly<Record<string, EntryList>> = {
   },
 };
 
+/** Working notes about a page that could not be read, in the agent's words. */
+const UNREADABLE_PAGE =
+  /\b(?:could not|couldn['’]t|cannot|can['’]t) be (?:fetched|read|opened|reached|loaded)|\b(?:HTTP |\()[45]\d\d\b|\bunreadable\b|\bblock(?:s|ed) automated\b/i;
+
+/** A note about a page nobody could read must give its address, so the maintainer can open it at once. */
+export const lacksPageUrl = (note: unknown): boolean =>
+  typeof note === 'string' && UNREADABLE_PAGE.test(note) && !/https:\/\/\S+/.test(note);
+
 const httpsSources = (e: Record<string, unknown>): boolean =>
   Array.isArray(e['sources']) &&
   e['sources'].length > 0 &&
@@ -196,6 +204,10 @@ export function checkChanges(files: readonly ChangedFile[], today: string): stri
       if (!labelOnly && !httpsSources(entry)) {
         errors.push(`${f.path}: entry "${id}" needs at least one https source`);
       }
+      if (lacksPageUrl(entry['internalNote']))
+        errors.push(
+          `${f.path}: entry "${id}" has an internalNote about a page that could not be read: give its full https URL`,
+        );
       const verified = entry['verified'];
       if (typeof verified === 'string') {
         if (verified > today) errors.push(`${f.path}: entry "${id}" has a future verified date ${verified}`);

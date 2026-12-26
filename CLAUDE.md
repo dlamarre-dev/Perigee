@@ -183,7 +183,10 @@ No single API provides "active probes + landing sites". We maintain:
   (`ViewHost.aimAt`). Hidden behind the Sun and the bodies like the other labels. The info panel shows an
   illustration (`src/render/starImage.ts`, labelled "not a photograph": black-body colour of the effective
   temperature, limb darkening, convection cells sized to the star, the Sun at the same scale); few stars were
-  ever resolved, so none uses a real image. Clicking it opens a 3D map (`src/ui/StarMap.ts`, About's frame, loaded
+  ever resolved, so none uses a real image. Its outline is a disc unless the entry has a `shape` (added 2026-12-26),
+  only from published measurements or models, never guessed from a rotation speed: `rotation` (equatorial and polar
+  radii, inclination, position angle, pole and equator temperatures: Vega, Altair, Achernar, Regulus…), `elongated`
+  (Spica, pulled by its companion; Antares), `irregular` (Betelgeuse, bumps of ±6 % measured by ALMA). Clicking it opens a 3D map (`src/ui/StarMap.ts`, About's frame, loaded
   on demand, its own WebGL renderer only while open): every catalogue star at its distance around the Sun (light-
   years, to scale; dots not to scale), the star and the Sun named in the accent colour and joined by a dashed line
   with their distance; a stalk map for depth: rings of the galactic plane around the Sun and a stalk from each star
@@ -204,7 +207,7 @@ No single API provides "active probes + landing sites". We maintain:
   SBDB query (perihelion within 120 days, q < 1.5 au or M1 < 10 with q < 2.5 au; the pipeline never computes a
   position, so it cannot rank by current brightness). COBS (cobs.si) was considered and left out: its data are
   CC BY-NC-SA 4.0. The solar panel has a "Show the comets" box (URL `comets=1`, off by default) and a list sorted
-  by estimated magnitude (m = M1 + 5 log Δ + 2.5 k1 log r, labelled as an estimate); a comet is selectable
+  by estimated magnitude (Horizons' law m = M1 + 5 log Δ + k1 log r, labelled as an estimate); a comet is selectable
   (`sel=comet:<id>`, followable) and drawn even with the box unticked. The view interpolates its vectors
   (`EphemerisTrack`), draws its osculating conic (`conicOffsetsAround` in `src/astro/comets.ts`: true-anomaly
   steps, open orbits cut at 60 au) and two illustrative tails (`src/render/CometTail.ts`: ion tail away from the
@@ -814,6 +817,7 @@ the "up" vector and causes gimbal lock at the poles).
   data-celestrak.yml   # every 4 h: GP active (+ filter groups) — 1 request per group
   data-satcat.yml      # daily: active SATCAT
   data-horizons.yml    # daily: vectors for the missions, moons (mean-element) and comets of catalog/
+  data-horizons-new.yml # after a merge that adds a body or changes its Horizons record: vectors of those only
   data-sun.yml         # daily: NOAA SWPC solar active regions (sunspots effect) — 1 request
   data-rovers.yml      # daily: Mars rover positions and paths driven (NASA MMGIS)
   data-audit.yml       # Friday 21:00 UTC: maintenance audit → audit.json / audit.md on the data branch

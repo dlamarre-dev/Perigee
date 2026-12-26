@@ -28,8 +28,8 @@ import {
   type Object3D,
   type Texture,
 } from 'three';
-import type { ImageEntry, ModelEntry } from '../data/schemas';
-import type { I18n } from '../i18n';
+import type { ImageEntry, ModelEntry, StarShape } from '../data/schemas';
+import type { I18n, MessageKey } from '../i18n';
 import { assetUrl } from '../render/assetUrl';
 import { BodyMesh, bodySphere, type GasProfile } from '../render/BodyMesh';
 import { imageUrl } from '../render/images';
@@ -65,6 +65,8 @@ export interface StarPreview {
   readonly id: string;
   readonly temperatureK: number;
   readonly radiusSun: number | undefined;
+  /** Measured shape, when the star is known not to be round. */
+  readonly shape?: StarShape | undefined;
   /** Opens the star's 3D map with the Sun (src/ui/StarMap.ts): the illustration becomes a button. */
   readonly openMap?: (() => void) | undefined;
 }
@@ -74,6 +76,15 @@ export type PreviewSubject =
   | { readonly kind: 'body'; readonly body: BodyPreview }
   | { readonly kind: 'star'; readonly star: StarPreview }
   | { readonly kind: 'image'; readonly entry: ImageEntry; readonly title: string };
+
+/** What the drawn shape rests on. */
+function shapeCaption(shape: StarShape): MessageKey {
+  if (shape.kind === 'irregular') return 'preview.starShape.irregular';
+  if (shape.kind === 'elongated') return `preview.starShape.${shape.cause}`;
+  return shape.positionAngleDeg === undefined
+    ? 'preview.starShape.rotationUpright'
+    : 'preview.starShape.rotation';
+}
 
 function subjectKey(subject: PreviewSubject): string {
   if (subject.kind === 'model') return `model:${subject.entry.id}`;
@@ -426,11 +437,18 @@ export class ModelPreview {
     const comparison = drawStar(this.starCanvas, {
       temperatureK: star.temperatureK,
       radiusSun: star.radiusSun,
+      shape: star.shape,
       seed: star.id,
       sunLabel: this.i18n.t('sun.name'),
     });
-    const temperature = this.i18n.number(Math.round(star.temperatureK / 10) * 10);
-    this.caption.textContent =
+    const kelvin = (t: number): string => this.i18n.number(Math.round(t / 10) * 10);
+    const { poleK, equatorK } = star.shape?.kind === 'rotation' ? star.shape : {};
+    // A fast spinner is cooler at its equator: both temperatures.
+    const temperature =
+      poleK !== undefined && equatorK !== undefined
+        ? `${kelvin(equatorK)}–${kelvin(poleK)}`
+        : kelvin(star.temperatureK);
+    const text =
       comparison === 'drawn'
         ? this.i18n.format('preview.starWithSun', { t: temperature })
         : comparison === 'too-small'
@@ -439,6 +457,7 @@ export class ModelPreview {
               n: this.i18n.number(Math.round(star.radiusSun ?? 0)),
             })
           : this.i18n.format('preview.star', { t: temperature });
+    this.caption.textContent = star.shape ? `${text}. ${this.i18n.t(shapeCaption(star.shape))}` : text;
     this.starCanvas.setAttribute('aria-label', this.caption.textContent);
   }
 

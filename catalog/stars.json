@@ -164,15 +164,26 @@
       "radiusSun": 2.73,
       "massSun": 2.15,
       "luminositySun": 47.2,
+      "shape": {
+        "kind": "rotation",
+        "equatorSun": 2.726,
+        "polarSun": 2.418,
+        "inclinationDeg": 6.2,
+        "positionAngleDeg": -58,
+        "poleK": 10070,
+        "equatorK": 8910,
+        "source": "https://arxiv.org/abs/1211.6055"
+      },
       "notes": {
         "en": "One of the three stars of the Summer Triangle, with Deneb and Altair. It spins so fast that it is flattened: its poles (about 10,000 K) are hotter than its equator, and the radius given is the equatorial one. Because of the slow wobble of the Earth’s axis, it was the pole star 14,000 years ago and will be again around the year 13,700.",
         "fr": "L’une des trois étoiles du Triangle d’été, avec Deneb et Altaïr. Elle tourne si vite qu’elle est aplatie : ses pôles (environ 10 000 K) sont plus chauds que son équateur, et le rayon indiqué est le rayon équatorial. À cause du lent balancement de l’axe de la Terre, elle était l’étoile polaire il y a 14 000 ans et le redeviendra vers l’an 13 700."
       },
-      "verified": "2026-10-14",
+      "verified": "2026-12-26",
       "sources": [
         "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=*+alf+Lyr",
         "https://en.wikipedia.org/wiki/Vega",
-        "https://doi.org/10.1088/2041-8205/761/1/L3"
+        "https://doi.org/10.1088/2041-8205/761/1/L3",
+        "https://arxiv.org/abs/1211.6055"
       ]
     },
     {
@@ -304,15 +315,22 @@
       "radiusSun": 760,
       "temperatureK": 3780,
       "luminositySun": 87000,
-      "notes": {
-        "en": "The red shoulder of Orion, a supergiant so large that, in place of the Sun, it would reach beyond the orbit of Mars. Its brightness varies (magnitude roughly 0 to 1.6); in 2019–2020 a dust cloud made it fade spectacularly (the “Great Dimming”). It will end as a supernova, probably within the next 100,000 years.",
-        "fr": "L’épaule rouge d’Orion, une supergéante si grosse qu’à la place du Soleil, elle dépasserait l’orbite de Mars. Son éclat varie (magnitude d’environ 0 à 1,6) ; en 2019-2020, un nuage de poussière l’a fait pâlir de façon spectaculaire (la « Grande Baisse d’éclat »). Elle finira en supernova, probablement d’ici 100 000 ans."
+      "shape": {
+        "kind": "irregular",
+        "bumps": 0.06,
+        "source": "https://arxiv.org/abs/2608.19339"
       },
-      "verified": "2026-10-14",
+      "notes": {
+        "en": "The red shoulder of Orion, a supergiant so large that, in place of the Sun, it would reach beyond the orbit of Mars. It is not a perfect ball: huge bubbles of hot gas make its surface patchy, and the gas just above it bulges in and out by about 6%, in a shape that changes over the years. Its brightness varies (magnitude roughly 0 to 1.6); in 2019–2020 a dust cloud made it fade spectacularly (the “Great Dimming”). It will end as a supernova, probably within the next 100,000 years.",
+        "fr": "L’épaule rouge d’Orion, une supergéante si grosse qu’à la place du Soleil, elle dépasserait l’orbite de Mars. Ce n’est pas une boule parfaite : d’énormes bulles de gaz chaud marbrent sa surface, et le gaz juste au-dessus fait des bosses et des creux d’environ 6 %, dont la forme change au fil des ans. Son éclat varie (magnitude d’environ 0 à 1,6) ; en 2019-2020, un nuage de poussière l’a fait pâlir de façon spectaculaire (la « Grande Baisse d’éclat »). Elle finira en supernova, probablement d’ici 100 000 ans."
+      },
+      "internalNote": "Bumps of up to ±6 % in radius measured by ALMA at 1.1-1.3 stellar radii (Dent 2026), not in the near-infrared photosphere, which is close to round (Ohnaka 2011).",
+      "verified": "2026-12-26",
       "sources": [
         "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=*+alf+Ori",
         "https://en.wikipedia.org/wiki/Betelgeuse",
-        "https://doi.org/10.3847/1538-4357/abb8db"
+        "https://doi.org/10.3847/1538-4357/abb8db",
+        "https://arxiv.org/abs/2608.19339"
       ]
     },
     {
@@ -339,15 +357,26 @@
       "massSun": 6,
       "temperatureK": 15000,
       "luminositySun": 3500,
+      "shape": {
+        "kind": "rotation",
+        "equatorSun": 9.16,
+        "polarSun": 6.78,
+        "inclinationDeg": 60.6,
+        "positionAngleDeg": 216.9,
+        "poleK": 17124,
+        "equatorK": 12673,
+        "source": "https://doi.org/10.1051/0004-6361/201424144"
+      },
       "notes": {
         "en": "Its name means “end of the river” in Arabic: it marks the southern end of Eridanus. It spins so fast that it is one of the flattest stars known, about 35 % wider at the equator (radius given) than from pole to pole. The values given are for Achernar A, which has a smaller companion.",
         "fr": "Son nom signifie « la fin du fleuve » en arabe : elle marque l’extrémité sud de l’Éridan. Elle tourne si vite qu’elle est l’une des étoiles les plus aplaties connues, environ 35 % plus large à l’équateur (rayon indiqué) que d’un pôle à l’autre. Les valeurs indiquées sont celles d’Achernar A, qui a un compagnon plus petit."
       },
-      "verified": "2026-10-14",
+      "verified": "2026-12-26",
       "sources": [
         "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=*+alf+Eri",
         "https://en.wikipedia.org/wiki/Achernar",
-        "https://doi.org/10.1051/0004-6361/202244009"
+        "https://doi.org/10.1051/0004-6361/202244009",
+        "https://doi.org/10.1051/0004-6361/201424144"
       ]
     },
     {
@@ -443,15 +472,25 @@
       "radiusSun": 680,
       "temperatureK": 3660,
       "luminositySun": 76000,
-      "notes": {
-        "en": "The red heart of the Scorpion. Its name means “rival of Mars” (Ares), because of its colour. This supergiant, which would swallow the orbit of Mars in place of the Sun, will explode as a supernova; the values given are for Antares A, which has a hot blue companion.",
-        "fr": "Le cœur rouge du Scorpion. Son nom signifie « rival de Mars » (Arès), à cause de sa couleur. Cette supergéante, qui engloutirait l’orbite de Mars à la place du Soleil, explosera en supernova ; les valeurs indiquées sont celles d’Antarès A, qui a une compagne bleue très chaude."
+      "shape": {
+        "kind": "elongated",
+        "cause": "atmosphere",
+        "axisRatio": 0.88,
+        "positionAngleDeg": 95,
+        "source": "https://arxiv.org/abs/2101.02785"
       },
-      "verified": "2026-10-14",
+      "notes": {
+        "en": "The red heart of the Scorpion. Its name means “rival of Mars” (Ares), because of its colour. A few giant convection cells mottle its surface, and in visible light it looks slightly longer one way than the other. This supergiant, which would swallow the orbit of Mars in place of the Sun, will explode as a supernova; the values given are for Antares A, which has a hot blue companion.",
+        "fr": "Le cœur rouge du Scorpion. Son nom signifie « rival de Mars » (Arès), à cause de sa couleur. Quelques cellules de convection géantes marbrent sa surface et, en lumière visible, elle paraît un peu plus longue dans un sens que dans l’autre. Cette supergéante, qui engloutirait l’orbite de Mars à la place du Soleil, explosera en supernova ; les valeurs indiquées sont celles d’Antarès A, qui a une compagne bleue très chaude."
+      },
+      "internalNote": "Axis ratio: middle of the visible-light eccentricities 0.40-0.52 (Cannon 2021); direction of the long axis from ALMA (O’Gorman 2020, 94-97°). Nearly round in the near infrared (Ohnaka 2017).",
+      "verified": "2026-12-26",
       "sources": [
         "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=*+alf+Sco",
         "https://en.wikipedia.org/wiki/Antares",
-        "https://doi.org/10.1051/0004-6361/201321063"
+        "https://doi.org/10.1051/0004-6361/201321063",
+        "https://arxiv.org/abs/2101.02785",
+        "https://arxiv.org/abs/2006.08023"
       ]
     },
     {
@@ -547,16 +586,27 @@
       "radiusSun": 2.01,
       "massSun": 1.86,
       "luminositySun": 10.6,
+      "shape": {
+        "kind": "rotation",
+        "equatorSun": 2.008,
+        "polarSun": 1.565,
+        "inclinationDeg": 50.65,
+        "positionAngleDeg": 301.13,
+        "poleK": 8621,
+        "equatorK": 6780,
+        "source": "https://arxiv.org/abs/1912.03138"
+      },
       "notes": {
         "en": "One of the three stars of the Summer Triangle, only 16.7 light-years away. It turns on itself in less than 8 hours (the Sun takes about 25 days), so fast that it is flattened; the radius given is the equatorial one. In 2007 it was one of the first stars, after the Sun, whose surface was imaged.",
         "fr": "L’une des trois étoiles du Triangle d’été, à seulement 16,7 années-lumière. Elle tourne sur elle-même en moins de 8 heures (le Soleil en met environ 25 jours), si vite qu’elle est aplatie ; le rayon indiqué est le rayon équatorial. En 2007, elle a été l’une des premières étoiles, après le Soleil, dont on a photographié la surface."
       },
-      "verified": "2026-10-14",
+      "verified": "2026-12-26",
       "sources": [
         "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=*+alf+Aql",
         "https://en.wikipedia.org/wiki/Altair",
         "https://doi.org/10.1051/0004-6361/201936830",
-        "https://doi.org/10.1086/497981"
+        "https://doi.org/10.1086/497981",
+        "https://arxiv.org/abs/1912.03138"
       ]
     },
     {
@@ -583,15 +633,23 @@
       "massSun": 10,
       "temperatureK": 25300,
       "luminositySun": 20500,
+      "shape": {
+        "kind": "elongated",
+        "cause": "companion",
+        "axisRatio": 0.89,
+        "source": "https://arxiv.org/abs/1601.08069"
+      },
       "notes": {
         "en": "The brightest star of Virgo; its name means “ear of wheat”. It is two hot blue stars so close that they orbit each other in 4 days and stretch each other into egg shapes. The values given are for the main star; around 130 BC, Hipparchus used Spica to discover the slow wobble of the Earth’s axis (precession).",
         "fr": "L’étoile la plus brillante de la Vierge ; son nom signifie « épi de blé ». Ce sont deux étoiles bleues très chaudes si proches qu’elles tournent l’une autour de l’autre en 4 jours et se déforment mutuellement en forme d’œuf. Les valeurs indiquées sont celles de l’étoile principale ; vers 130 av. J.-C., Hipparque a découvert grâce à Spica le lent balancement de l’axe de la Terre (la précession)."
       },
-      "verified": "2026-10-14",
+      "internalNote": "Axis ratio from the fractional radii of Tkachenko 2016 (0.250 polar, 0.282 equatorial, large errors).",
+      "verified": "2026-12-26",
       "sources": [
         "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=*+alf+Vir",
         "https://en.wikipedia.org/wiki/Spica",
-        "https://doi.org/10.1051/0004-6361/201526507"
+        "https://doi.org/10.1051/0004-6361/201526507",
+        "https://arxiv.org/abs/1601.08069"
       ]
     },
     {
@@ -721,15 +779,26 @@
       "radiusSun": 4.2,
       "massSun": 4.15,
       "luminositySun": 341,
+      "shape": {
+        "kind": "rotation",
+        "equatorSun": 4.21,
+        "polarSun": 3.22,
+        "inclinationDeg": 86.3,
+        "positionAngleDeg": 258,
+        "poleK": 14520,
+        "equatorK": 11010,
+        "source": "https://arxiv.org/abs/1105.0740"
+      },
       "notes": {
         "en": "The heart of the Lion; its name means “little king” in Latin. It lies almost on the path of the Sun, the Moon and the planets, so the Moon often passes in front of it. It turns so fast that it is flattened (radius given at the equator); the values given are for Regulus A, the main star of a system of four.",
         "fr": "Le cœur du Lion ; son nom signifie « petit roi » en latin. Elle se trouve presque sur le chemin du Soleil, de la Lune et des planètes, si bien que la Lune passe souvent devant elle. Elle tourne si vite qu’elle est aplatie (rayon indiqué à l’équateur) ; les valeurs indiquées sont celles de Régulus A, l’étoile principale d’un système de quatre."
       },
-      "verified": "2026-10-14",
+      "verified": "2026-12-26",
       "sources": [
         "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=*+alf+Leo",
         "https://en.wikipedia.org/wiki/Regulus",
-        "https://doi.org/10.1088/0004-637x/732/2/68"
+        "https://doi.org/10.1088/0004-637x/732/2/68",
+        "https://arxiv.org/abs/1105.0740"
       ]
     },
     {
@@ -3308,15 +3377,25 @@
       "massSun": 3.1,
       "temperatureK": 6294,
       "luminositySun": 1400,
+      "shape": {
+        "kind": "rotation",
+        "equatorSun": 35.5,
+        "polarSun": 26.3,
+        "inclinationDeg": 58,
+        "positionAngleDeg": 183.3,
+        "source": "https://arxiv.org/abs/2204.02719"
+      },
       "notes": {
         "en": "It sits in the curl of the Scorpion’s tail, and its name may come from Sumerian. It spins so fast that it is a third wider at the equator than from pole to pole (radius given at the equator), probably because two stars merged into one. It appears on the flag of Brazil for the state of Alagoas.",
         "fr": "Elle se trouve dans la courbe de la queue du Scorpion, et son nom viendrait du sumérien. Elle tourne si vite qu’elle est un tiers plus large à l’équateur que d’un pôle à l’autre (rayon donné à l’équateur), sans doute parce que deux étoiles ont fusionné. Elle figure sur le drapeau du Brésil pour l’État d’Alagoas."
       },
-      "verified": "2026-10-21",
+      "internalNote": "Shape: polarimetry (Lewis 2022), axis at 3.3°; the visible pole is the southern one per Domiciano de Souza 2018 (arXiv 1810.09903), hence 183.3°. That interferometry finds it less flattened (30.30 / 25.92).",
+      "verified": "2026-12-26",
       "sources": [
         "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=*+tet+Sco",
         "https://en.wikipedia.org/wiki/Theta_Scorpii",
-        "https://doi.org/10.1093/mnras/stac991"
+        "https://doi.org/10.1093/mnras/stac991",
+        "https://arxiv.org/abs/2204.02719"
       ]
     },
     {
@@ -3342,15 +3421,26 @@
       "radiusSun": 8.8,
       "massSun": 3.8,
       "luminositySun": 497,
+      "shape": {
+        "kind": "rotation",
+        "equatorSun": 8.8,
+        "polarSun": 6.01,
+        "inclinationDeg": 80,
+        "positionAngleDeg": 40,
+        "poleK": 11721,
+        "equatorK": 7433,
+        "source": "https://arxiv.org/abs/2407.11352"
+      },
       "notes": {
         "en": "The brightest star of Sagittarius, part of the “Teapot”; its name means “southern bow” (Arabic and Latin). It spins at 95 % of the speed that would tear it apart, the fastest rate measured in the Milky Way, and is flattened, with a gas disc around its equator (radius given there). The values given are for Kaus Australis A.",
         "fr": "L’étoile la plus brillante du Sagittaire, dans la « Théière » ; son nom signifie « arc austral » (arabe et latin). Elle tourne à 95 % de la vitesse qui la disloquerait, le record mesuré dans la Voie lactée, et elle est aplatie, avec un disque de gaz autour de l’équateur (rayon donné à l’équateur). Les valeurs indiquées sont celles de Kaus Australis A."
       },
-      "verified": "2026-10-21",
+      "verified": "2026-12-26",
       "sources": [
         "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=*+eps+Sgr",
         "https://en.wikipedia.org/wiki/Epsilon_Sagittarii",
-        "https://doi.org/10.3847/1538-4357/ad630b"
+        "https://doi.org/10.3847/1538-4357/ad630b",
+        "https://arxiv.org/abs/2407.11352"
       ]
     },
     {
@@ -3411,15 +3501,25 @@
       "radiusSun": 2.89,
       "massSun": 5.07,
       "luminositySun": 574,
+      "shape": {
+        "kind": "rotation",
+        "equatorSun": 2.894,
+        "polarSun": 2.665,
+        "inclinationDeg": 41.9,
+        "poleK": 17720,
+        "equatorK": 16329,
+        "source": "https://arxiv.org/abs/2604.11189"
+      },
       "notes": {
         "en": "The star at the tip of the Big Dipper’s handle; its Arabic name means “the leader of the mourners” following the bier formed by the bowl. Unlike most of the Dipper’s stars it does not travel with them through space. Only about 6 million years old, it spins fast and is flattened (radius given at the equator).",
         "fr": "L’étoile au bout du manche de la Grande Casserole ; son nom arabe signifie « la meneuse des pleureuses » qui suivent la civière formée par la casserole. Contrairement à la plupart des étoiles de la Casserole, elle ne voyage pas avec elles dans l’espace. Âgée d’environ 6 millions d’années seulement, elle tourne vite et est aplatie (rayon donné à l’équateur)."
       },
-      "verified": "2026-10-21",
+      "verified": "2026-12-26",
       "sources": [
         "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=*+eta+UMa",
         "https://en.wikipedia.org/wiki/Alkaid",
-        "https://doi.org/10.1051/0004-6361/202659029"
+        "https://doi.org/10.1051/0004-6361/202659029",
+        "https://arxiv.org/abs/2604.11189"
       ]
     },
     {
@@ -3587,18 +3687,30 @@
         "en": "eclipsing binary (triple system)",
         "fr": "binaire à éclipses (système triple)"
       },
+      "radiusSun": 2.97,
       "massSun": 2.43,
       "temperatureK": 9440,
       "luminositySun": 67,
+      "shape": {
+        "kind": "rotation",
+        "equatorSun": 2.97,
+        "polarSun": 2.79,
+        "inclinationDeg": 90,
+        "poleK": 10100,
+        "equatorK": 9700,
+        "source": "https://arxiv.org/abs/1106.2383"
+      },
       "notes": {
         "en": "A corner of the “False Cross”; its name comes from the Arabic for “the ship”, the ancient constellation Argo. Its two main stars eclipse each other every 45 days, which makes it the brightest eclipsing star known; it was noticed only in 2000, partly by the Galileo probe at Jupiter. The values given are for Alsephina (δ Velorum Aa).",
         "fr": "Un coin de la « Fausse Croix » ; son nom vient de l’arabe « le navire », l’ancienne constellation Argo. Ses deux étoiles principales s’éclipsent mutuellement tous les 45 jours, ce qui en fait l’étoile à éclipses la plus brillante connue ; on ne l’a remarqué qu’en 2000, en partie grâce à la sonde Galileo près de Jupiter. Les valeurs indiquées sont celles d’Alsephina (δ Velorum Aa)."
       },
-      "verified": "2026-10-21",
+      "internalNote": "Radius and shape of delta Vel Aa (Merand 2011); spin axis assumed perpendicular to the orbit.",
+      "verified": "2026-12-26",
       "sources": [
         "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=*+del01+Vel",
         "https://en.wikipedia.org/wiki/Delta_Velorum",
-        "https://doi.org/10.1051/0004-6361/201116896"
+        "https://doi.org/10.1051/0004-6361/201116896",
+        "https://arxiv.org/abs/1106.2383"
       ]
     },
     {
@@ -3947,16 +4059,27 @@
       "radiusSun": 2.86,
       "massSun": 2.2,
       "luminositySun": 31.3,
+      "shape": {
+        "kind": "rotation",
+        "equatorSun": 2.858,
+        "polarSun": 2.388,
+        "inclinationDeg": 87.5,
+        "positionAngleDeg": -53.5,
+        "poleK": 9384,
+        "equatorK": 7569,
+        "source": "https://arxiv.org/abs/1012.0787"
+      },
       "notes": {
         "en": "Its name means “head of the snake charmer” in Arabic: it marks the head of Ophiuchus, close to Rasalgethi, the head of Hercules. The main star spins in about 14 hours, so fast that it is flattened (radius given at the equator) and hotter at its poles. The values given are for Rasalhague A, which has a smaller companion.",
         "fr": "Son nom signifie « tête du charmeur de serpents » en arabe : elle marque la tête du Serpentaire, près de Rasalgethi, la tête d’Hercule. L’étoile principale tourne sur elle-même en 14 heures environ, si vite qu’elle est aplatie (rayon donné à l’équateur) et plus chaude aux pôles. Les valeurs indiquées sont celles de Rasalhague A, qui a une compagne plus petite."
       },
-      "verified": "2026-10-21",
+      "verified": "2026-12-26",
       "sources": [
         "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=*+alf+Oph",
         "https://en.wikipedia.org/wiki/Alpha_Ophiuchi",
         "https://doi.org/10.3847/1538-4357/ac1172",
-        "https://doi.org/10.1088/0004-637X/725/1/1192"
+        "https://doi.org/10.1088/0004-637X/725/1/1192",
+        "https://arxiv.org/abs/1012.0787"
       ]
     },
     {
@@ -4404,15 +4527,26 @@
       "radiusSun": 13.72,
       "massSun": 25.3,
       "luminositySun": 376000,
+      "shape": {
+        "kind": "rotation",
+        "equatorSun": 13.72,
+        "polarSun": 11.25,
+        "inclinationDeg": 33.2,
+        "poleK": 44350,
+        "equatorK": 36740,
+        "source": "https://arxiv.org/abs/1901.08020"
+      },
       "notes": {
         "en": "The brightest star of Puppis, the ship’s stern; its name is Greek for “ship”. One of the hottest stars visible to the naked eye, it blows a wind at 2,500 km/s and spins close to breaking point, so it is flattened (radius given at the equator). It is a runaway star, probably flung out when a companion exploded as a supernova.",
         "fr": "L’étoile la plus brillante de la Poupe ; son nom signifie « navire » en grec. L’une des étoiles les plus chaudes visibles à l’œil nu, elle souffle un vent à 2 500 km/s et tourne presque à la limite de la rupture, ce qui l’aplatit (rayon donné à l’équateur). C’est une étoile en fuite, sans doute éjectée quand une compagne a explosé en supernova."
       },
-      "verified": "2026-10-21",
+      "internalNote": "Shape: modelled (Howarth & van Leeuwen 2019), valid if 1.78 d is the rotation period; equator temperature from the published pole/equator ratio 1.207.",
+      "verified": "2026-12-26",
       "sources": [
         "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=*+zet+Pup",
         "https://en.wikipedia.org/wiki/Zeta_Puppis",
-        "https://doi.org/10.1093/mnras/stz291"
+        "https://doi.org/10.1093/mnras/stz291",
+        "https://arxiv.org/abs/1901.08020"
       ]
     },
     {
@@ -4473,15 +4607,26 @@
       "radiusSun": 3.79,
       "massSun": 1.91,
       "luminositySun": 21.3,
+      "shape": {
+        "kind": "rotation",
+        "equatorSun": 3.79,
+        "polarSun": 3.06,
+        "inclinationDeg": 19.9,
+        "positionAngleDeg": -7.09,
+        "poleK": 7208,
+        "equatorK": 6167,
+        "source": "https://arxiv.org/abs/1105.0740"
+      },
       "notes": {
         "en": "The end star of Cassiopeia’s “W”, beside Schedar; its name comes from the Arabic for “palm of the hand”. It pulses in brightness every 2.5 hours and turns on itself in about 21 hours, so fast that it is flattened (radius given at the equator). Tycho Brahe’s supernova of 1572 appeared about 5° from it.",
         "fr": "L’étoile du bout du « W » de Cassiopée, à côté de Schedar ; son nom vient de l’arabe « la paume de la main ». Son éclat pulse toutes les 2,5 heures et elle tourne sur elle-même en 21 heures environ, si vite qu’elle est aplatie (rayon donné à l’équateur). La supernova de Tycho Brahe, en 1572, est apparue à environ 5° d’elle."
       },
-      "verified": "2026-10-21",
+      "verified": "2026-12-26",
       "sources": [
         "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=*+bet+Cas",
         "https://en.wikipedia.org/wiki/Beta_Cassiopeiae",
-        "https://doi.org/10.1088/0004-637X/732/2/68"
+        "https://doi.org/10.1088/0004-637X/732/2/68",
+        "https://arxiv.org/abs/1105.0740"
       ]
     },
     {
@@ -4896,15 +5041,26 @@
       "radiusSun": 3.39,
       "massSun": 2.41,
       "luminositySun": 44.6,
+      "shape": {
+        "kind": "rotation",
+        "equatorSun": 3.385,
+        "polarSun": 2.186,
+        "inclinationDeg": 28.5,
+        "poleK": 10520,
+        "equatorK": 6751,
+        "source": "https://arxiv.org/abs/1508.05643"
+      },
       "notes": {
         "en": "The lower-left star of the Big Dipper’s bowl; its name comes from the Arabic for “thigh of the bear”. Like Merak, it belongs to the Ursa Major moving group. It spins so fast that it is flattened (radius given at the equator), and an orange companion makes it wobble every 20.5 years.",
         "fr": "L’étoile en bas à gauche de la casserole de la Grande Ourse ; son nom vient de l’arabe « la cuisse de l’ourse ». Comme Merak, elle fait partie du groupe mobile de la Grande Ourse. Elle tourne si vite qu’elle est aplatie (rayon donné à l’équateur), et une compagne orange la fait osciller tous les 20,5 ans."
       },
-      "verified": "2026-10-21",
+      "internalNote": "Shape: the published axis position angle (18.4 +73/-54) is practically unconstrained, left out.",
+      "verified": "2026-12-26",
       "sources": [
         "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=*+gam+UMa",
         "https://en.wikipedia.org/wiki/Phecda",
-        "https://doi.org/10.1088/0004-637X/813/1/58"
+        "https://doi.org/10.1088/0004-637X/813/1/58",
+        "https://arxiv.org/abs/1508.05643"
       ]
     },
     {
@@ -4965,15 +5121,26 @@
       "radiusSun": 2.74,
       "massSun": 1.92,
       "luminositySun": 18.1,
+      "shape": {
+        "kind": "rotation",
+        "equatorSun": 2.74,
+        "polarSun": 2.162,
+        "inclinationDeg": 55.7,
+        "positionAngleDeg": -178.84,
+        "poleK": 8588,
+        "equatorK": 6574,
+        "source": "https://arxiv.org/abs/0906.2241"
+      },
       "notes": {
         "en": "The brightest star of Cepheus; its name comes from the Arabic for “the right arm”. Because the Earth’s axis slowly wobbles, it will be the North Star around the year 7500. It turns on itself in less than 12 hours, so fast that it is flattened; the radius given is the equatorial one.",
         "fr": "L’étoile la plus brillante de Céphée ; son nom vient de l’arabe « le bras droit ». Comme l’axe de la Terre oscille lentement, elle sera l’étoile Polaire vers l’an 7500. Elle tourne sur elle-même en moins de 12 heures, si vite qu’elle est aplatie ; le rayon donné est celui de l’équateur."
       },
-      "verified": "2026-10-21",
+      "verified": "2026-12-26",
       "sources": [
         "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=*+alf+Cep",
         "https://en.wikipedia.org/wiki/Alpha_Cephei",
-        "https://doi.org/10.1088/0004-637X/701/1/209"
+        "https://doi.org/10.1088/0004-637X/701/1/209",
+        "https://arxiv.org/abs/0906.2241"
       ]
     },
     {
@@ -5034,16 +5201,26 @@
       "radiusSun": 10.9,
       "massSun": 15,
       "luminositySun": 19000,
+      "shape": {
+        "kind": "rotation",
+        "equatorSun": 10.9,
+        "polarSun": 7.9,
+        "inclinationDeg": 60,
+        "positionAngleDeg": 114.7,
+        "source": "https://arxiv.org/abs/2506.15027"
+      },
       "notes": {
         "en": "The centre star of the “W” of Cassiopeia. It spins so fast that it throws off a disc of gas (radius given at the equator), and in 1866 it was the first star seen with emission lines. In 2026 the XRISM satellite showed that its strong X-rays come from gas falling onto a white-dwarf companion.",
         "fr": "L’étoile centrale du « W » de Cassiopée. Elle tourne si vite qu’elle éjecte un disque de gaz (rayon donné à l’équateur), et en 1866 ce fut la première étoile observée avec des raies d’émission. En 2026, le satellite XRISM a montré que ses puissants rayons X viennent du gaz qui tombe sur une naine blanche compagne."
       },
-      "verified": "2026-10-21",
+      "internalNote": "Shape: the 60° inclination was fixed, not fitted, in the VERITAS paper.",
+      "verified": "2026-12-26",
       "sources": [
         "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=*+gam+Cas",
         "https://en.wikipedia.org/wiki/Gamma_Cassiopeiae",
         "https://doi.org/10.3847/1538-4357/ae0744",
-        "https://doi.org/10.1051/0004-6361/201629932"
+        "https://doi.org/10.1051/0004-6361/201629932",
+        "https://arxiv.org/abs/2506.15027"
       ]
     },
     {

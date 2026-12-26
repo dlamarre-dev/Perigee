@@ -41,3 +41,5 @@ jobs:
           # Branch protection still applies: the merge is refused unless every required check passed.
           gh pr merge "$pr" --squash --delete-branch
           gh workflow run deploy.yml --ref "${{ github.event.repository.default_branch }}"
+          # New bodies get their Horizons vectors at once (a push merge starts it by itself).
+          gh workflow run data-horizons-new.yml --ref "${{ github.event.repository.default_branch }}"

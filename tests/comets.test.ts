@@ -93,8 +93,10 @@ describe('comet orbits', () => {
     );
   });
 
-  it('estimates the magnitude with the usual comet law', () => {
+  it('estimates the magnitude as Horizons does', () => {
     expect(cometMagnitude(5.5, 8, 1, 1)).toBeCloseTo(5.5, 10);
-    expect(cometMagnitude(5.5, 8, 2, 1)).toBeCloseTo(5.5 + 20 * Math.log10(2), 10);
+    // Horizons' own T-mag on 2026-12-26 15:30 UT (observer table): 1P/Halley and C/2026 AZ17 (Bok).
+    expect(cometMagnitude(5.5, 8, 34.99585, 34.18802)).toBeCloseTo(25.522, 2);
+    expect(cometMagnitude(9.4, 15.25, 2.49849, 3.31526)).toBeCloseTo(18.067, 2);
   });
 });

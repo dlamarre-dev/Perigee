@@ -1,0 +1,52 @@
+# Horizons vectors of the bodies just added to the catalogue (or whose Horizons record changed), without waiting for
+# the next daily run: until then a new comet has no position, no orbit and no estimated magnitude. One request per
+# such body; nothing is fetched, published or deployed when there is none.
+name: Data — JPL Horizons, new bodies
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - catalog/missions.json
+      - catalog/moons.json
+      - catalog/comets.json
+      - catalog/asteroids.json
+  # Merges made with GITHUB_TOKEN start no push workflow: maintenance-merge.yml dispatches this one.
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      missing: ${{ steps.missing.outputs.missing }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Bodies without vectors
+        id: missing
+        run: |
+          git fetch --depth 1 origin data
+          git show FETCH_HEAD:manifest.json > "$RUNNER_TEMP/manifest.json"
+          missing=$(npx tsx pipeline/missing.ts "$RUNNER_TEMP/manifest.json")
+          echo "Without vectors: ${missing:-none}" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "missing=$missing" >> "$GITHUB_OUTPUT"
+
+  horizons:
+    needs: check
+    if: needs.check.outputs.missing != ''
+    uses: ./.github/workflows/data-pipeline.yml
+    with:
+      command: horizons
+      args: --missing

@@ -409,7 +409,7 @@ export class Engine {
           horizonsId: ref.comet.horizonsId,
           ...(entry?.m1 !== undefined && entry.k1 !== undefined
             ? {
-                // m = M1 + 5 log Δ + 2.5 k1 log r (au): an estimate, comets often depart from it.
+                // m = M1 + 5 log Δ + k1 log r (au): an estimate, comets often depart from it.
                 magnitudeLaw: { m1: entry.m1, k1: entry.k1 },
               }
             : {}),

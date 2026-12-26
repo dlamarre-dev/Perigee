@@ -4,7 +4,12 @@
  * dwarf, a few giant cells on a red supergiant, as interferometry shows Betelgeuse), a soft glow, and the Sun
  * drawn at the same scale beside it. Only a handful of stars have ever been resolved, in images of very different
  * kinds, so every star is drawn the same way and labelled as an illustration.
+ *
+ * Shape: a disc, unless the catalogue has a published measurement (`StarShape`). Fast spinners are ellipsoids seen
+ * from their measured inclination, turned as on the sky (north up, east left), brighter at their hotter poles
+ * (gravity darkening); red supergiants get broad seeded bumps of the measured size, whose places are illustrative.
  */
+import type { StarShape } from '../data/schemas';
 
 /** Effective temperature by spectral class, for stars without a published value (rough mid-class values). */
 const CLASS_TEMPERATURE_K: Readonly<Record<string, number>> = {
@@ -42,6 +47,8 @@ export interface StarImageOptions {
   readonly radiusSun: number | undefined;
   /** Stable per star, so its cells do not change between openings. */
   readonly seed: string;
+  /** Measured shape; a round disc without it. */
+  readonly shape?: StarShape | undefined;
   /** Drawn under the small Sun. */
   readonly sunLabel: string;
 }
@@ -119,13 +126,92 @@ function cellsAcross(radiusSun: number | undefined): number {
   return Math.max(4, Math.min(40, 40 / Math.pow(Math.max(r, 1), 0.38)));
 }
 
+/** A point of the star seen on the picture: x to the right, y up, in units of its largest radius. */
+export interface SurfacePoint {
+  /** Distance from the centre over the outline's distance in that direction: 1 on the edge, more outside. */
+  readonly edge: number;
+  /** Cosine of the angle between the surface and the line of sight (limb darkening); 0 outside. */
+  readonly mu: number;
+  /** 0 on the equator, 1 at the poles (squared sine of the latitude); 1 for stars not flattened by their spin. */
+  readonly poleward: number;
+}
+
+const DEG = Math.PI / 180;
+
+/** The star's surface as seen: outline, inclination and latitude, for a measured shape or a round disc. */
+export function starSurface(
+  shape: StarShape | undefined,
+  seed: number,
+): (x: number, y: number) => SurfacePoint {
+  const pa = ((shape && 'positionAngleDeg' in shape && shape.positionAngleDeg) || 0) * DEG;
+  // Unit vector of the position angle on the picture: north up, east left.
+  const ux = -Math.sin(pa);
+  const uy = Math.cos(pa);
+  if (shape?.kind === 'rotation') {
+    const polar = shape.polarSun / shape.equatorSun;
+    const sinI = Math.sin(shape.inclinationDeg * DEG);
+    const cosI = Math.cos(shape.inclinationDeg * DEG);
+    // Outline of the spheroid: an ellipse, shortened along the projected spin axis.
+    const minor = Math.hypot(polar * sinI, cosI);
+    const k = 1 / (polar * polar) - 1;
+    return (x, y) => {
+      const along = x * ux + y * uy;
+      const across = x * uy - y * ux;
+      const edge = Math.hypot(across, along / minor);
+      if (edge >= 1) return { edge, mu: 0, poleward: 0 };
+      // Nearest point z of the spheroid |p|² + k (p·n)² = 1 on the line of sight, n the spin axis.
+      const q = along * sinI;
+      const a = 1 + k * cosI * cosI;
+      const b = k * q * cosI;
+      const c = x * x + y * y + k * q * q - 1;
+      const z = (-b + Math.sqrt(Math.max(0, b * b - a * c))) / a;
+      const pn = q + z * cosI;
+      const gx = x + k * pn * sinI * ux;
+      const gy = y + k * pn * sinI * uy;
+      const gz = z + k * pn * cosI;
+      return {
+        edge,
+        mu: Math.max(0, gz / Math.hypot(gx, gy, gz)),
+        poleward: Math.min(1, (pn * pn) / (x * x + y * y + z * z)),
+      };
+    };
+  }
+  const bumps = shape?.kind === 'irregular' ? shape.bumps : 0;
+  const ratio = shape?.kind === 'elongated' ? shape.axisRatio : 1;
+  // Broad bumps only (2 to 5 around the disc), scaled so that the largest one reaches the measured size.
+  const waves = [2, 3, 4, 5].map((n, i) => ({
+    n,
+    amplitude: 1 / n,
+    phase: (((seed >>> (i * 7)) & 127) / 127) * 2 * Math.PI,
+  }));
+  const wave = (angle: number): number =>
+    waves.reduce((sum, w) => sum + w.amplitude * Math.cos(w.n * angle + w.phase), 0);
+  let largest = 0;
+  for (let i = 0; bumps > 0 && i < 360; i++) largest = Math.max(largest, Math.abs(wave(i * DEG)));
+  return (x, y) => {
+    const along = x * ux + y * uy;
+    const across = (x * uy - y * ux) / ratio;
+    const outline = bumps > 0 ? 1 + (bumps * wave(Math.atan2(across, along))) / largest : 1;
+    const edge = Math.hypot(along, across) / outline;
+    return { edge, mu: edge < 1 ? Math.sqrt(1 - edge * edge) : 0, poleward: 1 };
+  };
+}
+
+/** Surface brightness of a black body in visible light (550 nm), relative to one at `referenceK` (Planck's law). */
+export function visibleBrightness(temperatureK: number, referenceK: number): number {
+  const x = 26_160;
+  return Math.expm1(x / referenceK) / Math.expm1(x / temperatureK);
+}
+
+/** Quadratic limb darkening (solar-like coefficients). */
+const limbDarkening = (mu: number): number => 1 - 0.47 * (1 - mu) - 0.23 * (1 - mu) * (1 - mu);
+
 /** Draws the star on `canvas` (its own pixel size) and says how the Sun was shown. */
 export function drawStar(canvas: HTMLCanvasElement, o: StarImageOptions): SunComparison {
   const ctx = canvas.getContext('2d');
   const w = canvas.width;
   const h = canvas.height;
   if (!ctx || w === 0 || h === 0) return 'none';
-  const [cr, cg, cb] = blackbodyRgb(o.temperatureK);
   const big = 0.36 * h;
   const r = o.radiusSun;
   // At least the size of the Sun: the star fills the frame and the Sun is scaled down beside it. Smaller (red
@@ -139,6 +225,27 @@ export function drawStar(canvas: HTMLCanvasElement, o: StarImageOptions): SunCom
   const image = ctx.createImageData(w, h);
   const data = image.data;
   const seed = hash(o.seed);
+  const surface = starSurface(o.shape, seed);
+  // Colour and brightness from the equator (first) to the poles (last); a single step for an even surface.
+  const { poleK, equatorK } = o.shape?.kind === 'rotation' ? o.shape : {};
+  const latitudes =
+    poleK !== undefined && equatorK !== undefined
+      ? Array.from({ length: 65 }, (_, i) => {
+          const temperatureK = equatorK + ((poleK - equatorK) * i) / 64;
+          return { rgb: blackbodyRgb(temperatureK), light: visibleBrightness(temperatureK, poleK) };
+        })
+      : [{ rgb: blackbodyRgb(o.temperatureK), light: 1 }];
+  // Exposure: the brightest part in sight comes out as bright as on an evenly lit star, wherever the pole is.
+  const lightAt = (poleward: number): number =>
+    latitudes[Math.round(poleward * (latitudes.length - 1))]?.light ?? 1;
+  let brightest = 0;
+  for (let i = -20; latitudes.length > 1 && i <= 20; i++) {
+    for (let j = -20; j <= 20; j++) {
+      const p = surface(i / 20, j / 20);
+      if (p.edge < 1) brightest = Math.max(brightest, limbDarkening(p.mu) * lightAt(p.poleward));
+    }
+  }
+  const exposure = brightest > 0 ? 1 / brightest : 1;
   const cellsOf = cellular(seed);
   const blotches = valueNoise(seed ^ 0x5bd1e995);
   const cells = cellsAcross(r) / (2 * starPx);
@@ -156,18 +263,19 @@ export function drawStar(canvas: HTMLCanvasElement, o: StarImageOptions): SunCom
     for (let x = 0; x < w; x++) {
       const dx = x + 0.5 - cx;
       const dy = y + 0.5 - cy;
-      const d = Math.hypot(dx, dy) / starPx;
+      const { edge: d, mu, poleward } = surface(dx / starPx, -dy / starPx);
+      const zone = latitudes[Math.round(poleward * (latitudes.length - 1))] ?? latitudes[0];
+      if (!zone) continue;
+      const [cr, cg, cb] = zone.rgb;
       let k: number;
       if (d < 1) {
-        const mu = Math.sqrt(1 - d * d);
-        // Quadratic limb darkening (solar-like coefficients).
-        const limb = 1 - 0.47 * (1 - mu) - 0.23 * (1 - mu) * (1 - mu);
+        const limb = limbDarkening(mu);
         // Cells: bright centres, dark lanes; foreshortened and fading towards the limb.
         const gap = Math.min(1, cellsOf(dx * cells, dy * cells) * laneSharpness);
         const lane = gap * gap * (3 - 2 * gap);
         const blotch = blotches(dx * blotchScale + 31, dy * blotchScale - 7);
         const cell = ((lane - 0.6) * laneWeight + (blotch - 0.5) * blotchWeight) * contrast * mu;
-        k = limb * (1 + cell);
+        k = limb * (1 + cell) * zone.light * exposure;
         // Antialiased edge.
         k *= Math.min(1, (1 - d) * starPx);
       } else {

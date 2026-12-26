@@ -2,7 +2,12 @@ import { describe, expect, it } from 'vitest';
 import { Quaternion, Vector3 } from 'three';
 import { formatDec, formatRa, isBrightStar, isNearbyStar, starDirectionEqj } from '../src/astro/stars';
 import { StarsCatalogSchema } from '../src/data/schemas';
-import { blackbodyRgb, temperatureFromSpectralType } from '../src/render/starImage';
+import {
+  blackbodyRgb,
+  starSurface,
+  temperatureFromSpectralType,
+  visibleBrightness,
+} from '../src/render/starImage';
 import starsJson from '../catalog/stars.json';
 
 describe('stars', () => {
@@ -62,6 +67,47 @@ describe('star illustration', () => {
     const [r2, , b2] = blackbodyRgb(25_000);
     expect(b2).toBe(1);
     expect(r2).toBeLessThan(0.75);
+  });
+
+  it('draws a fast spinner flattened along its spin axis, foreshortened by its tilt', () => {
+    const shape = { kind: 'rotation', equatorSun: 4, polarSun: 3, source: 'https://example.org/' } as const;
+    const upright = starSurface({ ...shape, inclinationDeg: 90 }, 1);
+    expect(upright(1, 0).edge).toBeCloseTo(1, 9);
+    expect(upright(0, 0.75).edge).toBeCloseTo(1, 9);
+    expect(upright(0, 0.7499).poleward).toBeCloseTo(1, 2);
+    expect(upright(0.5, 0).poleward).toBeCloseTo(0, 9);
+    // Pole-on: a round disc, its pole in the middle.
+    const poleOn = starSurface({ ...shape, inclinationDeg: 0 }, 1);
+    expect(poleOn(0, 1).edge).toBeCloseTo(1, 9);
+    expect(poleOn(0, 0)).toEqual({ edge: 0, mu: 1, poleward: 1 });
+    // Position angle 90°: the axis points east, to the left of the picture.
+    const east = starSurface({ ...shape, inclinationDeg: 90, positionAngleDeg: 90 }, 1);
+    expect(east(-0.75, 0).edge).toBeCloseTo(1, 9);
+    expect(east(0, 1).edge).toBeCloseTo(1, 9);
+    // The visible pole is on the side the angle gives, whatever the tilt.
+    const tilted = starSurface({ ...shape, inclinationDeg: 60 }, 1);
+    expect(tilted(0, 0.5).poleward).toBeGreaterThan(tilted(0, -0.5).poleward);
+    expect(visibleBrightness(12_000, 16_000)).toBeLessThan(1);
+    expect(visibleBrightness(16_000, 16_000)).toBeCloseTo(1, 12);
+  });
+
+  it('gives a supergiant bumps of the measured size, the same at each opening', () => {
+    const shape = { kind: 'irregular', bumps: 0.06, source: 'https://example.org/' } as const;
+    const radii = Array.from({ length: 360 }, (_, i) => {
+      const a = (i * Math.PI) / 180;
+      return 1 / starSurface(shape, 12345)(Math.cos(a), Math.sin(a)).edge;
+    });
+    expect(Math.max(...radii.map((r) => Math.abs(r - 1)))).toBeCloseTo(0.06, 3);
+    expect(Math.max(...radii) - Math.min(...radii)).toBeGreaterThan(0.06);
+    expect(starSurface(undefined, 12345)(0.6, 0.8).edge).toBeCloseTo(1, 12);
+  });
+
+  it('measured shapes agree with the radius shown', () => {
+    for (const star of StarsCatalogSchema.parse(starsJson).stars) {
+      if (star.shape?.kind !== 'rotation' || star.radiusSun === undefined) continue;
+      expect(Math.abs(star.radiusSun / star.shape.equatorSun - 1), star.id).toBeLessThan(0.03);
+      expect(star.sources, star.id).toContain(star.shape.source);
+    }
   });
 
   it('falls back on the spectral class for the temperature', () => {

@@ -33,6 +33,28 @@ describe('catalog guard (maintenance PRs)', () => {
     expect(checkChanges([{ path: MISSIONS, base, head }], TODAY)).toEqual([]);
   });
 
+  it('wants the address of a page the agent could not read', () => {
+    const withNote = (note: string): string[] =>
+      checkChanges(
+        [
+          {
+            path: MISSIONS,
+            base,
+            head: edit((c) => {
+              const m = c.missions[0];
+              if (!m) return;
+              m['internalNote'] = note;
+              m['verified'] = TODAY;
+            }),
+          },
+        ],
+        TODAY,
+      );
+    expect(withNote('The December minutes page could not be fetched (503).').join()).toContain('https URL');
+    expect(withNote('https://example.org/minutes/ could not be fetched (503).')).toEqual([]);
+    expect(withNote('Re-checked: nothing new.')).toEqual([]);
+  });
+
   it('rejects files outside the curated set', () => {
     expect(checkChanges([{ path: 'src/app/main.ts', base: 'a', head: 'b' }], TODAY)[0]).toContain(
       'may not change',

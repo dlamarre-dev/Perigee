@@ -260,6 +260,15 @@ export const en = {
   'preview.body': 'Same map as in the 3D view, lit from one side; drag to turn it',
   'preview.bodyStill': 'Same map as in the 3D view, lit from one side',
   'preview.star': 'Illustration: the colour of its surface at {t} K (not a photograph)',
+  'preview.starShape.rotation':
+    'Shape and tilt from published measurements and models, turned as on the sky (north up).',
+  'preview.starShape.rotationUpright':
+    'Shape and tilt from published measurements and models; which way its axis points on the sky is not known.',
+  'preview.starShape.companion':
+    'Its long axis points towards its companion and turns with it; shown lengthwise.',
+  'preview.starShape.atmosphere': 'Outline as seen by large telescopes, approximate.',
+  'preview.starShape.irregular':
+    'The size of the bumps is measured in the gas just above the surface; their places are illustrative.',
   'preview.starWithSun':
     'Illustration: the colour of its surface at {t} K, with the Sun at the same scale (not a photograph)',
   'preview.starSunTiny':
@@ -489,6 +498,7 @@ export const en = {
   'ephem.modelledOrbit':
     'No public ephemeris: modelled on the orbit where it was released, place along it approximate',
   'ephem.attached': 'Not flying on its own yet: attached to the spacecraft that carried it',
+  'ephem.pending': 'Just added: its position arrives with the next data update',
   'ephem.none': 'No public ephemeris: listed only, not shown in 3D',
   'ephem.planned': 'Not launched yet',
 
@@ -605,6 +615,11 @@ export const en = {
   'star.distance': 'Distance',
   'star.distanceValue': '{ly} light-years',
   'star.radius': 'Radius',
+  'star.shape': 'Shape',
+  'star.shape.rotation': 'Flattened by its spin: {p}% wider at the equator than from pole to pole',
+  'star.shape.companion': 'Stretched by its close companion',
+  'star.shape.atmosphere': 'Slightly elongated',
+  'star.shape.irregular': 'Irregular and changing',
   'star.mass': 'Mass',
   'star.temperature': 'Surface temperature',
   'star.luminosity': 'Luminosity',

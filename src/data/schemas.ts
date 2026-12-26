@@ -197,7 +197,7 @@ export const SmallBodyEphemerisEntrySchema = DatasetEntrySchema.extend({
   stepMin: z.number().positive(),
   /** End of the Horizons orbit solution when it falls inside the requested window (ISO UTC). */
   coverageEnd: z.string().optional(),
-  /** Total-magnitude law m = M1 + 5 log Δ + 2.5 k1 log r, from Horizons' object data (when given). */
+  /** Total-magnitude law m = M1 + 5 log Δ + k1 log r, from Horizons' object data (when given). */
   m1: z.number().optional(),
   k1: z.number().optional(),
   /** Asteroid absolute magnitude H and slope G (H–G phase law), from Horizons' object data. */
@@ -507,6 +507,43 @@ export type MoonsCatalog = z.infer<typeof MoonsCatalogSchema>;
  * Well-known stars named on the sky of the solar-system view (catalog/stars.json): ICRS J2000 position,
  * V magnitude and spectral type from SIMBAD, physical values of the primary star for multiple systems.
  */
+/**
+ * Shape of a star that is not round (published measurements and models only, never guessed from its rotation speed), drawn by
+ * src/render/starImage.ts. Position angles: on the sky, from north through east.
+ */
+export const StarShapeSchema = z.discriminatedUnion('kind', [
+  /** Flattened by its fast spin; inclination 0: seen pole-on. The position angle is the visible pole's. */
+  z
+    .object({
+      kind: z.literal('rotation'),
+      equatorSun: z.number().positive(),
+      polarSun: z.number().positive(),
+      inclinationDeg: z.number().min(0).max(90),
+      /** Of the spin axis; drawn upright when unknown. */
+      positionAngleDeg: z.number().min(-360).max(360).optional(),
+      poleK: z.number().positive().optional(),
+      equatorK: z.number().positive().optional(),
+      source: z.url(),
+    })
+    .refine((s) => s.polarSun < s.equatorSun, { message: 'the poles must be nearer than the equator' }),
+  /** Uneven, changing outline of a red supergiant: broad bumps of ±`bumps` (fraction of the radius). */
+  z.object({
+    kind: z.literal('irregular'),
+    bumps: z.number().positive().max(0.2),
+    source: z.url(),
+  }),
+  /** Longer one way: pulled by a close companion, or seen so for a supergiant (`axisRatio`: short over long). */
+  z.object({
+    kind: z.literal('elongated'),
+    cause: z.enum(['companion', 'atmosphere']),
+    axisRatio: z.number().min(0.5).lt(1),
+    /** Of the long axis; none when it turns with the companion's orbit. */
+    positionAngleDeg: z.number().min(-360).max(360).optional(),
+    source: z.url(),
+  }),
+]);
+export type StarShape = z.infer<typeof StarShapeSchema>;
+
 export const StarSchema = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
   name: localized,
@@ -523,6 +560,7 @@ export const StarSchema = z.object({
   massSun: z.number().positive().optional(),
   temperatureK: z.number().positive().optional(),
   luminositySun: z.number().positive().optional(),
+  shape: StarShapeSchema.optional(),
   notes: localized,
   internalNote,
   verified: isoDate,
