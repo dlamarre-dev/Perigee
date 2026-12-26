@@ -978,10 +978,10 @@ the audit flags:
   orbit (Earth–Moon resonant orbits, 2025).
   ICUBE-Q: presumed lost. **Chang'e-7 did not launch**: August 2026 window lost to Typhoon Narra, postponed to
   2027. Artemis II flew 1–10 April 2026 (ended).
-- Mars (verified 2026-12-19, details in `catalog/missions.json`): Mars Odyssey (−53, **mission ended 2026-12-07**: a second reaction
+- Mars (verified 2026-12-26, details in `catalog/missions.json`): Mars Odyssey (−53, **mission ended 2026-12-07**: a second reaction
   wheel failed in November, the thrusters emptied the hydrazine; silent in orbit, Horizons predicts it to 2027-02-23), Mars Express (−41, funding confirmed only through 2026-12-31 in ESA's June 2026
   extension round; a 2027–2029 extension, proposed in a July 2026 conference abstract, had not been formally
-  confirmed by the Science Programme Committee as of 2026-12-19), MRO (−74), ExoMars TGO (−143, marked its 10th anniversary
+  confirmed by the Science Programme Committee as of 2026-12-19), MRO (−74, now NASA's only active Mars orbiter after Odyssey's retirement), ExoMars TGO (−143, marked its 10th anniversary
   at Mars on 2026-10-19: no confirmed methane despite earlier reports from other missions, a first detection of
   hydrogen chloride, over 10% of the surface imaged in colour for Rosalind Franklin landing-site studies),
   Hope/EMM (−62, extended to 2028), Tianwen-1 orbiter (no public ephemeris). MAVEN (−202): lost 2025-12-06,
@@ -991,20 +991,22 @@ the audit flags:
   Mars arrival 2027 (NORAD 101109, Horizons ID −239); initial critical operations phase completed 2026-10-21,
   spacecraft in good health. Phobos (401) and Deimos (402) come from Horizons like the
   probes.
-- Interplanetary (verified 2026-12-19, details in `catalog/missions.json`, heliocentric Horizons IDs): Voyager 1
+- Interplanetary (verified 2026-12-26, details in `catalog/missions.json`, heliocentric Horizons IDs): Voyager 1
   (−31, LECP off April 2026; "Big Bang" power reconfiguration completed September 2026; a brief DSN signal loss
   2026-10-18/19, thruster-branch fault-protection safing, resolved 2026-10-20, cause still under investigation;
   reaches one light-day from Earth 2026-11-18) and 2 (−32), New Horizons (−98), Juno (−61, still operating as of
   perijove PJ90 2026-12-16 per a 2026 EPSC abstract, end date unconfirmed), Parker (−96, 6 h
-  step), Solar Orbiter (−144), BepiColombo (in Mercury orbit since 2026-11-21;
+  step, 30th perihelion 2026-12-01, healthy beacon 2026-12-05), Solar Orbiter (−144, Venus gravity-assist flyby scheduled 2026-12-24 to raise inclination to
+  24° and begin the high-latitude mission — outcome not yet confirmed by ESA as of 2026-12-26, re-check), BepiColombo (in Mercury orbit since 2026-11-21;
   separated 2026-12-09 22:47 UTC into MPO, −121, being lowered to 480 × 1,500 km by March 2027, and Mio (JAXA), no
   Horizons entry, 590 × 11,640 km; MPO's MOSIF sunshield, to be ejected 2026-12-16, is still attached per ESA
   (12-18) — re-check; science from April 2027), JUICE (−28, Earth flyby
   2026-09-28), Europa Clipper (−159, completed its Earth gravity assist 2026-12-03), Psyche (−255, solar-electric thrusting resumed October 2026), Lucy (−49,
   entered the Jupiter Trojan asteroid swarm region 2026-10-28), OSIRIS-APEX (−64), Hera (−91, arrived at
   Didymos-Dimorphos November 2026, flying safety-first ~25–30 km "rectangular" orbits in an early
-  characterisation phase, first images show DART's impact crater on Dimorphos; CubeSats Milani and Juventas not
-  yet deployed as of late November 2026), Hayabusa2 (−37), Aditya-L1 (−156, guest-observer AO cycles ongoing), SOHO (−21), JWST (−170, Cycle 5 wrapping up, Cycle 6 to be discussed at the AAS meeting Jan 2027), Gaia (−139479, retired 2025), Euclid (−680, released the first stage of Data Release 1, DR1-Foundation, on 2026-11-12), IMAP
+  characterisation phase, first images show DART's impact crater on Dimorphos; moving to a ~20 km detailed
+  characterisation phase in December 2026, CubeSats Milani and Juventas expected to separate around January 2027
+  per CNES), Hayabusa2 (−37), Aditya-L1 (−156, guest-observer AO cycles ongoing), SOHO (−21), JWST (−170, Cycle 5 wrapping up, Cycle 6 to be discussed at the AAS meeting Jan 2027), Gaia (−139479, retired 2025), Euclid (−680, released the first stage of Data Release 1, DR1-Foundation, on 2026-11-12), IMAP
   (−43, reported new heliosphere-boundary structures — a “filament”, a tail-region structure and a narrower-than-expected IBEX “ribbon” — at AGU 2026-12-07/08, all 10 instruments fully commissioned), Carruthers (−171), STEREO-A (−234). No public ephemeris: Tianwen-2 (at Kamoʻoalewa since June 2026),
   SOLAR-1 (operational since 2026-06-10 per NOAA), Nancy Grace Roman Space Telescope (NORAD 100532, launched
   2026-08-30, cruising to Sun–Earth L2, final orbit insertion expected ≈100 days after launch (around

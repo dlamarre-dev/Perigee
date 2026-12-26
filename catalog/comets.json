@@ -534,6 +534,58 @@
         "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=P%2F2026%20R2",
         "https://minorplanetcenter.net/db_search/show_object?object_id=P/2026+R2"
       ]
+    },
+    {
+      "id": "bok-2026-az17",
+      "designation": "C/2026 AZ17 (Bok)",
+      "name": {
+        "en": "Comet Bok (C/2026 AZ17)",
+        "fr": "Comète Bok (C/2026 AZ17)"
+      },
+      "horizonsId": "DES=C/2026 AZ17;CAP;NOFRAG",
+      "sampling": {
+        "stepMin": 1440,
+        "pastDays": 60,
+        "futureDays": 365
+      },
+      "kind": "long-period",
+      "discovered": "2026-01-13",
+      "notes": {
+        "en": "Discovered on 2026-01-13 by the Kitt Peak–Bok survey at Kitt Peak National Observatory in Arizona. It passed perihelion on 2026-11-23, 2.47 au from the Sun (outside Mars's orbit), on a long, eccentric path; it is intrinsically bright for a comet that stays this far from the Sun, which makes it a good target for telescope observers during its 2026–2027 apparition.",
+        "fr": "Découverte le 2026-01-13 par le relevé Kitt Peak–Bok à l’observatoire national de Kitt Peak, en Arizona. Elle a franchi son périhélie le 2026-11-23, à 2,47 ua du Soleil (au-delà de l’orbite de Mars), sur une trajectoire longue et très excentrique ; elle est intrinsèquement brillante pour une comète qui reste aussi loin du Soleil, ce qui en fait une bonne cible pour les observateurs amateurs durant son apparition de 2026-2027."
+      },
+      "verified": "2026-12-26",
+      "sources": [
+        "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=C%2F2026%20AZ17",
+        "https://people.ast.cam.ac.uk/~jds/coms26.htm"
+      ]
+    },
+    {
+      "id": "sun-gao-2026-w1",
+      "designation": "C/2026 W1 (Sun-Gao)",
+      "name": {
+        "en": "Comet Sun-Gao (C/2026 W1)",
+        "fr": "Comète Sun-Gao (C/2026 W1)"
+      },
+      "horizonsId": "DES=C/2026 W1;CAP;NOFRAG",
+      "sampling": {
+        "stepMin": 1440,
+        "pastDays": 60,
+        "futureDays": 365
+      },
+      "kind": "long-period",
+      "discovered": "2026-11-19",
+      "notes": {
+        "en": "Discovered on 2026-11-19 by Guoyou Sun in images taken by Xing Gao's automated telescope at Xingming Observatory, China. It passed perihelion on 2026-12-08, 0.67 au from the Sun. Orbit computers have noticed that its path closely resembles the one reconstructed for a comet seen in 1739, raising the possibility that the two sightings, nearly three centuries apart, are the same body or fragments of it; the match is not perfect, which could mean the comet broke apart at some point.",
+        "fr": "Découverte le 2026-11-19 par Guoyou Sun dans des images prises par le télescope automatisé de Xing Gao à l’observatoire de Xingming, en Chine. Elle a franchi son périhélie le 2026-12-08, à 0,67 ua du Soleil. Des calculateurs d’orbites ont remarqué que sa trajectoire ressemble beaucoup à celle reconstituée pour une comète observée en 1739, ce qui laisse penser que ces deux apparitions, séparées de près de trois siècles, pourraient être le même corps ou des fragments de celui-ci ; la correspondance n’est pas parfaite, ce qui pourrait signifier que la comète s’est fragmentée à un moment donné."
+      },
+      "verified": "2026-12-26",
+      "internalNote": "Added for its proposed link to C/1739 K1 and possible fragmentation, not for raw brightness (M1 16.7, dim). Main source (Watchers.news) blocked automated fetches (HTTP 403) but its content was corroborated by two independent search extractions; corroborated discovery details against the BAA comet list.",
+      "sources": [
+        "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=C%2F2026%20W1",
+        "https://people.ast.cam.ac.uk/~jds/coms26.htm",
+        "https://watchers.news/epicenter/c-2026-w1-closely-matches-a-comet-seen-in-1739-but-fragmentation-complicates-the-link/"
+      ]
     }
   ]
 }
