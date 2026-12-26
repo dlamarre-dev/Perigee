@@ -3039,11 +3039,11 @@
       "website": {
         "url": "https://science.nasa.gov/mission/stereo/"
       },
-      "internalNote": "Re-checked 2026-12-26: the December weekly-minutes page could not be fetched (503); the latest readable minutes (Aug/Sep 2026) reported nominal no-gyro operations. No sign of a problem found.",
+      "internalNote": "Weekly operations minutes: https://stereo-ssc.nascom.nasa.gov/minutes/ (one weekly_YYYYMMDD.txt per meeting; the server sometimes answers 503, try again later). Read 2026-12-26: the minutes of 2026-12-15 say Ahead is operating nominally; PLASTIC operational with a moderately higher than normal background rate.",
       "verified": "2026-12-26",
       "sources": [
         "https://science.nasa.gov/mission/stereo/",
-        "https://stereo-ssc.nascom.nasa.gov/minutes/weekly_20261027.txt",
+        "https://stereo-ssc.nascom.nasa.gov/minutes/weekly_20261215.txt",
         "https://ssd.jpl.nasa.gov/api/horizons_lookup.api?sstr=STEREO-A"
       ]
     },

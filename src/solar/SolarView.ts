@@ -2840,6 +2840,16 @@ class SolarView implements View {
       [t('star.magnitude'), i18n.format('star.magnitudeValue', { mag: i18n.number(star.magnitude, 2) })],
       [t('star.distance'), i18n.format('star.distanceValue', { ly })],
       [t('star.radius'), timesSun(star.radiusSun)],
+      [
+        t('star.shape'),
+        star.shape?.kind === 'rotation'
+          ? i18n.format('star.shape.rotation', {
+              p: i18n.number(100 * (star.shape.equatorSun / star.shape.polarSun - 1)),
+            })
+          : star.shape?.kind === 'elongated'
+            ? t(`star.shape.${star.shape.cause}`)
+            : star.shape && t('star.shape.irregular'),
+      ],
       [t('star.mass'), timesSun(star.massSun)],
       [
         t('star.temperature'),
@@ -2864,6 +2874,7 @@ class SolarView implements View {
           id: star.id,
           temperatureK: star.temperatureK ?? temperatureFromSpectralType(star.spectralType) ?? 5800,
           radiusSun: star.radiusSun,
+          shape: star.shape,
           openMap: () => this.openStarMap(star),
         },
       },
@@ -3134,6 +3145,12 @@ class SolarView implements View {
     };
   }
 
+  /** A comet or asteroid of this build that the published data do not hold yet (added since the last Horizons run). */
+  private awaitsData(kind: SmallBodyKind, id: string): boolean {
+    if (!this.manifest) return false;
+    return !(kind === 'comet' ? this.manifest.comets : this.manifest.asteroids)[id];
+  }
+
   private cometDetail(comet: Comet): DetailContent {
     const { i18n } = this.host;
     const t = (k: MessageKey): string => i18n.t(k);
@@ -3194,7 +3211,8 @@ class SolarView implements View {
         `${i18n.dateTime(tdbJdToDate(c.entry.startTdbJd))} → ${i18n.dateTime(tdbJdToDate(c.entry.endTdbJd))}`,
       ]);
     let badge: { text: string; state: BadgeState };
-    if (!sample || sample.kind === 'none') badge = { text: t('ephem.none'), state: 'invalid' };
+    if (this.awaitsData('comet', comet.id)) badge = { text: t('ephem.pending'), state: 'stale' };
+    else if (!sample || sample.kind === 'none') badge = { text: t('ephem.none'), state: 'invalid' };
     else if (sample.kind === 'interpolated') badge = { text: t('ephem.interpolated'), state: 'fresh' };
     else if (sample.kind === 'extrapolated')
       badge = {
@@ -3282,7 +3300,8 @@ class SolarView implements View {
         `${i18n.dateTime(tdbJdToDate(c.entry.startTdbJd))} → ${i18n.dateTime(tdbJdToDate(c.entry.endTdbJd))}`,
       ]);
     let badge: { text: string; state: BadgeState };
-    if (!sample || sample.kind === 'none') badge = { text: t('ephem.none'), state: 'invalid' };
+    if (this.awaitsData('asteroid', a.id)) badge = { text: t('ephem.pending'), state: 'stale' };
+    else if (!sample || sample.kind === 'none') badge = { text: t('ephem.none'), state: 'invalid' };
     else if (sample.kind === 'interpolated') badge = { text: t('ephem.interpolated'), state: 'fresh' };
     else if (sample.kind === 'extrapolated')
       badge = {

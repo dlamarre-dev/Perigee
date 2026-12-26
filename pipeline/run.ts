@@ -5,6 +5,7 @@
  *   tsx pipeline/run.ts satcat  [--data-dir <dir>]   # SATCAT + group membership (daily in CI)
  *   tsx pipeline/run.ts horizons [--data-dir <dir>]  # JPL Horizons vectors for catalog/missions.json (daily)
  *   tsx pipeline/run.ts horizons --bootstrap-past     # once: also the 30 days before each window (archive)
+ *   tsx pipeline/run.ts horizons --missing            # only the bodies without published vectors (new entries)
  *   tsx pipeline/run.ts rovers  [--data-dir <dir>]   # Mars rover positions from NASA MMGIS feeds (daily)
  *   tsx pipeline/run.ts sun     [--data-dir <dir>]   # NOAA SWPC solar active regions (daily)
  *   tsx pipeline/run.ts audit   [--data-dir <dir>]   # weekly maintenance audit → audit.json + audit.md
@@ -18,7 +19,7 @@ import { dirname, join, resolve } from 'node:path';
 import { gunzipSync, gzipSync } from 'node:zlib';
 import { z } from 'zod';
 import { LATEST_LEAP_SECOND } from '../src/astro/leapSeconds';
-import { slowBodyDue } from './refresh';
+import { missingEphemerides, slowBodyDue } from './refresh';
 import {
   LandingSitesSchema,
   RoverTraversesSchema,
@@ -326,18 +327,46 @@ async function runSatcat(dataDir: string, guard: LocalFetchGuard): Promise<void>
  * previous file). Moons are an enhancement with a fallback: their first failure stops the remaining moon requests
  * and only warns; the moons gathered are published, the others keep their previous file (the audit flags them).
  */
-async function runHorizons(dataDir: string, bootstrapPast = false): Promise<void> {
+async function runHorizons(
+  dataDir: string,
+  { bootstrapPast = false, onlyMissing = false } = {},
+): Promise<void> {
   const catalog = MissionsCatalogSchema.parse(
     JSON.parse(await readFile(resolve('catalog/missions.json'), 'utf8')),
   );
+  const moons = MoonsCatalogSchema.parse(JSON.parse(await readFile(resolve('catalog/moons.json'), 'utf8')));
+  const comets = CometsCatalogSchema.parse(
+    JSON.parse(await readFile(resolve('catalog/comets.json'), 'utf8')),
+  );
+  const asteroids = AsteroidsCatalogSchema.parse(
+    JSON.parse(await readFile(resolve('catalog/asteroids.json'), 'utf8')),
+  );
   const now = new Date();
   const previous = await readManifest(dataDir);
+  const missing = missingEphemerides(previous, {
+    missions: catalog.missions,
+    moons: moons.moons,
+    comets: comets.comets,
+    asteroids: asteroids.asteroids,
+  });
+  if (onlyMissing) {
+    console.log(`Without vectors: ${[...missing].join(', ') || 'none'}`);
+    if (missing.size === 0) return;
+  }
+  /** Whether this run leaves a body out (`--missing`: everything already published). */
+  const skipped = (key: string): boolean => onlyMissing && !missing.has(key);
   const out: EphemerisToWrite[] = [];
   for (const mission of catalog.missions) {
     if (mission.ephemeris !== 'horizons' || !mission.horizonsId || !mission.sampling) continue;
+    if (skipped(`ephemerides:${mission.id}`)) continue;
     // Dwarf planets (natural objects around the Sun) are refreshed weekly, like the asteroids; the spacecraft daily.
     const slow = mission.objectType === 'natural' && mission.centralBody === 'sun';
-    if (slow && !slowBodyDue(previous.ephemerides[mission.id], now)) continue;
+    if (
+      slow &&
+      !missing.has(`ephemerides:${mission.id}`) &&
+      !slowBodyDue(previous.ephemerides[mission.id], now)
+    )
+      continue;
     let vectors: Awaited<ReturnType<typeof fetchMissionVectors>>;
     try {
       vectors = await fetchMissionVectors(mission, now);
@@ -385,7 +414,7 @@ async function runHorizons(dataDir: string, bootstrapPast = false): Promise<void
   const orbiterOut: MoonEphemerisToWrite[] = [];
   for (const mission of catalog.missions) {
     const orbit = mission.planetOrbit;
-    if (!orbit?.sampling || !mission.horizonsId) continue;
+    if (!orbit?.sampling || !mission.horizonsId || skipped(`orbiters:${mission.id}`)) continue;
     const center = PLANET_CENTERS[orbit.planet];
     try {
       const { data, url } = await fetchMissionVectors({ ...mission, sampling: orbit.sampling, center }, now);
@@ -407,10 +436,9 @@ async function runHorizons(dataDir: string, bootstrapPast = false): Promise<void
   }
   await publishMoonEphemerides(dataDir, orbiterOut, 'orbiters');
 
-  const moons = MoonsCatalogSchema.parse(JSON.parse(await readFile(resolve('catalog/moons.json'), 'utf8')));
   const moonOut: MoonEphemerisToWrite[] = [];
   for (const moon of moons.moons) {
-    if (moon.model !== 'mean-elements') continue;
+    if (moon.model !== 'mean-elements' || skipped(`moons:${moon.id}`)) continue;
     try {
       const { data, url, center, stepMin } = await fetchMoonVectors(moon, now);
       moonOut.push({
@@ -434,14 +462,10 @@ async function runHorizons(dataDir: string, bootstrapPast = false): Promise<void
   // Comets and asteroids (catalog/comets.json, catalog/asteroids.json): like the missions, with the coverage
   // clamping and Horizons' object data; enhancements like the moons, so a failure only warns (a network or HTTP
   // error stops the remaining small-body requests). Asteroids barely change from day to day: refreshed weekly.
-  const comets = CometsCatalogSchema.parse(
-    JSON.parse(await readFile(resolve('catalog/comets.json'), 'utf8')),
-  );
-  const asteroids = AsteroidsCatalogSchema.parse(
-    JSON.parse(await readFile(resolve('catalog/asteroids.json'), 'utf8')),
-  );
-  const due = (kind: 'comets' | 'asteroids', id: string): boolean =>
-    kind === 'comets' || slowBodyDue(previous[kind][id], now);
+  const due = (kind: 'comets' | 'asteroids', id: string): boolean => {
+    if (missing.has(`${kind}:${id}`)) return true;
+    return !onlyMissing && (kind === 'comets' || slowBodyDue(previous[kind][id], now));
+  };
   const bodies = [
     ...comets.comets.map((b) => ({ kind: 'comets' as const, body: b })),
     ...asteroids.asteroids.map((b) => ({ kind: 'asteroids' as const, body: b })),
@@ -730,7 +754,10 @@ async function main(): Promise<void> {
       await updateStats(dataDir);
       break;
     case 'horizons':
-      await runHorizons(dataDir, rest.includes('--bootstrap-past'));
+      await runHorizons(dataDir, {
+        bootstrapPast: rest.includes('--bootstrap-past'),
+        onlyMissing: rest.includes('--missing'),
+      });
       break;
     case 'rovers':
       await runRovers(dataDir);

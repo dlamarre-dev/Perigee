@@ -551,8 +551,8 @@
       "kind": "long-period",
       "discovered": "2026-01-13",
       "notes": {
-        "en": "Discovered on 2026-01-13 by the Kitt Peak–Bok survey at Kitt Peak National Observatory in Arizona. It passed perihelion on 2026-11-23, 2.47 au from the Sun (outside Mars's orbit), on a long, eccentric path; it is intrinsically bright for a comet that stays this far from the Sun, which makes it a good target for telescope observers during its 2026–2027 apparition.",
-        "fr": "Découverte le 2026-01-13 par le relevé Kitt Peak–Bok à l’observatoire national de Kitt Peak, en Arizona. Elle a franchi son périhélie le 2026-11-23, à 2,47 ua du Soleil (au-delà de l’orbite de Mars), sur une trajectoire longue et très excentrique ; elle est intrinsèquement brillante pour une comète qui reste aussi loin du Soleil, ce qui en fait une bonne cible pour les observateurs amateurs durant son apparition de 2026-2027."
+        "en": "Discovered on 2026-01-13 by the Kitt Peak–Bok survey at Kitt Peak National Observatory in Arizona. It passed perihelion on 2026-11-23, 2.47 au from the Sun (outside Mars's orbit), on a long, eccentric path that brings it back only after centuries. It stayed far from the Sun and faint: at magnitude 22 when it was found, it is out of reach of small telescopes.",
+        "fr": "Découverte le 2026-01-13 par le relevé Kitt Peak–Bok à l’observatoire national de Kitt Peak, en Arizona. Elle a franchi son périhélie le 2026-11-23, à 2,47 ua du Soleil (au-delà de l’orbite de Mars), sur une trajectoire longue et très excentrique qui ne la ramène qu’après des siècles. Elle est restée loin du Soleil et peu lumineuse : de magnitude 22 à sa découverte, elle est hors de portée des petits télescopes."
       },
       "verified": "2026-12-26",
       "sources": [

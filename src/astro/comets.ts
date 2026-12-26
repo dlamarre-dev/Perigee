@@ -131,11 +131,12 @@ export function perihelionPassages(state: StateVector, muKm3S2: number, tTdbJd: 
 }
 
 /**
- * Total visual magnitude from the usual comet law m = M1 + 5 log Δ + 2.5 K1 log r (Δ from the Earth, r from the
- * Sun, both in au). An estimate: comets often depart from it by magnitudes.
+ * Total visual magnitude from Horizons' law m = M1 + 5 log Δ + k1 log r (Δ from the Earth, r from the Sun, both in
+ * au; Horizons' k1 already holds the factor 2.5 other sources write apart). An estimate: comets often depart from it
+ * by magnitudes.
  */
 export function cometMagnitude(m1: number, k1: number, rAu: number, deltaAu: number): number {
-  return m1 + 5 * Math.log10(deltaAu) + 2.5 * k1 * Math.log10(rAu);
+  return m1 + 5 * Math.log10(deltaAu) + k1 * Math.log10(rAu);
 }
 
 /**

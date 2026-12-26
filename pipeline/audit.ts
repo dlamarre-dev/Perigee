@@ -461,7 +461,7 @@ export function checkAsteroidEphemerides(
 
 /** JPL SBDB query of every comet's perihelion and absolute magnitude (one request per audit; no positions). */
 export const SBDB_COMETS_URL =
-  'https://ssd-api.jpl.nasa.gov/sbdb_query.api?fields=full_name,pdes,prefix,q,e,tp,M1&sb-kind=c';
+  'https://ssd-api.jpl.nasa.gov/sbdb_query.api?fields=full_name,pdes,prefix,q,e,tp,M1,K1&sb-kind=c';
 /**
  * Candidates: perihelion within this many days of the audit, and close to the Sun (q < 1.5 au), or intrinsically
  * bright (M1 < 10) and not too far (q < 2.5 au): distant comets stay faint from the Earth whatever their M1.
@@ -471,8 +471,12 @@ export const COMET_CANDIDATE_MAX_Q_AU = 1.5;
 export const COMET_CANDIDATE_MAX_M1 = 10;
 export const COMET_CANDIDATE_BRIGHT_MAX_Q_AU = 2.5;
 
-/** Rough brightness at perihelion for sorting only (M1 + 10 log q, i.e. K1 = 4, distance to the Earth ignored). */
-const perihelionBrightness = (c: SbdbComet): number => (c.m1 ?? 20) + 10 * Math.log10(c.qAu);
+/**
+ * Rough magnitude at perihelion, as from 1 au away (M1 + K1 log q, K1 as Horizons gives it, 10 when unknown). M1 alone
+ * misleads: a comet of M1 9.4 that stays 2.5 au from the Sun was added as a bright one while it was at magnitude 18.
+ */
+export const perihelionMagnitude = (c: Pick<SbdbComet, 'm1' | 'k1' | 'qAu'>): number =>
+  (c.m1 ?? 20) + (c.k1 ?? 10) * Math.log10(c.qAu);
 export const MAX_COMET_CANDIDATES = 10;
 
 export interface SbdbComet {
@@ -483,6 +487,8 @@ export interface SbdbComet {
   readonly e: number;
   readonly tpTdbJd: number;
   readonly m1?: number;
+  /** Slope of the total-magnitude law (m = M1 + 5 log Δ + K1 log r). */
+  readonly k1?: number;
 }
 
 const SbdbQuerySchema = z.object({
@@ -490,7 +496,7 @@ const SbdbQuerySchema = z.object({
   data: z.array(z.array(z.string().nullable())),
 });
 
-/** sbdb_query.api JSON (fields full_name, pdes, prefix, q, e, tp, M1) → comets with usable elements. */
+/** sbdb_query.api JSON (fields full_name, pdes, prefix, q, e, tp, M1, K1) → comets with usable elements. */
 export function parseSbdbComets(json: unknown): SbdbComet[] {
   const { fields, data } = SbdbQuerySchema.parse(json);
   const col = (name: string): number => {
@@ -505,6 +511,7 @@ export function parseSbdbComets(json: unknown): SbdbComet[] {
   const e = col('e');
   const tp = col('tp');
   const m1 = col('M1');
+  const k1 = fields.indexOf('K1');
   const out: SbdbComet[] = [];
   for (const row of data) {
     const d = row[pdes] ?? '';
@@ -513,6 +520,7 @@ export function parseSbdbComets(json: unknown): SbdbComet[] {
     const tpJd = Number(row[tp]);
     if (!d || !Number.isFinite(qAu) || !Number.isFinite(ecc) || !Number.isFinite(tpJd)) continue;
     const mag = Number(row[m1] ?? NaN);
+    const slope = Number((k1 < 0 ? undefined : row[k1]) ?? NaN);
     out.push({
       fullName: (row[name] ?? d).trim(),
       // Numbered periodic comets are designated "1P"; the others take their prefix: "C/2023 A3".
@@ -521,6 +529,7 @@ export function parseSbdbComets(json: unknown): SbdbComet[] {
       e: ecc,
       tpTdbJd: tpJd,
       ...(Number.isFinite(mag) ? { m1: mag } : {}),
+      ...(Number.isFinite(slope) ? { k1: slope } : {}),
     });
   }
   return out;
@@ -543,12 +552,12 @@ export function checkCometCandidates(
         (c.qAu < COMET_CANDIDATE_MAX_Q_AU ||
           (c.m1 !== undefined && c.m1 < COMET_CANDIDATE_MAX_M1 && c.qAu < COMET_CANDIDATE_BRIGHT_MAX_Q_AU)),
     )
-    .sort((a, b) => perihelionBrightness(a) - perihelionBrightness(b))
+    .sort((a, b) => perihelionMagnitude(a) - perihelionMagnitude(b))
     .slice(0, MAX_COMET_CANDIDATES);
   return candidates.map((c) => ({
     kind: 'comet-candidate',
     key: c.designation,
-    summary: `${c.fullName}: perihelion ${new Date((c.tpTdbJd - 2440587.5) * DAY_MS).toISOString().slice(0, 10)}, q ${c.qAu.toFixed(2)} au, M1 ${c.m1 ?? '?'}: add to catalog/comets.json if it is a good target (bright, or newsworthy)`,
+    summary: `${c.fullName}: perihelion ${new Date((c.tpTdbJd - 2440587.5) * DAY_MS).toISOString().slice(0, 10)}, q ${c.qAu.toFixed(2)} au, M1 ${c.m1 ?? '?'}, about magnitude ${c.m1 === undefined ? '?' : perihelionMagnitude(c).toFixed(1)} at perihelion seen from 1 au: add to catalog/comets.json if it is a good target (bright, or newsworthy)`,
     details: {
       designation: c.designation,
       horizonsId: `DES=${c.designation};CAP;NOFRAG`,
@@ -556,6 +565,8 @@ export function checkCometCandidates(
       e: c.e,
       tpTdbJd: c.tpTdbJd,
       m1: c.m1 ?? null,
+      k1: c.k1 ?? null,
+      perihelionMagnitude: c.m1 === undefined ? null : Number(perihelionMagnitude(c).toFixed(1)),
     },
   }));
 }

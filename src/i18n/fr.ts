@@ -272,6 +272,15 @@ export const fr: Messages = {
   'preview.body': 'Même carte que dans la vue 3D, éclairée de côté ; glisser pour la tourner',
   'preview.bodyStill': 'Même carte que dans la vue 3D, éclairée de côté',
   'preview.star': 'Illustration : la couleur de sa surface à {t} K (pas une photographie)',
+  'preview.starShape.rotation':
+    'Forme et inclinaison d’après des mesures et modèles publiés, orientée comme dans le ciel (nord en haut).',
+  'preview.starShape.rotationUpright':
+    'Forme et inclinaison d’après des mesures et modèles publiés ; l’orientation de son axe dans le ciel n’est pas connue.',
+  'preview.starShape.companion':
+    'Son grand axe pointe vers sa compagne et tourne avec elle ; elle est montrée dans sa longueur.',
+  'preview.starShape.atmosphere': 'Contour vu par de grands télescopes, approximatif.',
+  'preview.starShape.irregular':
+    'La taille des bosses est mesurée dans le gaz juste au-dessus de la surface ; leur emplacement est illustratif.',
   'preview.starWithSun':
     'Illustration : la couleur de sa surface à {t} K, avec le Soleil à la même échelle (pas une photographie)',
   'preview.starSunTiny':
@@ -505,6 +514,7 @@ export const fr: Messages = {
   'ephem.modelledOrbit':
     'Aucune éphéméride publique : modélisée sur l’orbite où elle a été larguée, place le long de l’orbite approximative',
   'ephem.attached': 'Ne vole pas encore seule : attachée à l’engin qui la transportait',
+  'ephem.pending': 'Ajout récent : sa position arrivera à la prochaine mise à jour des données',
   'ephem.none': 'Aucune éphéméride publique : listée seulement, non affichée en 3D',
   'ephem.planned': 'Pas encore lancée',
 
@@ -621,6 +631,11 @@ export const fr: Messages = {
   'star.distance': 'Distance',
   'star.distanceValue': '{ly} années-lumière',
   'star.radius': 'Rayon',
+  'star.shape': 'Forme',
+  'star.shape.rotation': 'Aplatie par sa rotation : {p} % plus large à l’équateur que d’un pôle à l’autre',
+  'star.shape.companion': 'Étirée par sa proche compagne',
+  'star.shape.atmosphere': 'Légèrement allongée',
+  'star.shape.irregular': 'Irrégulière et changeante',
   'star.mass': 'Masse',
   'star.temperature': 'Température de surface',
   'star.luminosity': 'Luminosité',

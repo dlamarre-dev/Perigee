@@ -52,11 +52,15 @@ to do anything unless you explicitly ask for help.
      heliocentric vectors). Read the last `data-horizons` run logs; list it under "Needs a human".
    - `comet-candidate`: a comet near perihelion (within 120 days) that comes close to the Sun or is
      intrinsically bright, found in JPL SBDB, not in `catalog/comets.json`. Add it when it is a good target for
-     students: forecast or observed brighter than about magnitude 12, or newsworthy (a mission target, an
+     students: forecast or observed brighter than about magnitude 12 (an observed or forecast magnitude from a dated
+     source, or `details.perihelionMagnitude`; never M1, which is not a brightness in the sky), or newsworthy (a mission target, an
      outburst, an interstellar visitor). An entry needs the EN/FR name, `designation`, `horizonsId` exactly as in
      `details.horizonsId` (`DES=…;CAP;NOFRAG`), `sampling` (1440 min, −60/+365 days; 360 min when q < 0.5 au),
      `kind`, `discovered`, `notes` (EN/FR, for students: discovery, apparition dates, how bright), `verified`
      and `sources` (the SBDB lookup page first, then MPC or agency pages). Otherwise note why it was left out.
+     Its position and estimated magnitude come from Horizons: the workflow `data-horizons-new.yml` fetches them right
+     after the merge (also for new missions, moons and asteroids, and when a `horizonsId` changes). Nothing to do;
+     next week, `comet-ephemeris-stale` names the ones Horizons did not answer for.
      `unreachable`: SBDB did not answer; nothing to do.
    - `comet-ephemeris-stale`: comets whose Horizons vectors were not refreshed for days (their requests only
      warn). Read the last `data-horizons` run logs: an orbit solution renamed or a fragment split may need a
@@ -107,7 +111,18 @@ to do anything unless you explicitly ask for help.
      "Needs a human" (or "Nothing");
    - `gh pr merge --auto --squash <number>`. CI (`catalog-guard`, lint, tests, e2e) must pass before it
      merges.
-7. Report, every week, even when nothing changed: a comment on the open issue labelled
+7. Make every open point usable without a search. Each item under "Needs a human" or "worth a look", in the PR body
+   and in the report comment, gives:
+   - the entry (`stereo-a`, in `catalog/missions.json`) and its page on the site
+     (`https://perigee.info/?view=solar&sel=stereo-a`);
+   - the **full URL** of each page to open, clickable, the exact one that failed and not only the site's home page,
+     with the error (HTTP 503, 403, timeout) and the date and time of the try;
+   - what to look for there (the sentence, value or date expected) and what the catalogue says now;
+   - what to do with the answer (which field to change, or "nothing if nominal").
+     A page that failed once is tried again at the end of the run, and its parent index page too, before it is reported.
+     An `internalNote` about a page you could not read also gives its full URL (`catalog-guard` refuses it otherwise).
+     Never write only "the December minutes page returned 503".
+8. Report, every week, even when nothing changed: a comment on the open issue labelled
    `maintenance-report` (create it and pin it if it does not exist). The comment gives the date, the number of
    audit items, what was changed with the PR link, and what needs a human. Start the comment with
    `@dlamarre-dev` **only** when something needs a human, so e-mail alerts stay meaningful.
