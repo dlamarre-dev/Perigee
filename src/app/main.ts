@@ -450,7 +450,14 @@ function main(): void {
   updates.start();
   if (startParams.has('e2e')) {
     Object.assign(window, {
-      __perigeeShell: { checkUpdates: () => updates.check(), camera: () => controls.state },
+      __perigeeShell: {
+        checkUpdates: () => updates.check(),
+        camera: () => controls.state,
+        // The trailer drives the camera, the date and the resolution (tools/trailer).
+        controls,
+        clock,
+        renderer,
+      },
     });
   }
 

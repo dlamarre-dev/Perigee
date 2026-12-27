@@ -950,6 +950,7 @@ npm run ext:build      # builds the browser extension into extension/dist + its 
 npx tsx tools/screenshots/readme.ts docs/images   # README screenshots (dev server, data:pull, a GPU)
 npx tsx tools/screenshots/og.ts [topic,…]        # guide pages' view captures (dev server, data:pull, a GPU)
 npx tsx tools/screenshots/store.ts               # extension store images, EN/FR (dev server, data:pull, ext:build, a GPU)
+npx tsx tools/trailer/shoot.ts --out=<dir>       # video trailer, EN/FR, 4K and vertical (tools/trailer/README.md; videos never committed)
 ```
 
 ## 12. Required reference tests
