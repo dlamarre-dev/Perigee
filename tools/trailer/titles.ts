@@ -13,28 +13,28 @@ interface Caption {
   readonly at?: number;
   /** Portrait: above the phone, window or globe instead of the lower left. */
   readonly top?: boolean;
-  /** Landscape: lower right, clear of a panel on the left. */
-  readonly right?: boolean;
 }
 
 const CAPTIONS: readonly Caption[] = [
   {
-    scene: 'swarm',
-    at: 1.35,
+    scene: 'iss',
+    at: 4.2,
     text: { en: '17,000 active satellites', fr: '17 000 satellites actifs' },
   },
   {
     scene: 'speed',
     text: { en: 'From real time to ×10,000', fr: 'Du temps réel à ×10 000' },
   },
-  { scene: 'apollo', at: 0.9, text: same('Apollo 17'), sub: { en: 'The Moon', fr: 'La Lune' } },
-  { scene: 'rover', at: 0.9, text: same('Curiosity'), sub: same('Mars') },
+  { scene: 'apollo', at: 0.3, text: same('Apollo 17'), sub: { en: 'The Moon', fr: 'La Lune' } },
+  { scene: 'rover', at: 0.3, text: same('Curiosity'), sub: same('Mars') },
   { scene: 'saturn', text: { en: 'Saturn', fr: 'Saturne' } },
   { scene: 'jupiter', text: { en: 'Io and Jupiter', fr: 'Io et Jupiter' } },
+  { scene: 'mercury', text: same('BepiColombo'), sub: { en: 'Mercury', fr: 'Mercure' } },
   { scene: 'comet', text: { en: 'Comet Encke', fr: 'Comète Encke' } },
   { scene: 'asteroid', at: 0.1, text: { en: 'Asteroid Bennu', fr: 'Astéroïde Bennu' } },
+  { scene: 'stars', text: { en: 'The nearby stars', fr: 'Les étoiles voisines' } },
   { scene: 'extension', top: true, text: { en: 'Browser extension', fr: 'Extension de navigateur' } },
-  { scene: 'vr', top: true, right: true, text: { en: 'Virtual reality', fr: 'Réalité virtuelle' } },
+  { scene: 'vr', top: true, text: { en: 'Virtual reality', fr: 'Réalité virtuelle' } },
   { scene: 'mixed', top: true, text: { en: 'Mixed reality', fr: 'Réalité mixte' } },
 ];
 
@@ -64,7 +64,7 @@ export function titlesPage(lang: Lang, format: Format): string {
     const scene = SCENES.find((s) => s.id === c.scene);
     const from = startOf(c.scene) + (c.at ?? 0.2);
     const to = startOf(c.scene) + (scene?.durationS ?? 0) - 0.02;
-    return `<div class="tag${c.top && tall ? ' top' : c.right && !tall ? ' right' : ''}" data-from="${from}" data-to="${to}"><b>${c.text[lang]}</b>${c.sub ? `<span>${c.sub[lang]}</span>` : ''}</div>`;
+    return `<div class="tag${c.top && tall ? ' top' : ''}" data-from="${from}" data-to="${to}"><b>${c.text[lang]}</b>${c.sub ? `<span>${c.sub[lang]}</span>` : ''}</div>`;
   }).join('');
   const free =
     lang === 'fr'
@@ -81,12 +81,11 @@ export function titlesPage(lang: Lang, format: Format): string {
   .tag { position: absolute; left: ${tall ? 24 : 72}px; bottom: ${tall ? 158 : 116}px; padding: ${tall ? '9px 18px 9px 16px' : '11px 26px 11px 22px'}; border-left: 4px solid #5ad7ff; background: linear-gradient(90deg, rgb(3 12 22 / 82%), rgb(3 12 22 / 58%)); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 13px), calc(100% - 13px) 100%, 0 100%); font-family: Rajdhani; white-space: nowrap; }
   .tag b { display: block; font-weight: 700; font-size: ${tall ? 29 : 42}px; line-height: 1.08; letter-spacing: 0.05em; text-transform: uppercase; }
   .tag span { display: block; margin-top: 2px; font-weight: 600; font-size: ${tall ? 17 : 22}px; letter-spacing: 0.16em; text-transform: uppercase; color: #8fe3ff; }
-  .tag.right { left: auto; right: 72px; }
   .tag.top { left: 50%; bottom: auto; top: 42px; translate: -50% 0; }
   .hero, .end { position: absolute; left: 0; right: 0; text-align: center; font-family: Rajdhani; }
   .hero { top: ${tall ? '15%' : '11%'}; }
-  .name { font-weight: 700; font-size: ${tall ? 60 : 118}px; line-height: 1; letter-spacing: ${tall ? '0.05em' : '0.1em'}; text-transform: uppercase; color: #fff; text-shadow: 0 0 34px rgb(90 215 255 / 75%), 0 2px 14px rgb(0 10 25 / 80%); }
-  .name i { font-style: normal; color: #7fdfff; }
+  .name { font-weight: 700; font-size: ${tall ? 60 : 118}px; line-height: 1; letter-spacing: ${tall ? '0.06em' : '0.16em'}; text-transform: uppercase; color: #5ad7ff; text-shadow: 0 0 30px rgb(90 215 255 / 45%), 0 2px 14px rgb(0 10 25 / 80%); }
+  .name i { font-style: normal; color: #d3f4ff; }
   .line { margin-top: ${tall ? 12 : 16}px; font-family: Rajdhani; font-weight: 600; font-size: ${tall ? 24 : 38}px; letter-spacing: 0.1em; text-shadow: 0 1px 12px rgb(0 10 25 / 95%); }
   .end { top: ${tall ? '23%' : '17%'}; }
   .end svg.logo { width: ${tall ? 112 : 128}px; height: ${tall ? 112 : 128}px; margin-bottom: 12px; }
@@ -95,14 +94,13 @@ export function titlesPage(lang: Lang, format: Format): string {
   .hub { display: inline-flex; align-items: center; gap: ${tall ? 14 : 18}px; margin-top: ${tall ? 66 : 54}px; text-align: left; }
   .hub svg { width: ${tall ? 54 : 66}px; height: ${tall ? 54 : 66}px; fill: #fff; }
   .hub b { display: block; font-weight: 700; font-size: ${tall ? 31 : 40}px; line-height: 1; letter-spacing: 0.08em; text-transform: uppercase; }
-  .hub span { display: block; margin-top: 5px; font-family: Saira; font-size: ${tall ? 16 : 21}px; color: #b9d9ea; }
   </style></head><body>
   <div class="fill" id="shade" style="background:rgb(1 5 12)"></div>
   <div class="hero" id="hero"><div class="name">Perigee<i>.info</i></div><div class="line">${lang === 'fr' ? 'L’espace en direct, en 3D' : 'Space, live, in 3D'}</div></div>
   ${items}
   <div class="end" id="end"><div data-in="0.35">${icon.replace('<svg', '<svg class="logo"')}</div><div class="name" data-in="0.5">Perigee<i>.info</i></div>
   <div class="free" data-in="1.1">${free.join('<em>·</em>')}</div>
-  <div class="hub" data-in="1.8"><svg viewBox="0 0 16 16"><path d="${GITHUB}"/></svg><div><b>Open source</b><span>github.com/dlamarre-dev/Perigee</span></div></div></div>
+  <div class="hub" data-in="1.8"><svg viewBox="0 0 16 16"><path d="${GITHUB}"/></svg><b>${lang === 'fr' ? 'Logiciel libre' : 'Open source'}</b></div></div>
   <div class="fill" id="black" style="background:#000"></div>
   <script>
   const clamp = (x) => Math.min(1, Math.max(0, x)), out = (x) => 1 - Math.pow(1 - clamp(x), 4);
@@ -114,7 +112,7 @@ export function titlesPage(lang: Lang, format: Format): string {
     const see = (el, o, shift) => { if (o > 0.002) any = true; show(el, o, shift); };
     // Never fully opaque: Chromium would drop the alpha channel of that PNG, and ffmpeg loses frames at the change.
     see($('black'), Math.min(0.98, Math.max(1 - t / 0.45, clamp((t - ${TOTAL_S - 0.7}) / 0.6))));
-    const hero = Math.min(out((t - 0.3) / 0.8), 1 - clamp((t - 2.75) / 0.25));
+    const hero = Math.min(out((t - 0.3) / 0.8), 1 - clamp((t - 2.5) / 0.3));
     see($('hero'), hero, 'scale(' + (1.05 - 0.05 * out((t - 0.3) / 1.6)) + ')');
     for (const el of document.querySelectorAll('.tag')) {
       const from = +el.dataset.from, to = +el.dataset.to, k = out((t - from) / 0.4);

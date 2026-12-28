@@ -8,12 +8,13 @@ import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { existsSync, mkdirSync, renameSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { chromium, type Browser, type CDPSession, type Frame } from '@playwright/test';
+import { type CDPSession, chromium, type Browser, type Frame } from '@playwright/test';
 import sharp from 'sharp';
 import { installDirector } from './director';
 import { CLIPS, FPS, metrics, SIZES } from './format';
 import {
   lerp,
+  perLang,
   SCENES,
   smooth,
   type Format,
@@ -29,13 +30,34 @@ const SITE = process.env['PERIGEE_SITE'] ?? 'http://localhost:5173/Perigee/';
 const arg = (name: string): string | undefined =>
   process.argv.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3);
 
-const CLEAN_CSS = '#app > *:not(#viewport), #viewport > *:not(canvas) { display: none !important; }';
+const CLEAN_CSS = '#app > *:not(#viewport, .label-layer) { display: none !important; }';
+const NO_LABELS_CSS = '#viewport > *:not(canvas), .label-layer { display: none !important; }';
+/** Portrait pixels are large: the app's markers would weigh too much. */
+const TALL_MARKERS = 0.5;
 
 type Props = Awaited<ReturnType<typeof fetchProps>>;
 /** Which way the room's photograph faces when the visitor looks straight ahead (rad). */
 const ROOM_YAW = 1.15;
 
 type W = Record<string, (...a: unknown[]) => unknown>;
+
+/** Empty date fields as a French browser words them (aaaa-mm-jj): Chromium has no Canadian French of its own. */
+async function frenchDateField(cdp: CDPSession): Promise<void> {
+  await cdp.send('DOM.enable');
+  const { nodes } = await cdp.send('DOM.getFlattenedDocument', { depth: -1, pierce: true });
+  const words: Record<string, string> = { yyyy: 'aaaa', dd: 'jj' };
+  for (const n of nodes) {
+    const word = n.nodeType === 3 ? words[n.nodeValue] : undefined;
+    if (!word) continue;
+    const { object } = await cdp.send('DOM.resolveNode', { nodeId: n.nodeId });
+    if (!object.objectId) continue;
+    await cdp.send('Runtime.callFunctionOn', {
+      objectId: object.objectId,
+      functionDeclaration: 'function (w) { this.data = w; }',
+      arguments: [{ value: word }],
+    });
+  }
+}
 
 /** The camera's room: the stage page and the app inside turn together. */
 async function openScene(
@@ -82,6 +104,31 @@ async function openScene(
       });
     },
   );
+  // The same cloud map, seeded into a cover twice as fine: at 4k, its edges show as blocks from the ISS's height.
+  await page.route('**/src/render/clouds.ts*', async (route) => {
+    const r = await route.fetch();
+    const body = await r.text();
+    const finer = body
+      .replace('MAX_BAKE_WIDTH = 4096', 'MAX_BAKE_WIDTH = 16384')
+      .replace('image?.width ?? 2048', '4 * (image?.width ?? 2048)');
+    if (finer.length === body.length) throw new Error('clouds.ts changed: the finer cover is gone');
+    await route.fulfill({ response: r, body: finer });
+  });
+  // The star map's dots are too large on a narrow screen.
+  if (format === 'portrait')
+    await page.route('**/src/ui/StarMap.ts*', async (route) => {
+      const r = await route.fetch();
+      const body = await r.text();
+      const finer = body.replace('const DOT_PX = 5', 'const DOT_PX = 3').replace('DOT_PX = 11', 'DOT_PX = 7');
+      if (finer === body) throw new Error('StarMap.ts changed: its dots are not reduced');
+      await route.fulfill({ response: r, body: finer });
+    });
+  if (scene.noPluto)
+    await page.route('**/src/astro/planets.ts*', async (route) => {
+      const r = await route.fetch();
+      const body = `${await r.text()}\nPLANETS.splice(PLANETS.findIndex((p) => p.id === 'pluto'), 1);`;
+      await route.fulfill({ response: r, body });
+    });
   await page.goto(sceneUrl(scene, SITE, lang, format), { timeout: 120_000 });
   const findApp = async (): Promise<Frame> => {
     for (let i = 0; i < 300; i++) {
@@ -98,7 +145,7 @@ async function openScene(
     await page.waitForTimeout(6000);
     app = await findApp();
   }
-  if (!scene.ui) await app.addStyleTag({ content: CLEAN_CSS });
+  if (!scene.ui) await app.addStyleTag({ content: CLEAN_CSS + (scene.labels ? '' : NO_LABELS_CSS) });
   await app.addStyleTag({
     content: `.embed-actions, .toast, .embed-link { display: none !important; } ${scene.css ?? ''}`,
   });
@@ -137,6 +184,9 @@ async function openScene(
     if (scene.pose) await call(app, '__pose', scene.pose(take(s)), cut || scene.noWarp === true);
     if (scene.stage) await call(page.mainFrame(), '__stage', s / scene.durationS, s);
   };
+  // No panel of the page to mirror in the headset: only its dock shows.
+  if (scene.xr && !scene.stage)
+    await app.evaluate(() => document.querySelectorAll('.side-panel').forEach((el) => el.remove()));
   if (scene.xr) {
     // The anchor is where the visitor looks when the session starts: straight ahead.
     await call(app, '__device', { p: [0, 1.6, 0], yaw: 0, pitch: 0, ...(fovy ? { fovy } : {}) });
@@ -164,11 +214,28 @@ async function openScene(
     await page.waitForTimeout(700);
     await quiet(12_000);
   }
+  if (lang === 'fr') await frenchDateField(cdp);
   await pose(0, true);
   await page.waitForTimeout(800);
+  // The finest maps and model the site has, all of them drawn before the first frame.
+  const wantsGlobe = /view=(earth|moon|mars)/.test(scene.query) && !scene.stage;
+  let detail = { maps: [] as number[], high: false };
+  for (let i = 0; i < 120; i++) {
+    // An embedded frame may sleep: its loop is turned by hand.
+    await call(app, '__tick', 100);
+    detail = (await call(app, '__detail')) as typeof detail;
+    const wide = detail.maps.filter((m) => m >= 8192).length;
+    if (pending.size === 0 && wide > 0 && (!scene.highModel || detail.high) && i > (wantsGlobe ? 12 : 4))
+      break;
+    await page.waitForTimeout(500);
+  }
+  if (scene.highModel && !detail.high) throw new Error(`${scene.id}: no full-quality model`);
+  if (!detail.maps.some((m) => m >= 8192)) throw new Error(`${scene.id}: no 8k map`);
   await quiet(10_000);
   const tick = async (ms: number, times = 1): Promise<void> => {
     if (scene.noLines) await call(app, '__noLines', scene.noMarkers === true);
+    if (format === 'portrait') await call(app, '__markers', TALL_MARKERS);
+    if (/view=(moon|mars)/.test(scene.query)) await call(app, '__ground');
     for (const f of page.frames())
       await f.evaluate(
         ([m, n]) => {
@@ -226,7 +293,6 @@ async function openScene(
     const press = last ? Math.min(1, (s - last.at) / 0.4) : 0;
     await call(app, '__cursor', lerp(from[0], to[0], k), lerp(from[1], to[1], k), press, 1);
   };
-  let held = false;
   /** Advances to the instant `s` of the scene and waits until what it shows is loaded. */
   const advance = async (s: number, dtMs: number): Promise<void> => {
     for (const r of scene.rates ?? [])
@@ -243,10 +309,6 @@ async function openScene(
     await pose(s);
     await tick(dtMs);
     if (scene.settle) await tick(0, scene.settle);
-    if (scene.holdAt && !held && s >= scene.holdAt * scene.durationS) {
-      held = true;
-      await tick(50, 50);
-    }
     const until = Date.now() + 4000;
     while (pending.size > 0 && Date.now() < until) {
       await page.waitForTimeout(8);
@@ -331,7 +393,7 @@ async function sheet(
   props: Props,
   count: number,
 ) {
-  const scale = 1;
+  const scale = SIZES[format].scale;
   const shot = await openScene(browser, scene, format, lang, scale, props);
   const w = format === 'landscape' ? 860 : 432;
   const h = format === 'landscape' ? 484 : 768;
@@ -373,7 +435,7 @@ async function film(
   out: string,
   props: Props,
 ): Promise<void> {
-  const path = join(out, CLIPS, format, `${scene.id}${scene.ui ? `-${lang}` : ''}.mkv`);
+  const path = join(out, CLIPS, format, `${scene.id}${perLang(scene) ? `-${lang}` : ''}.mkv`);
   if (existsSync(path) && !process.argv.includes('--force')) return;
   mkdirSync(join(out, CLIPS, format), { recursive: true });
   const shot = await openScene(browser, scene, format, lang, SIZES[format].scale, props);
@@ -397,32 +459,30 @@ const formats = (arg('formats') ?? 'landscape,portrait').split(',') as Format[];
 const langs = (arg('langs') ?? 'en,fr').split(',') as Lang[];
 const props = await fetchProps(out);
 const stage = await startStage(props.room, SITE);
-const jobs: (() => Promise<void>)[] = [];
-const browser = await chromium.launch({
-  args: ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist'],
-});
-for (const scene of SCENES) {
-  if (only && !only.includes(scene.id)) continue;
-  for (const format of formats)
-    for (const lang of scene.ui ? langs : langs.slice(0, 1)) {
-      const n = Number(arg('sheet') ?? 0);
-      jobs.push(() =>
+const n = Number(arg('sheet') ?? 0);
+for (const lang of langs) {
+  // The browser's own language: native fields (the date's yyyy-mm-dd, aaaa-mm-jj) follow it, not the page's.
+  const browser = await chromium.launch({
+    args: [
+      '--use-angle=d3d11',
+      '--enable-gpu',
+      '--ignore-gpu-blocklist',
+      `--lang=${lang === 'fr' ? 'fr-CA' : 'en-US'}`,
+    ],
+  });
+  for (const scene of SCENES) {
+    if ((only && !only.includes(scene.id)) || (!perLang(scene) && lang !== langs[0])) continue;
+    for (const format of formats)
+      await (
         n
           ? sheet(browser, scene, format, lang, out, props, n)
-          : film(browser, scene, format, lang, out, props),
-      );
-    }
-}
-const workers = Number(arg('workers') ?? 1);
-await Promise.all(
-  Array.from({ length: workers }, async () => {
-    for (let job = jobs.shift(); job; job = jobs.shift())
-      await job().catch((e: unknown) => {
+          : film(browser, scene, format, lang, out, props)
+      ).catch((e: unknown) => {
         console.log('FAILED', String(e).slice(0, 400));
         process.exitCode = 1;
       });
-  }),
-);
-await browser.close();
+  }
+  await browser.close();
+}
 stage.close();
 process.exit(process.exitCode ?? 0);

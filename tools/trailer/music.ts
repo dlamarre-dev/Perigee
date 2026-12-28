@@ -236,6 +236,7 @@ export function compose(): Bus {
     [38, [50, 57, 62, 64, 65]], // Dm9
     [34, [53, 58, 62, 65, 69]], // Bbmaj7
     [41, [53, 57, 60, 65, 67]], // F(add9)
+    [31, [50, 55, 58, 62, 65]], // Gm7
     [36, [52, 55, 60, 64, 67]], // C
     [34, [53, 58, 62, 65, 72]], // Bb(add9)
     [38, [53, 57, 62, 65, 69]], // Dm, the theme
@@ -246,24 +247,26 @@ export function compose(): Bus {
     [34, [53, 58, 62, 65, 69]], // Bbmaj7
     [41, [53, 57, 60, 65, 67]], // F(add9)
     [36, [52, 55, 60, 62, 67]], // C(add9)
+    [34, [53, 58, 62, 65, 69]], // Bbmaj7
+    [36, [52, 55, 60, 64, 67]], // C
     [38, [50, 57, 62, 66, 69]], // D major, home
     [38, [50, 57, 62, 66, 76]], // D(add9)
   ];
 
   for (const [bar, [root, notes]] of chords.entries()) {
     const t = bar * BAR;
-    const theme = bar >= 5 && bar < 10;
-    const light = bar >= 10 && bar < 13;
-    const home = bar >= 13;
+    const theme = bar >= 6 && bar < 11;
+    const light = bar >= 11 && bar < 16;
+    const home = bar >= 16;
     for (const [i, n] of notes.entries())
-      strings(t, BAR, n, theme ? 0.95 : home ? 1 : 0.62 + bar * 0.05, {
+      strings(t, BAR, n, theme ? 0.95 : home ? 1 : 0.62 + Math.min(bar, 11) * 0.05, {
         attack: bar === 0 ? 1.8 : home ? 0.25 : 0.4,
-        release: bar === 14 ? 0.1 : 0.9,
-        bright: bar === 0 ? 500 : theme || home ? 2100 : 850 + bar * 170,
+        release: bar === 17 ? 0.1 : 0.9,
+        bright: bar === 0 ? 500 : theme || home ? 2100 : 850 + Math.min(bar, 11) * 170,
         pan: (i - 2) * 0.25,
       });
     // Sequencer: eighths first, then sixteenths.
-    if (bar >= 1 && bar < 13) {
+    if (bar >= 1 && bar < 16) {
       const step = bar < 2 ? BEAT / 2 : BEAT / 4;
       const pattern = [0, 2, 3, 1, 4, 2, 3, 1];
       for (let k = 0; k * step < BAR - 1e-6; k++) {
@@ -271,9 +274,9 @@ export function compose(): Bus {
         pluck(
           t + k * step,
           n,
-          (k % 4 === 0 ? 1 : 0.66) * (bar < 5 ? 0.62 + bar * 0.08 : light ? 0.72 : 0.9),
+          (k % 4 === 0 ? 1 : 0.66) * (bar < 6 ? 0.62 + bar * 0.08 : light ? 0.72 : 0.9),
           k % 2 ? 0.55 : -0.55,
-          theme ? 4200 : 1100 + bar * 480,
+          theme ? 4200 : 1100 + Math.min(bar, 11) * 480,
         );
       }
     }
@@ -288,18 +291,18 @@ export function compose(): Bus {
           (k % 2 ? 0.7 : 1) * (light ? 0.75 : 0.95),
         );
     // Drums.
-    if (bar >= 2 && bar < 13)
+    if (bar >= 2 && bar < 16)
       for (let b = 0; b < 4; b++)
-        if (!light || b % 2 === 0) kick(t + b * BEAT, theme ? 1 : 0.72 + bar * 0.05);
-    if (bar >= 3 && bar < 13)
+        if (!light || b % 2 === 0) kick(t + b * BEAT, theme ? 1 : 0.72 + Math.min(bar, 11) * 0.05);
+    if (bar >= 3 && bar < 16)
       for (let k = 0; k < 16; k++)
         hat(t + (k * BEAT) / 4, k % 4 === 2 ? 1 : 0.42, k % 2 ? 0.4 : -0.4, k % 4 === 2 ? 32 : 75);
     if (theme) for (const b of [1, 3]) tom(t + b * BEAT, 0.6, 92, b === 1 ? -0.3 : 0.3);
   }
   // A drum roll into the theme and into the end card.
   for (const [end, n] of [
-    [15, 6],
-    [39, 6],
+    [18, 6],
+    [48, 6],
   ] as const)
     for (let k = 0; k < n; k++)
       tom(end - ((n - k) * BEAT) / 4, 0.35 + 0.09 * k, 80 + 6 * k, (k % 2 ? 1 : -1) * 0.4);
@@ -318,24 +321,26 @@ export function compose(): Bus {
     [9, 67, 0.7],
     [10.5, 64, 0.5],
     [12, 65, 0.7],
-    [13.5, 70, 0.7],
-    [14.25, 72, 0.8],
+    [13.5, 62, 0.5],
+    [15, 67, 0.7],
+    [16.5, 70, 0.7],
+    [17.25, 72, 0.8],
   ];
   for (const [t, n, v] of motif) piano(t, n, v, n > 68 ? 0.2 : -0.15);
   // The theme, on high strings doubled by the piano.
   const theme: readonly (readonly [number, number, number])[] = [
-    [15, 1.5, 81],
-    [16.5, 0.75, 77],
-    [17.25, 0.75, 76],
-    [18, 1.5, 74],
-    [19.5, 1.5, 77],
-    [21, 1.5, 81],
-    [22.5, 0.75, 84],
-    [23.25, 0.75, 81],
-    [24, 1.5, 79],
-    [25.5, 1.5, 76],
-    [27, 1.5, 77],
-    [28.5, 1.5, 74],
+    [18, 1.5, 81],
+    [19.5, 0.75, 77],
+    [20.25, 0.75, 76],
+    [21, 1.5, 74],
+    [22.5, 1.5, 77],
+    [24, 1.5, 81],
+    [25.5, 0.75, 84],
+    [26.25, 0.75, 81],
+    [27, 1.5, 79],
+    [28.5, 1.5, 76],
+    [30, 1.5, 77],
+    [31.5, 1.5, 74],
   ];
   for (const [t, len, n] of theme) {
     strings(t, len * 0.95, n, 1.35, { attack: 0.09, release: 0.35, bright: 3600 });
@@ -343,41 +348,50 @@ export function compose(): Bus {
     piano(t, n, 0.55, 0.1, 2.5);
   }
   for (const [t, n] of [
-    [30, 77],
-    [31.5, 74],
-    [33, 72],
-    [34.5, 69],
-    [36, 74],
-    [37.5, 76],
+    [33, 77],
+    [34.5, 74],
+    [36, 72],
+    [37.5, 69],
+    [39, 74],
+    [40.5, 76],
+    [42, 77],
+    [43.5, 81],
+    [45, 79],
+    [46.5, 76],
   ] as const)
     piano(t, n, 0.6, 0.15);
   for (const [t, n, v] of [
-    [39, 74, 1],
-    [39, 62, 0.8],
-    [39.75, 78, 0.7],
-    [40.5, 76, 0.65],
-    [41.25, 74, 0.6],
-    [42, 81, 0.75],
-    [42.75, 78, 0.5],
-    [43.5, 86, 0.45],
+    [48, 74, 1],
+    [48, 62, 0.8],
+    [48.75, 78, 0.7],
+    [49.5, 76, 0.65],
+    [50.25, 74, 0.6],
+    [51, 81, 0.75],
+    [51.75, 78, 0.5],
+    [52.5, 86, 0.45],
   ] as const)
-    piano(t, n, v, n > 76 ? 0.25 : -0.1, 45 - t);
-  strings(39, 5.2, 74, 1.1, { attack: 0.3, release: 0.7, bright: 2600 });
-  strings(39, 5.2, 78, 0.8, { attack: 1.2, release: 0.7, bright: 2400 });
+    piano(t, n, v, n > 76 ? 0.25 : -0.1, total - t);
+  strings(48, 5.2, 74, 1.1, { attack: 0.3, release: 0.7, bright: 2600 });
+  strings(48, 5.2, 78, 0.8, { attack: 1.2, release: 0.7, bright: 2400 });
 
   // Cuts of the film.
-  riser(1.2, 3, 0.9);
-  boom(3, 0.75);
+  riser(2.4, 4.5, 0.9);
+  boom(4.5, 0.7);
   riser(8, 9, 0.7);
   boom(9, 0.5);
-  riser(12.6, 15, 1.15);
-  boom(15, 1);
-  boom(30, 0.55);
-  riser(36.6, 39, 1.2);
-  boom(39, 1);
+  riser(12.6, 13.5, 0.6);
+  boom(13.5, 0.5);
+  riser(15.6, 18, 1.15);
+  boom(18, 1);
+  // Voyager 1 left behind at warp speed (scenes.ts).
+  riser(27, 30, 1.1);
+  boom(30, 0.9);
+  boom(33, 0.45);
+  riser(45.6, 48, 1.2);
+  boom(48, 1);
   let at = 0;
   for (const s of SCENES) {
-    if (at > 15 && at < 30) tom(at, 0.75, 64);
+    if (at > 18 && at < 33) tom(at, 0.75, 64);
     for (const [i, r] of (s.rates ?? []).entries()) blip(at + r.at, 86 + i * 5);
     at += s.durationS;
   }

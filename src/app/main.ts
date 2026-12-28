@@ -453,10 +453,12 @@ function main(): void {
       __perigeeShell: {
         checkUpdates: () => updates.check(),
         camera: () => controls.state,
-        // The trailer drives the camera, the date and the resolution (tools/trailer).
+        // The trailer drives the camera, the date and the level of detail (tools/trailer).
         controls,
         clock,
         renderer,
+        sky,
+        view: () => view,
       },
     });
   }

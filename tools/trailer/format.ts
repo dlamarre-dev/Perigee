@@ -18,5 +18,8 @@ export const metrics = (format: Format, scale: number) => ({
   width: SIZES[format].width,
   height: SIZES[format].height,
   deviceScaleFactor: scale,
+  // Else 800 × 600, too small a screen for the site to load its full-quality ISS and 8k sky.
+  screenWidth: SIZES[format].width,
+  screenHeight: SIZES[format].height,
   mobile: false,
 });

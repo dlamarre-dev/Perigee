@@ -9,7 +9,7 @@ import { existsSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { chromium } from '@playwright/test';
 import { CLIPS, DRAFT as draft, FPS, metrics, SIZES } from './format';
-import { SCENES, type Format, type Lang } from './scenes';
+import { perLang, SCENES, type Format, type Lang } from './scenes';
 import { titlesPage, TOTAL_S } from './titles';
 
 const arg = (name: string): string | undefined =>
@@ -67,7 +67,7 @@ async function version(format: Format, lang: Lang): Promise<void> {
       const scene = SCENES.find((s) => (start += s.durationS) > t);
       if (!scene) continue;
       const png = join(out, 'titles.tmp.png');
-      const clip = clipPath(scene.id, scene.ui, format, lang);
+      const clip = clipPath(scene.id, perLang(scene), format, lang);
       writeFileSync(png, await titles(t));
       execFileSync('ffmpeg', [
         '-y',
@@ -97,7 +97,7 @@ async function version(format: Format, lang: Lang): Promise<void> {
   const list = join(out, `${name}.txt`);
   writeFileSync(
     list,
-    SCENES.map((s) => `file '${clipPath(s.id, s.ui, format, lang).replace(/\\/g, '/')}'`).join('\n'),
+    SCENES.map((s) => `file '${clipPath(s.id, perLang(s), format, lang).replace(/\\/g, '/')}'`).join('\n'),
   );
   const ff = spawn(
     'ffmpeg',

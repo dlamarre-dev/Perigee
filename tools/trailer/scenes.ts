@@ -59,8 +59,12 @@ export interface Scene {
   readonly pose?: (t: Take) => Pose;
   /** Extra redraws per frame at the same instant, for terrain tiles and textures to refine. */
   readonly settle?: number;
-  /** At this fraction of the scene, 2.5 s pass off camera: a site's model waits that long on its new terrain. */
-  readonly holdAt?: number;
+  /** The app's labels stay although its interface does not show (one take per language too). */
+  readonly labels?: boolean;
+  /** Leaves out Pluto, far behind but named beside the subject. */
+  readonly noPluto?: boolean;
+  /** Recording waits for the model's full-quality variant (the ISS). */
+  readonly highModel?: boolean;
   /** Poses (progress) visited before the recording, so everything they need is loaded. */
   readonly rehearse?: readonly number[];
 }
@@ -75,48 +79,39 @@ export const smooth = (u: number): number => {
 };
 /** Fast at first, settling long. */
 export const settleOut = (u: number, k = 3): number => 1 - (1 - clamp01(u)) ** k;
-/** Slow start, leaving fast. */
-export const rushIn = (u: number, k = 3): number => clamp01(u) ** k;
+/** Leaves gently, rushes, settles long: a dive from orbit. */
+export const dive = (u: number): number => 1 - (1 - clamp01(u) ** 1.7) ** 2.6;
+/** Quickly out to where the warp sets in, then on at a pace that keeps it streaming to the last frame. */
+export const warpOut = (u: number): number => 0.66 * dive(u * 1.7) + 0.34 * clamp01(u) ** 1.2;
 
 const FILTERS = '.toolbar button[aria-controls="side-panel"]';
 
 export const SCENES: readonly Scene[] = [
   {
-    // The ISS in full sunlight over the Earth, drifting closer: the site's name.
+    // The ISS over Colombia, the Caribbean ahead, then back to every active satellite in one move.
     id: 'iss',
-    durationS: 3,
-    query: 'view=earth&sel=25544&follow=1',
-    time: '2026-12-26T16:52:00Z',
+    durationS: 6,
+    query: 'view=earth&sel=25544&follow=1&ls=0',
+    time: '2026-12-27T14:30:55Z',
     noLines: true,
-    pose: ({ u, tall }) => ({
-      frame: 'local',
-      az: lerp(200, 222, u),
-      el: lerp(20, 27, u),
-      distKm: lerp(0.24, 0.17, u) * (tall ? 1.7 : 1),
-    }),
-  },
-  {
-    // From the ISS back to every active satellite, in one move.
-    id: 'swarm',
-    durationS: 3,
-    query: 'view=earth&sel=25544&follow=1',
-    time: '2026-12-26T16:52:03Z',
-    rate: 60,
-    noLines: true,
-    pose: ({ u, tall }) => ({
-      frame: 'local',
-      az: lerp(222, 262, smooth(u)),
-      el: lerp(27, 62, smooth(u * 1.1)),
-      distKm: glerp(0.17, 27000, smooth(u * 1.1 + 0.03)) * (tall ? 1.7 : 1),
-    }),
-    rehearse: [0, 0.3, 0.6, 1],
+    highModel: true,
+    pose: ({ s, tall }) => {
+      const out = smooth((s - 2.1) / 3.9);
+      return {
+        frame: 'local',
+        az: lerp(168, 186, s / 6) + 14 * out,
+        el: lerp(24, 29, s / 6) + 33 * out,
+        distKm: glerp(lerp(0.22, 0.17, clamp01(s / 3)), 21000, out) * (tall ? 1.7 : 1),
+      };
+    },
+    rehearse: [0, 0.4, 0.55, 0.7, 1, 0],
   },
   {
     // The interface: time from x1 to x10,000.
     id: 'speed',
     durationS: 3,
-    query: 'view=earth',
-    time: '2026-12-26T16:52:00Z',
+    query: 'view=earth&ls=0',
+    time: '2026-12-27T15:10:00Z',
     ui: true,
     prepare: [FILTERS],
     rates: [
@@ -132,35 +127,40 @@ export const SCENES: readonly Scene[] = [
     }),
   },
   {
-    // Down to Apollo 17's landing site and the path of its rover, in the morning light.
+    // The whole Moon, then down to Apollo 17's landing site and the path of its rover, in the morning light.
     id: 'apollo',
-    durationS: 3,
+    durationS: 4.5,
     query: 'view=moon&sel=site:apollo-17&follow=1&rate=0',
-    time: '2026-11-23T21:15:00Z',
-    settle: 3,
-    pose: ({ u, tall }) => ({
-      frame: 'local',
-      az: lerp(150, 245, smooth(u)),
-      el: lerp(82, 17, smooth(u * 1.1)),
-      distKm: glerp(6500, 7, settleOut(u, 2.4)) * (tall ? 1.25 : 1),
-    }),
-    rehearse: [0, 0.15, 0.3, 0.45, 0.6, 0.8, 1],
+    time: '2026-12-16T18:00:00Z',
+    settle: 4,
+    pose: ({ s, tall }) => {
+      const u = dive((s - 1) / 3.5);
+      return {
+        frame: 'local',
+        az: lerp(150, 245, smooth((s - 0.8) / 3.7)),
+        el: lerp(82, 17, smooth((s - 0.9) / 3.3)),
+        distKm: glerp(4100 - 100 * s, 7, u) * (tall ? lerp(1.6, 1.25, u) : 1),
+      };
+    },
+    rehearse: [0, 0.3, 0.4, 0.5, 0.6, 0.7, 0.85, 1],
   },
   {
-    // Mars, then Curiosity on its terrain in Gale crater.
+    // The whole of Mars, then Curiosity on its terrain in Gale crater.
     id: 'rover',
-    durationS: 3,
+    durationS: 4.5,
     query: 'view=mars&sel=site:curiosity-current&follow=1&rate=0',
-    holdAt: 0.45,
-    time: '2026-10-17T16:30:00Z',
-    settle: 3,
-    pose: ({ u, tall }) => ({
-      frame: 'local',
-      az: lerp(60, 158, smooth(u)),
-      el: lerp(82, 9, settleOut(u, 1.7)),
-      distKm: glerp(6000, 0.0072, settleOut(u, 2)) * (tall ? 1.5 : 1),
-    }),
-    rehearse: [0, 0.15, 0.3, 0.45, 0.6, 0.8, 1],
+    time: '2026-12-26T14:00:00Z',
+    settle: 4,
+    pose: ({ s, tall }) => {
+      const u = dive((s - 1) / 3.5);
+      return {
+        frame: 'local',
+        az: lerp(60, 158, smooth((s - 0.8) / 3.7)),
+        el: lerp(82, 9, settleOut((s - 0.9) / 3.6, 1.7)),
+        distKm: glerp(7400 - 150 * s, 0.0072, u) * (tall ? lerp(1.7, 1.5, u) : 1),
+      };
+    },
+    rehearse: [0, 0.3, 0.4, 0.5, 0.6, 0.7, 0.85, 1],
   },
   {
     id: 'saturn',
@@ -193,37 +193,53 @@ export const SCENES: readonly Scene[] = [
     }),
   },
   {
-    // Voyager 1 with its panel, then the way back to the planets.
+    // BepiColombo's two orbiters around Mercury, hours in seconds.
+    id: 'mercury',
+    durationS: 3,
+    query: 'view=solar&sel=mercury&follow=1&hide=voyager-2',
+    noPluto: true,
+    time: '2026-12-26T18:00:00Z',
+    rate: 10000,
+    labels: true,
+    noWarp: true,
+    pose: ({ u, tall }) => ({
+      frame: 'sun',
+      az: lerp(62, 40, u),
+      el: lerp(30, 22, u),
+      distKm: lerp(27000, 22000, u) * (tall ? 2.25 : 1),
+    }),
+  },
+  {
+    // Voyager 1 with its panel, then the way back to the planets, streaked by the warp.
     id: 'voyager',
-    durationS: 3.75,
+    durationS: 4.5,
     query: 'view=solar&sel=voyager-1&follow=1',
     time: '2026-12-26T17:00:00Z',
     ui: true,
     prepare: [FILTERS],
-    pose: ({ u, tall }) => ({
+    pose: ({ s, tall }) => ({
       frame: 'sun',
-      az: lerp(38, 168, smooth(clamp01((u - 0.1) / 0.85))),
-      el: lerp(10, 24, u),
+      az: lerp(38, 168, smooth((s - 0.4) / 3.9)),
+      el: lerp(10, 24, s / 4.5),
       distKm:
-        glerp(lerp(0.024, 0.019, clamp01(u / 0.4)), 1.9e10, rushIn(clamp01((u - 0.38) / 0.62), 1.6)) *
-        (tall ? 1.5 : 1),
+        glerp(lerp(0.024, 0.019, clamp01(s / 1.5)), 1.9e10, warpOut((s - 1.25) / 3.25)) * (tall ? 1.5 : 1),
     }),
     rehearse: [0, 0.3, 0.6, 0.8, 1],
   },
   {
+    // Comet Encke among the planets, a day before its perihelion.
     id: 'comet',
-    durationS: 2.25,
+    durationS: 3,
     query: 'view=solar&comets=1&sel=comet:encke&follow=1',
     time: '2027-02-08T00:00:00Z',
     rate: 10000,
-    noLines: true,
-    noMarkers: true,
+    labels: true,
     noWarp: true,
     pose: ({ u, tall }) => ({
       frame: 'sun',
-      az: tall ? lerp(158, 170, u) : lerp(128, 146, u),
-      el: lerp(20, 26, u),
-      distKm: glerp(3.2e7, 1.7e7, u) * (tall ? 1.3 : 1),
+      az: tall ? lerp(150, 170, u) : lerp(118, 146, u),
+      el: lerp(48, 27, smooth(u)),
+      distKm: glerp(4.6e8, 2.6e7, smooth(u * 0.95)) * (tall ? 1.4 : 1),
     }),
   },
   {
@@ -248,7 +264,8 @@ export const SCENES: readonly Scene[] = [
     query: 'view=solar&sel=star:sirius&map=1&pick=star:vega&embed=1',
     time: '2026-12-26T17:00:00Z',
     ui: true,
-    css: 'dialog.star-map p, dialog.star-map a { visibility: hidden; } dialog.star-map canvas { filter: brightness(3.2); }',
+    // The map alone, edge to edge: no title, frame, gizmo or text.
+    css: 'dialog.star-map { border: 0 !important; clip-path: none !important; box-shadow: none !important; } dialog.star-map::before, dialog.star-map::after { display: none !important; } .star-map .star-map-stage { position: fixed; inset: 0; height: auto !important; border: 0; z-index: 9; } .star-map .view-gizmo { display: none; } dialog.star-map canvas { filter: brightness(3.2); }',
     wheel: -700,
     drag: { from: [0.4, 0.5], to: [0.53, 0.52] },
   },
@@ -257,7 +274,8 @@ export const SCENES: readonly Scene[] = [
     id: 'extension',
     durationS: 3,
     query: '25544,voyager-1,mro',
-    time: '2026-12-26T16:52:00Z',
+    time: '2026-12-27T14:30:55Z',
+    highModel: true,
     ui: true,
     /** The first slot followed: the ISS in the panel's own view. */
     stageClick: '.slot .follow',
@@ -270,14 +288,16 @@ export const SCENES: readonly Scene[] = [
     stage: 'window',
   },
   {
-    // Virtual reality: the Earth on the table, the menus and the controllers.
+    // Virtual reality: Juno within reach, Jupiter behind it, near its closest approach.
     id: 'vr',
-    durationS: 3,
-    query: 'view=earth',
-    time: '2026-12-26T16:52:00Z',
-    rate: 100,
+    durationS: 3.75,
+    query: 'view=solar&sel=juno&follow=1',
+    time: '2027-06-30T06:51:00Z',
     ui: true,
-    pose: ({ u }) => ({ frame: 'geo', az: lerp(-85, -55, u), el: 18, distKm: 14000 }),
+    prepare: [FILTERS],
+    noLines: true,
+    noMarkers: true,
+    pose: ({ u }) => ({ frame: 'jupiter', az: lerp(16, -4, u), el: 7, distKm: 0.034 }),
     xr: ({ u, s, tall }) => ({
       head: {
         p: [lerp(-0.12, 0.12, u), 1.6, 0.25],
@@ -294,21 +314,22 @@ export const SCENES: readonly Scene[] = [
     }),
   },
   {
-    // Mixed reality on a phone: Saturn in the room.
+    // Mixed reality on a phone: Neptune in the living room.
     id: 'mixed',
-    durationS: 3,
-    query: 'view=solar&sel=saturn&follow=1',
-    time: '2026-10-17T20:30:00Z',
+    durationS: 3.75,
+    query: 'view=solar&sel=neptune&follow=1',
+    time: '2026-12-26T17:00:00Z',
     ui: true,
     stage: 'phone',
     noLines: true,
     noMarkers: true,
-    css: 'html, body, #app { background: transparent !important; } .side-panel { display: none !important; }',
-    pose: ({ u }) => ({ frame: 'sun', az: lerp(64, 50, u), el: 2, distKm: 420000 }),
+    // The page keeps clear of the screen's round corners, as a phone's safe area does.
+    css: 'html, body, #app { background: transparent !important; } .side-panel { display: none !important; } .toolbar { margin-top: 14px !important; } .time-control { margin-bottom: 14px !important; } .panel { backdrop-filter: none !important; }',
+    pose: ({ u }) => ({ frame: 'sun', az: lerp(52, 38, u), el: 4, distKm: 125000 }),
     xr: ({ u }) => ({
       head: {
         p: [lerp(0.3, 0.1, smooth(u)), 1.6, 0.25],
-        yaw: lerp(0.44, 0.04, smooth(u * 1.15)),
+        yaw: lerp(0.27, 0.0, smooth(u * 1.15)),
         pitch: lerp(-0.06, -0.02, u),
       },
     }),
@@ -317,8 +338,8 @@ export const SCENES: readonly Scene[] = [
     // The end card's background: the Earth's night side, dawn at the limb.
     id: 'end',
     durationS: 6,
-    query: 'view=earth',
-    time: '2026-12-26T16:52:00Z',
+    query: 'view=earth&ls=0',
+    time: '2026-12-27T16:52:00Z',
     rate: 60,
     pose: ({ u, tall }) => ({
       frame: 'sun',
@@ -328,3 +349,6 @@ export const SCENES: readonly Scene[] = [
     }),
   },
 ];
+
+/** Scenes with words on screen are filmed once per language. */
+export const perLang = (scene: Scene): boolean => scene.ui === true || scene.labels === true;

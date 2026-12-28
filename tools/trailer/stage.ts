@@ -15,7 +15,7 @@ import type { Format, Lang, Scene } from './scenes';
 export const STAGE_PORT = 5181;
 const STAGE = `http://localhost:${STAGE_PORT}/`;
 const IWER = 'iwer@2.10.0';
-const ROOM = 'photo_studio_loft_hall';
+const ROOM = 'brown_photostudio_04';
 const EXTENSION = 'extension/dist';
 
 export async function fetchProps(out: string): Promise<{ iwer: string; room: string }> {
@@ -28,7 +28,7 @@ export async function fetchProps(out: string): Promise<{ iwer: string; room: str
       cwd: dir,
     });
   }
-  const room = join(dir, 'room-8k.jpg');
+  const room = join(dir, `${ROOM}-8k.jpg`);
   if (!existsSync(room)) {
     const r = await fetch(`https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/${ROOM}.jpg`);
     if (!r.ok) throw new Error(`room: HTTP ${r.status}`);
@@ -113,10 +113,10 @@ function windowPage(lang: Lang, slots: string, site: string, format: Format): st
   .omni { flex: 1; height: 32px; border-radius: 16px; background: #282828; padding: 12px 16px; }
   .on { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: rgb(168 199 250 / 20%); }
   .content { position: absolute; top: 82px; left: 8px; right: 8px; bottom: 8px; display: flex; gap: 8px; }
-  .page { flex: 1; min-width: 0; border-radius: 12px; background: #f4f5f7; padding: 44px 9%; overflow: hidden; }
-  .page i { display: block; height: 11px; margin: 0 0 15px; border-radius: 6px; background: #d3d7dd; }
-  .page i.t { height: 28px; background: #aab1bb; margin-bottom: 28px; }
-  .page b { display: block; height: 210px; margin: 12px 0 30px; border-radius: 10px; background: linear-gradient(135deg, #cfd6df, #e3e7ec); }
+  .page { flex: 1; min-width: 0; border-radius: 12px; background: #15181d; padding: 44px 9%; overflow: hidden; }
+  .page i { display: block; height: 11px; margin: 0 0 15px; border-radius: 6px; background: #2c323b; }
+  .page i.t { height: 28px; background: #4a5361; margin-bottom: 28px; }
+  .page b { display: block; height: 210px; margin: 12px 0 30px; border-radius: 10px; background: linear-gradient(135deg, #1d2836, #2b3646); }
   .side { width: var(--w, 0px); border-radius: 12px; overflow: hidden; background: #202124; flex: none; }
   .head { height: 42px; width: ${panel}px; display: flex; align-items: center; gap: 9px; padding: 0 14px; font-size: 14px; font-weight: 600; }
   iframe { display: block; border: 0; width: ${panel}px; height: calc(100% - 42px); background: #02050a; }
@@ -151,21 +151,22 @@ function phonePage(app: string, format: Format): string {
   const p = gl.createProgram();
   gl.attachShader(p, sh(gl.VERTEX_SHADER, '#version 300 es\\nvoid main(){ vec2 v = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2); gl_Position = vec4(v * 2. - 1., 0., 1.); }'));
   gl.attachShader(p, sh(gl.FRAGMENT_SHADER, \`#version 300 es
-  precision highp float; uniform sampler2D room; uniform vec2 size; uniform vec4 rect; uniform vec3 view; out vec4 o;
+  precision highp float; uniform sampler2D room; uniform vec2 size; uniform vec4 rect; uniform float corner; uniform vec3 view; out vec4 o;
   vec3 at(vec2 px, float lod) {
     vec2 q = (px * 2. - size) / size.y * tan(view.z * .5);
     vec3 d = normalize(vec3(q, -1.));
     float c = cos(view.y), s = sin(view.y); d = vec3(d.x, c * d.y - s * d.z, s * d.y + c * d.z);
     float lon = atan(d.x, -d.z) - view.x;
-    return textureLod(room, vec2(fract(lon / 6.2831853 + .5), .5 - asin(d.y) / 3.14159265), lod).rgb;
+    return 1.12 * pow(textureLod(room, vec2(fract(lon / 6.2831853 + .5), .5 - asin(d.y) / 3.14159265), lod).rgb, vec3(.8));
   }
   void main() {
     vec2 px = gl_FragCoord.xy;
-    bool screen = all(greaterThan(px, rect.xy)) && all(lessThan(px, rect.zw));
+    vec2 half_ = (rect.zw - rect.xy) * .5, e = abs(px - rect.xy - half_) - half_ + corner;
+    bool screen = length(max(e, 0.)) + min(max(e.x, e.y), 0.) < corner;
     if (screen) { o = vec4(at(px, 0.), 1.); return; }
     vec3 sum = vec3(0.);
     for (int i = 0; i < 96; i++) { float r = sqrt((float(i) + .5) / 96.), a = float(i) * 2.399963; vec3 c = at(px + size.y * .016 * r * vec2(cos(a), sin(a)), 2.5); sum += c * c; }
-    o = vec4(sqrt(sum / 96.) * .72, 1.);
+    o = vec4(sqrt(sum / 96.) * .92, 1.);
   }\`));
   gl.linkProgram(p); gl.useProgram(p);
   const U = (n) => gl.getUniformLocation(p, n);
@@ -189,6 +190,7 @@ function phonePage(app: string, format: Format): string {
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.uniform2f(U('size'), canvas.width, canvas.height);
     gl.uniform4f(U('rect'), b.left * k, canvas.height - b.bottom * k, b.right * k, canvas.height - b.top * k);
+    gl.uniform1f(U('corner'), 44 * k);
     gl.uniform3f(U('view'), yaw, pitch, FOV);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   };

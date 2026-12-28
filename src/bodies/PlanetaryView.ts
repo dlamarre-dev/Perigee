@@ -58,6 +58,7 @@ import {
   TerrainIndexSchema,
 } from '../data/schemas';
 import { TraverseLine } from '../render/TraverseLine';
+import { joinLivePosition } from '../data/traverses';
 import { TerrainPatch } from '../render/TerrainPatch';
 import { effectEnabled } from '../render/effects';
 import { assetUrl } from '../render/assetUrl';
@@ -1167,7 +1168,7 @@ export class PlanetaryView implements View {
       ? loadDataFile(baseUrl, live, RoverTraversesSchema).then((bySite) =>
           this.sites.flatMap((s): [string, RoverTraverses[string]][] => {
             const t = bySite[s.id];
-            return t && s.mission ? [[s.mission, t]] : [];
+            return t && s.mission ? [[s.mission, joinLivePosition(t, this.rovers[s.id])]] : [];
           }),
         )
       : fetch(assetUrl(baseUrl, path))

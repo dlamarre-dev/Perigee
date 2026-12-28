@@ -7,9 +7,10 @@ export interface Pose {
    * What the angles are measured from, around the followed object (else the view's body):
    * - `local`: on or above a surface; `el` above its horizon, `az` clockwise from north;
    * - `sun`: `az` from the direction of the Sun (0 = fully lit, 90 = half lit), `el` above the J2000 equator;
-   * - `geo`: `az` longitude, `el` latitude in the scene's frame.
+   * - `geo`: `az` longitude, `el` latitude in the scene's frame;
+   * - `jupiter`: 0, 0 puts the object right in front of Jupiter.
    */
-  readonly frame: 'local' | 'sun' | 'geo';
+  readonly frame: 'local' | 'sun' | 'geo' | 'jupiter';
   readonly az: number;
   readonly el: number;
   readonly distKm: number;
@@ -28,6 +29,8 @@ interface Shell {
     setState(s: unknown): void;
   };
   clock: { jumpTo(d: Date): void; setRate(r: number): void };
+  sky: { requestDetail(): void; mesh: unknown };
+  view: () => unknown;
   renderer: {
     scene: { traverse(f: (o: unknown) => void): void };
     adaptive: { record: () => undefined };
@@ -80,6 +83,11 @@ export function installDirector(): void {
       up = norm(target);
       side = norm(cross(pole, up));
       fwd = cross(up, side);
+    } else if (p.frame === 'jupiter') {
+      const j = view().planets?.find((x) => x.info.id === 'jupiter')?.scene ?? [0, 0, 0];
+      fwd = norm([target[0] - j[0], target[1] - j[1], target[2] - j[2]]);
+      side = norm(cross(pole, fwd));
+      up = cross(fwd, side);
     } else if (p.frame === 'sun') {
       up = pole;
       const s = sunFrom(target);
@@ -139,6 +147,97 @@ export function installDirector(): void {
     r.adaptive.record = () => undefined;
     r.applyPixelRatio(ratio);
     r.resize();
+  };
+
+  interface Markers {
+    points: { visible: boolean; material: { size: number } };
+    setPosition(i: number, x: number, y: number, z: number): void;
+    hide(i: number): void;
+  }
+  /** Parts of the views the film holds or hurries (private in the app: the names are checked below). */
+  interface Parts {
+    earth?: { requestDetail(): void };
+    surface?: { requestDetail(): void };
+    siteMarkers?: Markers;
+    sites?: { id: string }[];
+    planets?: { info: { id: string }; scene?: V }[];
+    selection?: { site?: { id: string } };
+    traverseBuiltMs?: number;
+    groundCheckedMs?: number;
+    siteModelDue?: () => boolean;
+    terrain?: { refinePx: number; fadeValue: number };
+    sceneModel?: { high?: object; entry?: { high?: { minPx: number } } };
+  }
+  const view = (): Parts => (w.__perigeeShell?.view() ?? {}) as Parts;
+
+  /** The finest maps the site has, wherever the camera is; then the widths of the maps now drawn. */
+  w['__detail'] = (): { maps: number[]; high: boolean } => {
+    const v = view();
+    w.__perigeeShell?.sky.requestDetail();
+    v.earth?.requestDetail?.();
+    v.surface?.requestDetail?.();
+    // The full-quality model stays until it is small (150 px on the site: the change would show).
+    if (v.sceneModel?.entry?.high) v.sceneModel.entry.high.minPx = 90;
+    const maps = new Set<number>();
+    w.__perigeeShell?.renderer.scene.traverse((o) => {
+      const m = (
+        o as {
+          material?: {
+            map?: { image?: { width?: number } };
+            uniforms?: Record<string, { value?: { image?: { width?: number } } }>;
+          };
+        }
+      ).material;
+      for (const t of [m?.map, ...Object.values(m?.uniforms ?? {}).map((u) => u.value)])
+        if ((t?.image?.width ?? 0) >= 2048) maps.add(t?.image?.width ?? 0);
+    });
+    return { maps: [...maps], high: v.sceneModel?.high !== undefined };
+  };
+
+  /**
+   * Before each redraw: only the selected site keeps its marker, its path is laid again on the ground of this very
+   * frame (the app does so every 1.5 s: it was seen to jump), terrain is refined to the film's resolution.
+   */
+  w['__ground'] = (): void => {
+    const v = view();
+    const own = v.siteMarkers;
+    if (!own || !v.sites) return;
+    if (!Object.hasOwn(own, 'setPosition')) {
+      const place = own.setPosition.bind(own);
+      own.setPosition = (i, x, y, z) => {
+        if (v.sites?.[i]?.id === v.selection?.site?.id) place(i, x, y, z);
+        else own.hide(i);
+      };
+      v.siteModelDue = () => true;
+    }
+    v.traverseBuiltMs = -1e9;
+    v.groundCheckedMs = -1e9;
+    if (!v.terrain) return;
+    v.terrain.refinePx = 2.5;
+    // Faded in within a third of a second: the dive is fast, and the fade's dither shows.
+    if (v.terrain.fadeValue > 0) v.terrain.fadeValue = Math.min(1, v.terrain.fadeValue + 0.025);
+  };
+
+  /** Waypoint markers scaled (once), for the portrait format's large pixels. */
+  w['__markers'] = (scale: number): void => {
+    w.__perigeeShell?.renderer.scene.traverse((o) => {
+      const m = o as {
+        isPoints?: boolean;
+        userData: Record<string, unknown>;
+        material?: { type: string; size?: number; uniforms?: { uSize?: { value: number } } };
+      };
+      if (!m.isPoints || !m.material || m.userData['scaled']) return;
+      // The satellites, drawn by their own shader.
+      const dots = m.material.uniforms?.uSize;
+      if (dots) {
+        m.userData['scaled'] = true;
+        dots.value *= scale;
+        return;
+      }
+      if (m.material.type !== 'PointsMaterial' || !m.material.size) return;
+      m.userData['scaled'] = true;
+      m.material.size *= scale;
+    });
   };
 
   /** Leaves orbits, trajectories and selection marks out of the picture (layer mask 0: the views keep updating them). */
