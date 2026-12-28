@@ -218,8 +218,8 @@ export function installDirector(): void {
     if (v.terrain.fadeValue > 0) v.terrain.fadeValue = Math.min(1, v.terrain.fadeValue + 0.025);
   };
 
-  /** Waypoint markers scaled (once), for the portrait format's large pixels. */
-  w['__markers'] = (scale: number): void => {
+  /** Screen-sized points scaled, once: the waypoint markers, the satellites and the selection reticle. */
+  w['__markers'] = (markers: number, dots: number, reticle: number): void => {
     w.__perigeeShell?.renderer.scene.traverse((o) => {
       const m = o as {
         isPoints?: boolean;
@@ -227,16 +227,16 @@ export function installDirector(): void {
         material?: { type: string; size?: number; uniforms?: { uSize?: { value: number } } };
       };
       if (!m.isPoints || !m.material || m.userData['scaled']) return;
-      // The satellites, drawn by their own shader.
-      const dots = m.material.uniforms?.uSize;
-      if (dots) {
+      // Shaders of the app: the reticle (24 px) or the satellites (3 px).
+      const size = m.material.uniforms?.uSize;
+      if (size) {
         m.userData['scaled'] = true;
-        dots.value *= scale;
+        size.value *= size.value > 10 ? reticle : dots;
         return;
       }
       if (m.material.type !== 'PointsMaterial' || !m.material.size) return;
       m.userData['scaled'] = true;
-      m.material.size *= scale;
+      m.material.size *= markers;
     });
   };
 

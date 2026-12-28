@@ -82,7 +82,7 @@ export const settleOut = (u: number, k = 3): number => 1 - (1 - clamp01(u)) ** k
 /** Leaves gently, rushes, settles long: a dive from orbit. */
 export const dive = (u: number): number => 1 - (1 - clamp01(u) ** 1.7) ** 2.6;
 /** Quickly out to where the warp sets in, then on at a pace that keeps it streaming to the last frame. */
-export const warpOut = (u: number): number => 0.66 * dive(u * 1.7) + 0.34 * clamp01(u) ** 1.2;
+export const warpOut = (u: number): number => 0.6 * dive(u * 2.3) + 0.4 * clamp01(u) ** 1.2;
 
 const FILTERS = '.toolbar button[aria-controls="side-panel"]';
 
@@ -145,22 +145,25 @@ export const SCENES: readonly Scene[] = [
     rehearse: [0, 0.3, 0.4, 0.5, 0.6, 0.7, 0.85, 1],
   },
   {
-    // The whole of Mars, then Curiosity on its terrain in Gale crater.
+    // The whole of Mars, then Curiosity on its terrain in Gale crater, and a turn around it.
     id: 'rover',
-    durationS: 4.5,
+    durationS: 7.5,
     query: 'view=mars&sel=site:curiosity-current&follow=1&rate=0',
     time: '2026-12-26T14:00:00Z',
     settle: 4,
     pose: ({ s, tall }) => {
-      const u = dive((s - 1) / 3.5);
+      const u = dive((s - 1) / 3.9);
+      // The turn, to the left, sets in as the dive settles.
+      const t = Math.max(0, s - 4.3);
+      const turn = 30 * (t < 1 ? t * t * 0.5 : t - 0.5);
       return {
         frame: 'local',
-        az: lerp(60, 158, smooth((s - 0.8) / 3.7)),
-        el: lerp(82, 9, settleOut((s - 0.9) / 3.6, 1.7)),
-        distKm: glerp(7400 - 150 * s, 0.0072, u) * (tall ? lerp(1.7, 1.5, u) : 1),
+        az: lerp(60, 158, smooth((s - 0.8) / 3.9)) + turn,
+        el: lerp(82, 9, settleOut((s - 0.9) / 3.9, 1.7)),
+        distKm: glerp(7400 - 150 * Math.min(s, 5), 0.0072, u) * (tall ? lerp(1.7, 1.5, u) : 1),
       };
     },
-    rehearse: [0, 0.3, 0.4, 0.5, 0.6, 0.7, 0.85, 1],
+    rehearse: [0, 0.18, 0.24, 0.3, 0.36, 0.42, 0.5, 0.6, 0.7, 0.8, 0.9, 1],
   },
   {
     id: 'saturn',
@@ -212,17 +215,19 @@ export const SCENES: readonly Scene[] = [
   {
     // Voyager 1 with its panel, then the way back to the planets, streaked by the warp.
     id: 'voyager',
-    durationS: 4.5,
+    durationS: 6,
     query: 'view=solar&sel=voyager-1&follow=1',
     time: '2026-12-26T17:00:00Z',
     ui: true,
     prepare: [FILTERS],
+    // Portrait: a lower sheet, the probe in sight above it.
+    css: '@media (max-width: 640px) { .side-panel.info { max-height: 27dvh !important; } .side-panel.info .model-canvas { height: 104px !important; } }',
     pose: ({ s, tall }) => ({
       frame: 'sun',
-      az: lerp(38, 168, smooth((s - 0.4) / 3.9)),
-      el: lerp(10, 24, s / 4.5),
+      az: lerp(38, 168, smooth((s - 0.4) / 5.4)),
+      el: lerp(10, 24, s / 6),
       distKm:
-        glerp(lerp(0.024, 0.019, clamp01(s / 1.5)), 1.9e10, warpOut((s - 1.25) / 3.25)) * (tall ? 1.5 : 1),
+        glerp(lerp(0.024, 0.019, clamp01(s / 1.5)), 1.9e10, warpOut((s - 1.25) / 4.75)) * (tall ? 1.5 : 1),
     }),
     rehearse: [0, 0.3, 0.6, 0.8, 1],
   },
@@ -244,7 +249,7 @@ export const SCENES: readonly Scene[] = [
   },
   {
     id: 'asteroid',
-    durationS: 1.5,
+    durationS: 3,
     query: 'view=solar&asteroids=1&sel=asteroid:101955-bennu&follow=1',
     time: '2026-12-26T17:00:00Z',
     rate: 1000,
@@ -252,7 +257,7 @@ export const SCENES: readonly Scene[] = [
     noMarkers: true,
     pose: ({ u, tall }) => ({
       frame: 'sun',
-      az: lerp(70, 50, u),
+      az: lerp(70, 34, u),
       el: 12,
       distKm: lerp(1.2, 0.95, u) * (tall ? 1.7 : 1),
     }),
@@ -324,7 +329,7 @@ export const SCENES: readonly Scene[] = [
     noLines: true,
     noMarkers: true,
     // The page keeps clear of the screen's round corners, as a phone's safe area does.
-    css: 'html, body, #app { background: transparent !important; } .side-panel { display: none !important; } .toolbar { margin-top: 14px !important; } .time-control { margin-bottom: 14px !important; } .panel { backdrop-filter: none !important; }',
+    css: 'html, body, #app { background: transparent !important; } .side-panel { display: none !important; } .toolbar { margin-top: 18px !important; } .time-control { margin-bottom: 18px !important; } .panel { backdrop-filter: none !important; }',
     pose: ({ u }) => ({ frame: 'sun', az: lerp(52, 38, u), el: 4, distKm: 125000 }),
     xr: ({ u }) => ({
       head: {

@@ -1,6 +1,6 @@
 # Trailer
 
-Makes the 54-second video trailer of perigee.info: English and French, 3840 × 2160 and 2160 × 3840, 60 fps. The
+Makes the 60-second video trailer of perigee.info: English and French, 3840 × 2160 and 2160 × 3840, 60 fps. The
 videos and their clips stay out of the repository; only this code is versioned.
 
 ```bash

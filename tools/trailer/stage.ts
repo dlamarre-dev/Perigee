@@ -137,11 +137,13 @@ function windowPage(lang: Lang, slots: string, site: string, format: Format): st
  */
 function phonePage(app: string, format: Format): string {
   const [w, h] = format === 'portrait' ? [318, 640] : [366, 764];
+  // The page as wide as on a large phone, scaled into the screen drawn.
+  const page = 470;
   return `<!doctype html><html><head><meta charset="utf-8"><style>
   html, body { margin: 0; height: 100%; overflow: hidden; background: #000; }
   canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
   .phone { position: absolute; left: calc(50% - ${w / 2}px); top: calc(50% - ${h / 2}px${format === 'portrait' ? ' + 40px' : ''}); width: ${w}px; height: ${h}px; border-radius: 44px; box-shadow: 0 0 0 9px #0c0d10, 0 0 0 11px #4a4e55, 0 40px 90px 10px rgb(0 0 0 / 60%); overflow: hidden; }
-  iframe { border: 0; width: 100%; height: 100%; background: transparent; color-scheme: dark; }
+  iframe { border: 0; width: ${page}px; height: ${(h * page) / w}px; transform: scale(${w / page}); transform-origin: 0 0; background: transparent; color-scheme: dark; }
   </style></head><body><canvas></canvas><div class="phone"><iframe src="${app.replace(/&/g, '&amp;')}" allow="xr-spatial-tracking"></iframe></div>
   <script>
   const canvas = document.querySelector('canvas');

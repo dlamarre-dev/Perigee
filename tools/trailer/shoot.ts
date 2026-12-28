@@ -32,8 +32,20 @@ const arg = (name: string): string | undefined =>
 
 const CLEAN_CSS = '#app > *:not(#viewport, .label-layer) { display: none !important; }';
 const NO_LABELS_CSS = '#viewport > *:not(canvas), .label-layer { display: none !important; }';
-/** Portrait pixels are large: the app's markers would weigh too much. */
-const TALL_MARKERS = 0.5;
+/**
+ * Sizes of the app's points. The waypoint markers are multiplied by the pixel ratio twice (three.js, then their own
+ * shader): divided here once, they keep the size they have on an ordinary screen. Portrait pixels are large: the
+ * rest is reduced there.
+ */
+const POINTS: Record<Format, (scale: number) => readonly [markers: number, dots: number, reticle: number]> = {
+  landscape: (scale) => [1.35 / scale, 1, 0.9],
+  portrait: (scale) => [1 / scale, 0.5, 0.65],
+};
+/** The labels as on a wider screen, like the markers. */
+const LABELS_CSS: Record<Format, string> = {
+  landscape: '.label { font-size: 10px !important; }',
+  portrait: '.label { font-size: 9px !important; padding: 0 4px !important; }',
+};
 
 type Props = Awaited<ReturnType<typeof fetchProps>>;
 /** Which way the room's photograph faces when the visitor looks straight ahead (rad). */
@@ -147,7 +159,7 @@ async function openScene(
   }
   if (!scene.ui) await app.addStyleTag({ content: CLEAN_CSS + (scene.labels ? '' : NO_LABELS_CSS) });
   await app.addStyleTag({
-    content: `.embed-actions, .toast, .embed-link { display: none !important; } ${scene.css ?? ''}`,
+    content: `.embed-actions, .toast, .embed-link { display: none !important; } ${LABELS_CSS[format]} ${scene.css ?? ''}`,
   });
   /** Calls a page function of the director or the stage in a frame. */
   const call = (f: Frame, name: string, ...args: unknown[]): Promise<unknown> =>
@@ -167,6 +179,8 @@ async function openScene(
     const target = app.locator(selector).first();
     if (await target.isVisible()) await target.click();
   }
+  // Left on the button, the pointer would make it blink.
+  if (scene.prepare) await page.mouse.move(size.width / 2, size.height / 2);
   const take = (s: number): Take => ({
     lang,
     format,
@@ -234,7 +248,7 @@ async function openScene(
   await quiet(10_000);
   const tick = async (ms: number, times = 1): Promise<void> => {
     if (scene.noLines) await call(app, '__noLines', scene.noMarkers === true);
-    if (format === 'portrait') await call(app, '__markers', TALL_MARKERS);
+    if (!scene.xr) await call(app, '__markers', ...POINTS[format](scale));
     if (/view=(moon|mars)/.test(scene.query)) await call(app, '__ground');
     for (const f of page.frames())
       await f.evaluate(
