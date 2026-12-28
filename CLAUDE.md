@@ -950,6 +950,7 @@ npm run ext:build      # builds the browser extension into extension/dist + its 
 npx tsx tools/screenshots/readme.ts docs/images   # README screenshots (dev server, data:pull, a GPU)
 npx tsx tools/screenshots/og.ts [topic,…]        # guide pages' view captures (dev server, data:pull, a GPU)
 npx tsx tools/screenshots/store.ts               # extension store images, EN/FR (dev server, data:pull, ext:build, a GPU)
+npx tsx tools/trailer/shoot.ts --out=<dir>       # video trailer, EN/FR, 4K and vertical (tools/trailer/README.md; videos never committed)
 ```
 
 ## 12. Required reference tests
@@ -1031,7 +1032,8 @@ the audit flags:
 - Mars rover positions come from NASA MMGIS waypoint feeds (`catalog/landing-sites/mars.json` `feed`, daily).
   Their paths driven (added 2026-11-22) come from the MMGIS traverse GeoJSON (`feed.traverse`, fetched by the same
   `rovers` run, reformatted only: segments joined, points < 0.5 m apart dropped; `data/mars/traverses.json.gz`,
-  extra field `traverses` of the `mars.rovers` manifest entry, kept when a run fails or shrinks), and for the
+  extra field `traverses` of the `mars.rovers` manifest entry, kept when a run fails or shrinks; the path feed can end a drive or two before the position feed: the client joins
+  the last position when it is within 0.02°, `src/data/traverses.ts`), and for the
   finished Spirit and Opportunity from the PDS Analyst's Notebook tables (`tools/traverses/mer.ts` →
   `public/traverses/<mission>.json`, site field `traverse`). A selected site of the mission shows its path
   (`src/render/TraverseLine.ts`: on the drawn ground, raised with the viewing distance for the log depth buffer),
