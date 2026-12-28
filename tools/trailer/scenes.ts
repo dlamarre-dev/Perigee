@@ -219,9 +219,8 @@ export const SCENES: readonly Scene[] = [
     query: 'view=solar&sel=voyager-1&follow=1',
     time: '2026-12-26T17:00:00Z',
     ui: true,
-    prepare: [FILTERS],
-    // Portrait: a lower sheet, the probe in sight above it.
-    css: '@media (max-width: 640px) { .side-panel.info { max-height: 27dvh !important; } .side-panel.info .model-canvas { height: 104px !important; } }',
+    // Portrait: the panel folded into its drawer, as a tap on its handle does (no handle on the wide layout).
+    prepare: [FILTERS, '.side-panel.info .sheet-grab'],
     pose: ({ s, tall }) => ({
       frame: 'sun',
       az: lerp(38, 168, smooth((s - 0.4) / 5.4)),
