@@ -329,6 +329,7 @@ the development setup (`npm install`, `npm run data:pull`, `npm run dev`) and th
   <a href="https://wellknown.network/agents/perigee-mcp"><img src="https://wellknown.network/agents/perigee-mcp/badge.svg" alt="Wellknown: live" height="20"></a>
   <a href="https://mcpservers.org/servers/dlamarre-dev/perigee"><img src="https://mcpservers.org/badge.svg" alt="Listed on mcpservers.org" height="20"></a>
   <a href="https://www.tensorblock.co/mcp/servers/github-dlamarre-dev-perigee-9b5a6979"><img src="https://mcp-index.tensorblock.co/v1/servers/github-dlamarre-dev-perigee-9b5a6979/badge.svg" alt="Indexed on TensorBlock MCP Index" height="20"></a>
+  <a href="https://serverdex.io/server/io-github-dlamarre-dev-perigee/score"><img src="https://serverdex.io/server/io-github-dlamarre-dev-perigee/badge.svg" alt="Perigee on Serverdex" height="20"></a>
 </p>
 
 <a href="https://alternativeto.net/software/perigee/about/?utm_source=badge&utm_medium=referral"><img src="https://alternativeto.net/static/badges/badge-compact-dark.svg" alt="Perigee | AlternativeTo" width="171" height="58"></a>
