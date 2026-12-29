@@ -10,6 +10,7 @@ import {
   PRODUCT_HUNT,
   PRIVACY_PAGES,
   REPOSITORY,
+  SERVERDEX,
   SOFTWARE_CREDITS,
   type Credit,
 } from '../data/credits';
@@ -89,7 +90,7 @@ export class About {
       this.reports,
       h('p', { class: 'small' }, [this.privacyLink]),
       h('div', { class: 'dialog-actions' }, [
-        // AlternativeTo's and Product Hunt's badges, served from this site (public/badges): no request leaves for
+        // AlternativeTo's, Product Hunt's and Serverdex's badges, served from this site (public/badges): no request leaves for
         // their servers until the visitor follows a link.
         h('div', { class: 'about-badges' }, [
           h('a', { class: 'about-badge', href: ALTERNATIVETO, target: '_blank', rel: 'noopener' }, [
@@ -106,6 +107,14 @@ export class About {
               alt: 'Perigee - Real-time web viewer of artificial objects in space | Product Hunt',
               width: 196,
               height: 54,
+            }),
+          ]),
+          h('a', { class: 'about-badge', href: SERVERDEX, target: '_blank', rel: 'noopener' }, [
+            h('img', {
+              src: `${baseUrl}badges/serverdex.svg`,
+              alt: 'Perigee | Serverdex',
+              width: 123,
+              height: 40,
             }),
           ]),
         ]),
