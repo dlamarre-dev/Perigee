@@ -996,23 +996,27 @@ the audit flags:
   Mars arrival 2027 (NORAD 101109, Horizons ID −239); initial critical operations phase completed 2026-10-21,
   spacecraft in good health. Phobos (401) and Deimos (402) come from Horizons like the
   probes.
-- Interplanetary (verified 2026-12-26, details in `catalog/missions.json`, heliocentric Horizons IDs): Voyager 1
+- Interplanetary (verified 2027-01-02, details in `catalog/missions.json`, heliocentric Horizons IDs): Voyager 1
   (−31, LECP off April 2026; "Big Bang" power reconfiguration completed September 2026; a brief DSN signal loss
   2026-10-18/19, thruster-branch fault-protection safing, resolved 2026-10-20, cause still under investigation;
-  reaches one light-day from Earth 2026-11-18) and 2 (−32), New Horizons (−98), Juno (−61, still operating as of
+  reached one light-day from Earth 2026-11-18; separately, stopped sending all engineering and science data
+  2026-11-14 (carrier signal only) after Flight Data Subsystem state vectors became misconfigured — only the
+  third such silent stoppage, after 1981 and 2023; engineering data resumed 2026-12-10, science 2026-12-19; a
+  clock-sync check and an antenna-pointing timing fix are planned for early 2027, re-check then) and 2 (−32), New Horizons (−98), Juno (−61, still operating as of
   perijove PJ90 2026-12-16 per a 2026 EPSC abstract, end date unconfirmed), Parker (−96, 6 h
   step, 30th perihelion 2026-12-01, healthy beacon 2026-12-05), Solar Orbiter (−144, Venus gravity-assist flyby scheduled 2026-12-24 to raise inclination to
-  24° and begin the high-latitude mission — outcome not yet confirmed by ESA as of 2026-12-26, re-check), BepiColombo (in Mercury orbit since 2026-11-21;
+  24° and begin the high-latitude mission — outcome still not confirmed by ESA as of 2027-01-02, an update expected mid-January, re-check), BepiColombo (in Mercury orbit since 2026-11-21;
   separated 2026-12-09 22:47 UTC into MPO, −121, being lowered to 480 × 1,500 km by March 2027, and Mio (JAXA), no
-  Horizons entry, 590 × 11,640 km; MPO's MOSIF sunshield, to be ejected 2026-12-16, is still attached per ESA
-  (12-18) — re-check; science from April 2027), JUICE (−28, Earth flyby
+  Horizons entry, 590 × 11,640 km; MPO's MOSIF sunshield: ESA first reported it ejected 2026-12-16, then corrected
+  this to "still attached" on 2026-12-18 after reviewing more telemetry; a further update is expected by
+  mid-January 2027 — re-check; science from April 2027), JUICE (−28, Earth flyby
   2026-09-28), Europa Clipper (−159, completed its Earth gravity assist 2026-12-03), Psyche (−255, solar-electric thrusting resumed October 2026), Lucy (−49,
   entered the Jupiter Trojan asteroid swarm region 2026-10-28), OSIRIS-APEX (−64), Hera (−91, arrived at
   Didymos-Dimorphos November 2026, flying safety-first ~25–30 km "rectangular" orbits in an early
   characterisation phase, first images show DART's impact crater on Dimorphos; moving to a ~20 km detailed
   characterisation phase in December 2026, CubeSats Milani and Juventas expected to separate around January 2027
   per CNES), Hayabusa2 (−37), Aditya-L1 (−156, guest-observer AO cycles ongoing), SOHO (−21), JWST (−170, Cycle 5 wrapping up, Cycle 6 to be discussed at the AAS meeting Jan 2027), Gaia (−139479, retired 2025), Euclid (−680, released the first stage of Data Release 1, DR1-Foundation, on 2026-11-12), IMAP
-  (−43, reported new heliosphere-boundary structures — a “filament”, a tail-region structure and a narrower-than-expected IBEX “ribbon” — at AGU 2026-12-07/08, all 10 instruments fully commissioned), Carruthers (−171), STEREO-A (−234). No public ephemeris: Tianwen-2 (at Kamoʻoalewa since June 2026),
+  (−43, reported new heliosphere-boundary structures — a “filament”, a tail-region structure and a narrower-than-expected IBEX “ribbon” — at AGU 2026-12-07/08, all 10 instruments fully commissioned), Carruthers (−171), STEREO-A (−234). No public ephemeris: Tianwen-2 (at Kamoʻoalewa since June 2026; first sample collected 2026-12-05, mass undisclosed; a second attempt, by an untested anchor-and-attach method, is planned before departure around April 2027),
   SOLAR-1 (operational since 2026-06-10 per NOAA), Nancy Grace Roman Space Telescope (NORAD 100532, launched
   2026-08-30, cruising to Sun–Earth L2, final orbit insertion expected ≈100 days after launch (around
   2026-12-08, not yet confirmed as of 2026-12-05); entered science commissioning phase 2026-10-22, instruments
