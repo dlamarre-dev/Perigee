@@ -1924,11 +1924,6 @@
         "en": "Interstellar mission, power-saving operations",
         "fr": "Mission interstellaire, exploitation en mode économie d'énergie"
       },
-      "nextEvent": {
-        "en": "Reaches one light-day from Earth (about 25.89 billion km)",
-        "fr": "Atteint une distance d'un jour-lumière de la Terre (environ 25,89 milliards de km)",
-        "date": "2026-11-18"
-      },
       "ephemeris": "horizons",
       "horizonsId": "-31",
       "sampling": {
@@ -1942,18 +1937,22 @@
         "fr": "Voyager 1 a été lancée pour explorer de près Jupiter et Saturne : leur atmosphère, leurs anneaux, leur champ magnétique et leurs lunes, dont Titan, la plus grande lune de Saturne, survolée de près. Devenue l'objet le plus lointain fabriqué par l'humanité, elle mesure désormais les particules, les champs magnétiques et les ondes de plasma de l'espace interstellaire, au-delà de la bulle créée par le Soleil. Elle emporte aussi le Disque d'or, un message de la Terre."
       },
       "notes": {
-        "en": "LECP instrument switched off on 2026-04-17; only the plasma wave instrument and magnetometer remain on. The 'Big Bang' power-management reconfiguration (three devices swapped for lower-power alternatives) completed in early September 2026, about six weeks after the same was done on Voyager 2; without it another instrument would likely have had to be switched off by summer 2027. On 2026-10-18/19 the Deep Space Network lost signal for two scheduled contacts after a thruster branch went offline and backup fault-protection safing activated; the signal returned on 2026-10-20 and the root cause is still under investigation, the first time this has happened.",
-        "fr": "Instrument LECP éteint le 2026-04-17 ; seuls l'instrument d'ondes de plasma et le magnétomètre restent allumés. La reconfiguration énergétique « Big Bang » (remplacement de trois dispositifs par des équivalents moins énergivores) s'est achevée début septembre 2026, environ six semaines après celle de Voyager 2 ; sans elle, un autre instrument aurait probablement dû être éteint dès l'été 2027. Les 18 et 19 octobre 2026, le Deep Space Network a perdu le signal lors de deux contacts prévus après la mise hors ligne d'une branche de propulseurs ayant déclenché une mise en sécurité automatique ; le signal est revenu le 2026-10-20 et la cause reste à l'étude, une première pour la sonde."
+        "en": "LECP instrument switched off on 2026-04-17; only the plasma wave instrument and magnetometer remain on. The 'Big Bang' power-management reconfiguration (three devices swapped for lower-power alternatives) completed in early September 2026, about six weeks after the same was done on Voyager 2; without it another instrument would likely have had to be switched off by summer 2027. On 2026-10-18/19 the Deep Space Network lost signal for two scheduled contacts after a thruster branch went offline and backup fault-protection safing activated; the signal returned on 2026-10-20 and the root cause is still under investigation, the first time this has happened. Separately, on 2026-11-14 the spacecraft stopped sending both engineering and science data, keeping only its carrier signal, after the Flight Data Subsystem's internal settings (its 'state vectors') became misconfigured — only the third time this kind of silent stoppage has happened, after 1981 and 2023. Engineering data resumed 2026-12-10, science data 2026-12-19; engineers are still investigating what caused the misconfiguration and plan a clock-synchronisation check and a correction to the antenna-pointing timing in early 2027, with antenna fine-tuning continuing for months after. The probe reached one light-day from Earth (about 25.9 billion km) on 2026-11-18, confirmed from its carrier signal and trajectory while the outage was still under way.",
+        "fr": "Instrument LECP éteint le 2026-04-17 ; seuls l'instrument d'ondes de plasma et le magnétomètre restent allumés. La reconfiguration énergétique « Big Bang » (remplacement de trois dispositifs par des équivalents moins énergivores) s'est achevée début septembre 2026, environ six semaines après celle de Voyager 2 ; sans elle, un autre instrument aurait probablement dû être éteint dès l'été 2027. Les 18 et 19 octobre 2026, le Deep Space Network a perdu le signal lors de deux contacts prévus après la mise hors ligne d'une branche de propulseurs ayant déclenché une mise en sécurité automatique ; le signal est revenu le 2026-10-20 et la cause reste à l'étude, une première pour la sonde. Par ailleurs, le 2026-11-14, la sonde a cessé d'envoyer ses données techniques et scientifiques, ne conservant que son signal porteur, à la suite d'un dérèglement des paramètres internes (« vecteurs d'état ») de son sous-système de traitement des données de vol (FDS) — seulement la troisième fois qu'un tel arrêt silencieux se produit, après 1981 et 2023. Les données techniques sont revenues le 2026-12-10, les données scientifiques le 2026-12-19 ; les ingénieurs cherchent encore la cause du dérèglement et prévoient, début 2027, une vérification de la synchronisation des horloges et une correction de la synchronisation du pointage de l'antenne, dont l'affinage se poursuivra ensuite pendant des mois. La sonde a atteint un jour-lumière de la Terre (environ 25,9 milliards de km) le 2026-11-18, une distance confirmée à partir de son signal porteur et de sa trajectoire alors que la panne était encore en cours."
       },
       "website": {
         "url": "https://science.nasa.gov/mission/voyager/voyager-1/"
       },
-      "verified": "2026-11-14",
+      "internalNote": "Re-verified 2027-01-02. New Nov 14-Dec 19, 2026 carrier-only outage (FDS state-vector misconfiguration), distinct from the already-catalogued Oct 18-20 DSN contact loss. Root cause of the misconfiguration itself still under investigation by NASA as of the 2026-12-22 post; two of three onboard computer memory readouts analysed so far, third pending; clock-sync test and antenna-pointing timing fix planned for early 2027 (re-check outcome then). nextEvent field removed: the one-light-day milestone (2026-11-18) has already passed and is now folded into notes.",
+      "verified": "2027-01-02",
       "sources": [
         "https://science.nasa.gov/blogs/voyager/2026/04/17/nasa-shuts-off-instrument-on-voyager-1-to-keep-spacecraft-operating/",
         "https://www.jpl.nasa.gov/news/nasa-shuts-off-instrument-on-voyager-1-to-keep-spacecraft-operating/",
         "https://science.nasa.gov/blogs/voyager/2026/08/04/nasa-engineers-help-prolong-voyager-2s-science-mission/",
         "https://science.nasa.gov/blogs/voyager/2026/10/29/nasas-voyager-1-conserves-power-resolves-brief-communications-pause/",
+        "https://science.nasa.gov/blogs/voyager/2026/12/10/nasas-voyager-1-sending-data-to-earth-again/",
+        "https://science.nasa.gov/blogs/voyager/2026/12/22/nasas-voyager-1-returns-science-data-to-earth-again/",
+        "https://www.jpl.nasa.gov/news/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/",
         "https://ssd.jpl.nasa.gov/api/horizons_lookup.api?sstr=Voyager%201"
       ]
     },
@@ -1991,7 +1990,8 @@
       "website": {
         "url": "https://science.nasa.gov/mission/voyager/voyager-2/"
       },
-      "verified": "2026-11-14",
+      "internalNote": "Re-verified 2027-01-02: checked the NASA Voyager blog through its 2026-12-22 post; nothing new about Voyager 2 since the 2026-08-04 'Big Bang' power-reconfiguration announcement. No content change.",
+      "verified": "2027-01-02",
       "sources": [
         "https://science.nasa.gov/blogs/voyager/2026/08/04/nasa-engineers-help-prolong-voyager-2s-science-mission/",
         "https://science.nasa.gov/blogs/voyager/2026/04/17/nasa-shuts-off-instrument-on-voyager-1-to-keep-spacecraft-operating/",
@@ -2591,12 +2591,12 @@
       "centralBody": "sun",
       "status": "active",
       "phase": {
-        "en": "Proximity operations at asteroid Kamoʻoalewa",
-        "fr": "Opérations de proximité à l'astéroïde Kamoʻoalewa"
+        "en": "First sample collected at Kamoʻoalewa; preparing a second attempt",
+        "fr": "Premier échantillon prélevé sur Kamoʻoalewa ; préparation d'une seconde tentative"
       },
       "nextEvent": {
-        "en": "Sampling, then departure from Kamoʻoalewa",
-        "fr": "Échantillonnage, puis départ de Kamoʻoalewa",
+        "en": "Second sampling attempt (anchor-and-attach method), then departure from Kamoʻoalewa",
+        "fr": "Seconde tentative de prélèvement (méthode d'ancrage), puis départ de Kamoʻoalewa",
         "date": "2027-04"
       },
       "ephemeris": "none",
@@ -2606,14 +2606,17 @@
         "fr": "Tianwen-2 est la première mission chinoise de retour d'échantillons d'un astéroïde. Elle étudie Kamoʻoalewa, un petit astéroïde géocroiseur qui accompagne la Terre comme quasi-satellite et pourrait être un fragment de la Lune, et rapporte de la matière prélevée par contact bref et par ancrage. Elle part ensuite étudier la comète 311P de la ceinture principale, pour mieux comprendre la formation des petits corps et les débuts du Système solaire."
       },
       "notes": {
-        "en": "Rendezvous 2026-06-07 (announced by CNSA 2026-07-06). Mapping and site selection July 2026-April 2027; sample (200-1000 g) by end of April 2027, departure ~2027-04-24. Earth flyby with capsule release November 2027, then cruise to main-belt comet 311P (~2035). Launch: 2025-05-29 Beijing time (17:31 UTC on 05-28).",
-        "fr": "Rendez-vous le 2026-06-07 (annoncé par la CNSA le 2026-07-06). Cartographie et choix du site juillet 2026-avril 2027 ; échantillon (200-1000 g) d'ici fin avril 2027, départ vers le 2027-04-24. Survol de la Terre avec largage de la capsule en novembre 2027, puis croisière vers la comète 311P (~2035). Lancement : 2025-05-29 heure de Pékin (17 h 31 UTC le 05-28)."
+        "en": "Rendezvous 2026-06-07 (announced by CNSA 2026-07-06). Mapping and site selection July 2026-April 2027. A first sample was collected 2026-12-05 by a brief touch-and-go, CNSA calling Kamoʻoalewa the smallest object ever sampled by a spacecraft; the collected mass has not been disclosed. A second attempt, using an untested anchor-and-attach method, is planned before departure around April 2027. Earth flyby with capsule release expected around November 2027, then cruise to the main-belt comet 311P (~2035). Launch: 2025-05-29 Beijing time (17:31 UTC on 05-28).",
+        "fr": "Rendez-vous le 2026-06-07 (annoncé par la CNSA le 2026-07-06). Cartographie et choix du site juillet 2026-avril 2027. Un premier échantillon a été prélevé le 2026-12-05 par contact bref, la CNSA qualifiant Kamoʻoalewa de plus petit objet jamais échantillonné par une sonde ; la masse recueillie n'a pas été divulguée. Une seconde tentative, par une méthode d'ancrage encore jamais éprouvée, est prévue avant le départ prévu vers avril 2027. Survol de la Terre avec largage de la capsule attendu vers novembre 2027, puis croisière vers la comète de la ceinture principale 311P (~2035). Lancement : 2025-05-29 heure de Pékin (17 h 31 UTC le 05-28)."
       },
-      "verified": "2026-11-14",
+      "internalNote": "Re-verified 2027-01-02: first sample collected 2026-12-05 (Planetary Society 2026-12-08; SCMP citing CNSA/Xinhua/CCTV). Removed the catalog's old '200-1000 g' sample-size figure: no source found supports it, while recent press cites a pre-mission target of 20-100 g; CNSA has not disclosed the actual mass collected. Needs a human: check where the original 200-1000 g estimate came from, in case it should be restored with its own source rather than dropped. Departure still targeted ~April 2027 (unchanged); onward journey to 311P unaffected.",
+      "verified": "2027-01-02",
       "sources": [
         "https://www.planetary.org/articles/chinas-tianwen-2-mission-has-probably-arrived-at-a-quasi-moon-of-earth",
         "https://spacenews.com/tianwen-2-arrives-at-asteroid-kamooalewa-first-image-revealed/",
-        "https://www.astronomy.com/space-exploration/tianwen-2-arrives-at-target-asteroid-kamo%CA%BBoalewa/"
+        "https://www.astronomy.com/space-exploration/tianwen-2-arrives-at-target-asteroid-kamo%CA%BBoalewa/",
+        "https://www.planetary.org/articles/tianwen-2-has-collected-asteroid-samples-from-kamooalewa",
+        "https://www.scmp.com/news/china/science/article/3376984/chinas-tianwen-2-probe-collects-first-samples-near-earth-asteroid-2016-ho3"
       ]
     },
     {

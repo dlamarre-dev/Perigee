@@ -20,7 +20,8 @@
         "fr": "Occupée en permanence depuis novembre 2000, la station accueille des recherches en biologie, en physique, sur les matériaux et en observation de la Terre. Son premier module, Zarya, a été lancé le 20 novembre 1998. Elle a franchi 25 ans de présence humaine continue le 2025-11-02 ; l'Expédition 75 a commencé le 2026-07-26 et se poursuit jusqu'au printemps 2027."
       },
       "website": { "url": "https://www.nasa.gov/international-space-station/" },
-      "verified": "2026-11-21",
+      "internalNote": "Re-verified 2027-01-02: nasa.gov/international-space-station confirms Expedition 75 (started 2026-07-26, ends spring 2027); 2030 retirement target unchanged.",
+      "verified": "2027-01-02",
       "sources": ["https://www.nasa.gov/international-space-station/"]
     },
     {
@@ -73,7 +74,8 @@
       "model3d": {
         "url": "https://scifleet.esa.int/model/hst/"
       },
-      "verified": "2026-11-21",
+      "internalNote": "Re-verified 2027-01-02: still in reduced gyro mode since June 2024, no new anomaly; science operations continuing through Dec 2026 per science.nasa.gov/mission/hubble.",
+      "verified": "2027-01-02",
       "sources": [
         "https://science.nasa.gov/mission/hubble/",
         "https://science.nasa.gov/missions/hubble/nasas-hubble-pauses-science-due-to-gyro-issue/",
@@ -268,7 +270,8 @@
         "en": "Carried WindSat, a polarimetric radiometer measuring ocean-surface wind speed and direction, and the SMEI solar imager (off since 2011). WindSat data production stopped in October 2020; the satellite is listed as inactive since December 2020.",
         "fr": "Portait WindSat, radiomètre polarimétrique mesurant la vitesse et la direction du vent à la surface des océans, et l'imageur solaire SMEI (éteint depuis 2011). La production des données WindSat a cessé en octobre 2020 ; le satellite est considéré inactif depuis décembre 2020."
       },
-      "verified": "2026-11-14",
+      "internalNote": "Re-verified 2027-01-02: n2yo shows a current TLE (no decay); no reentry or status change reported anywhere. Still inactive, no change.",
+      "verified": "2027-01-02",
       "sources": [
         "https://space.oscar.wmo.int/satellites/view/coriolis",
         "https://www.ospo.noaa.gov/data/messages/2020/10/MSG_20201020_1304.html"
@@ -398,7 +401,8 @@
         "fr": "Observatoire solaire japonais doté de télescopes optique, X et UV extrême construits avec des partenaires américains et britanniques ; il étudie les champs magnétiques du Soleil et le chauffage de la couronne. Toujours en service après près de 20 ans : le Comité du programme scientifique de l’ESA a approuvé une prolongation pour Hinode (l’une de 13 missions scientifiques internationales) les 10-11 juin 2026."
       },
       "website": { "url": "https://www.isas.jaxa.jp/en/missions/spacecraft/current/hinode.html" },
-      "verified": "2026-11-21",
+      "internalNote": "Re-verified 2027-01-02: JAXA/ISAS page and SSC minutes show XRT/SOT/EIS nominal, 20th anniversary reached 2026-09-23; no 2027 end-of-mission news found.",
+      "verified": "2027-01-02",
       "sources": [
         "https://www.isas.jaxa.jp/en/missions/spacecraft/current/hinode.html",
         "https://hinode.nao.ac.jp/en/",
@@ -478,7 +482,8 @@
         "fr": "Lancé sous le nom de GLAST puis renommé en l'honneur du physicien Enrico Fermi ; son grand télescope cartographie tout le ciel gamma toutes les trois heures et son moniteur détecte les sursauts gamma. Toujours en service, en bon état ; comme plusieurs autres missions d'astrophysique de la NASA, il figure parmi les annulations proposées dans le budget 2027, une décision qui reste à prendre."
       },
       "website": { "url": "https://science.nasa.gov/mission/fermi/" },
-      "verified": "2026-11-14",
+      "internalNote": "Re-verified 2027-01-02: NASA mission page (updated 2026-11-12) confirms spacecraft and instruments in good health. FY2027 budget situation (possible cancellation, not yet decided) still open as of Dec 2026 AIP/AAS coverage; no change.",
+      "verified": "2027-01-02",
       "sources": [
         "https://science.nasa.gov/mission/fermi/",
         "https://www.scientificamerican.com/article/white-house-budget-puts-54-nasa-science-missions-on-the-chopping-block/"
@@ -534,7 +539,8 @@
       "website": {
         "url": "https://www.esa.int/missions/about-us/directorates/earth-observation-programmes/futureeo/cryosat"
       },
-      "verified": "2026-11-14",
+      "internalNote": "Re-verified 2027-01-02: ESA mission page and a March 2026 news item confirm ongoing ice/ocean monitoring; no retirement announcement found. An unconfirmed academic claim of extension to 2028 could not be corroborated against an ESA document.",
+      "verified": "2027-01-02",
       "sources": [
         "https://www.esa.int/missions/about-us/directorates/earth-observation-programmes/futureeo/cryosat",
         "https://earth.esa.int/eogateway/missions/cryosat"
@@ -591,7 +597,8 @@
         "fr": "Global Change Observation Mission – Water : son radiomètre AMSR2 mesure jour et nuit les précipitations, la vapeur d'eau, la température de la mer, la banquise et l'humidité des sols. Toujours en service et en bon état, au-delà de sa durée de vie prévue de 5 ans, en « phase tardive d’exploitation ». Un changement d’exploitation de septembre 2026 a temporairement réduit certains produits standards à moins d’une scène par jour pendant que le JAXA évalue le problème."
       },
       "website": { "url": "https://global.jaxa.jp/projects/sat/gcom_w/" },
-      "verified": "2026-11-21",
+      "internalNote": "Re-verified 2027-01-02: JAXA/EUMETSAT cooperation news (2026-12-02) still lists Shizuku/GCOM-W as active; the Sept 2026 reduced-product issue remains open per JAXA EORC, unresolved but not a retirement. NOAA's AMSR2-to-AMSR3 product transition is about downstream product distribution, not the spacecraft itself -- worth rechecking at the next cycle.",
+      "verified": "2027-01-02",
       "sources": [
         "https://global.jaxa.jp/projects/sat/gcom_w/",
         "https://www.eorc.jaxa.jp/AMSR/news/n05_topics_en.html"
@@ -611,12 +618,18 @@
         "fr": "NuSTAR a été conçu pour observer l'Univers en rayons X de haute énergie, la lumière émise par la matière chauffée à des températures extrêmes près des trous noirs et dans les étoiles qui explosent. Il cherche notamment à repérer des trous noirs cachés derrière la poussière et le gaz, à mesurer la vitesse de rotation des trous noirs et à comprendre comment explosent les étoiles massives en cartographiant les éléments radioactifs qu'elles laissent derrière elles."
       },
       "notes": {
-        "en": "Nuclear Spectroscopic Telescope Array, the first telescope to focus high-energy X-rays, using optics on a 10-metre deployable mast. Studies black holes, neutron stars and supernova remnants; still operating, currently observing the nearby Type Ia supernova SN2026ahvu, with Cycle 12 observations under way and Cycle 13 proposals closed September 2026 for observations beginning February 2027.",
-        "fr": "Nuclear Spectroscopic Telescope Array, premier télescope à focaliser les rayons X de haute énergie, grâce à un mât déployable de 10 mètres. Étudie les trous noirs, les étoiles à neutrons et les restes de supernova ; toujours en service, observant actuellement la supernova de type Ia proche SN2026ahvu, avec les observations du cycle 12 en cours et les propositions du cycle 13 closes en septembre 2026 pour des observations débutant en février 2027."
+        "en": "Nuclear Spectroscopic Telescope Array, the first telescope to focus high-energy X-rays, using optics on a 10-metre deployable mast. Studies black holes, neutron stars and supernova remnants; still operating, with Cycle 12 observations (begun June 2026) under way and Cycle 13 proposals due 2027-01-28, for observations beginning around June 2027.",
+        "fr": "Nuclear Spectroscopic Telescope Array, premier télescope à focaliser les rayons X de haute énergie, grâce à un mât déployable de 10 mètres. Étudie les trous noirs, les étoiles à neutrons et les restes de supernova ; toujours en service, avec les observations du cycle 12 (débutées en juin 2026) en cours et les propositions du cycle 13 attendues pour le 2027-01-28, en vue d'observations débutant vers juin 2027."
       },
       "website": { "url": "https://science.nasa.gov/mission/nustar/" },
-      "verified": "2026-11-21",
-      "sources": ["https://science.nasa.gov/mission/nustar/", "https://www.nustar.caltech.edu/"]
+      "internalNote": "Corrected 2027-01-02: the previous note wrongly said Cycle 13 proposals closed Sept 2026 for observations beginning Feb 2027 -- HEASARC and Caltech's own proposer pages (fetched 2027-01-02) give Phase-1 proposals due 2027-01-28 and observations beginning on or about 2027-06-01. Also removed an unverifiable claim that NuSTAR was 'currently observing the nearby Type Ia supernova SN2026ahvu': no NuSTAR observation of SN2026ahvu found anywhere (ATels, arXiv, mission news); the site's own 'Now Observing' field was blank when checked.",
+      "verified": "2027-01-02",
+      "sources": [
+        "https://science.nasa.gov/mission/nustar/",
+        "https://www.nustar.caltech.edu/",
+        "https://heasarc.gsfc.nasa.gov/docs/nustar/nustar_prop.html",
+        "https://nustar.caltech.edu/page/for-proposers"
+      ]
     },
     {
       "id": "neossat",
@@ -639,7 +652,8 @@
         "fr": "Satellite de surveillance des objets géocroiseurs, petit télescope spatial canadien de la taille d’une valise. Son programme d’observateurs invités se poursuivait en 2026."
       },
       "website": { "url": "https://www.asc-csa.gc.ca/eng/satellites/neossat/" },
-      "verified": "2026-11-21",
+      "internalNote": "Re-verified 2027-01-02: CSA page (last modified 2026-03-20) still lists it active; no newer guest-observer cycle info found, nothing contradicting.",
+      "verified": "2027-01-02",
       "sources": [
         "https://www.asc-csa.gc.ca/eng/satellites/neossat/",
         "https://www.asc-csa.gc.ca/eng/funding-programs/funding-opportunities/ao/2025-neossat-science-guest-observation-program-cycle-10.asp"
@@ -692,7 +706,8 @@
         "fr": "Interface Region Imaging Spectrograph : observe la chromosphère et la région de transition, les couches où l'énergie passe de la surface du Soleil à sa couronne brûlante. Toujours en service."
       },
       "website": { "url": "https://science.nasa.gov/mission/iris/" },
-      "verified": "2026-11-21",
+      "internalNote": "Re-verified 2027-01-02: NASA mission page (updated 2026-09-16) lists it active in extended mission, no anomalies.",
+      "verified": "2027-01-02",
       "sources": ["https://science.nasa.gov/mission/iris/"]
     },
     {
@@ -740,7 +755,8 @@
         "fr": "Satellite canadien portant les instruments de plasma e-POP, intégré en 2018 à la mission Swarm de l'ESA sous le nom de Swarm-Echo. Les opérations scientifiques régulières ont cessé après une panne de roue de réaction en décembre 2021 ; une collecte limitée s'est poursuivie ; la fin de vie prévue en décembre 2025 est maintenant passée sans rentrée — une activité solaire plus faible qu'à l'habitude a maintenu le satellite plus haut et ralenti sa décroissance orbitale, et le chercheur principal prévoit maintenant une rentrée vers 2028–2029."
       },
       "website": { "url": "https://epop.phys.ucalgary.ca/" },
-      "verified": "2026-11-21",
+      "internalNote": "Re-verified 2027-01-02: the e-POP 2022 announcement (reaction-wheel failure Dec 2021, reduced-rate contact) remains the latest official word; no reentry reported; the PI's 2028-2029 reentry projection stands.",
+      "verified": "2027-01-02",
       "sources": [
         "https://epop.phys.ucalgary.ca/routine-cassiope-swarm-echo-science-operations-come-to-an-end/",
         "https://www.eoportal.org/satellite-missions/cassiope",
@@ -899,11 +915,12 @@
         "fr": "OCO-2 doit établir où le dioxyde de carbone, principal gaz responsable du réchauffement climatique d'origine humaine, entre dans l'atmosphère et où il en sort : quelles régions en émettent, quelles forêts, quels océans ou sols l'absorbent, et comment cela varie au fil des saisons. La faible lueur de la photosynthèse qu'il mesure aussi aide à suivre la santé des plantes, les sécheresses et les récoltes."
       },
       "notes": {
-        "en": "Maps carbon dioxide in the atmosphere and plant fluorescence from space. Threatened with termination in 2025, it kept operating; on 2026-08-14 NASA and Caltech (including JPL staff) signed Space Act Agreements for Caltech to run OCO-2 and OCO-3, and their data systems, for up to five years, with NASA retaining ownership of both spacecraft.",
-        "fr": "Cartographie depuis l'espace le dioxyde de carbone de l'atmosphère et la fluorescence des plantes. Menacé d'arrêt en 2025, il a continué de fonctionner ; le 2026-08-14, la NASA et Caltech (y compris du personnel du JPL) ont signé des accords (Space Act Agreements) confiant à Caltech l'exploitation d'OCO-2 et d'OCO-3, ainsi que de leurs systèmes de données, pour un maximum de cinq ans, la NASA restant propriétaire des deux engins."
+        "en": "Maps carbon dioxide in the atmosphere and plant fluorescence from space. Threatened with termination in 2025, it kept operating; on 2026-08-14 NASA and Caltech (including JPL staff) signed Space Act Agreements for Caltech to run OCO-2 and OCO-3, and their data systems, for up to five years, with NASA retaining ownership of both spacecraft. A brief instrument safe-mode event from 2026-07-28 to 2026-08-13 was resolved without lasting effect.",
+        "fr": "Cartographie depuis l'espace le dioxyde de carbone de l'atmosphère et la fluorescence des plantes. Menacé d'arrêt en 2025, il a continué de fonctionner ; le 2026-08-14, la NASA et Caltech (y compris du personnel du JPL) ont signé des accords (Space Act Agreements) confiant à Caltech l'exploitation d'OCO-2 et d'OCO-3, ainsi que de leurs systèmes de données, pour un maximum de cinq ans, la NASA restant propriétaire des deux engins. Un bref passage en mode de sécurité de l'instrument, du 2026-07-28 au 2026-08-13, a été résolu sans effet durable."
       },
       "website": { "url": "https://ocov2.jpl.nasa.gov/" },
-      "verified": "2026-11-21",
+      "internalNote": "Re-verified 2027-01-02: ocov2.jpl.nasa.gov 'What's new' page shows ongoing science (land-carbon-sink study 2026-09-15) under the Caltech partnership; added the already-sourced July-Aug 2026 safe-mode event for completeness.",
+      "verified": "2027-01-02",
       "sources": [
         "https://ocov2.jpl.nasa.gov/",
         "https://science.nasa.gov/blogs/oco-2/2026/08/24/nasa-caltech-partner-on-two-earth-science-missions/",
@@ -959,7 +976,8 @@
         "fr": "L'un des quatre engins identiques volant en tétraèdre serré sur une orbite très elliptique pour étudier la reconnexion magnétique, libération explosive d'énergie à l'origine des aurores et de la météo spatiale. Toujours en service."
       },
       "website": { "url": "https://science.nasa.gov/mission/mms/" },
-      "verified": "2026-11-21",
+      "internalNote": "Re-verified 2027-01-02: science.nasa.gov/mission/mms (updated 2026-08-21) lists the mission active; no report found of any of the 4 spacecraft being individually retired or degraded.",
+      "verified": "2027-01-02",
       "sources": ["https://science.nasa.gov/mission/mms/"]
     },
     {
@@ -983,7 +1001,8 @@
         "fr": "L'un des quatre engins identiques volant en tétraèdre serré sur une orbite très elliptique pour étudier la reconnexion magnétique, libération explosive d'énergie à l'origine des aurores et de la météo spatiale. Toujours en service."
       },
       "website": { "url": "https://science.nasa.gov/mission/mms/" },
-      "verified": "2026-11-21",
+      "internalNote": "Re-verified 2027-01-02: science.nasa.gov/mission/mms (updated 2026-08-21) lists the mission active; no report found of any of the 4 spacecraft being individually retired or degraded.",
+      "verified": "2027-01-02",
       "sources": ["https://science.nasa.gov/mission/mms/"]
     },
     {
@@ -1007,7 +1026,8 @@
         "fr": "L'un des quatre engins identiques volant en tétraèdre serré sur une orbite très elliptique pour étudier la reconnexion magnétique, libération explosive d'énergie à l'origine des aurores et de la météo spatiale. Toujours en service."
       },
       "website": { "url": "https://science.nasa.gov/mission/mms/" },
-      "verified": "2026-11-21",
+      "internalNote": "Re-verified 2027-01-02: science.nasa.gov/mission/mms (updated 2026-08-21) lists the mission active; no report found of any of the 4 spacecraft being individually retired or degraded.",
+      "verified": "2027-01-02",
       "sources": ["https://science.nasa.gov/mission/mms/"]
     },
     {
@@ -1031,7 +1051,8 @@
         "fr": "L'un des quatre engins identiques volant en tétraèdre serré sur une orbite très elliptique pour étudier la reconnexion magnétique, libération explosive d'énergie à l'origine des aurores et de la météo spatiale. Toujours en service."
       },
       "website": { "url": "https://science.nasa.gov/mission/mms/" },
-      "verified": "2026-11-21",
+      "internalNote": "Re-verified 2027-01-02: science.nasa.gov/mission/mms (updated 2026-08-21) lists the mission active; no report found of any of the 4 spacecraft being individually retired or degraded.",
+      "verified": "2027-01-02",
       "sources": ["https://science.nasa.gov/mission/mms/"]
     },
     {
@@ -1083,7 +1104,8 @@
         "fr": "Dark Matter Particle Explorer, surnommé Wukong d'après le Roi des singes : mesure les électrons, protons et rayons gamma cosmiques de haute énergie à la recherche de signatures de matière noire. Conçu pour 3 ans, toujours en bon état de service après 10 ans ; une étude de 2026 a utilisé ses données pour signaler une anomalie du spectre des rayons cosmiques dépendant de la charge électrique."
       },
       "website": { "url": "https://www.nssdc.ac.cn/mobile/nssdc_en/html/task/wukong.html" },
-      "verified": "2026-11-14",
+      "internalNote": "Re-verified 2027-01-02: CAS newsroom (2026-05-07) and an IHEP conference talk (2026-07-16) confirm stable operation after 10+ years; no change.",
+      "verified": "2027-01-02",
       "sources": [
         "https://www.nssdc.ac.cn/mobile/nssdc_en/html/task/wukong.html",
         "https://english.cas.cn/newsroom/research-news/202604/t20260430_1158281.shtml"
@@ -1131,7 +1153,8 @@
         "fr": "Hard X-ray Modulation Telescope, premier satellite chinois d'astronomie X, qui étudie trous noirs, étoiles à neutrons et sursauts gamma. Toujours en service : son 9e appel à observations a été publié en mai 2026, et son instrument HE a continué de détecter des sursauts gamma au moins jusqu'en août 2026."
       },
       "website": { "url": "https://hxmt.nssdc.ac.cn/" },
-      "verified": "2026-11-21",
+      "internalNote": "Re-verified 2027-01-02: SatNOGS tracking shows operational elements updated 2026-11-27; a Chinese Journal of Space Science review (issue 4, 2026) confirms ongoing science operations; no anomaly found.",
+      "verified": "2027-01-02",
       "sources": [
         "https://hxmt.nssdc.ac.cn/",
         "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2017-034A",
@@ -1161,7 +1184,8 @@
       "website": {
         "url": "https://www.irs.uni-stuttgart.de/en/research/satellitetechnology-and-instruments/smallsatelliteprogram/flying-laptop/"
       },
-      "verified": "2026-11-14",
+      "internalNote": "Re-verified 2027-01-02: University of Stuttgart page still describes it as operational (undated); no 2026/2027 status update found beyond a 2023 note about reduced utilization. 'Unknown' remains the appropriate status.",
+      "verified": "2027-01-02",
       "sources": [
         "https://www.irs.uni-stuttgart.de/en/research/satellitetechnology-and-instruments/smallsatelliteprogram/flying-laptop/",
         "https://www.eoportal.org/satellite-missions/flying-laptop"
@@ -1188,7 +1212,8 @@
         "fr": "China Seismo-Electromagnetic Satellite, doté d'instruments italiens, surveille les champs électromagnétiques et les particules de l'ionosphère, y compris leurs liens possibles avec les séismes. Depuis juin 2025, il vole en tandem avec son successeur CSES-2."
       },
       "website": { "url": "https://www.cseslimadou.it/" },
-      "verified": "2026-11-14",
+      "internalNote": "Re-verified 2027-01-02: eoPortal lists it operational, flying with successor CSES-02 since June 2025. No source newer than Nov 2026 found confirming current status; weakest-evidenced of this batch.",
+      "verified": "2027-01-02",
       "sources": [
         "https://www.eoportal.org/satellite-missions/cses",
         "https://spacenews.com/china-launches-new-seismo-electromagnetic-satellite-with-european-partners/"
@@ -1238,12 +1263,16 @@
         "fr": "IXPE a été construit pour mesurer, pour la première fois sur de nombreux types d'objets cosmiques, la polarisation des rayons X, c'est-à-dire la direction dans laquelle vibre leur lumière. Elle révèle la forme et les champs magnétiques de régions trop petites ou trop lointaines pour être photographiées, comme les abords des trous noirs, les pulsars, les jets des galaxies actives et les restes d'étoiles explosées, et indique comment leurs rayons X sont produits."
       },
       "notes": {
-        "en": "Built with the Italian Space Agency. Still operating.",
-        "fr": "Construit avec l’Agence spatiale italienne. Toujours en service."
+        "en": "Built with the Italian Space Agency. Still operating: its Cycle 4 guest-observer program is set to begin around 2027-02-01 for a nominal 12 months, evidence of continued funded operation.",
+        "fr": "Construit avec l’Agence spatiale italienne. Toujours en service : son programme d’observation invitée du cycle 4 doit débuter vers le 2027-02-01 pour une durée nominale de 12 mois, signe que son exploitation reste financée."
       },
       "website": { "url": "https://science.nasa.gov/mission/ixpe/" },
-      "verified": "2026-11-21",
-      "sources": ["https://science.nasa.gov/mission/ixpe/"]
+      "internalNote": "Re-verified 2027-01-02: added Cycle 4 GO program start (~2027-02-01) as concrete evidence of continued operation (HEASARC Cycle 4 proposer's guide).",
+      "verified": "2027-01-02",
+      "sources": [
+        "https://science.nasa.gov/mission/ixpe/",
+        "https://heasarc.gsfc.nasa.gov/docs/ixpe/proposals/c4/propguide.html"
+      ]
     },
     {
       "id": "smile",
